@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T14:20:24+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_sentry-2025.1.14-py3-none-any.whl",
+    "sha256": "1ea793f9a9b7437a61ce6ba965f85409600a771048b793fc98a40ffdaf3e46bc",
+    "name": "mcp-server-sentry",
+    "version": "2025.1.14",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp"
+    ],
+    "entrypoints": {
+      "mcp-server-sentry": "mcp_server_sentry:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "Supply --auth-token or set SENTRY_TOKEN in the environment when starting this CLI.",
+        "evidence": [
+          {
+            "member": "mcp_server_sentry/server.py",
+            "line": 262,
+            "column": 2,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_sentry/server.py",
+            "line": 271,
+            "column": 34,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "SENTRY_TOKEN",
+        "requirement": "optional",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_server_sentry/server.py",
+            "line": 262,
+            "column": 2,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_sentry/server.py",
+            "line": 271,
+            "column": 34,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Supply --auth-token or set SENTRY_TOKEN in the environment when starting this CLI."
+  ],
+  "inspectorDigest": "2f979c3de0e686d186891a7ab534b23eee8ec141301382ed61a9e33d7e10bcb1",
+  "scannerDigest": "2f979c3de0e686d186891a7ab534b23eee8ec141301382ed61a9e33d7e10bcb1",
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-sentry",
+  "sourceId": "src-064b9e0005aafed64cabfa762d211d21b82cd99da7ae372023323972460c19bb",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-sentry\",\"wheel\"]",
+  "immutableRef": "sha256:1ea793f9a9b7437a61ce6ba965f85409600a771048b793fc98a40ffdaf3e46bc",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "f0927684b415ca9ccbc2dd28249dd46db086a98a6f3256f8738f86cc84d0c976",
+  "serviceBindings": {
+    "mcp-server-sentry": "f0927684b415ca9ccbc2dd28249dd46db086a98a6f3256f8738f86cc84d0c976"
+  },
+  "inventory": {},
+  "reportId": "r-4c8ffe2899f346fab324b34bfa1c5dde",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "7131389d6ee56af76e75440dc542085804c3a0f2621bc9149e9324728fb533d7",
+      "objectId": "7bb96b4d50981fa77b2cd6f16ce833ac8d60e26e4add54a1e65dfa408bf1cbc4",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "7bb96b4d50981fa77b2cd6f16ce833ac8d60e26e4add54a1e65dfa408bf1cbc4"
+  ]
+}

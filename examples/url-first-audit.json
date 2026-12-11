@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.1.0",
+  "observedAt": "2026-12-03T19:01:01+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to this client without an Authorization header. Tool execution, effective permissions and server implementation are outside this observation.",
+  "source": {
+    "kind": "url",
+    "url": "http://127.0.0.1:56456/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "not_applicable",
+    "resources/templates/list": "not_applicable",
+    "prompts/list": "not_applicable"
+  },
+  "findings": [
+    {
+      "title": "Tool declares a credential-like input",
+      "evidence": "tools/list[page=1]#/tools/0/inputSchema/properties/access_token",
+      "matchedField": "access_token",
+      "layer": "declaration",
+      "severity": "medium"
+    }
+  ],
+  "details": {
+    "observedAt": "2026-12-03T19:01:01.571786+00:00",
+    "authorizationHeader": false,
+    "protocolVersion": "2025-11-25",
+    "objects": {
+      "tools": [
+        {
+          "name": "lookup_public_note",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "properties": [
+            "access_token"
+          ],
+          "required": [
+            "access_token"
+          ]
+        }
+      ]
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "304d151c59298bfce993c5cfa3f3832c7ca82616a4d1004e9c4f5158aa84b7f5"
+        }
+      ]
+    },
+    "errors": {}
+  },
+  "action": "review_current"
+}

@@ -1,0 +1,5 @@
+# Natural npm Upgrade Samples · Engineering Comparison
+
+The 20 package names in packages.txt were fixed before obtaining registry metadata and comparison results. For each package, npm's latest stable version is the candidate, and the largest stable three-part numeric version below it is the baseline. Packages with no qualifying version pair, packages that do not exist, over-budget packages and evidence collection failures all stay in the original denominator. Different packages may share an upstream repository; the number of independent projects follows the verified ownership.
+
+After pinning the two versions and the registry SRI, each tarball is verified and local ingest, inspect and compare are run one by one with the same build and parsing environment. File SHA-256, CLI exit codes, actions, coverage and reports are saved. Static analysis only. This batch is engineering acceptance on natural releases and includes packages that took part in rule development. No real team decisions, first-round human timing or independent double review of facts and judgments were collected; automatic actions are not used as accuracy labels.

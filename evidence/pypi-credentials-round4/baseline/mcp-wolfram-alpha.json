@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:51:00+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_wolfram_alpha-0.2.1-py3-none-any.whl",
+    "sha256": "bce41d44b888a2566c07c33f26497403da4976adb35838f3c84dde4bad06fa57",
+    "name": "mcp-wolfram-alpha",
+    "version": "0.2.1",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_wolfram_alpha/wolfram_client.py",
+        "layer": "static",
+        "line": 4
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "httpx",
+      "mcp",
+      "wolframalpha"
+    ],
+    "entrypoints": {
+      "mcp-wolfram-alpha": "mcp_wolfram_alpha:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "query-wolfram-alpha",
+        "evidence": {
+          "member": "mcp_wolfram_alpha/server.py",
+          "layer": "static",
+          "line": 64
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "Set WOLFRAM_API_KEY in the environment to pass this check.",
+        "evidence": [
+          {
+            "member": "mcp_wolfram_alpha/wolfram_client.py",
+            "line": 4,
+            "column": 11,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_wolfram_alpha/wolfram_client.py",
+            "line": 6,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_wolfram_alpha/wolfram_client.py",
+            "line": 7,
+            "column": 5,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "WOLFRAM_API_KEY",
+        "requirement": "required",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_wolfram_alpha/wolfram_client.py",
+            "line": 4,
+            "column": 11,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_wolfram_alpha/wolfram_client.py",
+            "line": 6,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_wolfram_alpha/wolfram_client.py",
+            "line": 7,
+            "column": 5,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Set WOLFRAM_API_KEY in the environment to pass this check."
+  ],
+  "inspectorDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "scannerDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-wolfram-alpha",
+  "sourceId": "src-04354bcc17140debec8e912b2ecd82429c5306bbfda526c9106ff1b05aac0edb",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-wolfram-alpha\",\"wheel\"]",
+  "immutableRef": "sha256:bce41d44b888a2566c07c33f26497403da4976adb35838f3c84dde4bad06fa57",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "b4fef489f107f38fa6595dffb8edb50940073b20c84be0cea86155fdfaff3768",
+  "serviceBindings": {
+    "mcp-wolfram-alpha": "b4fef489f107f38fa6595dffb8edb50940073b20c84be0cea86155fdfaff3768"
+  },
+  "inventory": {
+    "cf8242a7a4cd67fbc9f77058bfab3ec0aa7b374b93e008f4e5e6d65f297fa3ea": [
+      {
+        "objectId": "cf8242a7a4cd67fbc9f77058bfab3ec0aa7b374b93e008f4e5e6d65f297fa3ea",
+        "serviceKey": "b4fef489f107f38fa6595dffb8edb50940073b20c84be0cea86155fdfaff3768",
+        "kind": "tools",
+        "key": "query-wolfram-alpha",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_wolfram_alpha/server.py",
+          "layer": "static",
+          "line": 64
+        }
+      }
+    ],
+    "1d99065a3038ac01f31267715cfcf070334fee999a20a9e18c36e5f7598add57": [
+      {
+        "objectId": "1d99065a3038ac01f31267715cfcf070334fee999a20a9e18c36e5f7598add57",
+        "serviceKey": "b4fef489f107f38fa6595dffb8edb50940073b20c84be0cea86155fdfaff3768",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"mcp_wolfram_alpha/wolfram_client.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_wolfram_alpha/wolfram_client.py",
+          "layer": "static",
+          "line": 4
+        }
+      }
+    ]
+  },
+  "reportId": "r-eae774c5510247bc8bb43a1f2d55d562",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "1e19fb45f5353c4575b8a47cdfb35e05b172c45a96a7ab15f3af67484c9b1900",
+      "objectId": "cf8242a7a4cd67fbc9f77058bfab3ec0aa7b374b93e008f4e5e6d65f297fa3ea",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "4c5e46738e3f5a593be74585c648941a4679394a67453590d64e7cfe6b2ef4eb",
+      "objectId": "1d99065a3038ac01f31267715cfcf070334fee999a20a9e18c36e5f7598add57",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "1b757767d21855afcca5f818dfdb370e79cbfb7234b112757dafe1ae06ded2eb",
+      "objectId": "630e8da303b51bedcea5acacdb4ad0fbd3cd5fb43cc15618ca0bbae863c50d04",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "cf8242a7a4cd67fbc9f77058bfab3ec0aa7b374b93e008f4e5e6d65f297fa3ea",
+    "1d99065a3038ac01f31267715cfcf070334fee999a20a9e18c36e5f7598add57",
+    "630e8da303b51bedcea5acacdb4ad0fbd3cd5fb43cc15618ca0bbae863c50d04"
+  ]
+}

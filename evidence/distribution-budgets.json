@@ -1,0 +1,225 @@
+{
+  "cliVersion": "0.3.0",
+  "registryFixture": "owned byte stream substituted at HTTP opener; actual production limit",
+  "npmDownload32MiBPlus0": {
+    "bytes": 33554432,
+    "accepted": true
+  },
+  "npmLocalAt32MiB": {
+    "bytes": 33554432,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "ab73b2f96befa4a323080d6acc1a4cd79a438a5b0e619ad57a7dc4479b1ca105",
+    "seconds": 0.33,
+    "exit": 3,
+    "coverage": {
+      "acquisition": "complete",
+      "archive": "complete",
+      "manifest": "complete",
+      "static_source": "partial",
+      "package_integrity": "not_applicable",
+      "provenance": "not_run",
+      "runtime": "not_run"
+    },
+    "error": null,
+    "budget": null,
+    "tools": [
+      "budget_tool"
+    ]
+  },
+  "npmDownload32MiBPlus1": {
+    "bytes": 33554433,
+    "accepted": false,
+    "reason": "Registry response exceeds the configured size limit"
+  },
+  "npmExpanded128MiBPlus0": {
+    "bytes": 585916,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "90e74c77b8fdb60d4a2a7a4eaf699185e9f8a093c9a9c2715f843a388bdff16e",
+    "seconds": 0.24,
+    "exit": 3,
+    "coverage": {
+      "acquisition": "complete",
+      "archive": "complete",
+      "manifest": "complete",
+      "static_source": "partial",
+      "package_integrity": "not_applicable",
+      "provenance": "not_run",
+      "runtime": "not_run"
+    },
+    "error": null,
+    "budget": null,
+    "tools": [
+      "budget_tool"
+    ]
+  },
+  "npmExpanded128MiBPlus1": {
+    "bytes": 585937,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "355c397f20a9648d49473e5d2eb74fbaa9476599fa01fead68031b30c5c0f9f2",
+    "seconds": 0.23,
+    "exit": 3,
+    "coverage": {
+      "acquisition": "complete",
+      "archive": "failed",
+      "manifest": "not_run",
+      "static_source": "not_run",
+      "package_integrity": "not_applicable",
+      "provenance": "not_run",
+      "runtime": "not_run"
+    },
+    "error": "Expanded archive exceeds the configured size limit",
+    "budget": null,
+    "tools": []
+  },
+  "npmMembers5000": {
+    "bytes": 31427,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "724e987a860100d3f4bd5cf2c41bebf6edee3e237c565ac5438fb2043fd8c891",
+    "seconds": 0.29,
+    "exit": 3,
+    "coverage": {
+      "acquisition": "complete",
+      "archive": "complete",
+      "manifest": "complete",
+      "static_source": "partial",
+      "package_integrity": "not_applicable",
+      "provenance": "not_run",
+      "runtime": "not_run"
+    },
+    "error": null,
+    "budget": null,
+    "tools": [
+      "budget_tool"
+    ]
+  },
+  "npmMembers5001": {
+    "bytes": 31430,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "9c67dc2fb4d2e587ea48ac02efa524035049505dec8035ff6cf20dce8b610b40",
+    "seconds": 0.29,
+    "exit": 3,
+    "coverage": {
+      "acquisition": "complete",
+      "archive": "failed",
+      "manifest": "not_run",
+      "static_source": "not_run",
+      "package_integrity": "not_applicable",
+      "provenance": "not_run",
+      "runtime": "not_run"
+    },
+    "error": "Archive exceeds the member limit",
+    "budget": null,
+    "tools": []
+  },
+  "pypiDownload32MiBPlus0": {
+    "bytes": 33554432,
+    "accepted": true
+  },
+  "pypiLocalAt32MiB": {
+    "bytes": 33554432,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "5b3f06fb1b48a84b98e97085044295303ba30e1175defd370ba562453b90ad91",
+    "seconds": 0.31,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": null,
+    "tools": [
+      "budget_tool"
+    ]
+  },
+  "pypiDownload32MiBPlus1": {
+    "bytes": 33554433,
+    "accepted": false,
+    "reason": "Registry response exceeds configured limit"
+  },
+  "pypiExpanded128MiBPlus0": {
+    "bytes": 585907,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "5a23f6947d8138be60a085cda8d969e2f7709f137723f69ea9ccc83d9e409557",
+    "seconds": 0.28,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": null,
+    "tools": [
+      "budget_tool"
+    ]
+  },
+  "pypiExpanded128MiBPlus1": {
+    "bytes": 585928,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "1403c9322903ccabb8db0fbb3f5734b58a878cf935016ecb3a2fa69dda604509",
+    "seconds": 0.24,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "format_analysis": "failed",
+      "static_source": "not_run"
+    },
+    "error": {
+      "stage": "format_analysis",
+      "reason": "ValueError"
+    },
+    "budget": null,
+    "tools": []
+  },
+  "pypiMembers5000": {
+    "bytes": 31405,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "48ee68bd4e6ef2c84b1ec124d54393109a310a6503171c837b222c04db3fe0f5",
+    "seconds": 0.32,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": null,
+    "tools": [
+      "budget_tool"
+    ]
+  },
+  "pypiMembers5001": {
+    "bytes": 31409,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "1cc42d6a9760f640d85c6030a37a4dda1299e06719d0fd8822b4e227d7139755",
+    "seconds": 0.29,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "format_analysis": "failed",
+      "static_source": "not_run"
+    },
+    "error": {
+      "stage": "format_analysis",
+      "reason": "ValueError"
+    },
+    "budget": null,
+    "tools": []
+  }
+}

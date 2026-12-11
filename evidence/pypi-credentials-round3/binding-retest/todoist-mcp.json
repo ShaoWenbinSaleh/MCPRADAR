@@ -1,0 +1,1223 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:47:56+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "todoist_mcp-0.4.0-py3-none-any.whl",
+    "sha256": "51e5e3af23afa30506a5b688aa2cb28033ee7410b7d96c9784cd4fbf21ccea1d",
+    "name": "todoist-mcp",
+    "version": "0.4.0",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "todoist_mcp/auth.py",
+        "layer": "static",
+        "line": 23
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "todoist_mcp/auth.py",
+        "layer": "static",
+        "line": 30
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "fastmcp",
+      "httpx",
+      "pytest",
+      "pytest-asyncio",
+      "pytest-mock",
+      "black",
+      "ruff",
+      "python-dotenv"
+    ],
+    "entrypoints": {
+      "todoist-mcp": "todoist_mcp.__init__:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "get_projects",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 29
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_project",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 34
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "add_project",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 39
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_tasks",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 44
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_task",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 70
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "add_task",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 75
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "update_task",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 107
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_comments",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 136
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "add_comment",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 149
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_comment",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 160
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "update_comment",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 165
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "delete_comment",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 172
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "move_task",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 177
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_labels",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 192
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_label",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 200
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "add_label",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 205
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "update_label",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 214
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "delete_label",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 229
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "batch_move_tasks",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 234
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "batch_update_labels",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 250
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "batch_update_tasks",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 287
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "batch_complete_tasks",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 326
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_sections",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 335
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_section",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 348
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "add_section",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 353
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "update_section",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 366
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "delete_section",
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 374
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "When supplying --transport, choose one of stdio, sse, streamable-http to pass the value check.",
+        "evidence": [
+          {
+            "member": "todoist_mcp/__init__.py",
+            "line": 28,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/__init__.py",
+            "line": 35,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/__init__.py",
+            "line": 40,
+            "column": 8,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "Set TODOIST_API_TOKEN when calling AuthManager.get_token with self._runtime_token, self.config_path unset.",
+        "evidence": [
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 19,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 23,
+            "column": 21,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 24,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 28,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 36,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "TODOIST_API_TOKEN",
+        "requirement": "required",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 19,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 23,
+            "column": 21,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 24,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 28,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "todoist_mcp/auth.py",
+            "line": 36,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "uses": [
+          {
+            "kind": "conditional_resolver",
+            "method": "get_token",
+            "whenFalsy": [
+              "self._runtime_token",
+              "self.config_path"
+            ],
+            "evidence": [
+              {
+                "member": "todoist_mcp/auth.py",
+                "line": 19,
+                "column": 9,
+                "layer": "static"
+              },
+              {
+                "member": "todoist_mcp/auth.py",
+                "line": 23,
+                "column": 21,
+                "layer": "static"
+              },
+              {
+                "member": "todoist_mcp/auth.py",
+                "line": 24,
+                "column": 9,
+                "layer": "static"
+              },
+              {
+                "member": "todoist_mcp/auth.py",
+                "line": 28,
+                "column": 9,
+                "layer": "static"
+              },
+              {
+                "member": "todoist_mcp/auth.py",
+                "line": 36,
+                "column": 9,
+                "layer": "static"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "When supplying --transport, choose one of stdio, sse, streamable-http to pass the value check.",
+    "Set TODOIST_API_TOKEN when calling AuthManager.get_token with self._runtime_token, self.config_path unset."
+  ],
+  "inspectorDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "scannerDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "action": "insufficient_evidence",
+  "projectId": "pypi:todoist-mcp",
+  "sourceId": "src-445752ce88931deac81956a8f69be8817514172b01d6e9aeecaa8116d41df000",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:todoist-mcp\",\"wheel\"]",
+  "immutableRef": "sha256:51e5e3af23afa30506a5b688aa2cb28033ee7410b7d96c9784cd4fbf21ccea1d",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+  "serviceBindings": {
+    "todoist-mcp": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd"
+  },
+  "inventory": {
+    "8ba8a77783e7a68430add5e18970c513c1bfd82902f88c027676854c8c6fe1ff": [
+      {
+        "objectId": "8ba8a77783e7a68430add5e18970c513c1bfd82902f88c027676854c8c6fe1ff",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_projects",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 29
+        }
+      }
+    ],
+    "d30732bdcca5fde21a54d277dcad6e7c94b82cde9ed6b8a0824f720f73ee9cea": [
+      {
+        "objectId": "d30732bdcca5fde21a54d277dcad6e7c94b82cde9ed6b8a0824f720f73ee9cea",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_project",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 34
+        }
+      }
+    ],
+    "5c5a6998b303391531e77284fe9dc319a67ecea2d891b43061b73449a7579754": [
+      {
+        "objectId": "5c5a6998b303391531e77284fe9dc319a67ecea2d891b43061b73449a7579754",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "add_project",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 39
+        }
+      }
+    ],
+    "33f878ad4a8f5da2fa66fdc1df775c34a38e88a0d1706a717bbb2c07be010625": [
+      {
+        "objectId": "33f878ad4a8f5da2fa66fdc1df775c34a38e88a0d1706a717bbb2c07be010625",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_tasks",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 44
+        }
+      }
+    ],
+    "917348c128da795a0b2e2de6a47b18ee41679da82128b43ce20ae8c9688c6fdb": [
+      {
+        "objectId": "917348c128da795a0b2e2de6a47b18ee41679da82128b43ce20ae8c9688c6fdb",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_task",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 70
+        }
+      }
+    ],
+    "5b35ee6bc8f1bfed690feeb6ba8327c1e702e114e4821a48fc87301432c16075": [
+      {
+        "objectId": "5b35ee6bc8f1bfed690feeb6ba8327c1e702e114e4821a48fc87301432c16075",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "add_task",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 75
+        }
+      }
+    ],
+    "fc3bb45c754528a8265cd069a63ecb300ea309bfd0693034ff65225bee1cb975": [
+      {
+        "objectId": "fc3bb45c754528a8265cd069a63ecb300ea309bfd0693034ff65225bee1cb975",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "update_task",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 107
+        }
+      }
+    ],
+    "96ee19f54c17cb4608c545210a149ebba80816df99b5bc37453f511a47ab1081": [
+      {
+        "objectId": "96ee19f54c17cb4608c545210a149ebba80816df99b5bc37453f511a47ab1081",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_comments",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 136
+        }
+      }
+    ],
+    "fddbfa97544e598c1049b5f7193080d128b42d69577c42601144891cfccc64f3": [
+      {
+        "objectId": "fddbfa97544e598c1049b5f7193080d128b42d69577c42601144891cfccc64f3",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "add_comment",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 149
+        }
+      }
+    ],
+    "1e37f0a1b28fab24207bfe4ec97ee6162169169715d6562a4162f253e074c118": [
+      {
+        "objectId": "1e37f0a1b28fab24207bfe4ec97ee6162169169715d6562a4162f253e074c118",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_comment",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 160
+        }
+      }
+    ],
+    "da4210e61a2bd6e4bf36e6ecc884edcdaa20b93eda7afb364d0d955ebf6f5027": [
+      {
+        "objectId": "da4210e61a2bd6e4bf36e6ecc884edcdaa20b93eda7afb364d0d955ebf6f5027",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "update_comment",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 165
+        }
+      }
+    ],
+    "647fbd415c9af486bf9f307119ccec57234e8e87e70a2cb1407ab5ee88a24905": [
+      {
+        "objectId": "647fbd415c9af486bf9f307119ccec57234e8e87e70a2cb1407ab5ee88a24905",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "delete_comment",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 172
+        }
+      }
+    ],
+    "435c8501d7d2cd0d120f2eed149ee1c9d6b5f7dbd753e5e5fc496592b2d2b79d": [
+      {
+        "objectId": "435c8501d7d2cd0d120f2eed149ee1c9d6b5f7dbd753e5e5fc496592b2d2b79d",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "move_task",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 177
+        }
+      }
+    ],
+    "3af4d97ba3ab2b5cf584f48ebc23d6fbd495c5d936648c6c1b59af5134501dda": [
+      {
+        "objectId": "3af4d97ba3ab2b5cf584f48ebc23d6fbd495c5d936648c6c1b59af5134501dda",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_labels",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 192
+        }
+      }
+    ],
+    "6f04c8c94c15257f65802f81e95e01dff2ea322597fc729f4f6d480890fa94ee": [
+      {
+        "objectId": "6f04c8c94c15257f65802f81e95e01dff2ea322597fc729f4f6d480890fa94ee",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_label",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 200
+        }
+      }
+    ],
+    "f776c53f928345c0ca1ae3ebd6c3beb49f165471ef8923db2d49fc24c83aa0f4": [
+      {
+        "objectId": "f776c53f928345c0ca1ae3ebd6c3beb49f165471ef8923db2d49fc24c83aa0f4",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "add_label",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 205
+        }
+      }
+    ],
+    "4723c8424639fc21d376c707330c7621f99755cdc1380cd7b7087ac46465b841": [
+      {
+        "objectId": "4723c8424639fc21d376c707330c7621f99755cdc1380cd7b7087ac46465b841",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "update_label",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 214
+        }
+      }
+    ],
+    "d6bce9b5dc2c9ced1e317b1b6df3693a6b3ef25f7cc92e0efcb59d5f0c83a9aa": [
+      {
+        "objectId": "d6bce9b5dc2c9ced1e317b1b6df3693a6b3ef25f7cc92e0efcb59d5f0c83a9aa",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "delete_label",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 229
+        }
+      }
+    ],
+    "7343d6029f324c4fec80ae8384a2307698f76414c9494fff4b7148bc86923676": [
+      {
+        "objectId": "7343d6029f324c4fec80ae8384a2307698f76414c9494fff4b7148bc86923676",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "batch_move_tasks",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 234
+        }
+      }
+    ],
+    "b1ee5906d246f7db7529ba3473d5a837d77081ec9844be1a7e15f464bd5a8ab3": [
+      {
+        "objectId": "b1ee5906d246f7db7529ba3473d5a837d77081ec9844be1a7e15f464bd5a8ab3",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "batch_update_labels",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 250
+        }
+      }
+    ],
+    "94f3095b58247fe5290cd557f203ffbf6414873410b5df28b0259610fdfd259c": [
+      {
+        "objectId": "94f3095b58247fe5290cd557f203ffbf6414873410b5df28b0259610fdfd259c",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "batch_update_tasks",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 287
+        }
+      }
+    ],
+    "555703032094acc77fa5efebcf1608dd70757d6d3df21eeb3184b30062865c50": [
+      {
+        "objectId": "555703032094acc77fa5efebcf1608dd70757d6d3df21eeb3184b30062865c50",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "batch_complete_tasks",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 326
+        }
+      }
+    ],
+    "775b5bfcd6ca8a1e13fd1a547a8bd3ceb09bae65ffa72ecff65de9ff160bf9f1": [
+      {
+        "objectId": "775b5bfcd6ca8a1e13fd1a547a8bd3ceb09bae65ffa72ecff65de9ff160bf9f1",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_sections",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 335
+        }
+      }
+    ],
+    "1d037630cf604a9890e99c195c0d819b41184a0ffbc07fc61855ab82de526f71": [
+      {
+        "objectId": "1d037630cf604a9890e99c195c0d819b41184a0ffbc07fc61855ab82de526f71",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "get_section",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 348
+        }
+      }
+    ],
+    "28153630d3a0c99b33e7f596816eda0dcdafbdaed271ad6bc78eb9ba7afb2c05": [
+      {
+        "objectId": "28153630d3a0c99b33e7f596816eda0dcdafbdaed271ad6bc78eb9ba7afb2c05",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "add_section",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 353
+        }
+      }
+    ],
+    "33a19c982e97a174cedce465cce5ed754f2868d2acf56b46b2c1f40f8a7e6bd0": [
+      {
+        "objectId": "33a19c982e97a174cedce465cce5ed754f2868d2acf56b46b2c1f40f8a7e6bd0",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "update_section",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 366
+        }
+      }
+    ],
+    "e241c5aafe5c1ad02e57c000ed16d8a30d6ca88ff57b4eb92e04c445fd9caeb2": [
+      {
+        "objectId": "e241c5aafe5c1ad02e57c000ed16d8a30d6ca88ff57b4eb92e04c445fd9caeb2",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "tools",
+        "key": "delete_section",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "todoist_mcp/server.py",
+          "layer": "static",
+          "line": 374
+        }
+      }
+    ],
+    "75ba8277b03e81f5709f149e6d71e95b99fbed6725e71341ca433f9ea59d28a8": [
+      {
+        "objectId": "75ba8277b03e81f5709f149e6d71e95b99fbed6725e71341ca433f9ea59d28a8",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"todoist_mcp/auth.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "todoist_mcp/auth.py",
+          "layer": "static",
+          "line": 23
+        }
+      }
+    ],
+    "21567f7b2d43cb4273b9fdcc8ce61c814d262fc99cf8a3ff4d02737c0f0fa470": [
+      {
+        "objectId": "21567f7b2d43cb4273b9fdcc8ce61c814d262fc99cf8a3ff4d02737c0f0fa470",
+        "serviceKey": "e825a24d03aad287e5794da60d3478b045df1180812ac89a43dc0955b185ffcd",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"todoist_mcp/auth.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "todoist_mcp/auth.py",
+          "layer": "static",
+          "line": 30
+        }
+      }
+    ]
+  },
+  "reportId": "r-da0a37df7b9b44d6b361b6ff8eb19d2a",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "e8bbc42e0162bc11954d305c6272bf547110a839394ba276f736c54f8dfb2e6a",
+      "objectId": "8ba8a77783e7a68430add5e18970c513c1bfd82902f88c027676854c8c6fe1ff",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "622aab539c4aac9821990cee4645f91761f9dc19f404636ea5980a86eea562ea",
+      "objectId": "d30732bdcca5fde21a54d277dcad6e7c94b82cde9ed6b8a0824f720f73ee9cea",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "7263b8eccb034c7d3c8e8bd64b465e206901963a189fe1a06a43521d49062d80",
+      "objectId": "5c5a6998b303391531e77284fe9dc319a67ecea2d891b43061b73449a7579754",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e1b1143d9e32852e95673c1d4055db66d2e86019cf9e0db5d38344b1aca66675",
+      "objectId": "33f878ad4a8f5da2fa66fdc1df775c34a38e88a0d1706a717bbb2c07be010625",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "2f522693564e1810f088845e74280513b3e57e5871f364df2a6432a6f2d01736",
+      "objectId": "917348c128da795a0b2e2de6a47b18ee41679da82128b43ce20ae8c9688c6fdb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "bf91f8628244e4fef459bf6ed0676043f45882419f15c05133a528ad192fd681",
+      "objectId": "5b35ee6bc8f1bfed690feeb6ba8327c1e702e114e4821a48fc87301432c16075",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c8b2c1c0c66e7c09908889063cb8127770a5817df3614d67d4fe8d3b2e40eede",
+      "objectId": "fc3bb45c754528a8265cd069a63ecb300ea309bfd0693034ff65225bee1cb975",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e35240509002dcb85b1fa277482ca78cfc85959f9bebec8cda9f16907b961ab1",
+      "objectId": "96ee19f54c17cb4608c545210a149ebba80816df99b5bc37453f511a47ab1081",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "32a4a66f948a750a19055a4e19844280195ea9bff541a15f1cb69093a65f52a1",
+      "objectId": "fddbfa97544e598c1049b5f7193080d128b42d69577c42601144891cfccc64f3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "fb87352963d5abf3bd33a310e9befc74f6ecf40cc51cf92c096420f69eddd750",
+      "objectId": "1e37f0a1b28fab24207bfe4ec97ee6162169169715d6562a4162f253e074c118",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "8b446fdbaabcd38a114fe9171998e34541fc402b90ee10047ef85b0597d81184",
+      "objectId": "da4210e61a2bd6e4bf36e6ecc884edcdaa20b93eda7afb364d0d955ebf6f5027",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "858310ee0dbebed65f646d8b75e60500b12151f57c999700ac724f2b02842e2b",
+      "objectId": "647fbd415c9af486bf9f307119ccec57234e8e87e70a2cb1407ab5ee88a24905",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "df28196192e35c14551c84df4028ab374d341834997feb2c4b523521c6c923df",
+      "objectId": "435c8501d7d2cd0d120f2eed149ee1c9d6b5f7dbd753e5e5fc496592b2d2b79d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c5f8addddbcc411b156ef6f78721a3e8e928463ea05f13f79a2ffad3a74e519f",
+      "objectId": "3af4d97ba3ab2b5cf584f48ebc23d6fbd495c5d936648c6c1b59af5134501dda",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9a9bb7d7c5a1cf068e02586ab1df898d8efedaa44136d468aabfa8360d1e2819",
+      "objectId": "6f04c8c94c15257f65802f81e95e01dff2ea322597fc729f4f6d480890fa94ee",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "aa335d767b9cde3cc348ecff89d48e237feeac9fb464fce716a3f3a6b90cca1c",
+      "objectId": "f776c53f928345c0ca1ae3ebd6c3beb49f165471ef8923db2d49fc24c83aa0f4",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e150f9e76d4dff625b7004b957177a8470f705e397ea5e6d8fd18a5419ca05ca",
+      "objectId": "4723c8424639fc21d376c707330c7621f99755cdc1380cd7b7087ac46465b841",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "46a00490dc57d351bd10b12ba8147a50e951b3f42668df64f75d893c6e4acfa4",
+      "objectId": "d6bce9b5dc2c9ced1e317b1b6df3693a6b3ef25f7cc92e0efcb59d5f0c83a9aa",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "4238559ebc8aa248382c07428243c0d37d5f9d61a55d40d2f27b47842988cbc5",
+      "objectId": "7343d6029f324c4fec80ae8384a2307698f76414c9494fff4b7148bc86923676",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a05120045a65f3d6fb40afb69ebb959118bb837b6a2deec002709d15c7688af3",
+      "objectId": "b1ee5906d246f7db7529ba3473d5a837d77081ec9844be1a7e15f464bd5a8ab3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "3cc3086492380d4008b1dd17cf44c2b60a4d5b6911cfd215e36c32a45d21b6eb",
+      "objectId": "94f3095b58247fe5290cd557f203ffbf6414873410b5df28b0259610fdfd259c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "47fae61d37600292e528c304d15cbc33fb5d89a2d9d97526be65e8dd674c7c9e",
+      "objectId": "555703032094acc77fa5efebcf1608dd70757d6d3df21eeb3184b30062865c50",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "2bfef54ee320099ee9533e82823728e154eef841af3335974dcc33905948f3e6",
+      "objectId": "775b5bfcd6ca8a1e13fd1a547a8bd3ceb09bae65ffa72ecff65de9ff160bf9f1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "d37b447b0ad870dfd4346e305646cdeee3da8cc0469e1d4059331ccafcb86f93",
+      "objectId": "1d037630cf604a9890e99c195c0d819b41184a0ffbc07fc61855ab82de526f71",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "641999ab04623864afc4d99e4f2272f03a87361651304ae001acb68e581b39a9",
+      "objectId": "28153630d3a0c99b33e7f596816eda0dcdafbdaed271ad6bc78eb9ba7afb2c05",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ab490d226f192d42dde5dee65b40c25c9c242e653ba2f032fce9e656cf74d507",
+      "objectId": "33a19c982e97a174cedce465cce5ed754f2868d2acf56b46b2c1f40f8a7e6bd0",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "10a40d67cc3db5e1e4d516d11e6699c1f9b7073d3255365dc94a4cd3be021538",
+      "objectId": "e241c5aafe5c1ad02e57c000ed16d8a30d6ca88ff57b4eb92e04c445fd9caeb2",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "b04db353f6a8a9b6d60b6248d1782a795968991b21713897ccaa2d7f1447b5cf",
+      "objectId": "75ba8277b03e81f5709f149e6d71e95b99fbed6725e71341ca433f9ea59d28a8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "7f82e1e73ede2de1ddb3967f66a78243b0f86ab6e71ead62ec2dc6b066ebffcb",
+      "objectId": "21567f7b2d43cb4273b9fdcc8ce61c814d262fc99cf8a3ff4d02737c0f0fa470",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ca3b2b84779f332e0a73585f8180979a8ecc805b84c90f87a23b06446acbef84",
+      "objectId": "1317f395b2b744544a3b74ae1be9832835c5be180cae136051d9984a4aaf644f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "8ba8a77783e7a68430add5e18970c513c1bfd82902f88c027676854c8c6fe1ff",
+    "d30732bdcca5fde21a54d277dcad6e7c94b82cde9ed6b8a0824f720f73ee9cea",
+    "5c5a6998b303391531e77284fe9dc319a67ecea2d891b43061b73449a7579754",
+    "33f878ad4a8f5da2fa66fdc1df775c34a38e88a0d1706a717bbb2c07be010625",
+    "917348c128da795a0b2e2de6a47b18ee41679da82128b43ce20ae8c9688c6fdb",
+    "5b35ee6bc8f1bfed690feeb6ba8327c1e702e114e4821a48fc87301432c16075",
+    "fc3bb45c754528a8265cd069a63ecb300ea309bfd0693034ff65225bee1cb975",
+    "96ee19f54c17cb4608c545210a149ebba80816df99b5bc37453f511a47ab1081",
+    "fddbfa97544e598c1049b5f7193080d128b42d69577c42601144891cfccc64f3",
+    "1e37f0a1b28fab24207bfe4ec97ee6162169169715d6562a4162f253e074c118",
+    "da4210e61a2bd6e4bf36e6ecc884edcdaa20b93eda7afb364d0d955ebf6f5027",
+    "647fbd415c9af486bf9f307119ccec57234e8e87e70a2cb1407ab5ee88a24905",
+    "435c8501d7d2cd0d120f2eed149ee1c9d6b5f7dbd753e5e5fc496592b2d2b79d",
+    "3af4d97ba3ab2b5cf584f48ebc23d6fbd495c5d936648c6c1b59af5134501dda",
+    "6f04c8c94c15257f65802f81e95e01dff2ea322597fc729f4f6d480890fa94ee",
+    "f776c53f928345c0ca1ae3ebd6c3beb49f165471ef8923db2d49fc24c83aa0f4",
+    "4723c8424639fc21d376c707330c7621f99755cdc1380cd7b7087ac46465b841",
+    "d6bce9b5dc2c9ced1e317b1b6df3693a6b3ef25f7cc92e0efcb59d5f0c83a9aa",
+    "7343d6029f324c4fec80ae8384a2307698f76414c9494fff4b7148bc86923676",
+    "b1ee5906d246f7db7529ba3473d5a837d77081ec9844be1a7e15f464bd5a8ab3",
+    "94f3095b58247fe5290cd557f203ffbf6414873410b5df28b0259610fdfd259c",
+    "555703032094acc77fa5efebcf1608dd70757d6d3df21eeb3184b30062865c50",
+    "775b5bfcd6ca8a1e13fd1a547a8bd3ceb09bae65ffa72ecff65de9ff160bf9f1",
+    "1d037630cf604a9890e99c195c0d819b41184a0ffbc07fc61855ab82de526f71",
+    "28153630d3a0c99b33e7f596816eda0dcdafbdaed271ad6bc78eb9ba7afb2c05",
+    "33a19c982e97a174cedce465cce5ed754f2868d2acf56b46b2c1f40f8a7e6bd0",
+    "e241c5aafe5c1ad02e57c000ed16d8a30d6ca88ff57b4eb92e04c445fd9caeb2",
+    "75ba8277b03e81f5709f149e6d71e95b99fbed6725e71341ca433f9ea59d28a8",
+    "21567f7b2d43cb4273b9fdcc8ce61c814d262fc99cf8a3ff4d02737c0f0fa470",
+    "1317f395b2b744544a3b74ae1be9832835c5be180cae136051d9984a4aaf644f"
+  ]
+}

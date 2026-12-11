@@ -1,0 +1,166 @@
+{
+  "registry": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/4.9.3",
+  "tarball": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.3.tgz",
+  "sha256": "e338dba8f40c6f67a274c66ce5b4a1afb9dcea5da49a06cb106dc4d86f3fc360",
+  "integrity": "sha512-4BeGlx7Y68DBjcmo5YZ8fYiWquZJdjjLM6GWm+7e/lhHAucWzbqoaOshxvsjddkwO0S68p0Tm7AORY2eRCMksQ==",
+  "bin": {
+    "context7-mcp": "dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@opentelemetry/api": "^1.9.1",
+    "@opentelemetry/exporter-prometheus": "^0.222.0",
+    "@opentelemetry/instrumentation-runtime-node": "^0.35.0",
+    "@opentelemetry/resources": "^2.11.0",
+    "@opentelemetry/sdk-metrics": "^2.11.0",
+    "@types/express": "^5.0.4",
+    "commander": "^13.1.0",
+    "express": "^5.1.0",
+    "jose": "^6.2.12",
+    "undici": "^7.30.0",
+    "zod": "^4.6.5"
+  },
+  "findingLocations": [
+    {
+      "index": 0,
+      "member": "package/dist/lib/api.js",
+      "line": 66,
+      "lineSha256": "1dd1de33444aaca8c091d4357ce56e7ca0fb083a9ae5b872e79189ba65f76480",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 1,
+      "member": "package/dist/lib/api.js",
+      "line": 82,
+      "lineSha256": "99c867ec997fe1692623ae3de6d5a56d564188b777ec6b75574f4dee26970df1",
+      "title": "Source indicator: filesystem_read (readFileSync)"
+    },
+    {
+      "index": 2,
+      "member": "package/dist/lib/api.js",
+      "line": 132,
+      "lineSha256": "3f4608009d16beafb83d1a00b12df7379319dd786d2d5efb903d651ee315b270",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 3,
+      "member": "package/dist/lib/constants.js",
+      "line": 5,
+      "lineSha256": "6ef82516e585df398a488ae0e2bf91b4f968ae6f5b4db9a56a132a8e3d80970f",
+      "title": "Source indicator: filesystem_read (readFileSync)"
+    },
+    {
+      "index": 4,
+      "member": "package/dist/lib/constants.js",
+      "line": 10,
+      "lineSha256": "84b098914cefe8fa7bcd5dd114faf4421778059bf4d051fc1cf30631b9c99c26",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 5,
+      "member": "package/dist/lib/encryption.js",
+      "line": 14,
+      "lineSha256": "38ce4c24e81afa9a2f41bea4f06f1b116401848326ea9c4d2b637130641ab15a",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 6,
+      "member": "package/dist/index.js",
+      "line": 387,
+      "lineSha256": "0d38af917bcc9ea666d00159bb2dde2830f895cf5a040b97804f3623c6415909",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 7,
+      "member": "package/dist/index.js",
+      "line": 626,
+      "lineSha256": "9f7efc0ed17657719dd5470f8a64319cf5b13f268137dfb9f8ef8a04b0151f4f",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 8,
+      "member": "package/dist/lib/instructions-experiment.js",
+      "line": 55,
+      "lineSha256": "9fead41e8b389b1cddf98f8c7d77ea961bbec1ec55a30cc7c64a091749860565",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 9,
+      "member": "package/dist/lib/instructions-experiment.js",
+      "line": 82,
+      "lineSha256": "661a7f50cc6dc3da60097965c463427471824cc73f882e9f7b2c44b82804de49",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 10,
+      "member": "package/dist/lib/jwt.js",
+      "line": 39,
+      "lineSha256": "37ead85679882f2b57b5d480206c2334962aaf0747ab5437d1957e09b095b596",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 11,
+      "member": "package/dist/lib/mcp-http-auth.js",
+      "line": 58,
+      "lineSha256": "ee1cc7655af756c6b93ec6a6a600b21e32c6f24761f5fe6babb1a0390295697a",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 12,
+      "member": "package/dist/lib/mcp-subscription-telemetry.js",
+      "line": 400,
+      "lineSha256": "87f267ba3f0d4f2431ac9984d83e2ba41a7c699b1e65453250e7ef639d1152b4",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 13,
+      "member": "package/dist/lib/oauth-audience.js",
+      "line": 38,
+      "lineSha256": "ee5931c35049b83d9b9a9b1e95ccc174250dce8ddfa6262dc866d462973b6c75",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 14,
+      "member": "package/dist/lib/oauth-token-validation.js",
+      "line": 32,
+      "lineSha256": "8e7c69e99179f912be5adf6e5c868e500e9ff03f3c0851e72dc303b5bd02ee86",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 15,
+      "member": "package/dist/lib/oauth-token-validation.js",
+      "line": 78,
+      "lineSha256": "2efcea05f6ea0f51b571fa202a6215178e7f239f097afa19c0fbf5418a559e33",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 16,
+      "member": "package/dist/lib/snapshot-poller.js",
+      "line": 38,
+      "lineSha256": "15d889026a1e5a7526d8ed0434f9b1c3ae95698596a0764ecc662bcd88408215",
+      "title": "Source indicator: outbound_network (fetch)"
+    },
+    {
+      "index": 17,
+      "member": "package/dist/lib/telemetry-config.js",
+      "line": 1,
+      "lineSha256": "ae361032b45ed241f31e80904ae321eab7265ff04a95d8cd969f63d52ddc5e4b",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 18,
+      "member": "package/dist/lib/telemetry-provider.js",
+      "line": 26,
+      "lineSha256": "6a924a670c7d6f5bf3950fe035fbf6a5e3296b5d899f5d7c35c58d255bf1990a",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 19,
+      "member": "package/dist/lib/vercelMarketplaceJwt.js",
+      "line": 21,
+      "lineSha256": "e3480c46e1c61b210a977c693fe6875f1f8c3f61552293e0c8502ff338a3c255",
+      "title": "Source indicator: environment_access (process.env)"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T14:07:02+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_make-0.4.0-py3-none-any.whl",
+    "sha256": "9d71b94a26fe15be4d3d8cbfe527094bfddaa4e397bd0ebd604bcdcda42d081f",
+    "name": "mcp-server-make",
+    "version": "0.4.0",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "pydantic",
+      "mypy",
+      "pyright",
+      "pytest-asyncio",
+      "pytest-cov",
+      "pytest",
+      "ruff",
+      "types-setuptools"
+    ],
+    "entrypoints": {
+      "mcp-server-make": "mcp_server_make:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "Pass --working-dir when starting this CLI to restrict scope.",
+        "evidence": [
+          {
+            "member": "mcp_server_make/__init__.py",
+            "line": 28,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_make/__init__.py",
+            "line": 32,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_make/__init__.py",
+            "line": 34,
+            "column": 43,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Pass --working-dir when starting this CLI to restrict scope."
+  ],
+  "inspectorDigest": "f12d40992d171bc5c90c2afa6338172c0d9a9acd74bbc17d1c5448f4c5a34a8e",
+  "scannerDigest": "f12d40992d171bc5c90c2afa6338172c0d9a9acd74bbc17d1c5448f4c5a34a8e",
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-make",
+  "sourceId": "src-7a2f1e8c44e11ad9dd3627fe51baa1e2c5d8d744bd9e7fefe778709460a7e695",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-make\",\"wheel\"]",
+  "immutableRef": "sha256:9d71b94a26fe15be4d3d8cbfe527094bfddaa4e397bd0ebd604bcdcda42d081f",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "5ef445cd2cdf13d24772991c3be8070c2314846ddd4bdd3b8380e4a0085ba19c",
+  "serviceBindings": {
+    "mcp-server-make": "5ef445cd2cdf13d24772991c3be8070c2314846ddd4bdd3b8380e4a0085ba19c"
+  },
+  "inventory": {},
+  "reportId": "r-a24ee3aa654e40998de797dd79c85e46",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "60fe8e1163c8eb63337febfc74cd20a277c43a1d23f511b16b06488692a3ffe1",
+      "objectId": "ba39ccf2fc262eed263bd57623b96e0be09776bd203db7eca5ff807ff9bb2f05",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ba39ccf2fc262eed263bd57623b96e0be09776bd203db7eca5ff807ff9bb2f05"
+  ]
+}

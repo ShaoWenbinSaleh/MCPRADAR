@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:31:25+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "conditions": [],
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp-1.12.0-py3-none-any.whl",
+    "sha256": "19a498b2bf273283e463b4dd1ed83f791fbba5c25bfa16b8b34cfd5571673e7f",
+    "name": "mcp",
+    "version": "1.12.0",
+    "format": "wheel",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/cli/claude.py",
+        "layer": "static",
+        "line": 24
+      }
+    },
+    {
+      "title": "Source references subprocess.run",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/cli/cli.py",
+        "layer": "static",
+        "line": 278
+      }
+    },
+    {
+      "title": "Source references subprocess.run",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/cli/cli.py",
+        "layer": "static",
+        "line": 48
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/client/stdio/__init__.py",
+        "layer": "static",
+        "line": 58
+      }
+    },
+    {
+      "title": "Source references subprocess.Popen",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/os/win32/utilities.py",
+        "layer": "static",
+        "line": 209
+      }
+    },
+    {
+      "title": "Source references subprocess.Popen",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/os/win32/utilities.py",
+        "layer": "static",
+        "line": 221
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp/server/fastmcp/utilities/types.py",
+        "layer": "static",
+        "line": 47
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "anyio",
+      "httpx-sse",
+      "httpx",
+      "jsonschema",
+      "pydantic-settings",
+      "pydantic",
+      "python-multipart",
+      "pywin32",
+      "sse-starlette",
+      "starlette",
+      "uvicorn",
+      "python-dotenv",
+      "typer",
+      "rich",
+      "websockets"
+    ],
+    "entrypoints": {
+      "mcp": "mcp.cli:app [cli]"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "action": "insufficient_evidence",
+  "sourceId": "src-1568a38c8820333ff0446c17d62498bd8f303d6def6210cbb05101fcf1cc6452",
+  "sourceKind": "pypi",
+  "subjectId": "pypi:mcp",
+  "immutableRef": "sha256:19a498b2bf273283e463b4dd1ed83f791fbba5c25bfa16b8b34cfd5571673e7f",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+  "serviceBindings": {
+    "mcp": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311"
+  },
+  "inventory": {
+    "a94d77b0c8c78670cae0f2d11b440278436fc05fdffddbbed0454b3531ab6e2b": [
+      {
+        "objectId": "a94d77b0c8c78670cae0f2d11b440278436fc05fdffddbbed0454b3531ab6e2b",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp/cli/claude.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/cli/claude.py",
+          "layer": "static",
+          "line": 24
+        }
+      }
+    ],
+    "6a5870e332f10a9fc3be074794af46782679127d814a0045516c25068d413092": [
+      {
+        "objectId": "6a5870e332f10a9fc3be074794af46782679127d814a0045516c25068d413092",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.run\",\"mcp/cli/cli.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/cli/cli.py",
+          "layer": "static",
+          "line": 278
+        }
+      },
+      {
+        "objectId": "6a5870e332f10a9fc3be074794af46782679127d814a0045516c25068d413092",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.run\",\"mcp/cli/cli.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/cli/cli.py",
+          "layer": "static",
+          "line": 48
+        }
+      }
+    ],
+    "04e00e19782258317868d0a6469c962fcc921565faba4bb7d8be3a39a3f6a740": [
+      {
+        "objectId": "04e00e19782258317868d0a6469c962fcc921565faba4bb7d8be3a39a3f6a740",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp/client/stdio/__init__.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/client/stdio/__init__.py",
+          "layer": "static",
+          "line": 58
+        }
+      }
+    ],
+    "bdaed6354fe8bb0638186773260e6f36b5dd9a546841daaa545f30d07ca26501": [
+      {
+        "objectId": "bdaed6354fe8bb0638186773260e6f36b5dd9a546841daaa545f30d07ca26501",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.Popen\",\"mcp/os/win32/utilities.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/os/win32/utilities.py",
+          "layer": "static",
+          "line": 209
+        }
+      },
+      {
+        "objectId": "bdaed6354fe8bb0638186773260e6f36b5dd9a546841daaa545f30d07ca26501",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.Popen\",\"mcp/os/win32/utilities.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/os/win32/utilities.py",
+          "layer": "static",
+          "line": 221
+        }
+      }
+    ],
+    "f96e18f8f8f6deab71586756e5d3b4e33f7e04b09440319c426b33c4894eb4ba": [
+      {
+        "objectId": "f96e18f8f8f6deab71586756e5d3b4e33f7e04b09440319c426b33c4894eb4ba",
+        "serviceKey": "ad283cfaf194839243b9b473c20e1a58e894fcd8875d29167c582505996fb311",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp/server/fastmcp/utilities/types.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp/server/fastmcp/utilities/types.py",
+          "layer": "static",
+          "line": 47
+        }
+      }
+    ]
+  },
+  "reportId": "r-7127067eec4b4dcaa5bfe73d6801336a",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "b33cd56aae76a801038ed1680659dc8371fcacf8cb7726de1105a4a6d0916bb2",
+      "objectId": "a94d77b0c8c78670cae0f2d11b440278436fc05fdffddbbed0454b3531ab6e2b",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ecda18c5c839d21b28abe41792d1ed5e3eb4c8bdb0b7a83aeb5ebc0c00edbf3a",
+      "objectId": "6a5870e332f10a9fc3be074794af46782679127d814a0045516c25068d413092",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "ce87f6e0675ff192447e34790fa20c5cb478491fb9ccf9a33bd7e44daa162b6c",
+      "objectId": "04e00e19782258317868d0a6469c962fcc921565faba4bb7d8be3a39a3f6a740",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bd2b7d5d6c6869ed9a4f518b59792dea6a4936f1d3ffa814a7a2136c1deedf56",
+      "objectId": "bdaed6354fe8bb0638186773260e6f36b5dd9a546841daaa545f30d07ca26501",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "b631b6141bdd875380a8f58e4123e7df1f0f36c25dd93623e34447e364580ed4",
+      "objectId": "f96e18f8f8f6deab71586756e5d3b4e33f7e04b09440319c426b33c4894eb4ba",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9083e539062e5e31400ce521de5722c91c407c8dc2bf68267dff6069699e32d7",
+      "objectId": "24b21e131aac8fafd43b640670778034b210d37a00dc5b0fdbde4f36c6580a9d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "6a5870e332f10a9fc3be074794af46782679127d814a0045516c25068d413092",
+    "bdaed6354fe8bb0638186773260e6f36b5dd9a546841daaa545f30d07ca26501",
+    "24b21e131aac8fafd43b640670778034b210d37a00dc5b0fdbde4f36c6580a9d"
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:14:56+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "91733a4e1e0c0de6738d3542135c40bd4356aa48a336191c855e4f9feac40f85",
+    "name": "@modelcontextprotocol/server-brave-search",
+    "version": "0.6.2",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 68,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 113,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-brave-search",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 1,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-2527ee8cb28b34ac24401a089cfde786643197438b83d7c825ad7f365d38ee35",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-brave-search",
+  "immutableRef": "sha256:91733a4e1e0c0de6738d3542135c40bd4356aa48a336191c855e4f9feac40f85",
+  "context": {},
+  "serviceKey": "99555460f959a079163ac016f79fba94f02bf56185ce9fb33944b277f077f1d0",
+  "serviceBindings": {
+    "mcp-server-brave-search": "99555460f959a079163ac016f79fba94f02bf56185ce9fb33944b277f077f1d0"
+  },
+  "inventory": {
+    "d8991ae97c15c61b0cffa6d547674050db25658c259678986e2a56fcc8e4a3a6": [
+      {
+        "objectId": "d8991ae97c15c61b0cffa6d547674050db25658c259678986e2a56fcc8e4a3a6",
+        "serviceKey": "99555460f959a079163ac016f79fba94f02bf56185ce9fb33944b277f077f1d0",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "9c41c1c562f4f719d64226900350f9410ff3e14d8a163ddb510001249374ed6c": [
+      {
+        "objectId": "9c41c1c562f4f719d64226900350f9410ff3e14d8a163ddb510001249374ed6c",
+        "serviceKey": "99555460f959a079163ac016f79fba94f02bf56185ce9fb33944b277f077f1d0",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 68,
+          "layer": "static"
+        }
+      }
+    ],
+    "8687a6ae62b5ef6ca8f712cae170d954942a61087caa443ce3965540880c2e94": [
+      {
+        "objectId": "8687a6ae62b5ef6ca8f712cae170d954942a61087caa443ce3965540880c2e94",
+        "serviceKey": "99555460f959a079163ac016f79fba94f02bf56185ce9fb33944b277f077f1d0",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 113,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-1858d1d0b6a34770a5201cb05278e0d2",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "e824b097bb09f3f468fc971555ea77dda7150bb9a243a7a8c450860a97faffb4",
+      "objectId": "d8991ae97c15c61b0cffa6d547674050db25658c259678986e2a56fcc8e4a3a6",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2410035357cc3e3ac639779d071dab6faa0f3a2fbb10d1083b7df81c0fa05f13",
+      "objectId": "9c41c1c562f4f719d64226900350f9410ff3e14d8a163ddb510001249374ed6c",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "72ed3f306159cd5c31ecf08a97593c8b43350316ed2e33e79af299e4cd7e6c38",
+      "objectId": "8687a6ae62b5ef6ca8f712cae170d954942a61087caa443ce3965540880c2e94",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "494858af7e38950c0980b9a22e640e25baa1717b3908d872937e44f206db95d0",
+      "objectId": "02a882b035c3c417dfc07f0d99a64ab043409f34af0467f848df49752080de5e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "02a882b035c3c417dfc07f0d99a64ab043409f34af0467f848df49752080de5e"
+  ]
+}

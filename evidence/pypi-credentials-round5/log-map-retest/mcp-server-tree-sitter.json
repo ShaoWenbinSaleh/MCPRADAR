@@ -1,0 +1,1655 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T14:08:41+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_tree_sitter-0.7.0-py3-none-any.whl",
+    "sha256": "64c562c6140e54f237f47c6492e0333d2dab1474308c7627590756a33e758d9c",
+    "name": "mcp-server-tree-sitter",
+    "version": "0.7.0",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/bootstrap/logging_bootstrap.py",
+        "layer": "static",
+        "line": 32
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 217
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 513
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 515
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 73
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 252
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 530
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 425
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/config.py",
+        "layer": "static",
+        "line": 427
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/testing/pytest_diagnostic.py",
+        "layer": "static",
+        "line": 176
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/debug.py",
+        "layer": "static",
+        "line": 42
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/file_operations.py",
+        "layer": "static",
+        "line": 231
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/file_operations.py",
+        "layer": "static",
+        "line": 117
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/file_operations.py",
+        "layer": "static",
+        "line": 133
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/file_operations.py",
+        "layer": "static",
+        "line": 150
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/search.py",
+        "layer": "static",
+        "line": 67
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/search.py",
+        "layer": "static",
+        "line": 195
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/tools/search.py",
+        "layer": "static",
+        "line": 467
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/utils/file_io.py",
+        "layer": "static",
+        "line": 21
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/utils/file_io.py",
+        "layer": "static",
+        "line": 35
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/utils/file_io.py",
+        "layer": "static",
+        "line": 152
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tree_sitter/utils/tree_sitter_helpers.py",
+        "layer": "static",
+        "line": 505
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "h11",
+      "mcp",
+      "pydantic",
+      "pygments",
+      "pyyaml",
+      "starlette",
+      "tree-sitter-language-pack",
+      "tree-sitter",
+      "types-pyyaml",
+      "mypy",
+      "pytest-asyncio",
+      "pytest-cov",
+      "pytest",
+      "ruff"
+    ],
+    "entrypoints": {
+      "mcp-server-tree-sitter": "mcp_server_tree_sitter.server:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "configure",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 32
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "register_project_tool",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 90
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "list_projects_tool",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 115
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "remove_project_tool",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 124
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "list_languages",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 141
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "check_language_available",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 155
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "list_files",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 177
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_file",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 199
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_file_metadata",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 216
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_ast",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 232
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_node_at_position",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 259
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "find_text",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 293
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "run_query",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 334
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_query_template_tool",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 374
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "list_query_templates_tool",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 397
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "build_query",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 411
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "adapt_query",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 431
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_node_types",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 453
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_symbols",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 468
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "analyze_project",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 486
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_dependencies",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 502
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "analyze_complexity",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 521
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "find_similar_code",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 540
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "find_usage",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 575
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "clear_cache",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 615
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "diagnose_config",
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 645
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "environmentSettings": [
+      {
+        "variable": "MCP_TS_LOG_LEVEL",
+        "kind": "log_level",
+        "evidence": [
+          {
+            "member": "mcp_server_tree_sitter/bootstrap/logging_bootstrap.py",
+            "line": 32,
+            "column": 17,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tree_sitter/bootstrap/logging_bootstrap.py",
+            "line": 16,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tree_sitter/bootstrap/logging_bootstrap.py",
+            "line": 33,
+            "column": 12,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "MCP_TS_CONFIG_PATH",
+        "kind": "config_path",
+        "evidence": [
+          {
+            "member": "mcp_server_tree_sitter/config.py",
+            "line": 217,
+            "column": 23,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tree_sitter/config.py",
+            "line": 219,
+            "column": 44,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tree_sitter/config.py",
+            "line": 513,
+            "column": 10,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tree_sitter/config.py",
+            "line": 515,
+            "column": 27,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "c313c8c306189a5e66b4abfd88f8ca8dcc697564003590c1b081995ef99a81ff",
+  "scannerDigest": "c313c8c306189a5e66b4abfd88f8ca8dcc697564003590c1b081995ef99a81ff",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-tree-sitter",
+  "sourceId": "src-695427be110ad1915a4ccd36ae0f55e3d191607be2057badfeba28e5d6978499",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-tree-sitter\",\"wheel\"]",
+  "immutableRef": "sha256:64c562c6140e54f237f47c6492e0333d2dab1474308c7627590756a33e758d9c",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+  "serviceBindings": {
+    "mcp-server-tree-sitter": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379"
+  },
+  "inventory": {
+    "2c27a3f68fac60935ff4df16587e49d67107ac8567a0f671d390363529806d32": [
+      {
+        "objectId": "2c27a3f68fac60935ff4df16587e49d67107ac8567a0f671d390363529806d32",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "configure",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 32
+        }
+      }
+    ],
+    "81347c5a7e88d6c7f6f9f45fb00c6aa43d87d38fb648838ecdad544981df03f1": [
+      {
+        "objectId": "81347c5a7e88d6c7f6f9f45fb00c6aa43d87d38fb648838ecdad544981df03f1",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "register_project_tool",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 90
+        }
+      }
+    ],
+    "6d6557a186cfd1e457f429b97e043509d8506446d0a3f8b63b720b3ed01fe868": [
+      {
+        "objectId": "6d6557a186cfd1e457f429b97e043509d8506446d0a3f8b63b720b3ed01fe868",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "list_projects_tool",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 115
+        }
+      }
+    ],
+    "cdb1a9e3a2fba85e59df00a6765b98c089ce19c5fe4cd4e2503d57f0f1942c8f": [
+      {
+        "objectId": "cdb1a9e3a2fba85e59df00a6765b98c089ce19c5fe4cd4e2503d57f0f1942c8f",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "remove_project_tool",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 124
+        }
+      }
+    ],
+    "6871a567a4c43c52073c2b2b90d98cefbef9ca627419311d2efca1904e425055": [
+      {
+        "objectId": "6871a567a4c43c52073c2b2b90d98cefbef9ca627419311d2efca1904e425055",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "list_languages",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 141
+        }
+      }
+    ],
+    "5720a85ab56e1cf8a040695dea0446555c729a72610262faf83f65b08b51eb14": [
+      {
+        "objectId": "5720a85ab56e1cf8a040695dea0446555c729a72610262faf83f65b08b51eb14",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "check_language_available",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 155
+        }
+      }
+    ],
+    "1eb34892f0ef5faf6ffcab583a92e3793e437268854347ff180fb0df9107937c": [
+      {
+        "objectId": "1eb34892f0ef5faf6ffcab583a92e3793e437268854347ff180fb0df9107937c",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "list_files",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 177
+        }
+      }
+    ],
+    "73816dba7cad44a14e6406bbe6bea59e2f96b9cb5bb1e79b2de651171d099712": [
+      {
+        "objectId": "73816dba7cad44a14e6406bbe6bea59e2f96b9cb5bb1e79b2de651171d099712",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_file",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 199
+        }
+      }
+    ],
+    "cdea0c99d715d730faf6754721dedeb21e771f7b188d55b6ebd443b8e4719f9e": [
+      {
+        "objectId": "cdea0c99d715d730faf6754721dedeb21e771f7b188d55b6ebd443b8e4719f9e",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_file_metadata",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 216
+        }
+      }
+    ],
+    "2d05fdf8d47e049bdedb3b6bc4fc131025f45fa78c0c44d7fb7f74f1074ea2d2": [
+      {
+        "objectId": "2d05fdf8d47e049bdedb3b6bc4fc131025f45fa78c0c44d7fb7f74f1074ea2d2",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_ast",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 232
+        }
+      }
+    ],
+    "2eeda4f285f2cda22cf46ec1377b43b0bff872ce93c4ce4b1f318df1a5ed0cb1": [
+      {
+        "objectId": "2eeda4f285f2cda22cf46ec1377b43b0bff872ce93c4ce4b1f318df1a5ed0cb1",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_node_at_position",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 259
+        }
+      }
+    ],
+    "dd1a4ea163c68e447e74ea127583dcd99592db4ddd38a0868c5f4d113fbb8c75": [
+      {
+        "objectId": "dd1a4ea163c68e447e74ea127583dcd99592db4ddd38a0868c5f4d113fbb8c75",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "find_text",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 293
+        }
+      }
+    ],
+    "d3184f7d838e0a41cca5820042bc82da4b82978a13148deb707f0d3266f7b1c1": [
+      {
+        "objectId": "d3184f7d838e0a41cca5820042bc82da4b82978a13148deb707f0d3266f7b1c1",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "run_query",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 334
+        }
+      }
+    ],
+    "9bd6bdc0395800c920eb31c749f4056df4c9188953920385c2d04f69e3d47252": [
+      {
+        "objectId": "9bd6bdc0395800c920eb31c749f4056df4c9188953920385c2d04f69e3d47252",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_query_template_tool",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 374
+        }
+      }
+    ],
+    "1d03b78e3740ac36b4187ae41aeda75194b6055295c0ffb8e2636abf6512758d": [
+      {
+        "objectId": "1d03b78e3740ac36b4187ae41aeda75194b6055295c0ffb8e2636abf6512758d",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "list_query_templates_tool",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 397
+        }
+      }
+    ],
+    "77cde08ff1585f0976acbbf5eaeb5772758f5abe8afa60007e39353c544d0cc7": [
+      {
+        "objectId": "77cde08ff1585f0976acbbf5eaeb5772758f5abe8afa60007e39353c544d0cc7",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "build_query",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 411
+        }
+      }
+    ],
+    "4edd120ca02ee09f50526a42393907032243fe55f7a0e40e61356076d6701675": [
+      {
+        "objectId": "4edd120ca02ee09f50526a42393907032243fe55f7a0e40e61356076d6701675",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "adapt_query",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 431
+        }
+      }
+    ],
+    "83fa21f2c32c5497877401e9bfd4f6cb40f73e4f111d558b06a820d8bcb0e747": [
+      {
+        "objectId": "83fa21f2c32c5497877401e9bfd4f6cb40f73e4f111d558b06a820d8bcb0e747",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_node_types",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 453
+        }
+      }
+    ],
+    "bdd9f35ea042f1125775fbe68fa550058689082b9ed8a1b95752c1bc581c84dc": [
+      {
+        "objectId": "bdd9f35ea042f1125775fbe68fa550058689082b9ed8a1b95752c1bc581c84dc",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_symbols",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 468
+        }
+      }
+    ],
+    "1d5d9d2ddc2f7f0e727705fba5fb189960392e61f5ad8c6e09228aa5e2899981": [
+      {
+        "objectId": "1d5d9d2ddc2f7f0e727705fba5fb189960392e61f5ad8c6e09228aa5e2899981",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "analyze_project",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 486
+        }
+      }
+    ],
+    "37f99aa0ebc3d4167a99ac0ad359e25d9e521727da2b40cb33b1e6bb88e71d90": [
+      {
+        "objectId": "37f99aa0ebc3d4167a99ac0ad359e25d9e521727da2b40cb33b1e6bb88e71d90",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "get_dependencies",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 502
+        }
+      }
+    ],
+    "92b27e6cba9d43d9b4d577e24d0df2aa5112f6e0ceb40ba735b6ba02c6c940ca": [
+      {
+        "objectId": "92b27e6cba9d43d9b4d577e24d0df2aa5112f6e0ceb40ba735b6ba02c6c940ca",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "analyze_complexity",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 521
+        }
+      }
+    ],
+    "980038e415fe5ec5ef744f2686c6b502d914a6221d50f6c5e7dbaedc54c9365a": [
+      {
+        "objectId": "980038e415fe5ec5ef744f2686c6b502d914a6221d50f6c5e7dbaedc54c9365a",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "find_similar_code",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 540
+        }
+      }
+    ],
+    "9ae2d3bbbbf5a8f557e2e28ae843986a67058086037740c1c8aae3c7210aeeb7": [
+      {
+        "objectId": "9ae2d3bbbbf5a8f557e2e28ae843986a67058086037740c1c8aae3c7210aeeb7",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "find_usage",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 575
+        }
+      }
+    ],
+    "a7b2d78fb9704aee30a2c1517bca0bab6bd393ee09a9f81eeb160d220aeb4ca9": [
+      {
+        "objectId": "a7b2d78fb9704aee30a2c1517bca0bab6bd393ee09a9f81eeb160d220aeb4ca9",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "clear_cache",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 615
+        }
+      }
+    ],
+    "c93faa5afb22d2873a4f1077df7705774dcde3a57087ed810233d6e8b22701a1": [
+      {
+        "objectId": "c93faa5afb22d2873a4f1077df7705774dcde3a57087ed810233d6e8b22701a1",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "tools",
+        "key": "diagnose_config",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/registration.py",
+          "layer": "static",
+          "line": 645
+        }
+      }
+    ],
+    "60e510b9c90e2d252fc8cf22d3fc775136665be06a00d4f3e72934e59c0ed05b": [
+      {
+        "objectId": "60e510b9c90e2d252fc8cf22d3fc775136665be06a00d4f3e72934e59c0ed05b",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_tree_sitter/bootstrap/logging_bootstrap.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/bootstrap/logging_bootstrap.py",
+          "layer": "static",
+          "line": 32
+        }
+      }
+    ],
+    "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161": [
+      {
+        "objectId": "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 217
+        }
+      },
+      {
+        "objectId": "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 513
+        }
+      },
+      {
+        "objectId": "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 515
+        }
+      },
+      {
+        "objectId": "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 425
+        }
+      },
+      {
+        "objectId": "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 427
+        }
+      }
+    ],
+    "33a279faa822554dfe413b69286b37cb313a03c8774281193b3657ab8fb775cd": [
+      {
+        "objectId": "33a279faa822554dfe413b69286b37cb313a03c8774281193b3657ab8fb775cd",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 73
+        }
+      },
+      {
+        "objectId": "33a279faa822554dfe413b69286b37cb313a03c8774281193b3657ab8fb775cd",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 252
+        }
+      },
+      {
+        "objectId": "33a279faa822554dfe413b69286b37cb313a03c8774281193b3657ab8fb775cd",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/config.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/config.py",
+          "layer": "static",
+          "line": 530
+        }
+      }
+    ],
+    "b6bceb8bb0adc4d7eee265d750c2cefd536ca8e2eaec59d16e05ecad7c246e0d": [
+      {
+        "objectId": "b6bceb8bb0adc4d7eee265d750c2cefd536ca8e2eaec59d16e05ecad7c246e0d",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/testing/pytest_diagnostic.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/testing/pytest_diagnostic.py",
+          "layer": "static",
+          "line": 176
+        }
+      }
+    ],
+    "344c17309222945308e9537a67f9267fa98642c0af5a286d0490984507a7ca21": [
+      {
+        "objectId": "344c17309222945308e9537a67f9267fa98642c0af5a286d0490984507a7ca21",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/debug.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/debug.py",
+          "layer": "static",
+          "line": 42
+        }
+      }
+    ],
+    "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917": [
+      {
+        "objectId": "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/file_operations.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/file_operations.py",
+          "layer": "static",
+          "line": 231
+        }
+      },
+      {
+        "objectId": "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/file_operations.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/file_operations.py",
+          "layer": "static",
+          "line": 117
+        }
+      },
+      {
+        "objectId": "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/file_operations.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/file_operations.py",
+          "layer": "static",
+          "line": 133
+        }
+      },
+      {
+        "objectId": "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/file_operations.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/file_operations.py",
+          "layer": "static",
+          "line": 150
+        }
+      }
+    ],
+    "fa9e4fe86653f95db28d823ebde48c520021db7153e0cca204ed91838f8a714d": [
+      {
+        "objectId": "fa9e4fe86653f95db28d823ebde48c520021db7153e0cca204ed91838f8a714d",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/search.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/search.py",
+          "layer": "static",
+          "line": 67
+        }
+      },
+      {
+        "objectId": "fa9e4fe86653f95db28d823ebde48c520021db7153e0cca204ed91838f8a714d",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/search.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/search.py",
+          "layer": "static",
+          "line": 195
+        }
+      },
+      {
+        "objectId": "fa9e4fe86653f95db28d823ebde48c520021db7153e0cca204ed91838f8a714d",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/tools/search.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/tools/search.py",
+          "layer": "static",
+          "line": 467
+        }
+      }
+    ],
+    "8f0ad34ba48dbb7bd90a27164efa72b04554c17ac6f6d2657d04357e0d28746a": [
+      {
+        "objectId": "8f0ad34ba48dbb7bd90a27164efa72b04554c17ac6f6d2657d04357e0d28746a",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/utils/file_io.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/utils/file_io.py",
+          "layer": "static",
+          "line": 21
+        }
+      },
+      {
+        "objectId": "8f0ad34ba48dbb7bd90a27164efa72b04554c17ac6f6d2657d04357e0d28746a",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/utils/file_io.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/utils/file_io.py",
+          "layer": "static",
+          "line": 35
+        }
+      },
+      {
+        "objectId": "8f0ad34ba48dbb7bd90a27164efa72b04554c17ac6f6d2657d04357e0d28746a",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/utils/file_io.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/utils/file_io.py",
+          "layer": "static",
+          "line": 152
+        }
+      }
+    ],
+    "0ac45582da811331a877a0c971e796327606fa522973a50baa9907366a067912": [
+      {
+        "objectId": "0ac45582da811331a877a0c971e796327606fa522973a50baa9907366a067912",
+        "serviceKey": "142cf53ee4a36a4a704a0105008eca927802a16864f5aba2656f2679355d5379",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_tree_sitter/utils/tree_sitter_helpers.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tree_sitter/utils/tree_sitter_helpers.py",
+          "layer": "static",
+          "line": 505
+        }
+      }
+    ]
+  },
+  "reportId": "r-6bc135c1a82644ad8f5fcaa03bb01b13",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "cbf228ea3401190230d4c695ee719d693ec658931a8ab01de3c7af3924ace843",
+      "objectId": "2c27a3f68fac60935ff4df16587e49d67107ac8567a0f671d390363529806d32",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "accaceee62a3631fbaeefd0a9d677a08aea303898f701da7d91cecec8b92bf8d",
+      "objectId": "81347c5a7e88d6c7f6f9f45fb00c6aa43d87d38fb648838ecdad544981df03f1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "1e85c803ff904b30dc118c34e2f6bee12d63954d2e3aa9d37182ff89c541f2e0",
+      "objectId": "6d6557a186cfd1e457f429b97e043509d8506446d0a3f8b63b720b3ed01fe868",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "39666cb5d0f77e9f5e09d66dfafc178ba7ea80a8221b56b893f5b851dbdf5759",
+      "objectId": "cdb1a9e3a2fba85e59df00a6765b98c089ce19c5fe4cd4e2503d57f0f1942c8f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "fce8f53d4c9913d3a6d0a9af15d12094567ac3a3b5b41034726102d10c43d297",
+      "objectId": "6871a567a4c43c52073c2b2b90d98cefbef9ca627419311d2efca1904e425055",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a64d95b074995372a2a9729a4afad382b8524b55d804f9f20029f59d243c6a43",
+      "objectId": "5720a85ab56e1cf8a040695dea0446555c729a72610262faf83f65b08b51eb14",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "10ba93541fbd1eb4cc14c681d46e5c215c5eb242fb48ffd6f715aa0dc0b2f84e",
+      "objectId": "1eb34892f0ef5faf6ffcab583a92e3793e437268854347ff180fb0df9107937c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "d3b9c62cb8d91aa122fd4154c1e59a7b7a9ff602f2e234c5cc2d4c171fc74934",
+      "objectId": "73816dba7cad44a14e6406bbe6bea59e2f96b9cb5bb1e79b2de651171d099712",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e76fc43e85b5df3ae17462d0860a5dfc52cd8460794c79cd44ac50fa3e8a6b25",
+      "objectId": "cdea0c99d715d730faf6754721dedeb21e771f7b188d55b6ebd443b8e4719f9e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "efaf311f0dfe3a0dfe7fa23ef3d35d85533d38bcd78622b6a9c3dc3fc8e11220",
+      "objectId": "2d05fdf8d47e049bdedb3b6bc4fc131025f45fa78c0c44d7fb7f74f1074ea2d2",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "1ad4fbf745248d6d23fe56bafbeed0512ec6cefbfa0e08f1f3de6be6aea776b0",
+      "objectId": "2eeda4f285f2cda22cf46ec1377b43b0bff872ce93c4ce4b1f318df1a5ed0cb1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "b5771624e6dab01c47f8fa6ca2049fff87c7a5bab07130b84b98e0ba3c73b615",
+      "objectId": "dd1a4ea163c68e447e74ea127583dcd99592db4ddd38a0868c5f4d113fbb8c75",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ee85e0017ac634ccd4a1fe7d7eaef7945ae55b4007c6b99b9919249fc28391c3",
+      "objectId": "d3184f7d838e0a41cca5820042bc82da4b82978a13148deb707f0d3266f7b1c1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ca2a7a607b8b1e1e8695f20cbeb2c8611db1d0765f3d3f896d5df39febb6857b",
+      "objectId": "9bd6bdc0395800c920eb31c749f4056df4c9188953920385c2d04f69e3d47252",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "b3facde6087213942ea09ca877c55643b1deeb8f221c64216e1cfd13b5ffa9ef",
+      "objectId": "1d03b78e3740ac36b4187ae41aeda75194b6055295c0ffb8e2636abf6512758d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e2188cd0a6f09c4fc8b0bab45cb34f82f5cf46c25fd7da35f8f4d8626958823e",
+      "objectId": "77cde08ff1585f0976acbbf5eaeb5772758f5abe8afa60007e39353c544d0cc7",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "d10047240fd3f46f4e69f4179b34398b5e1e64b159ed3531a3cf7f0eadcd47db",
+      "objectId": "4edd120ca02ee09f50526a42393907032243fe55f7a0e40e61356076d6701675",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "b61e4fc581a45a9b5c5df46d8e48af2514114c682e5b6d29ad748d4de378d837",
+      "objectId": "83fa21f2c32c5497877401e9bfd4f6cb40f73e4f111d558b06a820d8bcb0e747",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "04bba6a1a3e089a97f87a0cefe0c8f977e645044d4042a03ebcee6b678c65db8",
+      "objectId": "bdd9f35ea042f1125775fbe68fa550058689082b9ed8a1b95752c1bc581c84dc",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "cedc7451f18b2aa6defece6395ac59c9c95f8c594e3ceb401904c9c2858ed9f2",
+      "objectId": "1d5d9d2ddc2f7f0e727705fba5fb189960392e61f5ad8c6e09228aa5e2899981",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a69cba5ff126669417e61671b3f4a9f53c1553b13c68b3393f64bd1cba0d6e17",
+      "objectId": "37f99aa0ebc3d4167a99ac0ad359e25d9e521727da2b40cb33b1e6bb88e71d90",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "66a759a3424e2084f51ecc6b9bb2ca05c1ad9fd9f3811baba057fd518ef211c9",
+      "objectId": "92b27e6cba9d43d9b4d577e24d0df2aa5112f6e0ceb40ba735b6ba02c6c940ca",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "81e4eb30514971ad8e14fb392fcccc58772ceb348bae84d2325c5af7644617db",
+      "objectId": "980038e415fe5ec5ef744f2686c6b502d914a6221d50f6c5e7dbaedc54c9365a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "548247103d13d02e628e8c24caddc890eb46daf6831b2f0ea55cd8cfbf1acba6",
+      "objectId": "9ae2d3bbbbf5a8f557e2e28ae843986a67058086037740c1c8aae3c7210aeeb7",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "fda17cde9eed0f0bce965f7f4df2123dd58975df2d8974748b291b01b068f395",
+      "objectId": "a7b2d78fb9704aee30a2c1517bca0bab6bd393ee09a9f81eeb160d220aeb4ca9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "d265d0335ce24349549e84f08660a9b90d5c953a845f574e73e0792db4521f7b",
+      "objectId": "c93faa5afb22d2873a4f1077df7705774dcde3a57087ed810233d6e8b22701a1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "24fff2f1dbbdcc2e5bc016d382870b341da12694ec91d26ecf8a7bffa8c85669",
+      "objectId": "60e510b9c90e2d252fc8cf22d3fc775136665be06a00d4f3e72934e59c0ed05b",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "16a6335337dfeed358d5a43e0d13f3b1d3cc4cd2901acfddbb1626093766facc",
+      "objectId": "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "92ca73189a1c1431833217f19e8d4b68eaaa323a7bda777e95e2470130248114",
+      "objectId": "33a279faa822554dfe413b69286b37cb313a03c8774281193b3657ab8fb775cd",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "a053916802a825bce2d3f316ee917f82493a753ca7c42d929fdeb84cd027f1c1",
+      "objectId": "b6bceb8bb0adc4d7eee265d750c2cefd536ca8e2eaec59d16e05ecad7c246e0d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "af3fae85d0ac85b0812bfe65551b356e59de991eb3fcbdcaaaae885caa648d8a",
+      "objectId": "344c17309222945308e9537a67f9267fa98642c0af5a286d0490984507a7ca21",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "8d915c55264285b537147a277d2489dd99c2859649e5caf9493cce62deed67fa",
+      "objectId": "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "dde2cea007939c5b3d472834f52462a5c38b7d5d3458705fce7adfff6fa38078",
+      "objectId": "fa9e4fe86653f95db28d823ebde48c520021db7153e0cca204ed91838f8a714d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "c9c4289013164d5739ab8cc99fb15ee1707914c5b4332e86a4f00408f68922b7",
+      "objectId": "8f0ad34ba48dbb7bd90a27164efa72b04554c17ac6f6d2657d04357e0d28746a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "ed476f52171461f9a62546e1ed5819828ea4fd450427b4d96e950945e5c7b497",
+      "objectId": "0ac45582da811331a877a0c971e796327606fa522973a50baa9907366a067912",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "bce2baf071ebc83194ceecf68bd302f4a4d779617798baedd38119f2d2708448",
+      "objectId": "2d147b7fcd78629db2e1b00e311810794da6fee62b7adc18493de23cfa1666ec",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "2c27a3f68fac60935ff4df16587e49d67107ac8567a0f671d390363529806d32",
+    "81347c5a7e88d6c7f6f9f45fb00c6aa43d87d38fb648838ecdad544981df03f1",
+    "6d6557a186cfd1e457f429b97e043509d8506446d0a3f8b63b720b3ed01fe868",
+    "cdb1a9e3a2fba85e59df00a6765b98c089ce19c5fe4cd4e2503d57f0f1942c8f",
+    "6871a567a4c43c52073c2b2b90d98cefbef9ca627419311d2efca1904e425055",
+    "5720a85ab56e1cf8a040695dea0446555c729a72610262faf83f65b08b51eb14",
+    "1eb34892f0ef5faf6ffcab583a92e3793e437268854347ff180fb0df9107937c",
+    "73816dba7cad44a14e6406bbe6bea59e2f96b9cb5bb1e79b2de651171d099712",
+    "cdea0c99d715d730faf6754721dedeb21e771f7b188d55b6ebd443b8e4719f9e",
+    "2d05fdf8d47e049bdedb3b6bc4fc131025f45fa78c0c44d7fb7f74f1074ea2d2",
+    "2eeda4f285f2cda22cf46ec1377b43b0bff872ce93c4ce4b1f318df1a5ed0cb1",
+    "dd1a4ea163c68e447e74ea127583dcd99592db4ddd38a0868c5f4d113fbb8c75",
+    "d3184f7d838e0a41cca5820042bc82da4b82978a13148deb707f0d3266f7b1c1",
+    "9bd6bdc0395800c920eb31c749f4056df4c9188953920385c2d04f69e3d47252",
+    "1d03b78e3740ac36b4187ae41aeda75194b6055295c0ffb8e2636abf6512758d",
+    "77cde08ff1585f0976acbbf5eaeb5772758f5abe8afa60007e39353c544d0cc7",
+    "4edd120ca02ee09f50526a42393907032243fe55f7a0e40e61356076d6701675",
+    "83fa21f2c32c5497877401e9bfd4f6cb40f73e4f111d558b06a820d8bcb0e747",
+    "bdd9f35ea042f1125775fbe68fa550058689082b9ed8a1b95752c1bc581c84dc",
+    "1d5d9d2ddc2f7f0e727705fba5fb189960392e61f5ad8c6e09228aa5e2899981",
+    "37f99aa0ebc3d4167a99ac0ad359e25d9e521727da2b40cb33b1e6bb88e71d90",
+    "92b27e6cba9d43d9b4d577e24d0df2aa5112f6e0ceb40ba735b6ba02c6c940ca",
+    "980038e415fe5ec5ef744f2686c6b502d914a6221d50f6c5e7dbaedc54c9365a",
+    "9ae2d3bbbbf5a8f557e2e28ae843986a67058086037740c1c8aae3c7210aeeb7",
+    "a7b2d78fb9704aee30a2c1517bca0bab6bd393ee09a9f81eeb160d220aeb4ca9",
+    "c93faa5afb22d2873a4f1077df7705774dcde3a57087ed810233d6e8b22701a1",
+    "60e510b9c90e2d252fc8cf22d3fc775136665be06a00d4f3e72934e59c0ed05b",
+    "f98e2f08455288a9c8ab02fe9c91ff846401c66683fe9380ef467383d78e3161",
+    "33a279faa822554dfe413b69286b37cb313a03c8774281193b3657ab8fb775cd",
+    "b6bceb8bb0adc4d7eee265d750c2cefd536ca8e2eaec59d16e05ecad7c246e0d",
+    "344c17309222945308e9537a67f9267fa98642c0af5a286d0490984507a7ca21",
+    "6fe80adf0590d7d0ea2f66db0b5825251ed6ef80d01829aa0f4da9ea1e5d1917",
+    "fa9e4fe86653f95db28d823ebde48c520021db7153e0cca204ed91838f8a714d",
+    "8f0ad34ba48dbb7bd90a27164efa72b04554c17ac6f6d2657d04357e0d28746a",
+    "0ac45582da811331a877a0c971e796327606fa522973a50baa9907366a067912",
+    "2d147b7fcd78629db2e1b00e311810794da6fee62b7adc18493de23cfa1666ec"
+  ]
+}

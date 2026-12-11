@@ -1,0 +1,86 @@
+{
+  "jsonAndEventStreamMatched": true,
+  "legacyInterrupted": {
+    "coverage": {
+      "initialize": "complete",
+      "prompts/list": "not_applicable",
+      "resources/list": "not_applicable",
+      "resources/templates/list": "not_applicable",
+      "schema_fields": "partial",
+      "tools/list": "partial"
+    },
+    "details": {
+      "authorizationHeader": false,
+      "errors": {
+        "tools/list": {
+          "reason": "event_stream_ended"
+        }
+      },
+      "identityScope": "anonymous",
+      "notApplicableReasons": {
+        "prompts/list": "initialize did not advertise prompts",
+        "resources/list": "initialize did not advertise resources",
+        "resources/templates/list": "initialize did not advertise resources"
+      },
+      "objects": {
+        "tools": [
+          {
+            "comparisonDigest": "d79b879fad1d0426a25853843b79ea5272c52e42b452c1a91e130468cf67f86a",
+            "declarationDigest": "d79b879fad1d0426a25853843b79ea5272c52e42b452c1a91e130468cf67f86a",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "fieldDigests": {
+              "annotations": "8803fb4b4971327e527bfc007f694c25d5553baffc4acd00784c86ae97dfd056",
+              "description": "79ca95295fb463fb9a1de9f1a0073566d3d466b7e04bb23cb4513eed490b0a2f",
+              "inputSchema": "7aa3c67f8456e72211b1957c7ef6a1b81d1c48df649886246fdff3e5b1e2ae8f"
+            },
+            "hints": {
+              "readOnlyHint": true
+            },
+            "name": "vm_echo",
+            "properties": [
+              "note"
+            ],
+            "schemaFieldIndex": {
+              "fields": {
+                "/inputSchema": "object",
+                "/inputSchema/properties": "object",
+                "/inputSchema/properties/note": "object",
+                "/inputSchema/properties/note/type": "14407d62af7461296b2a90ff14025632b7456d02befa6932664ae1730ce93379",
+                "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+              },
+              "status": "complete",
+              "version": 1
+            }
+          }
+        ]
+      },
+      "observedAt": "2026-12-03T20:56:26.843570+00:00",
+      "pages": {
+        "tools/list": [
+          {
+            "page": 1,
+            "sha256": "e8fe7819d36df4290e476686a75f6a44c70ab2817a40903d9b015223ddb28c9b"
+          }
+        ]
+      },
+      "protocolVersion": "2024-11-05"
+    },
+    "findings": [],
+    "source": {
+      "kind": "url",
+      "transport": "sse",
+      "url": "http://127.0.0.1:55113/sse"
+    }
+  },
+  "session": {
+    "tools/list": {
+      "httpStatus": 404,
+      "reason": "session_expired"
+    }
+  },
+  "timeout": {
+    "tools/list": {
+      "reason": "observation_timeout"
+    }
+  }
+}

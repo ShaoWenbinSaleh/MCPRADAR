@@ -1,0 +1,5 @@
+{
+  "wheelSha256": "0a9121b07d7ecb541fc8578093c14bd90e2f31e638b9a9727b10b3ed62641495",
+  "npm": {"github":"@modelcontextprotocol/server-github","brave":"@modelcontextprotocol/server-brave-search","slack":"@modelcontextprotocol/server-slack","everything":"@modelcontextprotocol/server-everything","notion":"@notionhq/notion-mcp-server","chrome":"chrome-devtools-mcp","mongodb":"mongodb-mcp-server","playwright-alt":"@executeautomation/playwright-mcp-server"},
+  "url":{"cloudflare-docs":"https://docs.mcp.cloudflare.com/mcp","vercel":"https://mcp.vercel.com","linear":"https://mcp.linear.app/mcp","notion-url":"https://mcp.notion.com/mcp"}
+}

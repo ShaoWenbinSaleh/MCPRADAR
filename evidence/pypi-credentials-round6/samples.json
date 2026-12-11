@@ -1,0 +1,14 @@
+[
+  {
+    "name": "mcp-server-sentry",
+    "version": "2025.1.14",
+    "filename": "mcp_server_sentry-2025.1.14-py3-none-any.whl",
+    "immutableRef": "sha256:1ea793f9a9b7437a61ce6ba965f85409600a771048b793fc98a40ffdaf3e46bc"
+  },
+  {
+    "name": "mcp-tavily",
+    "version": "0.1.10",
+    "filename": "mcp_tavily-0.1.10-py3-none-any.whl",
+    "immutableRef": "sha256:35976615f259afb428b394fc7cbaaee83d63c7acce0f8bad35fc4e350b96b459"
+  }
+]

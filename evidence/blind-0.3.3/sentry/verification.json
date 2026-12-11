@@ -1,0 +1,11 @@
+{
+  "registry": "https://registry.npmjs.org/%40sentry%2Fmcp-server/4.0.0",
+  "tarball": "https://registry.npmjs.org/@sentry/mcp-server/-/mcp-server-4.0.0.tgz",
+  "sha256": "be35d51f21f5faf4c347b60e7d790fb667dc05a810dde6cee4b15100e95a183a",
+  "integrity": "sha512-s/iqiqRFF3bN1Rb34JiYmQXBKONXoD4B/D8j0EF8WSPWXjrrjYRGyxD9m7qhTuytPzVg6rCN870oY3JJANnP/A==",
+  "bin": {
+    "sentry-mcp": "./dist/sentry-mcp.cjs"
+  },
+  "dependencies": null,
+  "findingLocations": []
+}

@@ -1,0 +1,54 @@
+{
+  "source": "https://the.earth.li/~sgtatham/putty/0.83/w64/plink.exe",
+  "checksums": "https://the.earth.li/~sgtatham/putty/0.83/sha256sums",
+  "changedByteOffset": 1024,
+  "scannerDigest": "8154a00de5d2a49c1d9f051141fcc083098632d8112a67dc610d34a05333985c",
+  "inspectorDigest": "8154a00de5d2a49c1d9f051141fcc083098632d8112a67dc610d34a05333985c",
+  "parser": "0.17.3-03aca30b",
+  "original": {
+    "sha256": "50479953865b30775056441b10fdcb984126ba4f98af4f64756902a807b453e7",
+    "signature": {
+      "publisherTrust": "unavailable",
+      "revocation": "unavailable",
+      "basis": "embedded Authenticode and image digest; certificate time excluded",
+      "state": "integrity_verified",
+      "flags": "OK"
+    },
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "binary_capabilities": "partial",
+      "format_analysis": "complete"
+    },
+    "action": "insufficient_evidence",
+    "findings": []
+  },
+  "modified": {
+    "sha256": "e5da3fb4ad87074497f17dea40312290fcac71911e8c311f1a47aea61fdfa3b8",
+    "signature": {
+      "publisherTrust": "unavailable",
+      "revocation": "unavailable",
+      "basis": "embedded Authenticode and image digest; certificate time excluded",
+      "state": "invalid",
+      "flags": "BAD_DIGEST|BAD_SIGNATURE"
+    },
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "binary_capabilities": "partial",
+      "format_analysis": "complete"
+    },
+    "action": "review_current",
+    "findings": [
+      {
+        "title": "Embedded Authenticode integrity check failed",
+        "severity": "high",
+        "evidence": {
+          "member": "changed.exe",
+          "layer": "static",
+          "offset": 0
+        }
+      }
+    ]
+  }
+}

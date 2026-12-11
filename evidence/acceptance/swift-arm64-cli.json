@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:27:12+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "static_source"
+  ],
+  "source": {
+    "kind": "source",
+    "input": "snapshot.tar.gz",
+    "sha256": "57578d5863a096ccefcbceaa640ce8c713c5b8888685a13ecde7adff5610a37f"
+  },
+  "findings": [
+    {
+      "title": "Source references FileManager.default.contents",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "server.swift",
+        "line": 9,
+        "column": 13,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references FileManager.default.createFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "server.swift",
+        "line": 10,
+        "column": 13,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references URLSession.shared.dataTask",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "server.swift",
+        "line": 11,
+        "column": 23,
+        "parser": "tree-sitter"
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "sourceReadBudget": {
+      "memberLimit": 5000,
+      "worktreeLimitBytes": 536870912,
+      "memberBytesRead": 527
+    },
+    "entrypoints": [],
+    "toolDeclarations": [
+      {
+        "name": "note",
+        "evidence": {
+          "layer": "static",
+          "member": "server.swift",
+          "line": 4,
+          "column": 30,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": [
+          {
+            "callee": "FileManager.default.contents",
+            "line": 9
+          },
+          {
+            "callee": "FileManager.default.createFile",
+            "line": 10
+          }
+        ]
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languageParsers": [
+      {
+        "member": "server.swift",
+        "language": "Swift",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns",
+        "grammarDigest": "44b7c076c38b864f792baf9371fdce56dfa9bdee52de1bbc49039ab0c0f0f873"
+      }
+    ],
+    "languages": [
+      "Swift"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "omittedMembers": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "8154a00de5d2a49c1d9f051141fcc083098632d8112a67dc610d34a05333985c",
+  "scannerDigest": "8154a00de5d2a49c1d9f051141fcc083098632d8112a67dc610d34a05333985c",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-6af8a906516b5514909db81f96e6efec0d483b8b9c6a0e76322f8e8ba3f7650c",
+  "sourceKind": "git",
+  "subjectId": "git:source",
+  "immutableRef": "sha256:57578d5863a096ccefcbceaa640ce8c713c5b8888685a13ecde7adff5610a37f",
+  "context": {},
+  "serviceKey": "053ee181cd1f09d84a68ec137853dbedf1cf9e9fe5b5cad075475536816d92f8",
+  "serviceBindings": {
+    "": "053ee181cd1f09d84a68ec137853dbedf1cf9e9fe5b5cad075475536816d92f8"
+  },
+  "inventory": {
+    "29b3cb8cbe3e37776e1489af23e823491db0c3e2e088774f688f717bfc6e7a9c": [
+      {
+        "objectId": "29b3cb8cbe3e37776e1489af23e823491db0c3e2e088774f688f717bfc6e7a9c",
+        "serviceKey": "053ee181cd1f09d84a68ec137853dbedf1cf9e9fe5b5cad075475536816d92f8",
+        "kind": "tools",
+        "key": "note",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": [
+            "FileManager.default.contents",
+            "FileManager.default.createFile"
+          ]
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "server.swift",
+          "line": 4,
+          "column": 30,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "a619bfbf9861453663e61800cfa898f73e5ea1290ba82ad48f437d49e68d3872": [
+      {
+        "objectId": "a619bfbf9861453663e61800cfa898f73e5ea1290ba82ad48f437d49e68d3872",
+        "serviceKey": "053ee181cd1f09d84a68ec137853dbedf1cf9e9fe5b5cad075475536816d92f8",
+        "kind": "finding",
+        "key": "[\"Source references FileManager.default.contents\",\"server.swift\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "server.swift",
+          "line": 9,
+          "column": 13,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "d8a7dc44246fb18b5f5e7a8f64ba2efe26ef84d17a52d5a4e567b737ffe10c44": [
+      {
+        "objectId": "d8a7dc44246fb18b5f5e7a8f64ba2efe26ef84d17a52d5a4e567b737ffe10c44",
+        "serviceKey": "053ee181cd1f09d84a68ec137853dbedf1cf9e9fe5b5cad075475536816d92f8",
+        "kind": "finding",
+        "key": "[\"Source references FileManager.default.createFile\",\"server.swift\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "server.swift",
+          "line": 10,
+          "column": 13,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "506ee00ca5d962eaa2cdb2f2958a1facdb4b3bdc186dd8c2b35cda97d3405f72": [
+      {
+        "objectId": "506ee00ca5d962eaa2cdb2f2958a1facdb4b3bdc186dd8c2b35cda97d3405f72",
+        "serviceKey": "053ee181cd1f09d84a68ec137853dbedf1cf9e9fe5b5cad075475536816d92f8",
+        "kind": "finding",
+        "key": "[\"Source references URLSession.shared.dataTask\",\"server.swift\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "server.swift",
+          "line": 11,
+          "column": 23,
+          "parser": "tree-sitter"
+        }
+      }
+    ]
+  },
+  "reportId": "r-c1246d5ca0a34ea9aeb1f82c21cab77c",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "01c8cf8fe9778d854a99fd970bc1e22749faf785f654f88eddb4fed7da3f7df0",
+      "objectId": "29b3cb8cbe3e37776e1489af23e823491db0c3e2e088774f688f717bfc6e7a9c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "f694b04bd5c59ee1bbc9fe29e223307a8879a4ad8da34de97c09b1c7fd870f56",
+      "objectId": "a619bfbf9861453663e61800cfa898f73e5ea1290ba82ad48f437d49e68d3872",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "383966fbb22af48af8f6419c0ac5dfa151e77e9e33f6d13997b37fc39097d0a6",
+      "objectId": "d8a7dc44246fb18b5f5e7a8f64ba2efe26ef84d17a52d5a4e567b737ffe10c44",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "3d748295fcfcc07f16ea5535a5c9864350459d86c109402d0509c9e90fa63043",
+      "objectId": "506ee00ca5d962eaa2cdb2f2958a1facdb4b3bdc186dd8c2b35cda97d3405f72",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "cb595a4e235fb50459bd5b642aefc4cf6b0ff0a3cf1612882bd11764f551a0ca",
+      "objectId": "35ef1ca462875e85c1a579f217a9af7fd8f6581f36320761f6df307c6a9a0a80",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "29b3cb8cbe3e37776e1489af23e823491db0c3e2e088774f688f717bfc6e7a9c",
+    "a619bfbf9861453663e61800cfa898f73e5ea1290ba82ad48f437d49e68d3872",
+    "d8a7dc44246fb18b5f5e7a8f64ba2efe26ef84d17a52d5a4e567b737ffe10c44",
+    "506ee00ca5d962eaa2cdb2f2958a1facdb4b3bdc186dd8c2b35cda97d3405f72",
+    "35ef1ca462875e85c1a579f217a9af7fd8f6581f36320761f6df307c6a9a0a80"
+  ]
+}

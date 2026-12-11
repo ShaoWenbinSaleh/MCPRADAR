@@ -1,0 +1,1518 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:57+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://nuxt.com/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "complete",
+    "resources/templates/list": "complete",
+    "prompts/list": "complete",
+    "schema_fields": "complete"
+  },
+  "findings": [],
+  "details": {
+    "observedAt": "2026-12-04T09:15:48.277140+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-11-25",
+    "objects": {
+      "tools": [
+        {
+          "name": "get-changelog",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "7f0d5f68979a7528bbb180f9a13203abcd29556acadcbd12baf66444b76dc810",
+          "fieldDigests": {
+            "description": "99cebfbe5dbd99823def1d42dd2cee0b1d9afff9e477dc1a0425982a3248f7bd",
+            "inputSchema": "c5e02e366361f77507494594627bc009a9115ac52b0932db79050bdd7fb14e59",
+            "annotations": "dc58e55a8287733e7b450260c51d10cbbfa28f7dff000edcee68233dd8d2e165"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/limit": "object",
+              "/inputSchema/properties/limit/default": "54de5dd89d63fc437a8e967359d41e83591805293922780c3b7c8a167903b76e",
+              "/inputSchema/properties/limit/description": "f658c33e885a454a1430e9853632d9e7c02b58d6c1fd9cc959669d3c72e90076",
+              "/inputSchema/properties/limit/maximum": "fcb0f218f1a625f2d19a990354e4d5807eb96e751c4c05a4a8283d09b816d383",
+              "/inputSchema/properties/limit/minimum": "4d5da3c24dd85a69afb7c18bc680492d2443325cf9e88a258d9c16aa85bf839a",
+              "/inputSchema/properties/limit/type": "56eeb74292b9411fa27769178daf3f1809f9ef7cf7e08c7629136cf7b0b4260a",
+              "/inputSchema/properties/repo": "object",
+              "/inputSchema/properties/repo/description": "799f858e27416ed575b3c9e917eb7975136bd52b1527bc709fe4c0adeabd2649",
+              "/inputSchema/properties/repo/type": "3f3c12d6f0f9e4640b7c84c7018af9cee383b118600f1740942554727a1a8538",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "7f0d5f68979a7528bbb180f9a13203abcd29556acadcbd12baf66444b76dc810",
+          "properties": [
+            "limit",
+            "repo"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "get-deploy-provider",
+          "evidence": "tools/list[page=1]#/tools/1",
+          "declarationDigest": "a8891df9559538121641c57f8e3931a95cc11bebbf35b6f7fff98d8ebf83f6db",
+          "fieldDigests": {
+            "description": "c80b8963da42f676bcf25dc08087ad776b7bccc06146849defc566041f12d0ae",
+            "inputSchema": "521ac1cfc55825e45e36c2f8943b64ac5b2fd78176805a8972fc0308001de3a1",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "fa4a6a9d1fc73a8f2b8dd169df965684ad8924f6573d0e48336f0c7bf4763b1b",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/properties/sections": "object",
+              "/inputSchema/properties/sections/description": "4ee2779ea0187d583975cff80b43eb8443e4aa8e8ba88a635929f8271d5ab1fd",
+              "/inputSchema/properties/sections/items": "object",
+              "/inputSchema/properties/sections/items/type": "ffd057003cea679951264467c8b08659bcee9783ae34f02d606fcda4f77a1205",
+              "/inputSchema/properties/sections/type": "8b57680d6f73aa7d66e0a6f86c468b6682d93e3fb4bea9aa4740b2ffac98ce48",
+              "/inputSchema/required": "6dc0d0a0c3e0da01e50c5195b31619cb0283d19c363401ea0238f4f9e75bab43",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "a8891df9559538121641c57f8e3931a95cc11bebbf35b6f7fff98d8ebf83f6db",
+          "properties": [
+            "path",
+            "sections"
+          ],
+          "required": [
+            "path"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "list-deploy-providers",
+          "evidence": "tools/list[page=1]#/tools/2",
+          "declarationDigest": "92463c4fb2376fd2418dabcdef2185e97a7a50557ec5ad6a27c7c55086a75b53",
+          "fieldDigests": {
+            "description": "d9267e00f3babcd19d25ee205327ab6d72d391b0dd910d3f85107a971482e12c",
+            "inputSchema": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "92463c4fb2376fd2418dabcdef2185e97a7a50557ec5ad6a27c7c55086a75b53",
+          "properties": [],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get-blog-post",
+          "evidence": "tools/list[page=1]#/tools/3",
+          "declarationDigest": "ed7135b7d149c89c6c351a55b16fb78a85d5f34b7a7418df9e5d8a435b7d9a69",
+          "fieldDigests": {
+            "description": "e726c1515ab4f06e01730167f791398cba79ff0c6cb069adee036d2b5334e819",
+            "inputSchema": "63cbf73558233221ce1d4a321f4bca017e823d1f457b350b6f53ffe48c9f17af",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "00790a1bedfe73f27a79fbca6e4d22f5f48f2a8cff58bb47d30ce33135bebda4",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/required": "6dc0d0a0c3e0da01e50c5195b31619cb0283d19c363401ea0238f4f9e75bab43",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "ed7135b7d149c89c6c351a55b16fb78a85d5f34b7a7418df9e5d8a435b7d9a69",
+          "properties": [
+            "path"
+          ],
+          "required": [
+            "path"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "list-blog-posts",
+          "evidence": "tools/list[page=1]#/tools/4",
+          "declarationDigest": "dd58d7363cb0062ccdec6b9735af9123230ca1e7e1c56b08ee5fe16ba2aab47b",
+          "fieldDigests": {
+            "description": "fdaa0c961e2beda4dfeba0842e90a415f048e28b8a7a59be3d54e0937fd7a3ea",
+            "inputSchema": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "dd58d7363cb0062ccdec6b9735af9123230ca1e7e1c56b08ee5fe16ba2aab47b",
+          "properties": [],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get-documentation-page",
+          "evidence": "tools/list[page=1]#/tools/5",
+          "declarationDigest": "7aa14d4f25a53bb3c76ec1310e317a52c5cd0d268a29537ec44f0eb82d71430f",
+          "fieldDigests": {
+            "description": "168f65c5607ce3535a5bc100c24dfb73763e049db6b818b7415d28f7e101f2d1",
+            "inputSchema": "150ca86cfbb192a51f6845f0b27d4317dde1c3d325cf9f40c078b40340e35b27",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "85384b70d82d11290551f528b74a651101494ec137bed04cb1c875a85109d94c",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/properties/sections": "object",
+              "/inputSchema/properties/sections/description": "377e2029b28ace0dbfba3809975335144e7f148ea2d93ce06c606ba2e0c133c3",
+              "/inputSchema/properties/sections/items": "object",
+              "/inputSchema/properties/sections/items/type": "ffd057003cea679951264467c8b08659bcee9783ae34f02d606fcda4f77a1205",
+              "/inputSchema/properties/sections/type": "8b57680d6f73aa7d66e0a6f86c468b6682d93e3fb4bea9aa4740b2ffac98ce48",
+              "/inputSchema/required": "6dc0d0a0c3e0da01e50c5195b31619cb0283d19c363401ea0238f4f9e75bab43",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "7aa14d4f25a53bb3c76ec1310e317a52c5cd0d268a29537ec44f0eb82d71430f",
+          "properties": [
+            "path",
+            "sections"
+          ],
+          "required": [
+            "path"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get-getting-started-guide",
+          "evidence": "tools/list[page=1]#/tools/6",
+          "declarationDigest": "08bbdc35eeddf1ad6cb837bc404ee5ff32470e0816a084b21410e6f41da4e610",
+          "fieldDigests": {
+            "description": "879bc2d65bc47ddaf082a4aa658a72469c44c2636160def871c77a021c8f6602",
+            "inputSchema": "1290fa17556fc8e199bafb3a61443cb235a46be7bd5ae6f96acbc3a9348e1710",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/sections": "object",
+              "/inputSchema/properties/sections/description": "0a0952f9ea91c44cacf2386f6d646daac92b1c90cd375cc8f834c04b4e312e4d",
+              "/inputSchema/properties/sections/items": "object",
+              "/inputSchema/properties/sections/items/type": "ffd057003cea679951264467c8b08659bcee9783ae34f02d606fcda4f77a1205",
+              "/inputSchema/properties/sections/type": "8b57680d6f73aa7d66e0a6f86c468b6682d93e3fb4bea9aa4740b2ffac98ce48",
+              "/inputSchema/properties/version": "object",
+              "/inputSchema/properties/version/default": "dc75b88fd49aac75d7c42b2b5e11caa8dcf4c25d347e496855b4c71671084070",
+              "/inputSchema/properties/version/description": "807c22699bb9a0807669ba05f111e17f5c07ecdbe685522aa5a22f628bc21f18",
+              "/inputSchema/properties/version/enum": "db20501615448bbe855d32a8807a5c2486923ac5eed9f7c246340f3ee69344b9",
+              "/inputSchema/properties/version/type": "dfb88befe070fa0c399fe15da87015399421def8f01318aef928a8dca91e092f",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "08bbdc35eeddf1ad6cb837bc404ee5ff32470e0816a084b21410e6f41da4e610",
+          "properties": [
+            "sections",
+            "version"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "list-documentation-pages",
+          "evidence": "tools/list[page=1]#/tools/7",
+          "declarationDigest": "1e40f2f02b05422ad0dc441278b3c2e97211716d5a2ddf8c5e37d3dc679f5752",
+          "fieldDigests": {
+            "description": "cf0c1d5c0c6548439ae9e9295b14ae2f065cec859fb62ed0ae02c4013f605dac",
+            "inputSchema": "81ab0fee8904906ffd99182db0f82acad7a076c507c3ac3d4dbc0b03f83055bb",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/search": "object",
+              "/inputSchema/properties/search/description": "7ec4746b282dad815e0d5bd33f4c7e47276822a424610ae3c7a48b85f2b2f341",
+              "/inputSchema/properties/search/type": "683c7ee26985e4b43ceacc66360a589754585a3f04d46bb2326cbd8a6f8644c0",
+              "/inputSchema/properties/version": "object",
+              "/inputSchema/properties/version/default": "dc75b88fd49aac75d7c42b2b5e11caa8dcf4c25d347e496855b4c71671084070",
+              "/inputSchema/properties/version/description": "f04538f1b9019181f9a488f760fe115e8d5c8daec2327c74b2b618d8bcd9bf97",
+              "/inputSchema/properties/version/enum": "2a8468f36d47d11ab2b33a535df4b3f5b0fec0b18ad300eaaf5e3f4c64d0d356",
+              "/inputSchema/properties/version/type": "dfb88befe070fa0c399fe15da87015399421def8f01318aef928a8dca91e092f",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "1e40f2f02b05422ad0dc441278b3c2e97211716d5a2ddf8c5e37d3dc679f5752",
+          "properties": [
+            "search",
+            "version"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "search-documentation",
+          "evidence": "tools/list[page=1]#/tools/8",
+          "declarationDigest": "c12980bb5096de69092a5ab9d041795ddd135541ed78e896de6c8436e0be5846",
+          "fieldDigests": {
+            "description": "ac5057bb1a128be2077b4b18462490a39af8b9dd292b35ae716e5b79aed8f33b",
+            "inputSchema": "b1d2c1d00750e0d55a81ade55b2413aa1727bcd8b57a7be3562d9ae9b7b12c07",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "a22b2936e069c8fcaf56513ce8d201909970d4038e2d260e62976317035516c3",
+              "/inputSchema/properties/query/minLength": "3afe021603cdd027509b050249a5bc960a8046f1021cdf926d33ace0981e1b78",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/properties/scope": "object",
+              "/inputSchema/properties/scope/default": "6327c0bf74fae4c53c0a8a4e8320e4734f218b2fce2ed59f1c08cdc5c589c9bd",
+              "/inputSchema/properties/scope/description": "c332439c11ff4509711632ae3080194e6373d8c97ab6e6eb752e5d270ad6475e",
+              "/inputSchema/properties/scope/enum": "08603c601a00c55b09e48e3ac7ff70f97281eed136ee397137bb991666542dc4",
+              "/inputSchema/properties/scope/type": "4d93d841e6ce5066c37638ed924c1bd98909d8953c6ffd385894417af2729774",
+              "/inputSchema/required": "2676586bbff0da22150eee1d63315d458770fbf1a3536186be14add5c294fa2d",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "c12980bb5096de69092a5ab9d041795ddd135541ed78e896de6c8436e0be5846",
+          "properties": [
+            "query",
+            "scope"
+          ],
+          "required": [
+            "query"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "get-module",
+          "evidence": "tools/list[page=1]#/tools/9",
+          "declarationDigest": "2827228e273e2706d90aa306982bdcd6fd90f40b067f817024bb11f09d7ffb4f",
+          "fieldDigests": {
+            "description": "99a5c8c19c483c167a844a756afd316e7394288b88068d345e1371b86d7ae2b2",
+            "inputSchema": "362fd4564ff280823259d6528f5fce99bef9c3e8e7de165fbdbad7f92861f771",
+            "annotations": "dc58e55a8287733e7b450260c51d10cbbfa28f7dff000edcee68233dd8d2e165"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/slug": "object",
+              "/inputSchema/properties/slug/description": "e3d464f7609740a0a116d8c02c0100dbddce79439f00e9042fa2e1c2a3259890",
+              "/inputSchema/properties/slug/type": "a10137aca095c231ca27f7f6b51f544c03e419ff655618c4833afb3ddc023d28",
+              "/inputSchema/required": "758fb9cb5e1dbd1632ade1b0aebb8177360330a04af9b04b89ade1b4c3aae0a5",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "2827228e273e2706d90aa306982bdcd6fd90f40b067f817024bb11f09d7ffb4f",
+          "properties": [
+            "slug"
+          ],
+          "required": [
+            "slug"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "list-modules",
+          "evidence": "tools/list[page=1]#/tools/10",
+          "declarationDigest": "50ef29e48beff7ac542a13020ae44ed3c9ea3089446de2dc14a72110f5ea7b2d",
+          "fieldDigests": {
+            "description": "c8e104806e559966433427f4e443cafdccb9f242ddcdd9a31f095c0f3a68b3f8",
+            "inputSchema": "99aa97b1ade2596d0a1c22c74aee1903e7a075034a5f3f197477cbe0452e7ea4",
+            "annotations": "dc58e55a8287733e7b450260c51d10cbbfa28f7dff000edcee68233dd8d2e165"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/category": "object",
+              "/inputSchema/properties/category/description": "0dd1428067aae00141fbf4e2672ff5c05a7610a17306ee7fd0683bf8d1ddfd1e",
+              "/inputSchema/properties/category/type": "924e92497f086f1ed52cef09fd54a3e1d2360f6a6e261003834379befc31e1bb",
+              "/inputSchema/properties/includeStats": "object",
+              "/inputSchema/properties/includeStats/description": "c694244d12619d86e0ee9a79d982694daecbd00680e97a1478a013c737eb3978",
+              "/inputSchema/properties/includeStats/type": "c13dc7246b6c09f317b2140ac9dca26bfbfbb8f7ae2e4f5d9d605ed752d4c031",
+              "/inputSchema/properties/order": "object",
+              "/inputSchema/properties/order/default": "32adc036deaace39ed4700f41bdeb40d45e07152aa86fc3cc774351cca98d0fe",
+              "/inputSchema/properties/order/description": "16f4ec80eb65e54d8159e563ebd4f0ce4a5a7c2d4ddd39334124c3027529e3bf",
+              "/inputSchema/properties/order/enum": "695da0e47828cca13998f0ead19991924d37a9ee443153a400cb6e0dc985b2c1",
+              "/inputSchema/properties/order/type": "668a250527fe1d329e94a477d283f49676e2841ab90b3cf604cf6fd44e6aa8c4",
+              "/inputSchema/properties/search": "object",
+              "/inputSchema/properties/search/description": "f79f8115c21ad172b36668405a65981fd80852edceca1c5ba4ba893823dfbcf2",
+              "/inputSchema/properties/search/type": "683c7ee26985e4b43ceacc66360a589754585a3f04d46bb2326cbd8a6f8644c0",
+              "/inputSchema/properties/sort": "object",
+              "/inputSchema/properties/sort/default": "bf1defb82dc529ad59ab3563f08e787e5d27d5460dbece5d03d7293b5a9037b3",
+              "/inputSchema/properties/sort/description": "bed51dd8a87cb4e93777625f02104458e99464feb45959e7b5bd6b64b3d81eed",
+              "/inputSchema/properties/sort/enum": "0583d1b0130631b29ded6e0415dbc5f542a755cd7fda531827031a9c3637b820",
+              "/inputSchema/properties/sort/type": "746215f37ef4eb1eae1052e42b5bd7b66aecc169240006ed61adb1c0e2e6dc1b",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "50ef29e48beff7ac542a13020ae44ed3c9ea3089446de2dc14a72110f5ea7b2d",
+          "properties": [
+            "category",
+            "includeStats",
+            "order",
+            "search",
+            "sort"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "get-nuxter",
+          "evidence": "tools/list[page=1]#/tools/11",
+          "declarationDigest": "b6cbfe46d14fd0556e95f52abe04f3f94d088ccc493b9a23b55f097fe6f156c5",
+          "fieldDigests": {
+            "description": "708a40a08e90f2cbb04fd68c0160b0dba6c2da83b66663a8b0eae4079082f77c",
+            "inputSchema": "4d34472b3f3c023510ce8ebd80f3a567a8892d92b4de308ad2b2ec277eb0f334",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/period": "object",
+              "/inputSchema/properties/period/default": "bba14190ea41d513ef4f98b92132847e73118c367e89d16532bfe2b4fa1abf09",
+              "/inputSchema/properties/period/description": "774ec73c0dc3466a8b1561587fc0efd15591a184e9f2047436bb0c1c4fbbb6b8",
+              "/inputSchema/properties/period/type": "6ffba79d2eec92a788d2bd3cfbba886183765e2f1489f25f18f55c1b4461adde",
+              "/inputSchema/properties/username": "object",
+              "/inputSchema/properties/username/description": "9b7e96715c057fd2d4f4deec70c7586d7a0bac04ccda62acf0cf62a96e1eab1e",
+              "/inputSchema/properties/username/maxLength": "54f9c907eb4a332ba82767fb6b4c49c945839e35493bbff841df5e92e3b37b2f",
+              "/inputSchema/properties/username/minLength": "fc20bfa9cc4f85ce375a3894c9dace8cca3a13849fa7e4a00616400b9841f933",
+              "/inputSchema/properties/username/type": "b705c8efc4a4018dd31e575895306b89a0ef06e7f4311fdce40f63748c8cb063",
+              "/inputSchema/required": "bb9bfeee4fb968bc19f0b913b9ae10a304b14e3fdbeecd53e712121fcd17350a",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "b6cbfe46d14fd0556e95f52abe04f3f94d088ccc493b9a23b55f097fe6f156c5",
+          "properties": [
+            "period",
+            "username"
+          ],
+          "required": [
+            "username"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "list-nuxters",
+          "evidence": "tools/list[page=1]#/tools/12",
+          "declarationDigest": "d229a48466053fd4e67e5f092a1d079d2c7f055d04584648e05bd286f100f38b",
+          "fieldDigests": {
+            "description": "216621a8b48fce85b649f69a9cfaf1d1a336323df0b6a6f221b18f4e00d71354",
+            "inputSchema": "5c5a8b59e5c1d5d2e199ec74939ef22426ed89ceb8b87d61ff68401267c35385",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/country": "object",
+              "/inputSchema/properties/country/description": "f7628c9026e16b7f301b41eec9591b24fdca8e46d67e06fb9a02a1ee4fb781d2",
+              "/inputSchema/properties/country/type": "4979a7cb1287e3e2d4c1ed833244d755be8322f6e150646c5d5b9fb1e9bc8605",
+              "/inputSchema/properties/limit": "object",
+              "/inputSchema/properties/limit/default": "bb1cff3ea9d6e81da552bd43d3a4395b6eaa85d5b095efe2e7cc629948941f3a",
+              "/inputSchema/properties/limit/description": "4f22b9a357ca19223dde49a469b86d32140a7098c1e14ec8b4a4111c4d335f86",
+              "/inputSchema/properties/limit/maximum": "4eb088e61eaf5df036c627eb8ff41fe5ae0ed0f11c3f848e08fac79b0d804da5",
+              "/inputSchema/properties/limit/minimum": "4d5da3c24dd85a69afb7c18bc680492d2443325cf9e88a258d9c16aa85bf839a",
+              "/inputSchema/properties/limit/type": "ad1885112d65d85a75c5c7eadf743ae0ced518c7221ae7f664bbdae559c01c1b",
+              "/inputSchema/properties/offset": "object",
+              "/inputSchema/properties/offset/default": "76c673c073136a700f1a5bdb0ecd578d24443855ee303bab47d1be21b8466ebd",
+              "/inputSchema/properties/offset/description": "83b4208b4871a11e31159a551601906a883a4c6cacaedc839f667f20ce92a98e",
+              "/inputSchema/properties/offset/maximum": "b5b0e7ea7ef2036202300450069b8e8f9df5f7fb925ae13b5d15009d6be7aa72",
+              "/inputSchema/properties/offset/minimum": "f2b7636e35cc3e19ea908e0e2bc5210cd9a5be8c8eb44013dfcf0f5349136012",
+              "/inputSchema/properties/offset/type": "07f64c3c580617369da87f8f63925c166d08f715d64be88848087107e6100e43",
+              "/inputSchema/properties/period": "object",
+              "/inputSchema/properties/period/default": "bba14190ea41d513ef4f98b92132847e73118c367e89d16532bfe2b4fa1abf09",
+              "/inputSchema/properties/period/description": "774ec73c0dc3466a8b1561587fc0efd15591a184e9f2047436bb0c1c4fbbb6b8",
+              "/inputSchema/properties/period/type": "6ffba79d2eec92a788d2bd3cfbba886183765e2f1489f25f18f55c1b4461adde",
+              "/inputSchema/properties/search": "object",
+              "/inputSchema/properties/search/description": "e02ceb9a8c9f959933ddcb50779cde3c0c716b9233d6590037ef3373d6a63742",
+              "/inputSchema/properties/search/maxLength": "8b851e423388d6140e9f81d662a70c359e35e22234645f5678d66beb9f2b4c32",
+              "/inputSchema/properties/search/type": "683c7ee26985e4b43ceacc66360a589754585a3f04d46bb2326cbd8a6f8644c0",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "d229a48466053fd4e67e5f092a1d079d2c7f055d04584648e05bd286f100f38b",
+          "properties": [
+            "country",
+            "limit",
+            "offset",
+            "period",
+            "search"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        }
+      ],
+      "resources": [
+        {
+          "uri": "resource://nuxt-com/blog-posts",
+          "evidence": "resources/list[page=1]#/resources/0",
+          "declarationDigest": "b1abf542ed66af069c2a208bd096a18d5e3178c6aa2923050be68695fc337cf2",
+          "fieldDigests": {
+            "description": "3a8d313fd654cc462591cbec2cf39c097112280c88c762ce2fc6fe72fc6fec6a"
+          }
+        },
+        {
+          "uri": "resource://nuxt-com/deploy-providers",
+          "evidence": "resources/list[page=1]#/resources/1",
+          "declarationDigest": "03115375b70d82e18718aa94a9f1a1a9872a91133a1262a1a4ae86c49cf3d02a",
+          "fieldDigests": {
+            "description": "4bb516bbc36335c1f810ae5b5419211c3cbac715abc1cd33dc773cd4800ba372"
+          }
+        },
+        {
+          "uri": "resource://nuxt-com/documentation-pages",
+          "evidence": "resources/list[page=1]#/resources/2",
+          "declarationDigest": "a9e1589d57df66838ca6362b681a2e312fafeda205d08655ea784a187078e70f",
+          "fieldDigests": {
+            "description": "742070b8dcfd1a3e14508b16931d410e88a616282111acd189b1107e1c9ed62a"
+          }
+        }
+      ],
+      "resourceTemplates": [],
+      "prompts": [
+        {
+          "name": "deployment-guide",
+          "evidence": "prompts/list[page=1]#/prompts/0",
+          "declarationDigest": "e7e0f37036ce08664246cdf40fd487bc46f54d7c0422870a3c79c864a1f2f337",
+          "fieldDigests": {
+            "description": "5ba96df05273a4986b7ea7cb6df71d8499ca5eaa58a304154870ebb2738e0106"
+          }
+        },
+        {
+          "name": "find-documentation-for-topic",
+          "evidence": "prompts/list[page=1]#/prompts/1",
+          "declarationDigest": "cb4868274b3d8c3da05fa97cbdacbb31a12153c756350beb1626869f742bef4a",
+          "fieldDigests": {
+            "description": "551426f33157cf65b0880317591dc3b4bbbd67858f37200a43b8903eb61acfd7"
+          }
+        },
+        {
+          "name": "migration-help",
+          "evidence": "prompts/list[page=1]#/prompts/2",
+          "declarationDigest": "376c615cb85c30d6c41ea16b806841a00cb114514edc8f378a911d8f1af1fef8",
+          "fieldDigests": {
+            "description": "6290acbf87e77c62194ceaaa2e75447eea5b3859b8bb1a753b6d90898c0b800b"
+          }
+        }
+      ]
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "8a9e5341dbda7037873e30c97dda7df0a57370596e441b2e9ee3151d5994780a"
+        }
+      ],
+      "resources/list": [
+        {
+          "page": 1,
+          "sha256": "6cd128c2fc9b9c562ddeccf0a5c26a9522f7d5432cdd34ebaaac3ac72e71ebb1"
+        }
+      ],
+      "resources/templates/list": [
+        {
+          "page": 1,
+          "sha256": "87854a2460a872ff5a0a898621e75c3133f9673bb5a98357a2a80681437e693d"
+        }
+      ],
+      "prompts/list": [
+        {
+          "page": 1,
+          "sha256": "20df909f0833033e8b329aef108e72cf179b6785c7fe86ecfb89906fb5b0b781"
+        }
+      ]
+    },
+    "errors": {},
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "use_with_conditions",
+  "sourceId": "src-513a1aa2a9bf92e7f41c52e76302b193c01cb7a40bc8f1273965fa32785ff784",
+  "sourceKind": "endpoint",
+  "subjectId": "https://nuxt.com/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+  "serviceBindings": {
+    "": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448"
+  },
+  "inventory": {
+    "b0b3eefece30fbba68958cf9aa0ef1b9cc772f77acdd4209d798dd455a214054": [
+      {
+        "objectId": "b0b3eefece30fbba68958cf9aa0ef1b9cc772f77acdd4209d798dd455a214054",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-changelog",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7f0d5f68979a7528bbb180f9a13203abcd29556acadcbd12baf66444b76dc810",
+          "fieldDigests": {
+            "description": "99cebfbe5dbd99823def1d42dd2cee0b1d9afff9e477dc1a0425982a3248f7bd",
+            "inputSchema": "c5e02e366361f77507494594627bc009a9115ac52b0932db79050bdd7fb14e59",
+            "annotations": "dc58e55a8287733e7b450260c51d10cbbfa28f7dff000edcee68233dd8d2e165"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/limit": "object",
+              "/inputSchema/properties/limit/default": "54de5dd89d63fc437a8e967359d41e83591805293922780c3b7c8a167903b76e",
+              "/inputSchema/properties/limit/description": "f658c33e885a454a1430e9853632d9e7c02b58d6c1fd9cc959669d3c72e90076",
+              "/inputSchema/properties/limit/maximum": "fcb0f218f1a625f2d19a990354e4d5807eb96e751c4c05a4a8283d09b816d383",
+              "/inputSchema/properties/limit/minimum": "4d5da3c24dd85a69afb7c18bc680492d2443325cf9e88a258d9c16aa85bf839a",
+              "/inputSchema/properties/limit/type": "56eeb74292b9411fa27769178daf3f1809f9ef7cf7e08c7629136cf7b0b4260a",
+              "/inputSchema/properties/repo": "object",
+              "/inputSchema/properties/repo/description": "799f858e27416ed575b3c9e917eb7975136bd52b1527bc709fe4c0adeabd2649",
+              "/inputSchema/properties/repo/type": "3f3c12d6f0f9e4640b7c84c7018af9cee383b118600f1740942554727a1a8538",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "7f0d5f68979a7528bbb180f9a13203abcd29556acadcbd12baf66444b76dc810",
+          "properties": [
+            "limit",
+            "repo"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ],
+    "083b2b201d9182db1b8e3875b94d8a73d3b91c95f6cd515c45727190e5ba1147": [
+      {
+        "objectId": "083b2b201d9182db1b8e3875b94d8a73d3b91c95f6cd515c45727190e5ba1147",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-deploy-provider",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "a8891df9559538121641c57f8e3931a95cc11bebbf35b6f7fff98d8ebf83f6db",
+          "fieldDigests": {
+            "description": "c80b8963da42f676bcf25dc08087ad776b7bccc06146849defc566041f12d0ae",
+            "inputSchema": "521ac1cfc55825e45e36c2f8943b64ac5b2fd78176805a8972fc0308001de3a1",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "fa4a6a9d1fc73a8f2b8dd169df965684ad8924f6573d0e48336f0c7bf4763b1b",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/properties/sections": "object",
+              "/inputSchema/properties/sections/description": "4ee2779ea0187d583975cff80b43eb8443e4aa8e8ba88a635929f8271d5ab1fd",
+              "/inputSchema/properties/sections/items": "object",
+              "/inputSchema/properties/sections/items/type": "ffd057003cea679951264467c8b08659bcee9783ae34f02d606fcda4f77a1205",
+              "/inputSchema/properties/sections/type": "8b57680d6f73aa7d66e0a6f86c468b6682d93e3fb4bea9aa4740b2ffac98ce48",
+              "/inputSchema/required": "6dc0d0a0c3e0da01e50c5195b31619cb0283d19c363401ea0238f4f9e75bab43",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "a8891df9559538121641c57f8e3931a95cc11bebbf35b6f7fff98d8ebf83f6db",
+          "properties": [
+            "path",
+            "sections"
+          ],
+          "required": [
+            "path"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/1"
+      }
+    ],
+    "62c8d45fd5138e6998e57f6df5b4a01f37a2449ec7ceeaacd84ff48e4398c915": [
+      {
+        "objectId": "62c8d45fd5138e6998e57f6df5b4a01f37a2449ec7ceeaacd84ff48e4398c915",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "list-deploy-providers",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "92463c4fb2376fd2418dabcdef2185e97a7a50557ec5ad6a27c7c55086a75b53",
+          "fieldDigests": {
+            "description": "d9267e00f3babcd19d25ee205327ab6d72d391b0dd910d3f85107a971482e12c",
+            "inputSchema": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "92463c4fb2376fd2418dabcdef2185e97a7a50557ec5ad6a27c7c55086a75b53",
+          "properties": [],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/2"
+      }
+    ],
+    "785b6d51af769e06d4668697c817c556781c65f85bd8458a95df141f9308460a": [
+      {
+        "objectId": "785b6d51af769e06d4668697c817c556781c65f85bd8458a95df141f9308460a",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-blog-post",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "ed7135b7d149c89c6c351a55b16fb78a85d5f34b7a7418df9e5d8a435b7d9a69",
+          "fieldDigests": {
+            "description": "e726c1515ab4f06e01730167f791398cba79ff0c6cb069adee036d2b5334e819",
+            "inputSchema": "63cbf73558233221ce1d4a321f4bca017e823d1f457b350b6f53ffe48c9f17af",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "00790a1bedfe73f27a79fbca6e4d22f5f48f2a8cff58bb47d30ce33135bebda4",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/required": "6dc0d0a0c3e0da01e50c5195b31619cb0283d19c363401ea0238f4f9e75bab43",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "ed7135b7d149c89c6c351a55b16fb78a85d5f34b7a7418df9e5d8a435b7d9a69",
+          "properties": [
+            "path"
+          ],
+          "required": [
+            "path"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/3"
+      }
+    ],
+    "04b517d4274cc9fe8e64fc12c35ee793f520d4b0b195db17663981807cfd7dfb": [
+      {
+        "objectId": "04b517d4274cc9fe8e64fc12c35ee793f520d4b0b195db17663981807cfd7dfb",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "list-blog-posts",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "dd58d7363cb0062ccdec6b9735af9123230ca1e7e1c56b08ee5fe16ba2aab47b",
+          "fieldDigests": {
+            "description": "fdaa0c961e2beda4dfeba0842e90a415f048e28b8a7a59be3d54e0937fd7a3ea",
+            "inputSchema": "efddc7bd8bbcef73a14eb1ace1ffdaec81e518ef1e13c1e9271d0b8acb694a49",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "dd58d7363cb0062ccdec6b9735af9123230ca1e7e1c56b08ee5fe16ba2aab47b",
+          "properties": [],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/4"
+      }
+    ],
+    "521d609a454ec73f3e7d7af076084107c6c81da7ed08ca76609c5f79be993ad0": [
+      {
+        "objectId": "521d609a454ec73f3e7d7af076084107c6c81da7ed08ca76609c5f79be993ad0",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-documentation-page",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7aa14d4f25a53bb3c76ec1310e317a52c5cd0d268a29537ec44f0eb82d71430f",
+          "fieldDigests": {
+            "description": "168f65c5607ce3535a5bc100c24dfb73763e049db6b818b7415d28f7e101f2d1",
+            "inputSchema": "150ca86cfbb192a51f6845f0b27d4317dde1c3d325cf9f40c078b40340e35b27",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "85384b70d82d11290551f528b74a651101494ec137bed04cb1c875a85109d94c",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/properties/sections": "object",
+              "/inputSchema/properties/sections/description": "377e2029b28ace0dbfba3809975335144e7f148ea2d93ce06c606ba2e0c133c3",
+              "/inputSchema/properties/sections/items": "object",
+              "/inputSchema/properties/sections/items/type": "ffd057003cea679951264467c8b08659bcee9783ae34f02d606fcda4f77a1205",
+              "/inputSchema/properties/sections/type": "8b57680d6f73aa7d66e0a6f86c468b6682d93e3fb4bea9aa4740b2ffac98ce48",
+              "/inputSchema/required": "6dc0d0a0c3e0da01e50c5195b31619cb0283d19c363401ea0238f4f9e75bab43",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "7aa14d4f25a53bb3c76ec1310e317a52c5cd0d268a29537ec44f0eb82d71430f",
+          "properties": [
+            "path",
+            "sections"
+          ],
+          "required": [
+            "path"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/5"
+      }
+    ],
+    "2f6329a56ced291a8b536e546ae407ce71056fdea4e81a749022bedf19f2d397": [
+      {
+        "objectId": "2f6329a56ced291a8b536e546ae407ce71056fdea4e81a749022bedf19f2d397",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-getting-started-guide",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "08bbdc35eeddf1ad6cb837bc404ee5ff32470e0816a084b21410e6f41da4e610",
+          "fieldDigests": {
+            "description": "879bc2d65bc47ddaf082a4aa658a72469c44c2636160def871c77a021c8f6602",
+            "inputSchema": "1290fa17556fc8e199bafb3a61443cb235a46be7bd5ae6f96acbc3a9348e1710",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/sections": "object",
+              "/inputSchema/properties/sections/description": "0a0952f9ea91c44cacf2386f6d646daac92b1c90cd375cc8f834c04b4e312e4d",
+              "/inputSchema/properties/sections/items": "object",
+              "/inputSchema/properties/sections/items/type": "ffd057003cea679951264467c8b08659bcee9783ae34f02d606fcda4f77a1205",
+              "/inputSchema/properties/sections/type": "8b57680d6f73aa7d66e0a6f86c468b6682d93e3fb4bea9aa4740b2ffac98ce48",
+              "/inputSchema/properties/version": "object",
+              "/inputSchema/properties/version/default": "dc75b88fd49aac75d7c42b2b5e11caa8dcf4c25d347e496855b4c71671084070",
+              "/inputSchema/properties/version/description": "807c22699bb9a0807669ba05f111e17f5c07ecdbe685522aa5a22f628bc21f18",
+              "/inputSchema/properties/version/enum": "db20501615448bbe855d32a8807a5c2486923ac5eed9f7c246340f3ee69344b9",
+              "/inputSchema/properties/version/type": "dfb88befe070fa0c399fe15da87015399421def8f01318aef928a8dca91e092f",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "08bbdc35eeddf1ad6cb837bc404ee5ff32470e0816a084b21410e6f41da4e610",
+          "properties": [
+            "sections",
+            "version"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/6"
+      }
+    ],
+    "4cc624bbe5246f105bd9b53c0b3129cd5cf0548677637ec092b876b23ab9f273": [
+      {
+        "objectId": "4cc624bbe5246f105bd9b53c0b3129cd5cf0548677637ec092b876b23ab9f273",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "list-documentation-pages",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "1e40f2f02b05422ad0dc441278b3c2e97211716d5a2ddf8c5e37d3dc679f5752",
+          "fieldDigests": {
+            "description": "cf0c1d5c0c6548439ae9e9295b14ae2f065cec859fb62ed0ae02c4013f605dac",
+            "inputSchema": "81ab0fee8904906ffd99182db0f82acad7a076c507c3ac3d4dbc0b03f83055bb",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/search": "object",
+              "/inputSchema/properties/search/description": "7ec4746b282dad815e0d5bd33f4c7e47276822a424610ae3c7a48b85f2b2f341",
+              "/inputSchema/properties/search/type": "683c7ee26985e4b43ceacc66360a589754585a3f04d46bb2326cbd8a6f8644c0",
+              "/inputSchema/properties/version": "object",
+              "/inputSchema/properties/version/default": "dc75b88fd49aac75d7c42b2b5e11caa8dcf4c25d347e496855b4c71671084070",
+              "/inputSchema/properties/version/description": "f04538f1b9019181f9a488f760fe115e8d5c8daec2327c74b2b618d8bcd9bf97",
+              "/inputSchema/properties/version/enum": "2a8468f36d47d11ab2b33a535df4b3f5b0fec0b18ad300eaaf5e3f4c64d0d356",
+              "/inputSchema/properties/version/type": "dfb88befe070fa0c399fe15da87015399421def8f01318aef928a8dca91e092f",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "1e40f2f02b05422ad0dc441278b3c2e97211716d5a2ddf8c5e37d3dc679f5752",
+          "properties": [
+            "search",
+            "version"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/7"
+      }
+    ],
+    "eb4774fd309240e914ee7140bac1b852b0957bf20bb5e6f611bb9206844101ca": [
+      {
+        "objectId": "eb4774fd309240e914ee7140bac1b852b0957bf20bb5e6f611bb9206844101ca",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "search-documentation",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "c12980bb5096de69092a5ab9d041795ddd135541ed78e896de6c8436e0be5846",
+          "fieldDigests": {
+            "description": "ac5057bb1a128be2077b4b18462490a39af8b9dd292b35ae716e5b79aed8f33b",
+            "inputSchema": "b1d2c1d00750e0d55a81ade55b2413aa1727bcd8b57a7be3562d9ae9b7b12c07",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "a22b2936e069c8fcaf56513ce8d201909970d4038e2d260e62976317035516c3",
+              "/inputSchema/properties/query/minLength": "3afe021603cdd027509b050249a5bc960a8046f1021cdf926d33ace0981e1b78",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/properties/scope": "object",
+              "/inputSchema/properties/scope/default": "6327c0bf74fae4c53c0a8a4e8320e4734f218b2fce2ed59f1c08cdc5c589c9bd",
+              "/inputSchema/properties/scope/description": "c332439c11ff4509711632ae3080194e6373d8c97ab6e6eb752e5d270ad6475e",
+              "/inputSchema/properties/scope/enum": "08603c601a00c55b09e48e3ac7ff70f97281eed136ee397137bb991666542dc4",
+              "/inputSchema/properties/scope/type": "4d93d841e6ce5066c37638ed924c1bd98909d8953c6ffd385894417af2729774",
+              "/inputSchema/required": "2676586bbff0da22150eee1d63315d458770fbf1a3536186be14add5c294fa2d",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "c12980bb5096de69092a5ab9d041795ddd135541ed78e896de6c8436e0be5846",
+          "properties": [
+            "query",
+            "scope"
+          ],
+          "required": [
+            "query"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/8"
+      }
+    ],
+    "3d909a3473e0bb5ebc9472e1275276e56d9f42e7424dcb8154acb49465e5879e": [
+      {
+        "objectId": "3d909a3473e0bb5ebc9472e1275276e56d9f42e7424dcb8154acb49465e5879e",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-module",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "2827228e273e2706d90aa306982bdcd6fd90f40b067f817024bb11f09d7ffb4f",
+          "fieldDigests": {
+            "description": "99a5c8c19c483c167a844a756afd316e7394288b88068d345e1371b86d7ae2b2",
+            "inputSchema": "362fd4564ff280823259d6528f5fce99bef9c3e8e7de165fbdbad7f92861f771",
+            "annotations": "dc58e55a8287733e7b450260c51d10cbbfa28f7dff000edcee68233dd8d2e165"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/slug": "object",
+              "/inputSchema/properties/slug/description": "e3d464f7609740a0a116d8c02c0100dbddce79439f00e9042fa2e1c2a3259890",
+              "/inputSchema/properties/slug/type": "a10137aca095c231ca27f7f6b51f544c03e419ff655618c4833afb3ddc023d28",
+              "/inputSchema/required": "758fb9cb5e1dbd1632ade1b0aebb8177360330a04af9b04b89ade1b4c3aae0a5",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "2827228e273e2706d90aa306982bdcd6fd90f40b067f817024bb11f09d7ffb4f",
+          "properties": [
+            "slug"
+          ],
+          "required": [
+            "slug"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/9"
+      }
+    ],
+    "19af20e8b02fd2f2e5011ff0d4d6aadedfb77f6d95f6202f6f0f3e04366571f6": [
+      {
+        "objectId": "19af20e8b02fd2f2e5011ff0d4d6aadedfb77f6d95f6202f6f0f3e04366571f6",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "list-modules",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "50ef29e48beff7ac542a13020ae44ed3c9ea3089446de2dc14a72110f5ea7b2d",
+          "fieldDigests": {
+            "description": "c8e104806e559966433427f4e443cafdccb9f242ddcdd9a31f095c0f3a68b3f8",
+            "inputSchema": "99aa97b1ade2596d0a1c22c74aee1903e7a075034a5f3f197477cbe0452e7ea4",
+            "annotations": "dc58e55a8287733e7b450260c51d10cbbfa28f7dff000edcee68233dd8d2e165"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/category": "object",
+              "/inputSchema/properties/category/description": "0dd1428067aae00141fbf4e2672ff5c05a7610a17306ee7fd0683bf8d1ddfd1e",
+              "/inputSchema/properties/category/type": "924e92497f086f1ed52cef09fd54a3e1d2360f6a6e261003834379befc31e1bb",
+              "/inputSchema/properties/includeStats": "object",
+              "/inputSchema/properties/includeStats/description": "c694244d12619d86e0ee9a79d982694daecbd00680e97a1478a013c737eb3978",
+              "/inputSchema/properties/includeStats/type": "c13dc7246b6c09f317b2140ac9dca26bfbfbb8f7ae2e4f5d9d605ed752d4c031",
+              "/inputSchema/properties/order": "object",
+              "/inputSchema/properties/order/default": "32adc036deaace39ed4700f41bdeb40d45e07152aa86fc3cc774351cca98d0fe",
+              "/inputSchema/properties/order/description": "16f4ec80eb65e54d8159e563ebd4f0ce4a5a7c2d4ddd39334124c3027529e3bf",
+              "/inputSchema/properties/order/enum": "695da0e47828cca13998f0ead19991924d37a9ee443153a400cb6e0dc985b2c1",
+              "/inputSchema/properties/order/type": "668a250527fe1d329e94a477d283f49676e2841ab90b3cf604cf6fd44e6aa8c4",
+              "/inputSchema/properties/search": "object",
+              "/inputSchema/properties/search/description": "f79f8115c21ad172b36668405a65981fd80852edceca1c5ba4ba893823dfbcf2",
+              "/inputSchema/properties/search/type": "683c7ee26985e4b43ceacc66360a589754585a3f04d46bb2326cbd8a6f8644c0",
+              "/inputSchema/properties/sort": "object",
+              "/inputSchema/properties/sort/default": "bf1defb82dc529ad59ab3563f08e787e5d27d5460dbece5d03d7293b5a9037b3",
+              "/inputSchema/properties/sort/description": "bed51dd8a87cb4e93777625f02104458e99464feb45959e7b5bd6b64b3d81eed",
+              "/inputSchema/properties/sort/enum": "0583d1b0130631b29ded6e0415dbc5f542a755cd7fda531827031a9c3637b820",
+              "/inputSchema/properties/sort/type": "746215f37ef4eb1eae1052e42b5bd7b66aecc169240006ed61adb1c0e2e6dc1b",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "50ef29e48beff7ac542a13020ae44ed3c9ea3089446de2dc14a72110f5ea7b2d",
+          "properties": [
+            "category",
+            "includeStats",
+            "order",
+            "search",
+            "sort"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/10"
+      }
+    ],
+    "20d66a4520b3a9ef9f3a920ef4f3ed7ef5c07b6ecf067669cd643b67b9c2b523": [
+      {
+        "objectId": "20d66a4520b3a9ef9f3a920ef4f3ed7ef5c07b6ecf067669cd643b67b9c2b523",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "get-nuxter",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "b6cbfe46d14fd0556e95f52abe04f3f94d088ccc493b9a23b55f097fe6f156c5",
+          "fieldDigests": {
+            "description": "708a40a08e90f2cbb04fd68c0160b0dba6c2da83b66663a8b0eae4079082f77c",
+            "inputSchema": "4d34472b3f3c023510ce8ebd80f3a567a8892d92b4de308ad2b2ec277eb0f334",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/period": "object",
+              "/inputSchema/properties/period/default": "bba14190ea41d513ef4f98b92132847e73118c367e89d16532bfe2b4fa1abf09",
+              "/inputSchema/properties/period/description": "774ec73c0dc3466a8b1561587fc0efd15591a184e9f2047436bb0c1c4fbbb6b8",
+              "/inputSchema/properties/period/type": "6ffba79d2eec92a788d2bd3cfbba886183765e2f1489f25f18f55c1b4461adde",
+              "/inputSchema/properties/username": "object",
+              "/inputSchema/properties/username/description": "9b7e96715c057fd2d4f4deec70c7586d7a0bac04ccda62acf0cf62a96e1eab1e",
+              "/inputSchema/properties/username/maxLength": "54f9c907eb4a332ba82767fb6b4c49c945839e35493bbff841df5e92e3b37b2f",
+              "/inputSchema/properties/username/minLength": "fc20bfa9cc4f85ce375a3894c9dace8cca3a13849fa7e4a00616400b9841f933",
+              "/inputSchema/properties/username/type": "b705c8efc4a4018dd31e575895306b89a0ef06e7f4311fdce40f63748c8cb063",
+              "/inputSchema/required": "bb9bfeee4fb968bc19f0b913b9ae10a304b14e3fdbeecd53e712121fcd17350a",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "b6cbfe46d14fd0556e95f52abe04f3f94d088ccc493b9a23b55f097fe6f156c5",
+          "properties": [
+            "period",
+            "username"
+          ],
+          "required": [
+            "username"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/11"
+      }
+    ],
+    "7a76b1d5164c11e1999fbfc05f78ad5987ec96221cb9c3c148502372faa3543f": [
+      {
+        "objectId": "7a76b1d5164c11e1999fbfc05f78ad5987ec96221cb9c3c148502372faa3543f",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "tools",
+        "key": "list-nuxters",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "d229a48466053fd4e67e5f092a1d079d2c7f055d04584648e05bd286f100f38b",
+          "fieldDigests": {
+            "description": "216621a8b48fce85b649f69a9cfaf1d1a336323df0b6a6f221b18f4e00d71354",
+            "inputSchema": "5c5a8b59e5c1d5d2e199ec74939ef22426ed89ceb8b87d61ff68401267c35385",
+            "annotations": "9bedd1194137a0bb0966349836ba5c87999118423b92c6c861827bf3d91eff89"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/country": "object",
+              "/inputSchema/properties/country/description": "f7628c9026e16b7f301b41eec9591b24fdca8e46d67e06fb9a02a1ee4fb781d2",
+              "/inputSchema/properties/country/type": "4979a7cb1287e3e2d4c1ed833244d755be8322f6e150646c5d5b9fb1e9bc8605",
+              "/inputSchema/properties/limit": "object",
+              "/inputSchema/properties/limit/default": "bb1cff3ea9d6e81da552bd43d3a4395b6eaa85d5b095efe2e7cc629948941f3a",
+              "/inputSchema/properties/limit/description": "4f22b9a357ca19223dde49a469b86d32140a7098c1e14ec8b4a4111c4d335f86",
+              "/inputSchema/properties/limit/maximum": "4eb088e61eaf5df036c627eb8ff41fe5ae0ed0f11c3f848e08fac79b0d804da5",
+              "/inputSchema/properties/limit/minimum": "4d5da3c24dd85a69afb7c18bc680492d2443325cf9e88a258d9c16aa85bf839a",
+              "/inputSchema/properties/limit/type": "ad1885112d65d85a75c5c7eadf743ae0ced518c7221ae7f664bbdae559c01c1b",
+              "/inputSchema/properties/offset": "object",
+              "/inputSchema/properties/offset/default": "76c673c073136a700f1a5bdb0ecd578d24443855ee303bab47d1be21b8466ebd",
+              "/inputSchema/properties/offset/description": "83b4208b4871a11e31159a551601906a883a4c6cacaedc839f667f20ce92a98e",
+              "/inputSchema/properties/offset/maximum": "b5b0e7ea7ef2036202300450069b8e8f9df5f7fb925ae13b5d15009d6be7aa72",
+              "/inputSchema/properties/offset/minimum": "f2b7636e35cc3e19ea908e0e2bc5210cd9a5be8c8eb44013dfcf0f5349136012",
+              "/inputSchema/properties/offset/type": "07f64c3c580617369da87f8f63925c166d08f715d64be88848087107e6100e43",
+              "/inputSchema/properties/period": "object",
+              "/inputSchema/properties/period/default": "bba14190ea41d513ef4f98b92132847e73118c367e89d16532bfe2b4fa1abf09",
+              "/inputSchema/properties/period/description": "774ec73c0dc3466a8b1561587fc0efd15591a184e9f2047436bb0c1c4fbbb6b8",
+              "/inputSchema/properties/period/type": "6ffba79d2eec92a788d2bd3cfbba886183765e2f1489f25f18f55c1b4461adde",
+              "/inputSchema/properties/search": "object",
+              "/inputSchema/properties/search/description": "e02ceb9a8c9f959933ddcb50779cde3c0c716b9233d6590037ef3373d6a63742",
+              "/inputSchema/properties/search/maxLength": "8b851e423388d6140e9f81d662a70c359e35e22234645f5678d66beb9f2b4c32",
+              "/inputSchema/properties/search/type": "683c7ee26985e4b43ceacc66360a589754585a3f04d46bb2326cbd8a6f8644c0",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "d229a48466053fd4e67e5f092a1d079d2c7f055d04584648e05bd286f100f38b",
+          "properties": [
+            "country",
+            "limit",
+            "offset",
+            "period",
+            "search"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/12"
+      }
+    ],
+    "97f8158ae5bfab3e019375abdc635b332c264f8c15e8665abcbdf281981f14c2": [
+      {
+        "objectId": "97f8158ae5bfab3e019375abdc635b332c264f8c15e8665abcbdf281981f14c2",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "resources",
+        "key": "resource://nuxt-com/blog-posts",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "b1abf542ed66af069c2a208bd096a18d5e3178c6aa2923050be68695fc337cf2",
+          "fieldDigests": {
+            "description": "3a8d313fd654cc462591cbec2cf39c097112280c88c762ce2fc6fe72fc6fec6a"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/0"
+      }
+    ],
+    "bd25137634a527f517781f1bb8177708c80282c2fc8f57c2c9e05ad8128a348f": [
+      {
+        "objectId": "bd25137634a527f517781f1bb8177708c80282c2fc8f57c2c9e05ad8128a348f",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "resources",
+        "key": "resource://nuxt-com/deploy-providers",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "03115375b70d82e18718aa94a9f1a1a9872a91133a1262a1a4ae86c49cf3d02a",
+          "fieldDigests": {
+            "description": "4bb516bbc36335c1f810ae5b5419211c3cbac715abc1cd33dc773cd4800ba372"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/1"
+      }
+    ],
+    "269374238816bfa9bc8308150dcab1fe738b3d6f6c8b16b9808690777932944a": [
+      {
+        "objectId": "269374238816bfa9bc8308150dcab1fe738b3d6f6c8b16b9808690777932944a",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "resources",
+        "key": "resource://nuxt-com/documentation-pages",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "a9e1589d57df66838ca6362b681a2e312fafeda205d08655ea784a187078e70f",
+          "fieldDigests": {
+            "description": "742070b8dcfd1a3e14508b16931d410e88a616282111acd189b1107e1c9ed62a"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/2"
+      }
+    ],
+    "2a1c255836d92d075db3c48d387e9d8e77c638754cf1b0ec1bee7d16f28626be": [
+      {
+        "objectId": "2a1c255836d92d075db3c48d387e9d8e77c638754cf1b0ec1bee7d16f28626be",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "prompts",
+        "key": "deployment-guide",
+        "check": "prompts/list",
+        "attributes": {
+          "declarationDigest": "e7e0f37036ce08664246cdf40fd487bc46f54d7c0422870a3c79c864a1f2f337",
+          "fieldDigests": {
+            "description": "5ba96df05273a4986b7ea7cb6df71d8499ca5eaa58a304154870ebb2738e0106"
+          }
+        },
+        "evidence": "prompts/list[page=1]#/prompts/0"
+      }
+    ],
+    "a2cabf46f7200bb9792445c926e97841f4444551d4e9ddecb216133b3c9e6c36": [
+      {
+        "objectId": "a2cabf46f7200bb9792445c926e97841f4444551d4e9ddecb216133b3c9e6c36",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "prompts",
+        "key": "find-documentation-for-topic",
+        "check": "prompts/list",
+        "attributes": {
+          "declarationDigest": "cb4868274b3d8c3da05fa97cbdacbb31a12153c756350beb1626869f742bef4a",
+          "fieldDigests": {
+            "description": "551426f33157cf65b0880317591dc3b4bbbd67858f37200a43b8903eb61acfd7"
+          }
+        },
+        "evidence": "prompts/list[page=1]#/prompts/1"
+      }
+    ],
+    "f47a3525de1467bc0093b2707446a9f82cc1bcbff72feab612828eb1174fcccf": [
+      {
+        "objectId": "f47a3525de1467bc0093b2707446a9f82cc1bcbff72feab612828eb1174fcccf",
+        "serviceKey": "e3383a125bf554435f1df10eaccced7e0d7f2e467492ec40c84ae9380a2c6448",
+        "kind": "prompts",
+        "key": "migration-help",
+        "check": "prompts/list",
+        "attributes": {
+          "declarationDigest": "376c615cb85c30d6c41ea16b806841a00cb114514edc8f378a911d8f1af1fef8",
+          "fieldDigests": {
+            "description": "6290acbf87e77c62194ceaaa2e75447eea5b3859b8bb1a753b6d90898c0b800b"
+          }
+        },
+        "evidence": "prompts/list[page=1]#/prompts/2"
+      }
+    ]
+  },
+  "reportId": "r-8ecd65c6fc184bd39f43399ebf19718f",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "d940a8f8a71bdc5bdedd98edd1d12d73523e097065fce1404c927e81be33ccab",
+      "objectId": "b0b3eefece30fbba68958cf9aa0ef1b9cc772f77acdd4209d798dd455a214054",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "02b68c2f03796e5ce288458a7fd7898870106aee59627e332d7bc43f293201f6",
+      "objectId": "083b2b201d9182db1b8e3875b94d8a73d3b91c95f6cd515c45727190e5ba1147",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0dfd352fef86543a11147886fb47a51d246484a8e2036b09dbb08f4c9bb35dda",
+      "objectId": "62c8d45fd5138e6998e57f6df5b4a01f37a2449ec7ceeaacd84ff48e4398c915",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5873025a0884a7ff248fe08a89bb0d01b6150f88ae193388619d405f1a0ff2d0",
+      "objectId": "785b6d51af769e06d4668697c817c556781c65f85bd8458a95df141f9308460a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dabad7233b784abf963cab4846b60a7cafcd8d284f0600c1c45429ec7a1e0bbf",
+      "objectId": "04b517d4274cc9fe8e64fc12c35ee793f520d4b0b195db17663981807cfd7dfb",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "eab0f1b9d1ec3034e752f48e857f0833453c860757f59f923cbc9296bf2e04b8",
+      "objectId": "521d609a454ec73f3e7d7af076084107c6c81da7ed08ca76609c5f79be993ad0",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "30921bc997bb88ce0a8d81d300fd1be9736d706cf3d63b63e40d2f4449c8d1de",
+      "objectId": "2f6329a56ced291a8b536e546ae407ce71056fdea4e81a749022bedf19f2d397",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "61cd0fc0d52ac4211f106cc12d731843e1a0b6206fac8e02381b68840bc31f39",
+      "objectId": "4cc624bbe5246f105bd9b53c0b3129cd5cf0548677637ec092b876b23ab9f273",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8ffcf7f6fede49ba53d995d61153c5bf576c8d616797d763ba5431323a3c0cb1",
+      "objectId": "eb4774fd309240e914ee7140bac1b852b0957bf20bb5e6f611bb9206844101ca",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a7c3e655c5f02307e24f0c770a902da3ccd045cfc5b1918128b76f48133515ea",
+      "objectId": "3d909a3473e0bb5ebc9472e1275276e56d9f42e7424dcb8154acb49465e5879e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "14d373a582406b0b3d61f18b281b76d8552b65a35c8c07d3b3b900629767a519",
+      "objectId": "19af20e8b02fd2f2e5011ff0d4d6aadedfb77f6d95f6202f6f0f3e04366571f6",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0d26f610527205b5b23e1ca04e9b0430f854e20eae6a7fc6ff30ed2cf078b68a",
+      "objectId": "20d66a4520b3a9ef9f3a920ef4f3ed7ef5c07b6ecf067669cd643b67b9c2b523",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d23e94dfcb1b22c1e6e358648a883b17b397b4b5937626db26a7a4d24b1f24f6",
+      "objectId": "7a76b1d5164c11e1999fbfc05f78ad5987ec96221cb9c3c148502372faa3543f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4ec0736304916ded93e37248afd84ac8aa270892db003800413b761d93fc9374",
+      "objectId": "97f8158ae5bfab3e019375abdc635b332c264f8c15e8665abcbdf281981f14c2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f3c6470ed8e52c3cb3648799895854d5f7d899f5b2c91021f0608dadf96466df",
+      "objectId": "bd25137634a527f517781f1bb8177708c80282c2fc8f57c2c9e05ad8128a348f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f60573e98fa09acf4c949f6a1ab66deb6540b7a74ded6cd0ce430e7e76e42f98",
+      "objectId": "269374238816bfa9bc8308150dcab1fe738b3d6f6c8b16b9808690777932944a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0809b176c1da07f65a0e38a00f56db0255476be397d9a97caf6057e9ff268ce6",
+      "objectId": "2a1c255836d92d075db3c48d387e9d8e77c638754cf1b0ec1bee7d16f28626be",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e40764a448beb42839c09808252d98ba1acd78ff4fe4392323c0879dabe51ea2",
+      "objectId": "a2cabf46f7200bb9792445c926e97841f4444551d4e9ddecb216133b3c9e6c36",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9c810ad6fbfd36b46387f39aedf85d4e9ac1a0282c395a28f0ae4c63a3c7e540",
+      "objectId": "f47a3525de1467bc0093b2707446a9f82cc1bcbff72feab612828eb1174fcccf",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "28b80283804d0037bb4c3a9ee75b703b3fec40ad7a4676326c4b4dd878315210",
+      "objectId": "500c1b55eff4b3e23a9719f85c7ea1ddb6aae6b6f3c31554eeeb9cfb81a4218f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "b0b3eefece30fbba68958cf9aa0ef1b9cc772f77acdd4209d798dd455a214054",
+    "083b2b201d9182db1b8e3875b94d8a73d3b91c95f6cd515c45727190e5ba1147",
+    "62c8d45fd5138e6998e57f6df5b4a01f37a2449ec7ceeaacd84ff48e4398c915",
+    "785b6d51af769e06d4668697c817c556781c65f85bd8458a95df141f9308460a",
+    "04b517d4274cc9fe8e64fc12c35ee793f520d4b0b195db17663981807cfd7dfb",
+    "521d609a454ec73f3e7d7af076084107c6c81da7ed08ca76609c5f79be993ad0",
+    "2f6329a56ced291a8b536e546ae407ce71056fdea4e81a749022bedf19f2d397",
+    "4cc624bbe5246f105bd9b53c0b3129cd5cf0548677637ec092b876b23ab9f273",
+    "eb4774fd309240e914ee7140bac1b852b0957bf20bb5e6f611bb9206844101ca",
+    "3d909a3473e0bb5ebc9472e1275276e56d9f42e7424dcb8154acb49465e5879e",
+    "19af20e8b02fd2f2e5011ff0d4d6aadedfb77f6d95f6202f6f0f3e04366571f6",
+    "20d66a4520b3a9ef9f3a920ef4f3ed7ef5c07b6ecf067669cd643b67b9c2b523",
+    "7a76b1d5164c11e1999fbfc05f78ad5987ec96221cb9c3c148502372faa3543f",
+    "97f8158ae5bfab3e019375abdc635b332c264f8c15e8665abcbdf281981f14c2",
+    "bd25137634a527f517781f1bb8177708c80282c2fc8f57c2c9e05ad8128a348f",
+    "269374238816bfa9bc8308150dcab1fe738b3d6f6c8b16b9808690777932944a",
+    "2a1c255836d92d075db3c48d387e9d8e77c638754cf1b0ec1bee7d16f28626be",
+    "a2cabf46f7200bb9792445c926e97841f4444551d4e9ddecb216133b3c9e6c36",
+    "f47a3525de1467bc0093b2707446a9f82cc1bcbff72feab612828eb1174fcccf",
+    "500c1b55eff4b3e23a9719f85c7ea1ddb6aae6b6f3c31554eeeb9cfb81a4218f"
+  ]
+}

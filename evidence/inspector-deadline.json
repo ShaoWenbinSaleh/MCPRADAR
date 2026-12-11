@@ -1,0 +1,23 @@
+{
+  "cliVersion": "0.3.0",
+  "os": "darwin",
+  "sandbox": "sandbox-exec",
+  "fixture": "owned sleeping process; actual parent deadline; artifact contents never executed",
+  "elapsedSeconds": 180.019,
+  "result": {
+    "source": {
+      "kind": "binary"
+    },
+    "coverage": {
+      "runtime": "not_run",
+      "static_inspection": "failed"
+    },
+    "findings": [],
+    "details": {
+      "error": {
+        "stage": "offline_inspection",
+        "reason": "180-second wall-clock budget reached"
+      }
+    }
+  }
+}

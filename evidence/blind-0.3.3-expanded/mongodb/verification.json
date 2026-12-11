@@ -1,0 +1,47 @@
+{
+  "input": "mongodb-mcp-server",
+  "action": "insufficient_evidence",
+  "findings": 0,
+  "conditions": [],
+  "registry": "https://registry.npmjs.org/mongodb-mcp-server/3.4.0",
+  "tarball": "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.4.0.tgz",
+  "sha256": "55962cd955415513d5a7ed6d140fef1c7b45ac080deda2db10b1fac5623b23ac",
+  "integrity": "sha512-xDWM3Twm+s47a+T7GBwsHhkJArJCtRHzGclTB56Gl7v7uLCEnJ7P8CqPRphxdn7S/gmWc++QN2z4BhgBXMgozg==",
+  "version": "3.4.0",
+  "bin": {
+    "mongodb-mcp-server": "dist/esm/index.js"
+  },
+  "findingLocatorsChecked": 0,
+  "manualReview": {
+    "member": "package/dist/esm/index.js",
+    "memberSha256": "b89e5054e98420adf2ef1737890549d2a09be757cbcd30c5f7deb3650855d61e",
+    "locations": [
+      {
+        "line": 5,
+        "column": 25,
+        "token": "process.argv.includes(\"--tlsFIPSMode\")"
+      },
+      {
+        "line": 9,
+        "column": 31,
+        "token": "setFips(1)"
+      },
+      {
+        "line": 16,
+        "column": 27,
+        "token": "!crypto.getFips()"
+      },
+      {
+        "line": 29,
+        "column": 9,
+        "token": "process.exit(1)"
+      },
+      {
+        "line": 32,
+        "column": 1,
+        "token": "enableFipsIfRequested();"
+      }
+    ],
+    "meaning": "When FIPS mode is explicitly requested, it tries to enable and check it and exits on failure; the actual cryptographic module state was not observed."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "registry": "https://registry.npmjs.org/%40playwright%2Fmcp/0.0.86",
+  "tarball": "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.86.tgz",
+  "sha256": "a72b824664ebf803f3ae57ad9500a50ede12af44203482e74bcc64f9149d6ea1",
+  "integrity": "sha512-4SL9OSINmik3+EObCYJIxH8BkhcqqGU6CM8XIgztW015iBVR9WR6Q0xF180Ery+xuEVyyK5r6nC2bOg3zjgCoA==",
+  "bin": {
+    "playwright-mcp": "cli.js"
+  },
+  "dependencies": {
+    "playwright": "1.66.0-alpha-2026-11-18",
+    "playwright-core": "1.66.0-alpha-2026-11-18"
+  },
+  "findingLocations": []
+}

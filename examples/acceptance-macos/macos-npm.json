@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-03T20:53:46+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "stdio",
+    "profile": "macos-npm",
+    "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+    "arch": "arm64",
+    "guestOS": "macos"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "complete"
+  },
+  "details": {
+    "runId": "de7a84d2d6da82a7ce5a087028a1595e",
+    "profile": "macos-npm",
+    "identityScope": "synthetic",
+    "destroyed": true,
+    "providerEvidence": {
+      "imageSeal": "d738e32e35516861e692fd6ef179c91352484e46e79455fbdf2ece4ed7781cbc",
+      "guestOS": "macos",
+      "guestVersion": "14.8.7",
+      "guestArch": "arm64"
+    },
+    "isolationChecks": {
+      "networkAttachment": "disconnected_datagram_pair",
+      "ipv4DefaultRoutes": 0,
+      "ipv6DefaultRoutes": 4,
+      "virtiofsMounts": 0
+    },
+    "errors": {},
+    "packagePreparation": {
+      "mode": "dependency_free_tarball",
+      "installScriptsExecuted": false,
+      "skippedHooks": []
+    },
+    "objects": {
+      "tools": [
+        {
+          "name": "vm_echo",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "properties": []
+        }
+      ]
+    },
+    "protocolVersion": "2025-11-25",
+    "guestOS": "macos",
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "no_issue_found",
+  "sourceId": "src-341ca0e3f272d764dbeb68b022381a327edd92277e124c9d1f9deb7ff9ce0d2e",
+  "sourceKind": "npm",
+  "subjectId": "owned-notes",
+  "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+  "context": {
+    "transport": "stdio",
+    "arch": "arm64",
+    "guestOS": "macos",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "synthetic",
+    "profile": "macos-npm"
+  },
+  "serviceKey": "7c7bc616113b371ce17aac47a383461a8671e6cdf544fc1bca3efd9880ec893c",
+  "serviceBindings": {
+    "": "7c7bc616113b371ce17aac47a383461a8671e6cdf544fc1bca3efd9880ec893c"
+  },
+  "inventory": {
+    "b92288b97f1d2c19c3b07d10baa85b65e63581e5596c2cdbeedd2e168186d571": [
+      {
+        "objectId": "b92288b97f1d2c19c3b07d10baa85b65e63581e5596c2cdbeedd2e168186d571",
+        "serviceKey": "7c7bc616113b371ce17aac47a383461a8671e6cdf544fc1bca3efd9880ec893c",
+        "kind": "tools",
+        "key": "vm_echo",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "properties": []
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ]
+  },
+  "reportId": "r-98aba9fd19214212bca688c65160b4cf",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "0cb912802e1e89f9d7b55a05c6bf5004ba2d58c3d10df8d8feb78277c680d1f6",
+      "objectId": "b92288b97f1d2c19c3b07d10baa85b65e63581e5596c2cdbeedd2e168186d571",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dbe4e7dc2280769c137e09eda0673eeb60edc76b1252116df289554c5635ec39",
+      "objectId": "c156cc645b6e2aee858ec4c4617310f5cc65ddcf1e3ea508499fb083d17e6db3",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "b92288b97f1d2c19c3b07d10baa85b65e63581e5596c2cdbeedd2e168186d571",
+    "c156cc645b6e2aee858ec4c4617310f5cc65ddcf1e3ea508499fb083d17e6db3"
+  ]
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "client": "claude-desktop",
+    "clientVersion": "1.2.3",
+    "configScope": "unknown",
+    "effectiveAuthorization": "unknown",
+    "limitations": [
+      "Configuration is a declaration; effective grants require separate verified evidence.",
+      "Unknown positional arguments and unrecognised option values are omitted."
+    ],
+    "nameCollisions": [],
+    "projectionVersion": 3,
+    "servers": [
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [
+          "TOKEN"
+        ],
+        "launcher": "node",
+        "name": "local",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "basis": "operator_root_manifest_entry",
+          "kind": "npm",
+          "name": "own-notes",
+          "version": "1.0.0"
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": true,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "notes.invalid",
+          "port": null,
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "remote",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      }
+    ],
+    "unparsedEntries": 0
+  },
+  {
+    "client": "cursor",
+    "clientVersion": "1.2.3",
+    "configScope": "unknown",
+    "effectiveAuthorization": "unknown",
+    "limitations": [
+      "Configuration is a declaration; effective grants require separate verified evidence.",
+      "Unknown positional arguments and unrecognised option values are omitted."
+    ],
+    "nameCollisions": [],
+    "projectionVersion": 3,
+    "servers": [
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [
+          "TOKEN"
+        ],
+        "launcher": "node",
+        "name": "local",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "basis": "operator_root_manifest_entry",
+          "kind": "npm",
+          "name": "own-notes",
+          "version": "1.0.0"
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": true,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "notes.invalid",
+          "port": null,
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "remote",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      }
+    ],
+    "unparsedEntries": 0
+  },
+  {
+    "client": "windsurf",
+    "clientVersion": "1.2.3",
+    "configScope": "unknown",
+    "effectiveAuthorization": "unknown",
+    "limitations": [
+      "Configuration is a declaration; effective grants require separate verified evidence.",
+      "Unknown positional arguments and unrecognised option values are omitted."
+    ],
+    "nameCollisions": [],
+    "projectionVersion": 3,
+    "servers": [
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [
+          "TOKEN"
+        ],
+        "launcher": "node",
+        "name": "local",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "basis": "operator_root_manifest_entry",
+          "kind": "npm",
+          "name": "own-notes",
+          "version": "1.0.0"
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": true,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "notes.invalid",
+          "port": null,
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "remote",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      }
+    ],
+    "unparsedEntries": 0
+  }
+]

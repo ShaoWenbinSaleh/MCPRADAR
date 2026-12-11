@@ -1,0 +1,42 @@
+{
+  "input": "@modelcontextprotocol/server-slack",
+  "action": "insufficient_evidence",
+  "findings": 3,
+  "conditions": [],
+  "registry": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-slack/2025.4.25",
+  "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-slack/-/server-slack-2025.4.25.tgz",
+  "sha256": "b7180332e64e506234ec7d6c688e9327645f1a7207f198fbd406fdf91dabd24f",
+  "integrity": "sha512-9WBjnxl4OgYZ1kKBqUmHbd2XVoqtnO9u8kaxSaGb4NAWf2Q4D/LV6FoJUAHPPcvKcB7AQLNJa8KO3yNOcU6fvQ==",
+  "version": "2025.4.25",
+  "bin": {
+    "mcp-server-slack": "dist/index.js"
+  },
+  "findingLocatorsChecked": 3,
+  "manualReview": {
+    "member": "package/dist/index.js",
+    "memberSha256": "02babbfa4d6a86db6f761b78c95f5efb45814eda5c75d502f05f98a12b8ebd76",
+    "locations": [
+      {
+        "line": 270,
+        "column": 22,
+        "token": "process.env.SLACK_BOT_TOKEN"
+      },
+      {
+        "line": 271,
+        "column": 20,
+        "token": "process.env.SLACK_TEAM_ID"
+      },
+      {
+        "line": 272,
+        "column": 9,
+        "token": "!botToken || !teamId"
+      },
+      {
+        "line": 274,
+        "column": 9,
+        "token": "process.exit(1)"
+      }
+    ],
+    "meaning": "Startup requires a bot token and a team ID; the token's actual permissions are unknown."
+  }
+}

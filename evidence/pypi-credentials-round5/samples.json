@@ -1,0 +1,14 @@
+[
+  {
+    "name": "mcp-server-make",
+    "version": "0.4.0",
+    "filename": "mcp_server_make-0.4.0-py3-none-any.whl",
+    "immutableRef": "sha256:9d71b94a26fe15be4d3d8cbfe527094bfddaa4e397bd0ebd604bcdcda42d081f"
+  },
+  {
+    "name": "mcp-server-tree-sitter",
+    "version": "0.7.0",
+    "filename": "mcp_server_tree_sitter-0.7.0-py3-none-any.whl",
+    "immutableRef": "sha256:64c562c6140e54f237f47c6492e0333d2dab1474308c7627590756a33e758d9c"
+  }
+]

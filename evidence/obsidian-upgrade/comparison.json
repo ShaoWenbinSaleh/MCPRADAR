@@ -1,0 +1,520 @@
+{
+  "schemaVersion": 1,
+  "observation": "comparison",
+  "baseline": "r-bd54b5b6c6e148789628dcd35afb5f8c",
+  "candidate": "r-867f581aeb5743e894f1a7ea132c752e",
+  "baselineRevision": 1,
+  "candidateRevision": 1,
+  "source": {
+    "format": "wheel",
+    "input": "mcp_obsidian-0.2.3-py3-none-any.whl",
+    "kind": "pypi",
+    "name": "mcp-obsidian",
+    "sha256": "573491093065f0af7546c8a26b884974997e8d91f148cb9d8471d4857c1b6286",
+    "version": "0.2.3"
+  },
+  "subjectId": "[\"obsidian-release\",\"wheel\"]",
+  "sourceKind": "pypi",
+  "scope": "Differences between the recorded inputs under the stated observation contexts.",
+  "findings": [],
+  "coverage": {
+    "comparison": "partial"
+  },
+  "action": "insufficient_evidence",
+  "details": {
+    "changes": [
+      {
+        "objectId": "37191d8472749da10b3d76b11f0ac0ecd03fcc30f63bfde1a2b6c224bc64987d",
+        "state": "ambiguous",
+        "old": [],
+        "new": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 12,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references os.getenv\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "37191d8472749da10b3d76b11f0ac0ecd03fcc30f63bfde1a2b6c224bc64987d",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 13,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references os.getenv\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "37191d8472749da10b3d76b11f0ac0ecd03fcc30f63bfde1a2b6c224bc64987d",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 11,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references os.getenv\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "37191d8472749da10b3d76b11f0ac0ecd03fcc30f63bfde1a2b6c224bc64987d",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ]
+      },
+      {
+        "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+        "state": "ambiguous",
+        "old": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 83,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 93,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 130,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ],
+        "new": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 118,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 128,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 230,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 373,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.post\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ]
+      },
+      {
+        "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+        "state": "ambiguous",
+        "old": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 45,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 57,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 68,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ],
+        "new": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 59,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 71,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 82,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 282,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 307,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 332,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            "key": "[\"Source references requests.get\",\"mcp_obsidian/obsidian.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ]
+      },
+      {
+        "objectId": "af934b3cf5dede76e0643793eefac3faaeb4aa47c636fb8719a3fffdacf47ed9",
+        "state": "ambiguous",
+        "old": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 12,
+              "member": "mcp_obsidian/tools.py"
+            },
+            "key": "[\"Source references os.getenv\",\"mcp_obsidian/tools.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "af934b3cf5dede76e0643793eefac3faaeb4aa47c636fb8719a3fffdacf47ed9",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ],
+        "new": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 12,
+              "member": "mcp_obsidian/tools.py"
+            },
+            "key": "[\"Source references os.getenv\",\"mcp_obsidian/tools.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "af934b3cf5dede76e0643793eefac3faaeb4aa47c636fb8719a3fffdacf47ed9",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          },
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "layer": "static",
+              "line": 13,
+              "member": "mcp_obsidian/tools.py"
+            },
+            "key": "[\"Source references os.getenv\",\"mcp_obsidian/tools.py\",\"\"]",
+            "kind": "finding",
+            "objectId": "af934b3cf5dede76e0643793eefac3faaeb4aa47c636fb8719a3fffdacf47ed9",
+            "serviceKey": "d0fca81fdb30f767701c9df5794347b1e6f39866814fefabcc8c241203876b2a"
+          }
+        ]
+      }
+    ],
+    "metadataChanges": [],
+    "installationChanges": [
+      {
+        "field": "environmentSettings",
+        "key": "OBSIDIAN_HOST",
+        "state": "unknown",
+        "old": null,
+        "new": {
+          "evidence": [
+            {
+              "column": 13,
+              "layer": "static",
+              "line": 12,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            {
+              "column": 29,
+              "layer": "static",
+              "line": 12,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            {
+              "column": 17,
+              "layer": "static",
+              "line": 13,
+              "member": "mcp_obsidian/tools.py"
+            }
+          ],
+          "kind": "host",
+          "variable": "OBSIDIAN_HOST"
+        }
+      },
+      {
+        "field": "environmentSettings",
+        "key": "OBSIDIAN_PORT",
+        "state": "unknown",
+        "old": null,
+        "new": {
+          "evidence": [
+            {
+              "column": 13,
+              "layer": "static",
+              "line": 13,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            {
+              "column": 29,
+              "layer": "static",
+              "line": 13,
+              "member": "mcp_obsidian/obsidian.py"
+            }
+          ],
+          "kind": "port",
+          "variable": "OBSIDIAN_PORT"
+        }
+      },
+      {
+        "field": "environmentSettings",
+        "key": "OBSIDIAN_PROTOCOL",
+        "state": "unknown",
+        "old": null,
+        "new": {
+          "evidence": [
+            {
+              "column": 13,
+              "layer": "static",
+              "line": 11,
+              "member": "mcp_obsidian/obsidian.py"
+            },
+            {
+              "column": 29,
+              "layer": "static",
+              "line": 11,
+              "member": "mcp_obsidian/obsidian.py"
+            }
+          ],
+          "kind": "protocol",
+          "variable": "OBSIDIAN_PROTOCOL"
+        }
+      }
+    ],
+    "incomparableFields": [],
+    "ruleSetChanged": false
+  },
+  "observedAt": "2026-12-10T13:19:29.973073+00:00",
+  "scannerVersion": "0.3.5",
+  "reportId": "r-db2b05f3001f4944b9ebd3218229b4b1",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "2eaca0f8b9b09b0ccccd549b2cb8ee9ddfe414c1eb22aa669c5e719ac1db1107",
+      "objectId": "37191d8472749da10b3d76b11f0ac0ecd03fcc30f63bfde1a2b6c224bc64987d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous"
+    },
+    {
+      "decisionId": "d8653c65320133bccdcf176075edd47142736f9d1cc9f282a39f4bd69112ad78",
+      "objectId": "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous"
+    },
+    {
+      "decisionId": "4bfc6d591ad1b87236551fbe4f0e01cd6be0771b2b7e7620d59f9a858b61bbda",
+      "objectId": "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous"
+    },
+    {
+      "decisionId": "adacf06cb78b582286eb011a3998ae9989167f178386fed9f339a191e82c598b",
+      "objectId": "af934b3cf5dede76e0643793eefac3faaeb4aa47c636fb8719a3fffdacf47ed9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous"
+    },
+    {
+      "decisionId": "9675d749550ca77095a4fe58dba0ac6a80b3a086a2bd4f0e9263d1739f538c72",
+      "objectId": "cc67e88c924c3fad0d07bc08e54a5e5ef14773263e780068572509bc1242de85",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "37191d8472749da10b3d76b11f0ac0ecd03fcc30f63bfde1a2b6c224bc64987d",
+    "53e5bd0746fcdc39014ca866e009f8c856699b8798322e6250b31ae2252c54fa",
+    "73bc37db0c719adc495dc9a6ff2191d1251c13758e745fa5b505d27f4730dea6",
+    "af934b3cf5dede76e0643793eefac3faaeb4aa47c636fb8719a3fffdacf47ed9",
+    "cc67e88c924c3fad0d07bc08e54a5e5ef14773263e780068572509bc1242de85"
+  ]
+}

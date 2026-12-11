@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.2",
+  "observedAt": "2026-12-04T07:04:47+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "e338dba8f40c6f67a274c66ce5b4a1afb9dcea5da49a06cb106dc4d86f3fc360",
+    "name": "@upstash/context7-mcp",
+    "version": "4.9.3",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/api.js",
+        "line": 66,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/api.js",
+        "line": 82,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/api.js",
+        "line": 132,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/constants.js",
+        "line": 5,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/constants.js",
+        "line": 10,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/encryption.js",
+        "line": 14,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 387,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 626,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/instructions-experiment.js",
+        "line": 55,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/instructions-experiment.js",
+        "line": 82,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/jwt.js",
+        "line": 39,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/mcp-http-auth.js",
+        "line": 58,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/mcp-subscription-telemetry.js",
+        "line": 400,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/oauth-audience.js",
+        "line": 38,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/oauth-token-validation.js",
+        "line": 32,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/oauth-token-validation.js",
+        "line": 78,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/snapshot-poller.js",
+        "line": 38,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/telemetry-config.js",
+        "line": 1,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/telemetry-provider.js",
+        "line": 26,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib/vercelMarketplaceJwt.js",
+        "line": 21,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/node",
+      "@modelcontextprotocol/server",
+      "@opentelemetry/api",
+      "@opentelemetry/exporter-prometheus",
+      "@opentelemetry/instrumentation-runtime-node",
+      "@opentelemetry/resources",
+      "@opentelemetry/sdk-metrics",
+      "@types/express",
+      "commander",
+      "express",
+      "jose",
+      "undici",
+      "zod"
+    ],
+    "entrypoints": [
+      {
+        "label": "context7-mcp",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/api.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/app-sync.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/auth-lifecycle-telemetry.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/auth/auth-prompt.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/code-task.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/code-tools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/constants.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/credential-owner.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/encryption.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/experimental-tools-snapshot.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/experimental-tools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/instructions-experiment.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/json-rpc.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/jwt.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/log-throttle.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/mcp-body-error-handler.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/mcp-http-auth.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/mcp-operation-scope.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/mcp-route.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/mcp-subscription-telemetry.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/mcp-telemetry.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/oauth-audience.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/oauth-token-validation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/process-shutdown.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/server-instructions.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/skill-md.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/skill-uri.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/skills.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/snapshot-poller.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/team-skills-snapshot.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/team-skills-usage.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/telemetry-config.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/telemetry-contracts.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/telemetry-provider.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/telemetry-runtime.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/telemetry.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/tool-args.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/tool-names.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/utils.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib/vercelMarketplaceJwt.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "attributionGaps": [
+      {
+        "member": "package/dist/lib/api.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 42,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-aa620dce3e04c4ccaf638b70962c22af3c8c9a37facf2a17dd66024275b5937b",
+  "sourceKind": "npm",
+  "subjectId": "npm:@upstash/context7-mcp",
+  "immutableRef": "sha256:e338dba8f40c6f67a274c66ce5b4a1afb9dcea5da49a06cb106dc4d86f3fc360",
+  "context": {},
+  "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+  "serviceBindings": {
+    "context7-mcp": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a"
+  },
+  "inventory": {
+    "ac5c86a604a745242c9111a899c1f992a9764da46491bdde4dadeddde1904fd7": [
+      {
+        "objectId": "ac5c86a604a745242c9111a899c1f992a9764da46491bdde4dadeddde1904fd7",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/api.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/api.js",
+          "line": 66,
+          "layer": "static"
+        }
+      }
+    ],
+    "ab8c58a57039e0ad52a4b0bedb4f19e1227c133526aab38f4e671d1c56cd2bad": [
+      {
+        "objectId": "ab8c58a57039e0ad52a4b0bedb4f19e1227c133526aab38f4e671d1c56cd2bad",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/dist/lib/api.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/api.js",
+          "line": 82,
+          "layer": "static"
+        }
+      }
+    ],
+    "d36021caa4e2d8cca407ce827041970b2bb649f46ae6511659fabec8789a87e1": [
+      {
+        "objectId": "d36021caa4e2d8cca407ce827041970b2bb649f46ae6511659fabec8789a87e1",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/lib/api.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/api.js",
+          "line": 132,
+          "layer": "static"
+        }
+      }
+    ],
+    "cdedd9617d18d1c43d4e1059fccce1db8058a77889aea86bdf5ef996f01eace7": [
+      {
+        "objectId": "cdedd9617d18d1c43d4e1059fccce1db8058a77889aea86bdf5ef996f01eace7",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/dist/lib/constants.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/constants.js",
+          "line": 5,
+          "layer": "static"
+        }
+      }
+    ],
+    "b1751a3d877a92c441dff5f5c0547fa80305bbc6a882c2bd57d48a33ceef69d7": [
+      {
+        "objectId": "b1751a3d877a92c441dff5f5c0547fa80305bbc6a882c2bd57d48a33ceef69d7",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/constants.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/constants.js",
+          "line": 10,
+          "layer": "static"
+        }
+      }
+    ],
+    "57246dca599e3f55b2b0ceeb515de1b0c007890a17212c96750c2c3bb95ad8cb": [
+      {
+        "objectId": "57246dca599e3f55b2b0ceeb515de1b0c007890a17212c96750c2c3bb95ad8cb",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/encryption.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/encryption.js",
+          "line": 14,
+          "layer": "static"
+        }
+      }
+    ],
+    "46ae16530265284506cc0e2ddefff34ae31c886942c890bc2fe1b860582985e0": [
+      {
+        "objectId": "46ae16530265284506cc0e2ddefff34ae31c886942c890bc2fe1b860582985e0",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 387,
+          "layer": "static"
+        }
+      }
+    ],
+    "fc87a17474f86392c91c006827b84a7d24ca3d376c41e3a4204b0785c533b831": [
+      {
+        "objectId": "fc87a17474f86392c91c006827b84a7d24ca3d376c41e3a4204b0785c533b831",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 626,
+          "layer": "static"
+        }
+      }
+    ],
+    "dcb89dc232ed4489fe69f05f340266b0e7098cfa2f0d6acb37f8e066ac741212": [
+      {
+        "objectId": "dcb89dc232ed4489fe69f05f340266b0e7098cfa2f0d6acb37f8e066ac741212",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/lib/instructions-experiment.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/instructions-experiment.js",
+          "line": 55,
+          "layer": "static"
+        }
+      }
+    ],
+    "a764c8a21d4748b7a68c365e82d4079c4c14d5c9b1c8f2409b301cd1d3633182": [
+      {
+        "objectId": "a764c8a21d4748b7a68c365e82d4079c4c14d5c9b1c8f2409b301cd1d3633182",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/instructions-experiment.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/instructions-experiment.js",
+          "line": 82,
+          "layer": "static"
+        }
+      }
+    ],
+    "93a1c80cd1887c0f6b71ce92e0b72c63c41867c19030671d10f175df56829206": [
+      {
+        "objectId": "93a1c80cd1887c0f6b71ce92e0b72c63c41867c19030671d10f175df56829206",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/lib/jwt.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/jwt.js",
+          "line": 39,
+          "layer": "static"
+        }
+      }
+    ],
+    "9ad1d219114331cf0c9aae725f6f54dab5d02747fe257db5d5a517fef0cbc1d1": [
+      {
+        "objectId": "9ad1d219114331cf0c9aae725f6f54dab5d02747fe257db5d5a517fef0cbc1d1",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/mcp-http-auth.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/mcp-http-auth.js",
+          "line": 58,
+          "layer": "static"
+        }
+      }
+    ],
+    "79f7f5823688944f72bbabdc38864b7215de1fccfca441add986906dd2eb357e": [
+      {
+        "objectId": "79f7f5823688944f72bbabdc38864b7215de1fccfca441add986906dd2eb357e",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/lib/mcp-subscription-telemetry.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/mcp-subscription-telemetry.js",
+          "line": 400,
+          "layer": "static"
+        }
+      }
+    ],
+    "7dbfb96bc012e6d827cff556c8885f881c11767a25848d3012ddfd34b4d50069": [
+      {
+        "objectId": "7dbfb96bc012e6d827cff556c8885f881c11767a25848d3012ddfd34b4d50069",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/oauth-audience.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/oauth-audience.js",
+          "line": 38,
+          "layer": "static"
+        }
+      }
+    ],
+    "1882fe90fa3b04dde57364754477cc3b279f7b24e00d7b3c36d8aabd8ac147df": [
+      {
+        "objectId": "1882fe90fa3b04dde57364754477cc3b279f7b24e00d7b3c36d8aabd8ac147df",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/oauth-token-validation.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/oauth-token-validation.js",
+          "line": 32,
+          "layer": "static"
+        }
+      }
+    ],
+    "e88c419f631e9f7cf5c358cb912b6a458c0a0ec2209385e18e54d15335215d80": [
+      {
+        "objectId": "e88c419f631e9f7cf5c358cb912b6a458c0a0ec2209385e18e54d15335215d80",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/lib/oauth-token-validation.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/oauth-token-validation.js",
+          "line": 78,
+          "layer": "static"
+        }
+      }
+    ],
+    "4d100cf5f205344357dd225207813af59f4be74e8b2da41e32b898f7b02f4915": [
+      {
+        "objectId": "4d100cf5f205344357dd225207813af59f4be74e8b2da41e32b898f7b02f4915",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/lib/snapshot-poller.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/snapshot-poller.js",
+          "line": 38,
+          "layer": "static"
+        }
+      }
+    ],
+    "31ebc09715a216432d19830b6f2bf2a6843811c63e117ae03b71b0b0b12d3c42": [
+      {
+        "objectId": "31ebc09715a216432d19830b6f2bf2a6843811c63e117ae03b71b0b0b12d3c42",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/telemetry-config.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/telemetry-config.js",
+          "line": 1,
+          "layer": "static"
+        }
+      }
+    ],
+    "52372debbec02b818864d7bac79517b4cf6a616c2796b841c3d64177ee1b3081": [
+      {
+        "objectId": "52372debbec02b818864d7bac79517b4cf6a616c2796b841c3d64177ee1b3081",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/telemetry-provider.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/telemetry-provider.js",
+          "line": 26,
+          "layer": "static"
+        }
+      }
+    ],
+    "2a8cdb55f3a47a3a69df982128fc478ac8988e022265a3810b60f2728909812a": [
+      {
+        "objectId": "2a8cdb55f3a47a3a69df982128fc478ac8988e022265a3810b60f2728909812a",
+        "serviceKey": "391a69888808dc2a1ae0b26ef57f47bfde832ec4e4adcb762b64da4a71976c9a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib/vercelMarketplaceJwt.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib/vercelMarketplaceJwt.js",
+          "line": 21,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-caa5288a9c394f91a380cd8949cb6162",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "245f864147a9a00cfa1b50aa495747f3e7a74d1524a958707419eaf7b14bccf0",
+      "objectId": "ac5c86a604a745242c9111a899c1f992a9764da46491bdde4dadeddde1904fd7",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "65e42955e2b0570e808a4113e76b36b46ebfac79b2579f2faaa0d9c605ad7e61",
+      "objectId": "ab8c58a57039e0ad52a4b0bedb4f19e1227c133526aab38f4e671d1c56cd2bad",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3acdf71cde2e38a163c5220782b7d5e0cb1d4ec5c3f81014a1f898c19bc72930",
+      "objectId": "d36021caa4e2d8cca407ce827041970b2bb649f46ae6511659fabec8789a87e1",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6ebf68c8ad189b7665ad9e6fa434bdf65b4ba9f7c8505a7ff46844d6add1e0e6",
+      "objectId": "cdedd9617d18d1c43d4e1059fccce1db8058a77889aea86bdf5ef996f01eace7",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1f39cce0db25a3a8586c230039605abe4e006abb2735fb400a742d5c77ff2750",
+      "objectId": "b1751a3d877a92c441dff5f5c0547fa80305bbc6a882c2bd57d48a33ceef69d7",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2decff62ef92019c6b3bffa2b547c6951b383071c31b838591a24e75bbb853ac",
+      "objectId": "57246dca599e3f55b2b0ceeb515de1b0c007890a17212c96750c2c3bb95ad8cb",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "913efb06c233285c0826b878a94ae6422a241e30767f3fb9b7f003c9fdab442e",
+      "objectId": "46ae16530265284506cc0e2ddefff34ae31c886942c890bc2fe1b860582985e0",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "db236c58ceaf93ba453a5ed6e78926617d4475a99762d205101b64a8b8dca14d",
+      "objectId": "fc87a17474f86392c91c006827b84a7d24ca3d376c41e3a4204b0785c533b831",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2878ea67c1399d68b161cda542581408f1a82b24cbfb4e5e477cae5e4846b9eb",
+      "objectId": "dcb89dc232ed4489fe69f05f340266b0e7098cfa2f0d6acb37f8e066ac741212",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d61185b70b68cc8c6f50b90ddeae5afbee51557188bcaa92d91ba9d3d7679607",
+      "objectId": "a764c8a21d4748b7a68c365e82d4079c4c14d5c9b1c8f2409b301cd1d3633182",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b0b1a5677ef0ca2a98e169ae49ca2d2390ea996e637bfe1e8f23e44113baa474",
+      "objectId": "93a1c80cd1887c0f6b71ce92e0b72c63c41867c19030671d10f175df56829206",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dda04fbbe11cdfbe2d40e86b63175aad11aaaeef2cf5a6660a98febc4ab572f7",
+      "objectId": "9ad1d219114331cf0c9aae725f6f54dab5d02747fe257db5d5a517fef0cbc1d1",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "19a6b64ab70a834d858ba18c1e0911087ebeefa91165ef69ae75bb6ed2844e5b",
+      "objectId": "79f7f5823688944f72bbabdc38864b7215de1fccfca441add986906dd2eb357e",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8d8c7b1ce4bd0feef7891ddaa8c8963aa814680041646108930114eaddf9d8f9",
+      "objectId": "7dbfb96bc012e6d827cff556c8885f881c11767a25848d3012ddfd34b4d50069",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0e4e1dcf1fcaa579083ab7c40b51cd086e2ee29579fb8eb53ed0cefcf80e9307",
+      "objectId": "1882fe90fa3b04dde57364754477cc3b279f7b24e00d7b3c36d8aabd8ac147df",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3838f3430c5fc0b20c0c089d1fe504e4d11c388e2e8d6312a85f1381465d8fd7",
+      "objectId": "e88c419f631e9f7cf5c358cb912b6a458c0a0ec2209385e18e54d15335215d80",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2d656e79e719f873df8f3ef13e72ea8ebeda068b9cdd140e3378d08de51bd454",
+      "objectId": "4d100cf5f205344357dd225207813af59f4be74e8b2da41e32b898f7b02f4915",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bd041dbd0632394fcc9556ef9bf5d7d789b1277fe4f59e7fe1bc312479469a99",
+      "objectId": "31ebc09715a216432d19830b6f2bf2a6843811c63e117ae03b71b0b0b12d3c42",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d487eabf3eade1e307ff74e478ec4ba299f894793672079c139e99c312e81248",
+      "objectId": "52372debbec02b818864d7bac79517b4cf6a616c2796b841c3d64177ee1b3081",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6b5ee5905a6927a2cb6d98609225dd7d84678fa68f28d3d19da1336996c4f83a",
+      "objectId": "2a8cdb55f3a47a3a69df982128fc478ac8988e022265a3810b60f2728909812a",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3fd9688ebc2c57425fa921e2dee80ce333965b33dca3c8dccef7f1046ebfd91a",
+      "objectId": "e9da5acb0145ad1c3b2ab16bb7908889e4897c992df9d6f1b28474d7bffd6754",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "e9da5acb0145ad1c3b2ab16bb7908889e4897c992df9d6f1b28474d7bffd6754"
+  ]
+}

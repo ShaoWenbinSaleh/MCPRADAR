@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.1.0",
+  "observedAt": "2026-12-03T18:59:57+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "source": {
+    "kind": "npm",
+    "input": "@modelcontextprotocol/server-filesystem",
+    "name": "@modelcontextprotocol/server-filesystem",
+    "version": "2.4.1",
+    "sha256": "b8345a2ff1ccab2eb838a923f667e85b390c169898e5392849fce64559cb5d31"
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/http.js",
+        "line": 27,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/pinned-directory.js",
+        "line": 61,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/pinned-directory.js",
+        "line": 759,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_run",
+    "runtime": "not_run"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/node",
+      "@modelcontextprotocol/server",
+      "diff",
+      "minimatch",
+      "zod"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-filesystem",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "read_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 262,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "read_text_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 274,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "read_media_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 292,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "read_multiple_files",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 362,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "write_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 395,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "append_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 417,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "edit_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 440,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "create_directory",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 468,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "list_directory",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 491,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "list_directory_with_sizes",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 517,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "directory_tree",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 597,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "move_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 651,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "copy_file",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 676,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "search_files",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 700,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "get_file_info",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 758,
+          "layer": "static"
+        }
+      },
+      {
+        "name": "list_allowed_directories",
+        "evidence": {
+          "member": "package/dist/server.js",
+          "line": 783,
+          "layer": "static"
+        }
+      }
+    ],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 12,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved."
+  },
+  "action": "insufficient_evidence"
+}

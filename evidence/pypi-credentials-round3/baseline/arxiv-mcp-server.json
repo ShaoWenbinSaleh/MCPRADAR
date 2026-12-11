@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:42:19+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "arxiv_mcp_server-0.8.2-py3-none-any.whl",
+    "sha256": "11cb0f60064242028c823ffc78825774340cec644bfb26eaa2917d8d45eb32f7",
+    "name": "arxiv-mcp-server",
+    "version": "0.8.2",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "arxiv_mcp_server/tools/citation_graph.py",
+        "layer": "static",
+        "line": 236
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "arxiv_mcp_server/tools/citation_graph.py",
+        "layer": "static",
+        "line": 291
+      }
+    },
+    {
+      "title": "Source references httpx.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "arxiv_mcp_server/tools/download.py",
+        "layer": "static",
+        "line": 905
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "arxiv_mcp_server/tools/download.py",
+        "layer": "static",
+        "line": 1221
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "aiofiles",
+      "aiohttp",
+      "anyio",
+      "arxiv",
+      "httpx",
+      "lxml",
+      "mcp",
+      "pydantic-settings",
+      "pydantic",
+      "python-dateutil",
+      "python-dotenv",
+      "requests",
+      "sse-starlette",
+      "starlette",
+      "uvicorn",
+      "black",
+      "pymupdf-layout",
+      "pymupdf4llm",
+      "numpy",
+      "sentence-transformers",
+      "aioresponses",
+      "pytest-asyncio",
+      "pytest-cov",
+      "pytest-mock",
+      "pytest"
+    ],
+    "entrypoints": {
+      "arxiv-mcp-server": "arxiv_mcp_server:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:arxiv-mcp-server",
+  "sourceId": "src-dead35aba82ff2a467925d8eed3b42896cd871e1517f0cf61564e60bef088305",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:arxiv-mcp-server\",\"wheel\"]",
+  "immutableRef": "sha256:11cb0f60064242028c823ffc78825774340cec644bfb26eaa2917d8d45eb32f7",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "9227cd1fb1a5a07432240e7dbdbe2c54bb1d87c878bae040fc678fd67e0e821c",
+  "serviceBindings": {
+    "arxiv-mcp-server": "9227cd1fb1a5a07432240e7dbdbe2c54bb1d87c878bae040fc678fd67e0e821c"
+  },
+  "inventory": {
+    "ede8baaece99e84eaa913032d8774f429452cfe88eb7ad87c813859cee5d7bfd": [
+      {
+        "objectId": "ede8baaece99e84eaa913032d8774f429452cfe88eb7ad87c813859cee5d7bfd",
+        "serviceKey": "9227cd1fb1a5a07432240e7dbdbe2c54bb1d87c878bae040fc678fd67e0e821c",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"arxiv_mcp_server/tools/citation_graph.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "arxiv_mcp_server/tools/citation_graph.py",
+          "layer": "static",
+          "line": 236
+        }
+      },
+      {
+        "objectId": "ede8baaece99e84eaa913032d8774f429452cfe88eb7ad87c813859cee5d7bfd",
+        "serviceKey": "9227cd1fb1a5a07432240e7dbdbe2c54bb1d87c878bae040fc678fd67e0e821c",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"arxiv_mcp_server/tools/citation_graph.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "arxiv_mcp_server/tools/citation_graph.py",
+          "layer": "static",
+          "line": 291
+        }
+      }
+    ],
+    "de02369c702b6348f67945414d0195607fa406f405041728dbe29813741dacf1": [
+      {
+        "objectId": "de02369c702b6348f67945414d0195607fa406f405041728dbe29813741dacf1",
+        "serviceKey": "9227cd1fb1a5a07432240e7dbdbe2c54bb1d87c878bae040fc678fd67e0e821c",
+        "kind": "finding",
+        "key": "[\"Source references httpx.get\",\"arxiv_mcp_server/tools/download.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "arxiv_mcp_server/tools/download.py",
+          "layer": "static",
+          "line": 905
+        }
+      }
+    ],
+    "d5f5295435ca7bd9ce53246f49a15a69ae8ef2ff5cd600aed58bbecabd85ae32": [
+      {
+        "objectId": "d5f5295435ca7bd9ce53246f49a15a69ae8ef2ff5cd600aed58bbecabd85ae32",
+        "serviceKey": "9227cd1fb1a5a07432240e7dbdbe2c54bb1d87c878bae040fc678fd67e0e821c",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"arxiv_mcp_server/tools/download.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "arxiv_mcp_server/tools/download.py",
+          "layer": "static",
+          "line": 1221
+        }
+      }
+    ]
+  },
+  "reportId": "r-9ed19e16d3ff4f6390c6003fc0aebde6",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "4b23058abaa04b6c9e3615c2c708526c6c15ba99098c6f687d83e7e2b7965379",
+      "objectId": "ede8baaece99e84eaa913032d8774f429452cfe88eb7ad87c813859cee5d7bfd",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "64cbcf34f5a6c0e570d91c3af6837309b36edaf12f2f9a23775c75236b498fab",
+      "objectId": "de02369c702b6348f67945414d0195607fa406f405041728dbe29813741dacf1",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ac447f8e952f8cae9ddaaf1ef15c67be61ab871cafd65775162e63fc4b98ab74",
+      "objectId": "d5f5295435ca7bd9ce53246f49a15a69ae8ef2ff5cd600aed58bbecabd85ae32",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "99caa5eb77476047c1584fc1dd3ec768e17ad1b241b6e584bc5a343017c4e32a",
+      "objectId": "7fde76dbd876dbe3de7f5537a8158dca54a059f6507f1acfec7d6e7ee8634a72",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ede8baaece99e84eaa913032d8774f429452cfe88eb7ad87c813859cee5d7bfd",
+    "7fde76dbd876dbe3de7f5537a8158dca54a059f6507f1acfec7d6e7ee8634a72"
+  ]
+}

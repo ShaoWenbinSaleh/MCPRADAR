@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:07:10+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_milvus-0.1.1.dev9-py3-none-any.whl",
+    "sha256": "c285e3af405269de28da3671ae56afa445eff0928d6a3c073a9f9324f608b044",
+    "name": "mcp-server-milvus",
+    "version": "0.1.1.dev9",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "pymilvus"
+    ],
+    "entrypoints": {
+      "mcp-server-milvus": "mcp_server_milvus.server:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "milvus_text_search",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 507
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_list_collections",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 538
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_query",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 546
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_vector_search",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 574
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_hybrid_search",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 611
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_create_collection",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 652
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_insert_data",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 681
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_delete_entities",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 696
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_load_collection",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 711
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_release_collection",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 730
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_list_databases",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 748
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_use_database",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 756
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "milvus_get_collection_info",
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 770
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-milvus",
+  "sourceId": "src-e1081559d4fd098a91a9b56a3ee48e87cef7b550fc4ffccfb728237e9c721efe",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-milvus\",\"wheel\"]",
+  "immutableRef": "sha256:c285e3af405269de28da3671ae56afa445eff0928d6a3c073a9f9324f608b044",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+  "serviceBindings": {
+    "mcp-server-milvus": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3"
+  },
+  "inventory": {
+    "fd9b4564a100f653a492d4ee37a07ec15d5c5b39e1fee2ccd7b0ee08b8792d59": [
+      {
+        "objectId": "fd9b4564a100f653a492d4ee37a07ec15d5c5b39e1fee2ccd7b0ee08b8792d59",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_text_search",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 507
+        }
+      }
+    ],
+    "01e5ff38875c013ee59078e4c97b51e78fc7c1379918fbf415e439c5a366ca21": [
+      {
+        "objectId": "01e5ff38875c013ee59078e4c97b51e78fc7c1379918fbf415e439c5a366ca21",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_list_collections",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 538
+        }
+      }
+    ],
+    "e0c1d5e4f97b214c0cd633880e29c0c1073d3026f5f2d7a9fb06761eff2ab891": [
+      {
+        "objectId": "e0c1d5e4f97b214c0cd633880e29c0c1073d3026f5f2d7a9fb06761eff2ab891",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_query",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 546
+        }
+      }
+    ],
+    "29290d08b64264ece9fb57e348b56bc7d905e14ace27fd1cb04dda4abf039d36": [
+      {
+        "objectId": "29290d08b64264ece9fb57e348b56bc7d905e14ace27fd1cb04dda4abf039d36",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_vector_search",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 574
+        }
+      }
+    ],
+    "a60447a73f90bb28913dd64aaa947b648b5cbf6564d093eb5eaf4b4e9fd24f69": [
+      {
+        "objectId": "a60447a73f90bb28913dd64aaa947b648b5cbf6564d093eb5eaf4b4e9fd24f69",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_hybrid_search",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 611
+        }
+      }
+    ],
+    "ad37fb4c6dba9b26e00946a4106aa09d0d7c59566beb394691cfee9096c3eb11": [
+      {
+        "objectId": "ad37fb4c6dba9b26e00946a4106aa09d0d7c59566beb394691cfee9096c3eb11",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_create_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 652
+        }
+      }
+    ],
+    "c7f1af33850ae6e04542ff034c6c67690f92002ef0a4a1ec670150bf68b7ff52": [
+      {
+        "objectId": "c7f1af33850ae6e04542ff034c6c67690f92002ef0a4a1ec670150bf68b7ff52",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_insert_data",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 681
+        }
+      }
+    ],
+    "d320b00b1e21381cd7b802d144d3f16cee744d3dbe717d01abfe0d00c2bceda0": [
+      {
+        "objectId": "d320b00b1e21381cd7b802d144d3f16cee744d3dbe717d01abfe0d00c2bceda0",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_delete_entities",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 696
+        }
+      }
+    ],
+    "5cbab8a20eb280571c52c74e2aa788367f8693eaddf306ee2c2906dc61b5a20f": [
+      {
+        "objectId": "5cbab8a20eb280571c52c74e2aa788367f8693eaddf306ee2c2906dc61b5a20f",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_load_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 711
+        }
+      }
+    ],
+    "1cbb96db9c3be26cb430215828631a56565f539a5ffe0ac1f498adc75bd5fea9": [
+      {
+        "objectId": "1cbb96db9c3be26cb430215828631a56565f539a5ffe0ac1f498adc75bd5fea9",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_release_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 730
+        }
+      }
+    ],
+    "d3eacc766a7b6061520152a91aec50cdde5f02a0060206c69df2a11db49e78d9": [
+      {
+        "objectId": "d3eacc766a7b6061520152a91aec50cdde5f02a0060206c69df2a11db49e78d9",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_list_databases",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 748
+        }
+      }
+    ],
+    "d7b811856f7358c1bfa4a7b67deae2151bfaa7ae8670536ac323872ec4fa1a25": [
+      {
+        "objectId": "d7b811856f7358c1bfa4a7b67deae2151bfaa7ae8670536ac323872ec4fa1a25",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_use_database",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 756
+        }
+      }
+    ],
+    "cd02300ca5eeed6b1480a4690ce53ce88c0a5d1c79303669e623c8ef6662cadc": [
+      {
+        "objectId": "cd02300ca5eeed6b1480a4690ce53ce88c0a5d1c79303669e623c8ef6662cadc",
+        "serviceKey": "a500b12878d04cbfc9a22d1d47b5e4f0c8bafb86db5a4e5db49d8a18a57ec8e3",
+        "kind": "tools",
+        "key": "milvus_get_collection_info",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_milvus/server.py",
+          "layer": "static",
+          "line": 770
+        }
+      }
+    ]
+  },
+  "reportId": "r-e628ef37d4f14414b4f6b5b2bd013804",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "ebb39f07d8b30ab3b92dd7ac741cce179171cfd3a2b76dc0f94c77f3bb60fa6c",
+      "objectId": "fd9b4564a100f653a492d4ee37a07ec15d5c5b39e1fee2ccd7b0ee08b8792d59",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e706e5eb057ca3ea7573ed432980c6488f32e88620b59f18e77839ede9958ef1",
+      "objectId": "01e5ff38875c013ee59078e4c97b51e78fc7c1379918fbf415e439c5a366ca21",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "d6cccf34b96c7bf9c783816abf545a29d76b5aa53cb4a85c032b9d6d3bb426c2",
+      "objectId": "e0c1d5e4f97b214c0cd633880e29c0c1073d3026f5f2d7a9fb06761eff2ab891",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "8bac2ad000c57cfafd5a20551094bda3ccf38f8aee0e014380ce8c897baf686d",
+      "objectId": "29290d08b64264ece9fb57e348b56bc7d905e14ace27fd1cb04dda4abf039d36",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "5a9cee25b8e8849817e9ab5f0a1f3dc9834c9f207f1e0444a82ddbaf18b40488",
+      "objectId": "a60447a73f90bb28913dd64aaa947b648b5cbf6564d093eb5eaf4b4e9fd24f69",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "66093c10464a76c24fedec416924851a78a50568370dd5a4c98fc01b2c57d797",
+      "objectId": "ad37fb4c6dba9b26e00946a4106aa09d0d7c59566beb394691cfee9096c3eb11",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "432cf52f2c7725fb2c1ec4d1b68c4a8e11d1a41cbb87a8877164d0d8820ccb2b",
+      "objectId": "c7f1af33850ae6e04542ff034c6c67690f92002ef0a4a1ec670150bf68b7ff52",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e2173c0993a4da5a98f8387bbc6c286c9551fa494a14bb2bfe29c32a31bd7952",
+      "objectId": "d320b00b1e21381cd7b802d144d3f16cee744d3dbe717d01abfe0d00c2bceda0",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "8e891d6667fd3345ccdacc0166c649c04d4b714fa2118b981a246096a82e9ffd",
+      "objectId": "5cbab8a20eb280571c52c74e2aa788367f8693eaddf306ee2c2906dc61b5a20f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "5cd35d3f4aae7cb6176fd64d49abef4f8f61f671afa89b15c25d72d6bb16f863",
+      "objectId": "1cbb96db9c3be26cb430215828631a56565f539a5ffe0ac1f498adc75bd5fea9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "0d463d8ee82ae112e44b43ac4a0d2aebb737c6da0080a72632a391c9c2776222",
+      "objectId": "d3eacc766a7b6061520152a91aec50cdde5f02a0060206c69df2a11db49e78d9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e913f49506b3c5b6c7e749e51e23894dc384af34e4e3ec1b9ce9a5b956d12680",
+      "objectId": "d7b811856f7358c1bfa4a7b67deae2151bfaa7ae8670536ac323872ec4fa1a25",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "98466824b0a074f55835226da3d10b72af37a6db7489247c9c554210c86dbac6",
+      "objectId": "cd02300ca5eeed6b1480a4690ce53ce88c0a5d1c79303669e623c8ef6662cadc",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "99fc157fdebd8571cf8ae92bebbed34486da34e2538e566f49792ea25c106798",
+      "objectId": "55ec11cc93c514e7fb8485b2e2c1d4d09c017b8aa6c012086d84a8f91688a79c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "fd9b4564a100f653a492d4ee37a07ec15d5c5b39e1fee2ccd7b0ee08b8792d59",
+    "01e5ff38875c013ee59078e4c97b51e78fc7c1379918fbf415e439c5a366ca21",
+    "e0c1d5e4f97b214c0cd633880e29c0c1073d3026f5f2d7a9fb06761eff2ab891",
+    "29290d08b64264ece9fb57e348b56bc7d905e14ace27fd1cb04dda4abf039d36",
+    "a60447a73f90bb28913dd64aaa947b648b5cbf6564d093eb5eaf4b4e9fd24f69",
+    "ad37fb4c6dba9b26e00946a4106aa09d0d7c59566beb394691cfee9096c3eb11",
+    "c7f1af33850ae6e04542ff034c6c67690f92002ef0a4a1ec670150bf68b7ff52",
+    "d320b00b1e21381cd7b802d144d3f16cee744d3dbe717d01abfe0d00c2bceda0",
+    "5cbab8a20eb280571c52c74e2aa788367f8693eaddf306ee2c2906dc61b5a20f",
+    "1cbb96db9c3be26cb430215828631a56565f539a5ffe0ac1f498adc75bd5fea9",
+    "d3eacc766a7b6061520152a91aec50cdde5f02a0060206c69df2a11db49e78d9",
+    "d7b811856f7358c1bfa4a7b67deae2151bfaa7ae8670536ac323872ec4fa1a25",
+    "cd02300ca5eeed6b1480a4690ce53ce88c0a5d1c79303669e623c8ef6662cadc",
+    "55ec11cc93c514e7fb8485b2e2c1d4d09c017b8aa6c012086d84a8f91688a79c"
+  ]
+}

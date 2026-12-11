@@ -1,0 +1,17 @@
+# MCP Radar · Python CLI Technology Stack
+
+The deliverable is an installable Python wheel with the console entry point mcp-radar. The versions below are the intended compatibility lines; T01 pins the actual patch versions, tool digests and support matrix in three-platform CI.
+
+**Dependencies and releases.** The detection logic is implemented independently by MCPRADAR. Official protocol SDKs, general parsing libraries and system tools are used under their own licenses. T01 registers direct dependencies and their purposes; at release time the actual distributed components and accompanying notices are checked, the project's MIT LICENSE is included in the wheel and source distribution, and the package metadata declares MIT. Competing tools run only in a separate comparison environment and never become product or installation dependencies.
+
+| Layer | Technology choice | Boundary |
+|---|---|---|
+| Commands and contracts | Python 3.12, argparse, Pydantic 2, pyproject.toml, uv.lock | The CLI and the library share the same application layer; the JSON contract is versioned independently |
+| Workspace | sqlite3, hashlib, pathlib | SQLite WAL, foreign keys, an immutable content directory, transactions and recovery; workspaces are isolated per operating-system user |
+| Acquisition and transport | httpx 0.28, MCP Python SDK 1.x, Git CLI 2.x | Pinned references, restricted sources, TLS, controlled timeouts; resource metadata discovery, pre-registration, CIMD or DCR, credentials isolated per resource, local browser authorization; persistent keychain login or single-process in-memory authorization for observe |
+| Static parsing | tree-sitter 0.25 with five language grammars at pinned commits; LIEF 0.17 for Python; the Python standard library for tar/zip/email metadata; skopeo 1.x and umoci 0.4.x for OCI | Sidecars exchange data through read-only files and size-limited JSON; ASAR uses a versioned read-only index adapter, PyInstaller 6.x layouts have their own adapter, and unknown layouts return partial |
+| Provenance | sigstore-python 3.x, a pinned TUF trust root, an npm attestation policy adapter | ingest archives attestations and time-bound trust material online, inspect verifies offline, and T01 validates compatibility of the chosen versions with official-format fixed samples; cryptographic verification, attestation repository and declared repository match are recorded separately |
+| Isolation | Offline parsing container; Linux KVM/Firecracker, macOS VMs on Apple hardware, Windows Hyper-V VMs | The dedicated runners (Linux in phase two, macOS/Windows in phase three) restore from clean snapshots, supervise leases independently and destroy instances, while the Python CLI orchestrates; workstations without a runner can still audit statically |
+| Output and tests | JSON, offline HTML auto-escaped by Jinja2 3.x, pytest 8.x | HTML is generated from the same JSON projection, uses a strict CSP and allows fixed styles by hash. Release digests and signatures are issued per platform, and the documentation lists how to verify them |
+
+The suggested layout is src/mcp_radar/{cli,contracts,workspace,ingest,inspectors,transports,runners,policy,reports}, fixtures/dev and tests. Before release, verify wheel installation, platform dependency detection, and the CLI and redaction-rule versions. Extension tools are invoked through read-only mounts; packaged samples must not be able to inject module search paths into the interpreter.

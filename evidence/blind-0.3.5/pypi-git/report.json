@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-06T18:22:48+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_git-2026.12.5-py3-none-any.whl",
+    "sha256": "65ef7dcf469dc978cc70b7abfefd1f6398c609615d596a000477963d70e39329",
+    "name": "mcp-server-git",
+    "version": "2026.12.5",
+    "format": "wheel",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_git/server.py",
+        "layer": "static",
+        "line": 341
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_git/server.py",
+        "layer": "static",
+        "line": 919
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_git/server.py",
+        "layer": "static",
+        "line": 2243
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "click",
+      "gitpython",
+      "mcp",
+      "pydantic"
+    ],
+    "entrypoints": {
+      "mcp-server-git": "mcp_server_git:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py"
+    ],
+    "installationConditions": [
+      {
+        "condition": "Pass --repository when starting this CLI to restrict scope.",
+        "evidence": [
+          {
+            "member": "mcp_server_git/__init__.py",
+            "line": 12,
+            "column": 2,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_git/__init__.py",
+            "line": 50,
+            "column": 23,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "When supplying --transport, choose one of stdio, streamable-http to pass the value check.",
+        "evidence": [
+          {
+            "member": "mcp_server_git/__init__.py",
+            "line": 23,
+            "column": 2,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_git/transport.py",
+            "line": 27,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_git/__init__.py",
+            "line": 44,
+            "column": 8,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_git/__init__.py",
+            "line": 50,
+            "column": 35,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "GIT_CONFIG_COUNT",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_server_git/server.py",
+            "line": 341,
+            "column": 16,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Pass --repository when starting this CLI to restrict scope.",
+    "When supplying --transport, choose one of stdio, streamable-http to pass the value check."
+  ],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-git",
+  "sourceId": "src-7fbd7920c959ae2efd5c236ec3bafb2469088bfca6371f04adfb64f8b381aee6",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-git\",\"wheel\"]",
+  "immutableRef": "sha256:65ef7dcf469dc978cc70b7abfefd1f6398c609615d596a000477963d70e39329",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf",
+  "serviceBindings": {
+    "mcp-server-git": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf"
+  },
+  "inventory": {
+    "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092": [
+      {
+        "objectId": "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+        "serviceKey": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_git/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_git/server.py",
+          "layer": "static",
+          "line": 341
+        }
+      },
+      {
+        "objectId": "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+        "serviceKey": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_git/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_git/server.py",
+          "layer": "static",
+          "line": 919
+        }
+      },
+      {
+        "objectId": "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+        "serviceKey": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_git/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_git/server.py",
+          "layer": "static",
+          "line": 2243
+        }
+      }
+    ]
+  },
+  "reportId": "r-f6512c0d6788499e8faf42e66ef7f6e3",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "d729307b3af91897baeec5dcceb69f53d503c4b4e61d216ce064b501d03f0c2d",
+      "objectId": "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "17306288f8baa200566950f10e86131b54af0aebc908035aa10f884857b58250",
+      "objectId": "1cca0b9623c7294a0402a9f4ef7176ee254e6f2412254189d37e6133413a0db5",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+    "1cca0b9623c7294a0402a9f4ef7176ee254e6f2412254189d37e6133413a0db5"
+  ]
+}

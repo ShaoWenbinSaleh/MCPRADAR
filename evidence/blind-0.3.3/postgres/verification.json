@@ -1,0 +1,25 @@
+{
+  "registry": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-postgres/0.6.2",
+  "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-postgres/-/server-postgres-0.6.2.tgz",
+  "sha256": "af55200a01b13ae31949fb4a8864ee6043b891d00ff83330d1779b18aa5ba26f",
+  "integrity": "sha512-ukbVmVxLAsdZ5pTVWbhf9fc7lqkSf7XqizNH8XAotI21GnRPtkqO+WLWpeBFU+/2Fyv63uXS7/9NnR8Y8wOP1Q==",
+  "bin": {
+    "mcp-server-postgres": "dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.0.1",
+    "pg": "^8.13.0"
+  },
+  "findingLocations": [
+    {
+      "index": 0,
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      },
+      "title": "Declared npm lifecycle script: prepare"
+    }
+  ]
+}

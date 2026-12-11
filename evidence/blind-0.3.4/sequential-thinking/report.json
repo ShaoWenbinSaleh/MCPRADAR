@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.4",
+  "observedAt": "2026-12-04T17:22:13+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "7179c26a1a9fe99769832daeb41477cdd1e80f6e2d0301528c5b39888becd22d",
+    "name": "@modelcontextprotocol/server-sequential-thinking",
+    "version": "2.2.0",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/http.js",
+        "line": 28,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/lib.js",
+        "line": 56,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/node",
+      "@modelcontextprotocol/server",
+      "chalk",
+      "zod"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-sequential-thinking",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "installationConditions": [
+      {
+        "condition": "When supplying --transport, choose one of stdio, streamable-http to pass the value check.",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 203,
+            "column": 27,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 204,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 180,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 181,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 171,
+            "column": 8,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 193,
+            "column": 5,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "MAX_THOUGHT_HISTORY",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/lib.js",
+            "line": 56,
+            "column": 18,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "DISABLE_THOUGHT_LOGGING",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/lib.js",
+            "line": 80,
+            "column": 14,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/http.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/lib.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/version.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "sequentialthinking",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 48,
+          "column": 25,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      }
+    ],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 4,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "signer": "https://github.com/modelcontextprotocol/servers/.github/workflows/release.yml@refs/tags/v2.5.0",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "match",
+      "subject": "pkg:npm/%40modelcontextprotocol/server-sequential-thinking@2.2.0",
+      "sha512": "4efdc09e223f81cf97d89e188c9999d0108fffcd9c9544ef3aded9f73f0f58711d138ff5db788753224993475130213f9a5b2498eb810201effa90eae8abc10c",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "When supplying --transport, choose one of stdio, streamable-http to pass the value check."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-61b437ff4feae57237376ea53f1b19ac512ff932bd0e84802a000813ef0d11ff",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-sequential-thinking",
+  "immutableRef": "sha256:7179c26a1a9fe99769832daeb41477cdd1e80f6e2d0301528c5b39888becd22d",
+  "context": {},
+  "serviceKey": "c649d0c53ab5148a4f5b1fb792079acca1d7740d41df180bfdc05dcee5740dae",
+  "serviceBindings": {
+    "mcp-server-sequential-thinking": "c649d0c53ab5148a4f5b1fb792079acca1d7740d41df180bfdc05dcee5740dae"
+  },
+  "inventory": {
+    "0f89eb090c5844aa904a14112b4757483237d318d14c2d50d8346aacf59ef714": [
+      {
+        "objectId": "0f89eb090c5844aa904a14112b4757483237d318d14c2d50d8346aacf59ef714",
+        "serviceKey": "c649d0c53ab5148a4f5b1fb792079acca1d7740d41df180bfdc05dcee5740dae",
+        "kind": "tools",
+        "key": "sequentialthinking",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 48,
+          "column": 25,
+          "layer": "static"
+        }
+      }
+    ],
+    "320f1cd76959ee311a5a965e3d4b5e9ceae89d9fff96465343bf42f7c9f40cab": [
+      {
+        "objectId": "320f1cd76959ee311a5a965e3d4b5e9ceae89d9fff96465343bf42f7c9f40cab",
+        "serviceKey": "c649d0c53ab5148a4f5b1fb792079acca1d7740d41df180bfdc05dcee5740dae",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "d4a1fe9b7d412854cca32820af0d592974ed6c7de691e164ee07de56cfc870c9": [
+      {
+        "objectId": "d4a1fe9b7d412854cca32820af0d592974ed6c7de691e164ee07de56cfc870c9",
+        "serviceKey": "c649d0c53ab5148a4f5b1fb792079acca1d7740d41df180bfdc05dcee5740dae",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/http.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/http.js",
+          "line": 28,
+          "layer": "static"
+        }
+      }
+    ],
+    "2c031a0f6f407d8b1f9a4ddb0ee5ba9fa0da59080de1a8723f25f55b9f23ba46": [
+      {
+        "objectId": "2c031a0f6f407d8b1f9a4ddb0ee5ba9fa0da59080de1a8723f25f55b9f23ba46",
+        "serviceKey": "c649d0c53ab5148a4f5b1fb792079acca1d7740d41df180bfdc05dcee5740dae",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/lib.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/lib.js",
+          "line": 56,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-7e4cab875f094a4ea023381c853266a3",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "f6ad2209b269b7c3d82f21364c97660929efb85589b6af80a9bba3c6bf04bdca",
+      "objectId": "0f89eb090c5844aa904a14112b4757483237d318d14c2d50d8346aacf59ef714",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "037c2f4d748a32e482a5694ab7241cf04b5d5cb5f66bbc45fcdc933b74c7a6b1",
+      "objectId": "320f1cd76959ee311a5a965e3d4b5e9ceae89d9fff96465343bf42f7c9f40cab",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "362ee9afca81620c0d494cd42ec494b6d779d25764c9bd4f40c3f9f7eff27292",
+      "objectId": "d4a1fe9b7d412854cca32820af0d592974ed6c7de691e164ee07de56cfc870c9",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "930005bf289bcd037f6830affeb3b327e637df58ca649b6ce196ee76d82e0024",
+      "objectId": "2c031a0f6f407d8b1f9a4ddb0ee5ba9fa0da59080de1a8723f25f55b9f23ba46",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1bdbb55249b3e0e659ef16b10f9b657103da37ba8a3136610b17838c7992a7f4",
+      "objectId": "625d7434149a8773b19c8e73254f9762b5de14c3b52d8096f14206742ed10c05",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "0f89eb090c5844aa904a14112b4757483237d318d14c2d50d8346aacf59ef714",
+    "625d7434149a8773b19c8e73254f9762b5de14c3b52d8096f14206742ed10c05"
+  ]
+}

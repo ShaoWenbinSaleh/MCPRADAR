@@ -1,0 +1,1123 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:07:56+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "chroma_mcp-0.2.6-py3-none-any.whl",
+    "sha256": "2c371fba9b0da1acbfd8e65db95916f63b1a680b420b98be1c055d31109979de",
+    "name": "chroma-mcp",
+    "version": "0.2.6",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 40
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 43
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 47
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 50
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 53
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 56
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 59
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 62
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 69
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "chroma_mcp/server.py",
+        "layer": "static",
+        "line": 66
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "chromadb",
+      "cohere",
+      "httpx",
+      "mcp",
+      "openai",
+      "pillow",
+      "python-dotenv",
+      "typing-extensions",
+      "voyageai",
+      "sentence-transformers",
+      "pytest-asyncio",
+      "pytest-cov",
+      "pytest"
+    ],
+    "entrypoints": {
+      "chroma-mcp": "chroma_mcp:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "chroma_list_collections",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 146
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_create_collection",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 180
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_peek_collection",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 212
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_get_collection_info",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 231
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_get_collection_count",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 256
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_modify_collection",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 270
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_fork_collection",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 298
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_delete_collection",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 318
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_add_documents",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 333
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_query_documents",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 396
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_get_documents",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 443
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_update_documents",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 493
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "chroma_delete_documents",
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 568
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "When --client-type is http, supply --host or set CHROMA_HOST.",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 645,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 646,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 647,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "When --client-type is cloud, supply --tenant or set CHROMA_TENANT.",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 649,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 650,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 651,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "When --client-type is cloud, supply --database or set CHROMA_DATABASE.",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 649,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 652,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 653,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "When --client-type is cloud, supply --api-key or set CHROMA_API_KEY.",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 649,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 654,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 655,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "environmentSettings": [
+      {
+        "variable": "CHROMA_CLIENT_TYPE",
+        "kind": "cli_option",
+        "flag": "--client-type",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 38,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 40,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_DATA_DIR",
+        "kind": "cli_option",
+        "flag": "--data-dir",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 42,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 43,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_HOST",
+        "kind": "cli_option",
+        "flag": "--host",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 45,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 47,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_PORT",
+        "kind": "cli_option",
+        "flag": "--port",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 48,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 50,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_TENANT",
+        "kind": "cli_option",
+        "flag": "--tenant",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 54,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 56,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_DATABASE",
+        "kind": "cli_option",
+        "flag": "--database",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 57,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 59,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_SSL",
+        "kind": "cli_option",
+        "flag": "--ssl",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 63,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 66,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_DOTENV_PATH",
+        "kind": "cli_option",
+        "flag": "--dotenv-path",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 67,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 69,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "CHROMA_CUSTOM_AUTH_CREDENTIALS",
+        "requirement": "optional",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 51,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 53,
+            "column": 32,
+            "layer": "static"
+          }
+        ],
+        "uses": [
+          {
+            "kind": "cli_alternative",
+            "flag": "--custom-auth-credentials",
+            "evidence": [
+              {
+                "member": "chroma_mcp/server.py",
+                "line": 51,
+                "column": 5,
+                "layer": "static"
+              },
+              {
+                "member": "chroma_mcp/server.py",
+                "line": 53,
+                "column": 32,
+                "layer": "static"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "variable": "CHROMA_API_KEY",
+        "requirement": "optional",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 60,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "chroma_mcp/server.py",
+            "line": 62,
+            "column": 32,
+            "layer": "static"
+          }
+        ],
+        "uses": [
+          {
+            "kind": "cli_alternative",
+            "flag": "--api-key",
+            "evidence": [
+              {
+                "member": "chroma_mcp/server.py",
+                "line": 60,
+                "column": 5,
+                "layer": "static"
+              },
+              {
+                "member": "chroma_mcp/server.py",
+                "line": 62,
+                "column": 32,
+                "layer": "static"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "When --client-type is http, supply --host or set CHROMA_HOST.",
+    "When --client-type is cloud, supply --tenant or set CHROMA_TENANT.",
+    "When --client-type is cloud, supply --database or set CHROMA_DATABASE.",
+    "When --client-type is cloud, supply --api-key or set CHROMA_API_KEY."
+  ],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:chroma-mcp",
+  "sourceId": "src-be38dfefe3db5d69e9f34902bef41f4bf421eddb0f1ef5279e1ffd94b39f29ec",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:chroma-mcp\",\"wheel\"]",
+  "immutableRef": "sha256:2c371fba9b0da1acbfd8e65db95916f63b1a680b420b98be1c055d31109979de",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+  "serviceBindings": {
+    "chroma-mcp": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617"
+  },
+  "inventory": {
+    "69184dc08695d5b6b21dbf8a20a4ab6ef24f74b0934eb1265fe61b729b42ea18": [
+      {
+        "objectId": "69184dc08695d5b6b21dbf8a20a4ab6ef24f74b0934eb1265fe61b729b42ea18",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_list_collections",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 146
+        }
+      }
+    ],
+    "db847ee74d882672580dc26bfc2d993c7748312da2f93fe3dc56abc52f0bc560": [
+      {
+        "objectId": "db847ee74d882672580dc26bfc2d993c7748312da2f93fe3dc56abc52f0bc560",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_create_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 180
+        }
+      }
+    ],
+    "78e61b21be3864145d01a5daab99741703fbdafdb9e97bd3d29fb2502ab09ed9": [
+      {
+        "objectId": "78e61b21be3864145d01a5daab99741703fbdafdb9e97bd3d29fb2502ab09ed9",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_peek_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 212
+        }
+      }
+    ],
+    "b17006b248b5f301221c4cfdf38a7f5fe62ee8507ef56b85b39e27a31814141a": [
+      {
+        "objectId": "b17006b248b5f301221c4cfdf38a7f5fe62ee8507ef56b85b39e27a31814141a",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_get_collection_info",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 231
+        }
+      }
+    ],
+    "c5fffdf6c82ae245feaff7715db95f122a6f16f3fb5a9336058cf808c7c74e9c": [
+      {
+        "objectId": "c5fffdf6c82ae245feaff7715db95f122a6f16f3fb5a9336058cf808c7c74e9c",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_get_collection_count",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 256
+        }
+      }
+    ],
+    "ceccb276051b53264f8240902b34f86e374e7c55d91559dab407796f9f8c1496": [
+      {
+        "objectId": "ceccb276051b53264f8240902b34f86e374e7c55d91559dab407796f9f8c1496",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_modify_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 270
+        }
+      }
+    ],
+    "e9afc532a97b7898d94e7c71ee3e53ff1230a6c586f7297ca357ac30bfcc9bcf": [
+      {
+        "objectId": "e9afc532a97b7898d94e7c71ee3e53ff1230a6c586f7297ca357ac30bfcc9bcf",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_fork_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 298
+        }
+      }
+    ],
+    "adca8b5fd33e27fb1b6c29bb4f17269aa1ce87e940297546cc4edbfd0558457e": [
+      {
+        "objectId": "adca8b5fd33e27fb1b6c29bb4f17269aa1ce87e940297546cc4edbfd0558457e",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_delete_collection",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 318
+        }
+      }
+    ],
+    "baa7b71dcfa7020daf3cc50798e2bc0b3af60c87f1bde3a092b38e92a1d444a9": [
+      {
+        "objectId": "baa7b71dcfa7020daf3cc50798e2bc0b3af60c87f1bde3a092b38e92a1d444a9",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_add_documents",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 333
+        }
+      }
+    ],
+    "39148d9880a7aa4b1ade7d2fcc83241d3072df15a57fa15a4d593e0f3ea57c73": [
+      {
+        "objectId": "39148d9880a7aa4b1ade7d2fcc83241d3072df15a57fa15a4d593e0f3ea57c73",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_query_documents",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 396
+        }
+      }
+    ],
+    "a90f96dddd8674989b13dddb3769f1019f32805fbce12140c735efa751317b23": [
+      {
+        "objectId": "a90f96dddd8674989b13dddb3769f1019f32805fbce12140c735efa751317b23",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_get_documents",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 443
+        }
+      }
+    ],
+    "f4f68e35cc3085be68dcd354933c86494bb34b25b98dd12af7182ba3dab3e8b3": [
+      {
+        "objectId": "f4f68e35cc3085be68dcd354933c86494bb34b25b98dd12af7182ba3dab3e8b3",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_update_documents",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 493
+        }
+      }
+    ],
+    "60c30b7ac05568115dc69b2c7583a1e96be4f1f5b3cdd4585a2ebd646d7020ed": [
+      {
+        "objectId": "60c30b7ac05568115dc69b2c7583a1e96be4f1f5b3cdd4585a2ebd646d7020ed",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "tools",
+        "key": "chroma_delete_documents",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 568
+        }
+      }
+    ],
+    "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251": [
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 40
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 43
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 47
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 50
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 53
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 56
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 59
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 62
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 69
+        }
+      },
+      {
+        "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+        "serviceKey": "a485820c1e6fb50b736f4964c269aa92bbbcdc5290747ee0a724ed4e74433617",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"chroma_mcp/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "chroma_mcp/server.py",
+          "layer": "static",
+          "line": 66
+        }
+      }
+    ]
+  },
+  "reportId": "r-05965d2be3b444e5a1859424bbe76a58",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "a08139b85e2edb4e1d72e49a0e574969cd63efbaa5937de2b4c2aa179c6b3330",
+      "objectId": "69184dc08695d5b6b21dbf8a20a4ab6ef24f74b0934eb1265fe61b729b42ea18",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e4ce7046ac6c1b5ecbc80d7981475d33660dd156d3f474e2df1e8649e76d0f01",
+      "objectId": "db847ee74d882672580dc26bfc2d993c7748312da2f93fe3dc56abc52f0bc560",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "84f1dd7dda05f0dbcedb0a0c315a621c9d90928802580829412a6e7fc3ba6cca",
+      "objectId": "78e61b21be3864145d01a5daab99741703fbdafdb9e97bd3d29fb2502ab09ed9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "33329a001222339fb6407bf8dcaf76f7c71499a4bda484b5e0c8e157325bd148",
+      "objectId": "b17006b248b5f301221c4cfdf38a7f5fe62ee8507ef56b85b39e27a31814141a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "645885749cdeb53a9421f526fdd07369733342efd03b9c6e5ce722fdfe2cb5a3",
+      "objectId": "c5fffdf6c82ae245feaff7715db95f122a6f16f3fb5a9336058cf808c7c74e9c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "90dffad8603bff2e41efcace09fe463a6ab2e2d16924fe500013f036a369f83b",
+      "objectId": "ceccb276051b53264f8240902b34f86e374e7c55d91559dab407796f9f8c1496",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "853938cd58254ae8f756ef2aa56431626f5d6bd782f1f29805baa481dc5e963d",
+      "objectId": "e9afc532a97b7898d94e7c71ee3e53ff1230a6c586f7297ca357ac30bfcc9bcf",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "62f4656847fca3bc13f027f627d6c63e8677ee009183f18a01f4833310cf6477",
+      "objectId": "adca8b5fd33e27fb1b6c29bb4f17269aa1ce87e940297546cc4edbfd0558457e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "90508bc82904283b9ffdfa0ed07e1b89469e693af3677041a9cff5a8d335bf2a",
+      "objectId": "baa7b71dcfa7020daf3cc50798e2bc0b3af60c87f1bde3a092b38e92a1d444a9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "af9ad8259d9ee1a11c874b9f3a91dbd652e2872e81b7137f11111335499e5902",
+      "objectId": "39148d9880a7aa4b1ade7d2fcc83241d3072df15a57fa15a4d593e0f3ea57c73",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "72519266d60ec3c67f4df9d309d5736aa1a451813c18b6fdf6ffffeed8c722e8",
+      "objectId": "a90f96dddd8674989b13dddb3769f1019f32805fbce12140c735efa751317b23",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "bce1099d213de09ccf9a34d6e44c00f53bbda77ebc04b14df5fd84560abcb929",
+      "objectId": "f4f68e35cc3085be68dcd354933c86494bb34b25b98dd12af7182ba3dab3e8b3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a3d7ffb44d26881904f72df471b081af3b0fff671ab0a3fde179b80bd6ed0721",
+      "objectId": "60c30b7ac05568115dc69b2c7583a1e96be4f1f5b3cdd4585a2ebd646d7020ed",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "41f9492350f85965ef6ec85dea7250c85254962be82560d02e24798e2d2f0fa4",
+      "objectId": "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "72a9b8b0647e6bf3f1abb101ae1c42125ddf2cc118594cc53a239a36056848d8",
+      "objectId": "1182738c06943a6c8b24f7dffba77d757fbd51903028bababb3b89b81634baf8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "69184dc08695d5b6b21dbf8a20a4ab6ef24f74b0934eb1265fe61b729b42ea18",
+    "db847ee74d882672580dc26bfc2d993c7748312da2f93fe3dc56abc52f0bc560",
+    "78e61b21be3864145d01a5daab99741703fbdafdb9e97bd3d29fb2502ab09ed9",
+    "b17006b248b5f301221c4cfdf38a7f5fe62ee8507ef56b85b39e27a31814141a",
+    "c5fffdf6c82ae245feaff7715db95f122a6f16f3fb5a9336058cf808c7c74e9c",
+    "ceccb276051b53264f8240902b34f86e374e7c55d91559dab407796f9f8c1496",
+    "e9afc532a97b7898d94e7c71ee3e53ff1230a6c586f7297ca357ac30bfcc9bcf",
+    "adca8b5fd33e27fb1b6c29bb4f17269aa1ce87e940297546cc4edbfd0558457e",
+    "baa7b71dcfa7020daf3cc50798e2bc0b3af60c87f1bde3a092b38e92a1d444a9",
+    "39148d9880a7aa4b1ade7d2fcc83241d3072df15a57fa15a4d593e0f3ea57c73",
+    "a90f96dddd8674989b13dddb3769f1019f32805fbce12140c735efa751317b23",
+    "f4f68e35cc3085be68dcd354933c86494bb34b25b98dd12af7182ba3dab3e8b3",
+    "60c30b7ac05568115dc69b2c7583a1e96be4f1f5b3cdd4585a2ebd646d7020ed",
+    "e39e05c3bc6aa49d47a1ae2dcfe4491caf62702d1c53f0c40a9c26000e66b251",
+    "1182738c06943a6c8b24f7dffba77d757fbd51903028bababb3b89b81634baf8"
+  ]
+}

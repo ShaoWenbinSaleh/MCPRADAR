@@ -1,0 +1,861 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:03+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "dcf4bc8eac0cdcd64b7329f56269248d76d21722c95c17e83352d4e12566c44a",
+    "name": "@executeautomation/playwright-mcp-server",
+    "version": "1.0.12",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/tools/codegen/index.js",
+        "line": 96,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/logging/logger.js",
+        "line": 32,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/monitoring/system.js",
+        "line": 110,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: process_launch (spawn)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/toolHandler.js",
+        "line": 112,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/toolHandler.js",
+        "line": 199,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk",
+      "@playwright/browser-chromium",
+      "@playwright/browser-firefox",
+      "@playwright/browser-webkit",
+      "@playwright/test",
+      "cors",
+      "express",
+      "mcp-evals",
+      "playwright",
+      "uuid"
+    ],
+    "entrypoints": [
+      {
+        "label": "playwright-mcp-server",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/api/base.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/base.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/console.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/evals/evals.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/codegen/generator.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/http-server.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/logging/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/monitoring/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/rate-limiting/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/sse/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/api/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/codegen/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/interaction.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/rate-limiting/limiter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/logging/logger.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/logging/middleware.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/navigation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/output.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/codegen/recorder.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/requestHandler.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/api/requests.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/resize.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/response.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/screenshot.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/sse/server.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/monitoring/system.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/toolHandler.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/logging/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/monitoring/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/rate-limiting/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/sse/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/codegen/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/common/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/useragent.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/browser/visiblePage.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/api/base.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/base.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/console.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/evals/evals.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/codegen/generator.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/http-server.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/logging/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/monitoring/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/rate-limiting/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/sse/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/api/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/codegen/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/interaction.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/rate-limiting/limiter.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/logging/logger.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/logging/middleware.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/navigation.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/output.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/codegen/recorder.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/requestHandler.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/api/requests.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/resize.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/response.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/screenshot.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/sse/server.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/monitoring/system.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/toolHandler.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/logging/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/monitoring/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/rate-limiting/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/sse/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/codegen/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/common/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/types.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/useragent.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/tools/browser/visiblePage.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 80,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-7152e9b412912e57687f699af4f9f86f70812d5415d77ac9794d2b8e3f1960a0",
+  "sourceKind": "npm",
+  "subjectId": "npm:@executeautomation/playwright-mcp-server",
+  "immutableRef": "sha256:dcf4bc8eac0cdcd64b7329f56269248d76d21722c95c17e83352d4e12566c44a",
+  "context": {},
+  "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+  "serviceBindings": {
+    "playwright-mcp-server": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959"
+  },
+  "inventory": {
+    "3fac2fecbe84da060a6066194c15304e6739b0045e9e8a447ed436107dbabf79": [
+      {
+        "objectId": "3fac2fecbe84da060a6066194c15304e6739b0045e9e8a447ed436107dbabf79",
+        "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "75e41986301036a6780cb8919bba063d2005fa99ca68bc4ebb1cafece50772a2": [
+      {
+        "objectId": "75e41986301036a6780cb8919bba063d2005fa99ca68bc4ebb1cafece50772a2",
+        "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/dist/tools/codegen/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/tools/codegen/index.js",
+          "line": 96,
+          "layer": "static"
+        }
+      }
+    ],
+    "6d78d800bbd5dd37575c221580795cb3d0037d78f09ebe3694a2968917d47f44": [
+      {
+        "objectId": "6d78d800bbd5dd37575c221580795cb3d0037d78f09ebe3694a2968917d47f44",
+        "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/logging/logger.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/logging/logger.js",
+          "line": 32,
+          "layer": "static"
+        }
+      }
+    ],
+    "9017fd8275f11d092626e25e9d20fc7fb0cdfe6a79aa51a01fa9a8552a4a4bb5": [
+      {
+        "objectId": "9017fd8275f11d092626e25e9d20fc7fb0cdfe6a79aa51a01fa9a8552a4a4bb5",
+        "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/monitoring/system.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/monitoring/system.js",
+          "line": 110,
+          "layer": "static"
+        }
+      }
+    ],
+    "9ac8d3b2a1143ecae4fc4daa2f177a19865c83c8249c78c5bf896916d102b5a4": [
+      {
+        "objectId": "9ac8d3b2a1143ecae4fc4daa2f177a19865c83c8249c78c5bf896916d102b5a4",
+        "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+        "kind": "finding",
+        "key": "[\"Source indicator: process_launch (spawn)\",\"package/dist/toolHandler.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/toolHandler.js",
+          "line": 112,
+          "layer": "static"
+        }
+      }
+    ],
+    "97929e1ea63a00139cd3a01851b8fe08c9967b12264e713c01f8084c7dc15638": [
+      {
+        "objectId": "97929e1ea63a00139cd3a01851b8fe08c9967b12264e713c01f8084c7dc15638",
+        "serviceKey": "c7719b231cdf3278520b56eeee0a7b448038df90b79088be7da912efd240d959",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/toolHandler.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/toolHandler.js",
+          "line": 199,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-78b073fd39cc4a818268fcf5965dd758",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "bfe9bb47479aedc6155382774f0ad0e2d8ad0218b89eb13c95f16dd001f85f5d",
+      "objectId": "3fac2fecbe84da060a6066194c15304e6739b0045e9e8a447ed436107dbabf79",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "15ba05f38d8f314e7dffe75ce2a70810732e8e2fc14b5c3cbeaec87c235d035b",
+      "objectId": "75e41986301036a6780cb8919bba063d2005fa99ca68bc4ebb1cafece50772a2",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "39ba8765514706fd338743ee42e43e82b615e22b93ea6790efa946d10333b9a1",
+      "objectId": "6d78d800bbd5dd37575c221580795cb3d0037d78f09ebe3694a2968917d47f44",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "aa239ec68658a5a283c5ec8d8a198b27281fc74dbefdd2666e4353b37d9768b7",
+      "objectId": "9017fd8275f11d092626e25e9d20fc7fb0cdfe6a79aa51a01fa9a8552a4a4bb5",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "166da8655646c5f2df187f251d4fcd3aa47f7a2092a4b49c30b1647b73642a78",
+      "objectId": "9ac8d3b2a1143ecae4fc4daa2f177a19865c83c8249c78c5bf896916d102b5a4",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "88a5d89a9d024dd54898b8e64f138a333fa0545f0aa036dc7241f03671141f12",
+      "objectId": "97929e1ea63a00139cd3a01851b8fe08c9967b12264e713c01f8084c7dc15638",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f7035b23086653a1937324411fd63ca5941cc96bf17989bc00174b6e03cc49c6",
+      "objectId": "fa69316da4bc346c513b7bc298fee20b3c955038409f051a6cedef32afa0a17e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "fa69316da4bc346c513b7bc298fee20b3c955038409f051a6cedef32afa0a17e"
+  ]
+}

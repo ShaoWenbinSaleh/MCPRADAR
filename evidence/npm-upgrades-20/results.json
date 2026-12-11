@@ -1,0 +1,391 @@
+{
+  "scannerDigest": "8154a00de5d2a49c1d9f051141fcc083098632d8112a67dc610d34a05333985c",
+  "samples": [
+    {
+      "name": "@modelcontextprotocol/server-filesystem",
+      "baseline": {
+        "version": "2.4.1",
+        "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.4.1.tgz",
+        "integrity": "sha512-77Az42zbdj97BPS+3d0gGc74BoYxhR/tY1SodV7VjhZRbJt8PTeQtZfPOZncXXOVuUc8rY+BdFgIeaFwo8IzZg==",
+        "sha256": "b8345a2ff1ccab2eb838a923f667e85b390c169898e5392849fce64559cb5d31",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "2.4.2",
+        "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.4.2.tgz",
+        "integrity": "sha512-ay4FUqWpBqhsLAFh+LZUvVHsEAEE/LJARkiZEa+lun59Mdz0D/ZTvLxIWpoz0y5zCpVPskaNAgaNDGzlu1Ccxw==",
+        "sha256": "b3baeb774e274e7c75fd7d2362f584106364e9abf486ded9a6d322d3cbc550d5",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@playwright/mcp",
+      "baseline": {
+        "version": "0.0.85",
+        "tarball": "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.85.tgz",
+        "integrity": "sha512-bSfECMbLXhJdWkGhLzNMxTZuazG+9IDJ679gflji3yyD94e7ARnGdqmJmG6lTPB+gYX+OiFLmX5myBl62+wZEw==",
+        "sha256": "fd79194bb184b92d4f580e0c291b21573d7bbb368402bdb505c101ecc10a4094",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.0.86",
+        "tarball": "https://registry.npmjs.org/@playwright/mcp/-/mcp-0.0.86.tgz",
+        "integrity": "sha512-4SL9OSINmik3+EObCYJIxH8BkhcqqGU6CM8XIgztW015iBVR9WR6Q0xF180Ery+xuEVyyK5r6nC2bOg3zjgCoA==",
+        "sha256": "a72b824664ebf803f3ae57ad9500a50ede12af44203482e74bcc64f9149d6ea1",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@upstash/context7-mcp",
+      "baseline": {
+        "version": "4.9.7",
+        "tarball": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.7.tgz",
+        "integrity": "sha512-g8Ubo5L4OjSzn8WuWBaVYn+Psrw0WvT4pOXKB/JjXjYpkjIyfT68i8SyO1lpVQsa2kkvaEWhqwyhFMLc3gXxTw==",
+        "sha256": "2cc7367ccf782a0054eb344d9b523fe080092b0237d59c2fb7fec53741d47214",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "4.9.8",
+        "tarball": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.8.tgz",
+        "integrity": "sha512-qKG4GslqpcE3l0kOpMztlO2M/3qrPPzWcKvT3tOd5RfpnlJhgev0QqBYxpziFdWvr3DebN9h93SBm2eg2/YPbQ==",
+        "sha256": "fab50d8b2073e7343ceafdf02c7962f5d5041f519358f7e2031148b8bd3cb8af",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@notionhq/notion-mcp-server",
+      "baseline": {
+        "version": "2.6.0",
+        "tarball": "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.6.0.tgz",
+        "integrity": "sha512-Curmm/C8v+ZH1NZ2affNMG0+7dBoGppxTWuymnMiHAfv1uPfAcSD5sGKTscaVx0g0nGdZ695rNRQSS++w+ympA==",
+        "sha256": "47fe38dc2321b9e0ed07f267d2285d9c4faf7a5c45d9f17a64ae6570ec6332c6",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "2.6.1",
+        "tarball": "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.6.1.tgz",
+        "integrity": "sha512-CJ83Z6o93d85RbQnJWYlKTdY2vplU02yvHCSIRSGcuQppzeV3roaiuj3yM28v85mOUr6aQgsUR9CrxxTvO62jQ==",
+        "sha256": "dda051e78271e754b6c6fe6907bfb71ee28b3cd81efe8d39fb39268c3b10aec5",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "review_upgrade",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@browserbasehq/mcp-server-browserbase",
+      "baseline": {
+        "version": "2.4.1",
+        "tarball": "https://registry.npmjs.org/@browserbasehq/mcp-server-browserbase/-/mcp-server-browserbase-2.4.1.tgz",
+        "integrity": "sha512-f7GydOdK11mE3RFlKkkmqsIscehxYwZndkTlvy1AhZWBDKJ/8vNA4ixhOGfmJeSDz+3zsZua1QCAd+p7hENS9Q==",
+        "sha256": "baf910db6503525f8ec43fb4f6ee7684f3221b231d319e8a5801e6b137fd6f90",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "2.4.3",
+        "tarball": "https://registry.npmjs.org/@browserbasehq/mcp-server-browserbase/-/mcp-server-browserbase-2.4.3.tgz",
+        "integrity": "sha512-7XuLkppqA0zsTDtDQMHAxGNOyGyP+PE8NKweaAQbe+YPDjzCfM8c25f9DFPN81aCzpW/cEe0vh2V2w1CnM6ITQ==",
+        "sha256": "d0255d41e987f916797eda5c209de4b219090f83e0dd01a713b6bd398d81ad81",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@cloudflare/mcp-server-cloudflare",
+      "baseline": {
+        "version": "0.1.10",
+        "tarball": "https://registry.npmjs.org/@cloudflare/mcp-server-cloudflare/-/mcp-server-cloudflare-0.1.10.tgz",
+        "integrity": "sha512-SLGUFl2owAGUy7FQhzf/I7YqNI2iCPsSJNPmySOVvGyKrJzIcbc3UEf0zeqwuqCGurhi4OYwwWisuHOs4Tg8yA==",
+        "sha256": "a04ead7e37d15cc7eb7786c39565a5b0d6fe938306089632850b690d8ce108a1",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.2.0",
+        "tarball": "https://registry.npmjs.org/@cloudflare/mcp-server-cloudflare/-/mcp-server-cloudflare-0.2.0.tgz",
+        "integrity": "sha512-506bCOY2ZI7AINJLULbqyDRLymLag2pRuKFGBPP1yFr9+wAfqHS9fk8UkDdUYCeU5MYdv8FUWHVhdg62cMXdXg==",
+        "sha256": "38ac732f0a1264dc05e4db8c2ceef3be59f8855580a77fd5f71af2962d8ab0f9",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@supabase/mcp-server-supabase",
+      "baseline": {
+        "version": "0.20.0",
+        "tarball": "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.20.0.tgz",
+        "integrity": "sha512-YnqSDNc6hMPqg5+7Dul+U52s/ZR3kbiP1oRNKFDymFE6AD9CEl15174PlVCsrlYHK5QrEvMyU+SmRhWXs9wZag==",
+        "sha256": "e407ea2afcbac2ed11cd71231214d18edda075623bac8a0092cb60d225bd4678",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.21.0",
+        "tarball": "https://registry.npmjs.org/@supabase/mcp-server-supabase/-/mcp-server-supabase-0.21.0.tgz",
+        "integrity": "sha512-URujLbnhft6cms3ToxtBs+f3qeQ6Ud0uahntlT2RbzcYyEmncLXtZKokCINknIJSOCOhN6ko+6P+QcKj/W0HsA==",
+        "sha256": "68fceccc5fda639df7b1ad79354d0978f063c3115dbf21b7f064245b6ad88785",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@executeautomation/playwright-mcp-server",
+      "baseline": {
+        "version": "1.0.11",
+        "tarball": "https://registry.npmjs.org/@executeautomation/playwright-mcp-server/-/playwright-mcp-server-1.0.11.tgz",
+        "integrity": "sha512-Xd/lAOAemijQ6/iWe2RQs8K5OuvnLDv+vZzNUN1iLHJuaJomaCjILT048B8cpNN+Lz8etOgVIKzqoCLd0xgIUA==",
+        "sha256": "34b0a39d4cb145c9419966b0e5a7b967099d89ce7489a6772d26a703c3c3f2d2",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "1.0.12",
+        "tarball": "https://registry.npmjs.org/@executeautomation/playwright-mcp-server/-/playwright-mcp-server-1.0.12.tgz",
+        "integrity": "sha512-/E9Be+8CP0U6HvzjLNRLiQUQ82IGBiLaUkaW0WeVDXOP1MJSbO4CQ3Swy9YzvGIVUj+xbQn2AM1spOeZttXqkg==",
+        "sha256": "dcf4bc8eac0cdcd64b7329f56269248d76d21722c95c17e83352d4e12566c44a",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@wonderwhy-er/desktop-commander",
+      "baseline": {
+        "version": "0.3.4",
+        "tarball": "https://registry.npmjs.org/@wonderwhy-er/desktop-commander/-/desktop-commander-0.3.4.tgz",
+        "integrity": "sha512-ie3aLGLqOJhMIsBMvWnB9PG88gXzNkcSCaDdnMTqKgNhsGxUFwdCw/A/Ktpguys7RbXjUQ+6O2bdu5dP+/kQbA==",
+        "sha256": "7e2e219b5f8c595832af6d63fe11e51bccf2623cbad2885c5becd0f000f0010a",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.3.5",
+        "tarball": "https://registry.npmjs.org/@wonderwhy-er/desktop-commander/-/desktop-commander-0.3.5.tgz",
+        "integrity": "sha512-9j8hBs2RiOoADayN9WjfV9xRJl+CW0O/A4jTLxak+16+B8bKcNeyoMZ9GZxVDBR0Bytbvg2LWe727AOQExVzBw==",
+        "sha256": "609e025dd192c6fcf997aa629ba6f0cafa5a7d11c0c0b675761d5edc6d971f4a",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "review_current",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "@anthropic-ai/mcp-server-claude-code",
+      "error": "curl: (56) The requested URL returned error: 404"
+    },
+    {
+      "name": "@marcpuch/mcp-notion",
+      "error": "curl: (56) The requested URL returned error: 404"
+    },
+    {
+      "name": "mcp-remote",
+      "baseline": {
+        "version": "0.18.0",
+        "tarball": "https://registry.npmjs.org/mcp-remote/-/mcp-remote-0.18.0.tgz",
+        "integrity": "sha512-wb3/052DM/ANwsIIvEvAg5SFSm62WA0LxOcSeVAc1nIRT1WCPEdE9dq70Lku4uJ92prTjdMajiSJwVLErWaVZg==",
+        "sha256": "8cd3aa9b167d29a5d92a468d36645094d470cfbf18126abae58b5f106d37d695",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.18.1",
+        "tarball": "https://registry.npmjs.org/mcp-remote/-/mcp-remote-0.18.1.tgz",
+        "integrity": "sha512-HCVRy2i4Ax1RSZ7osTWmsyjAkFDndU5tlrRMAhKbJInR/NmRkI9Ccv8c1XbhNSCxx32gnPGILUaMWmxVWp4g8w==",
+        "sha256": "d5530db54e8d69ac67cfe165851e84fb9bab2cb75b6208fa4e78c3d41e1ef025",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "chrome-devtools-mcp",
+      "baseline": {
+        "version": "1.15.0",
+        "tarball": "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.15.0.tgz",
+        "integrity": "sha512-aTzn91oqq4e/uHE8NJvXF21yGS4svisILdBisKJ1jx1BZEuxRbuZTokCAYe2cD7KimB3MY/PTJH4gkIPMu67Pw==",
+        "sha256": "c1f7d20fce72c1624deb0381c3ac1a8009bfbf4a48007cfb1f1a2b002209d6e9",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "1.16.0",
+        "tarball": "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.16.0.tgz",
+        "integrity": "sha512-0t1cGc7vJ/msIvAqCklLOA7APphfSSkwdzQiO7wYbLXoJD1aswPfiBpR3K271i/5/6Den7seXCnkeXGVO0G1aw==",
+        "sha256": "b83831e37c504c01b1d64ca030f05d6a2858f6f8518807a134f0174ee791aac5",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "exa-mcp-server",
+      "baseline": {
+        "version": "3.4.3",
+        "tarball": "https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.4.3.tgz",
+        "integrity": "sha512-2tHYSFH5BfrsGwbaGqiMLe1yS9Tbr3M0cr7kJwHISF6rdsbjA9dEXH3N8F9YVOHU4mVdPWOel3Pbhyo5rsaxVg==",
+        "sha256": "b6366fc84097732847096e48d2118864310738d380aabf4f37d308f14f48f81f",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "3.5.1",
+        "tarball": "https://registry.npmjs.org/exa-mcp-server/-/exa-mcp-server-3.5.1.tgz",
+        "integrity": "sha512-pBIw/msYwD6+sYE5/ZD0SCsLnHXHT656jKEkLYTObSyVnzbT0pfkCvE0km/AmaOaDDNr5hik0qsdYBMx1dUkmw==",
+        "sha256": "a8e23b87f9973fc0fdd7904666fbd9c841fea025b1bfd4017ab8c1b0d11f2a0f",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "firecrawl-mcp",
+      "baseline": {
+        "version": "3.42.0",
+        "tarball": "https://registry.npmjs.org/firecrawl-mcp/-/firecrawl-mcp-3.42.0.tgz",
+        "integrity": "sha512-GKRTN9jbSB8K84Z+77057Uovz5A803rEnG7DBNpGAGa/9tg5PbGDcPI+/exp2erTVcwqGcEKCCN/bVh+5dLf/g==",
+        "sha256": "82fe8ea13a8a9dda823329321600085136639ae2213b6aab38c905ab1681918b",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "3.43.0",
+        "tarball": "https://registry.npmjs.org/firecrawl-mcp/-/firecrawl-mcp-3.43.0.tgz",
+        "integrity": "sha512-vAZI7bpK9k0KNhK5S7KfnYUydNWZW/Qz9Eh5sF2OTu6WhmfOK5pTOAVJsYV1nAyjWGZd+jEb/ikL2TmZdYTZXA==",
+        "sha256": "1adf04f351c2258ace934246844a256362739e6710e32d79dbf8973ee6bde6f1",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "tavily-mcp",
+      "baseline": {
+        "version": "0.2.21",
+        "tarball": "https://registry.npmjs.org/tavily-mcp/-/tavily-mcp-0.2.21.tgz",
+        "integrity": "sha512-FPygYCc1n9NHqSY+TO9jK/NpLS9w8usfZwXjKz64l+IsC06NHf255knEW+HPn4qZHL3JDQ8VOWxMHJVd1g4ing==",
+        "sha256": "9230fbb16ce309b2db3704606d7c4d1c139df541b9e4808c759108e67697d4f7",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.2.22",
+        "tarball": "https://registry.npmjs.org/tavily-mcp/-/tavily-mcp-0.2.22.tgz",
+        "integrity": "sha512-w2pmmmn/JKcNavylDoiNtNPflWt6SK2G1SVUvg0VvdvFJQUaOzEdanAm1VUWBOhUCqmVoBYVPstGcOoWvh8RQQ==",
+        "sha256": "ac1aaffea2131d87d51c5229195d62d61c081f7bc762024c00af0faf48b8eacf",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "mcp-server-kubernetes",
+      "baseline": {
+        "version": "4.2.4",
+        "tarball": "https://registry.npmjs.org/mcp-server-kubernetes/-/mcp-server-kubernetes-4.2.4.tgz",
+        "integrity": "sha512-ObfZDt8xua6ZFrxBHiZnhWipWz9UrQy0397TAc25KMXHfhjbv7zNuneaPw5K6dw1xgqvKFtE8X2rSJ1PoXCOVQ==",
+        "sha256": "42f59686bd3b52bdcd67dfee01430e19101e587dc6b7f8d8c379c92f5ab1f9a6",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "4.2.5",
+        "tarball": "https://registry.npmjs.org/mcp-server-kubernetes/-/mcp-server-kubernetes-4.2.5.tgz",
+        "integrity": "sha512-R693hreeIlr9ZHCzHUV0z6Ni2IxQ5V6h5fcquuL9lCat3wCGve2AQJaFwvwk1Y4P2L7zjP8Rocu5w0emA2cFkw==",
+        "sha256": "2a6402035c9c21a04577466059d401e52347940b660cc3bee319d879334f044f",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "figma-developer-mcp",
+      "baseline": {
+        "version": "0.13.1",
+        "tarball": "https://registry.npmjs.org/figma-developer-mcp/-/figma-developer-mcp-0.13.1.tgz",
+        "integrity": "sha512-PfQO3lpCP9dj+J3wl7Ey0TiVRinaj7gWhy9218emXOJ4q8pj8/kn7VjtVdgFtX3eEQCZdhijjVD1ecY6ApOqPw==",
+        "sha256": "230ab9b1fcba9d9df74dbfee7f2c5b76311da23916b60860a92ae2afff673903",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "0.13.2",
+        "tarball": "https://registry.npmjs.org/figma-developer-mcp/-/figma-developer-mcp-0.13.2.tgz",
+        "integrity": "sha512-7Flx0S/3gI7dIm+9G6BCogwne0o9LdYaCxtDLappiZZUZgqoNiXws/T1kn2R2tqr1iRzFPStqlwf+bPrcscQ0Q==",
+        "sha256": "475e5d4d753451e087bcb402d67283173d97b671c3f9fe1d46edf9cb80d7a93a",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "mcp-feedback-enhanced",
+      "baseline": {
+        "version": "1.2.22",
+        "tarball": "https://registry.npmjs.org/mcp-feedback-enhanced/-/mcp-feedback-enhanced-1.2.22.tgz",
+        "integrity": "sha512-3ewZsHkuW4Z+LnUDZDqUVrfTl9JQZzsFX96nocxGO5zFMUaz6ag2N4hi+3bpOtnhzcqndR+uN+7I1GF0xevHOA==",
+        "sha256": "019bb902b82457b29b24ed2f52547e9181a86d117e837e5d5a8f27aa4267ffda",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "1.2.23",
+        "tarball": "https://registry.npmjs.org/mcp-feedback-enhanced/-/mcp-feedback-enhanced-1.2.23.tgz",
+        "integrity": "sha512-qQpY6a+KSKgAODl5it9BMhmw33KovM01DHK2fLGEhm8v9MApOF1WjC29Km346pg9F22WP8/iq7e8ws1YjuG1Ng==",
+        "sha256": "8941749545564b4b2abad65f738397532396dc7c2442a05f0b97bdd22817045c",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    },
+    {
+      "name": "mongodb-mcp-server",
+      "baseline": {
+        "version": "3.4.0",
+        "tarball": "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.4.0.tgz",
+        "integrity": "sha512-xDWM3Twm+s47a+T7GBwsHhkJArJCtRHzGclTB56Gl7v7uLCEnJ7P8CqPRphxdn7S/gmWc++QN2z4BhgBXMgozg==",
+        "sha256": "55962cd955415513d5a7ed6d140fef1c7b45ac080deda2db10b1fac5623b23ac",
+        "inspectExit": 3
+      },
+      "candidate": {
+        "version": "3.5.0",
+        "tarball": "https://registry.npmjs.org/mongodb-mcp-server/-/mongodb-mcp-server-3.5.0.tgz",
+        "integrity": "sha512-58bSf0RhFJurWmFX/GQ8lCHy4N4uJ7nvKcI3bh35FYKooCp0BzPhlBm5JccpfgsjJHvzMJFRmtgedRgcBYIjEA==",
+        "sha256": "9b94d9d6a33d289c1eb1e76c17aa652f8c4add65ea245a53d67d3d17c3604d0c",
+        "inspectExit": 3
+      },
+      "compareExit": 3,
+      "action": "insufficient_evidence",
+      "coverage": "partial",
+      "incomparableFields": []
+    }
+  ]
+}

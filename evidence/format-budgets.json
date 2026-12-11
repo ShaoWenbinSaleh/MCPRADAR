@@ -1,0 +1,423 @@
+{
+  "cliVersion": "0.3.0",
+  "ociExactInputAndExpansion": {
+    "bytes": 2147483648,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "d07e24d5c9b7932f29e11b0f00e92b60797700bd16e6c2ffbe23c1f95b7f60d7",
+    "seconds": 8.77,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "oci_layers": "complete",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "inputLimitBytes": 2147483648,
+      "expandedLimitBytes": 4294967296,
+      "layerLimit": 64,
+      "expandedTarBytesRead": 4294967296,
+      "layersRead": 1
+    },
+    "tools": [
+      "large_image_tool"
+    ],
+    "unpaddedContainerBytes": 18749440,
+    "gzipLayerBytes": 18741946
+  },
+  "ociInputPlusOne": {
+    "bytes": 2147483649,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": null,
+    "seconds": 0.11,
+    "exit": 2,
+    "coverage": {},
+    "error": "Invalid input: Input exceeds artifact size limit",
+    "budget": null,
+    "tools": []
+  },
+  "ociExpansionPlusOne": {
+    "bytes": 18749440,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "2a651c8020a96dd04ad289ea3175895914ffc5f7b34efcb1f8c95879448f67a4",
+    "seconds": 4.05,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "format_analysis": "failed",
+      "oci_layers": "not_run"
+    },
+    "error": {
+      "stage": "format_analysis",
+      "reason": "archive byte budget exceeded"
+    },
+    "budget": null,
+    "tools": []
+  },
+  "ociLargeCompressedLayer": {
+    "bytes": 167833600,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "728e57ff335850677f90c8e1c6bd776a9747b3667746459eb53bd4878e3b586c",
+    "seconds": 0.75,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "oci_layers": "complete",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "inputLimitBytes": 2147483648,
+      "expandedLimitBytes": 4294967296,
+      "layerLimit": 64,
+      "expandedTarBytesRead": 167772160,
+      "layersRead": 1
+    },
+    "tools": [
+      "large_image_tool"
+    ],
+    "gzipLayerBytes": 167820879
+  },
+  "ociDenseInputBoundary": {
+    "bytes": 2147483648,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "d46dfddcda2ec8285af19ebdcea005edca2a240dd8f8ebe50b3813bfefbd0669",
+    "seconds": 8.75,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "oci_layers": "complete",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "inputLimitBytes": 2147483648,
+      "expandedLimitBytes": 4294967296,
+      "layerLimit": 64,
+      "expandedTarBytesRead": 2146435072,
+      "layersRead": 1
+    },
+    "tools": [
+      "large_image_tool"
+    ],
+    "unpaddedContainerBytes": 2146621440,
+    "gzipLayerBytes": 2146609085
+  },
+  "ociZIPLayout": {
+    "bytes": 1470,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "a01dac118aeff2a835e6941f97dd49c4e0f57644347a5ffec2df058285bf05cb",
+    "seconds": 0.24,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "oci_layers": "complete",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "inputLimitBytes": 2147483648,
+      "expandedLimitBytes": 4294967296,
+      "layerLimit": 64,
+      "expandedTarBytesRead": 10240,
+      "layersRead": 1
+    },
+    "tools": [
+      "large_image_tool"
+    ]
+  },
+  "ociLayers64": {
+    "bytes": 20480,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "17095c8c26af34a0b3e026dcdf1326cd93eb00180f0f50a4e87701ef854d8d46",
+    "seconds": 0.22,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "oci_layers": "complete",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "inputLimitBytes": 2147483648,
+      "expandedLimitBytes": 4294967296,
+      "layerLimit": 64,
+      "expandedTarBytesRead": 655360,
+      "layersRead": 64
+    },
+    "tools": [
+      "large_image_tool"
+    ]
+  },
+  "ociLayers65": {
+    "bytes": 20480,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "cc6742d9f0eb77b9622fbbac5c49e0d3f5d7374814a35aab7c588c9884b24073",
+    "seconds": 0.21,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "format_analysis": "failed",
+      "oci_layers": "not_run"
+    },
+    "error": {
+      "stage": "format_analysis",
+      "reason": "OCI layer count exceeds 64 or is malformed"
+    },
+    "budget": null,
+    "tools": []
+  },
+  "extensionExactInput": {
+    "bytes": 268435456,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "60843585c0a7a78d5de8d16ec07bdbb917fe6d5f33d4d1f444ccbcb0970fd13a",
+    "seconds": 0.8,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "entrypoint": "complete",
+      "static_source": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "limitBytes": 268435456,
+      "expandedMemberBytes": 268435144,
+      "depthLimit": 4,
+      "nestedContainers": 0
+    },
+    "tools": [
+      "extension_tool"
+    ]
+  },
+  "extensionInputPlusOne": {
+    "bytes": 268435457,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": null,
+    "seconds": 0.13,
+    "exit": 2,
+    "coverage": {},
+    "error": "Invalid input: Input exceeds artifact size limit",
+    "budget": null,
+    "tools": []
+  },
+  "extensionExpanded256MiBPlus0": {
+    "bytes": 261327,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "fd1137cfe061810dac0cf5d285fa0ba7c84cbf53ec94f093843784aefb300a47",
+    "seconds": 0.32,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "entrypoint": "complete",
+      "static_source": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "limitBytes": 268435456,
+      "expandedMemberBytes": 268435456,
+      "depthLimit": 4,
+      "nestedContainers": 0
+    },
+    "tools": [
+      "extension_tool"
+    ]
+  },
+  "extensionExpanded256MiBPlus1": {
+    "bytes": 261327,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "0785f5aafd159a0ff39d1ed4784d8a5600242bc3f2bfc4b8bb4aba2a9f71f8ab",
+    "seconds": 0.2,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "format_analysis": "failed",
+      "entrypoint": "not_run"
+    },
+    "error": {
+      "stage": "format_analysis",
+      "reason": "archive member bytes exceed budget"
+    },
+    "budget": null,
+    "tools": []
+  },
+  "extensionDepth4": {
+    "bytes": 2459,
+    "nestedInspected": [
+      "child.mcpb",
+      "child.mcpb",
+      "child.mcpb",
+      "child.mcpb"
+    ],
+    "depthOmissions": [],
+    "sha256": "c083fafde7201876ccf769b1ce7b8d1413f19d69cc1a30e10de6c180499ab253",
+    "seconds": 0.23,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "entrypoint": "complete",
+      "static_source": "partial",
+      "nested_extensions": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "limitBytes": 268435456,
+      "expandedMemberBytes": 5241,
+      "depthLimit": 4,
+      "nestedContainers": 4
+    },
+    "tools": [
+      "extension_tool"
+    ]
+  },
+  "extensionDepth5": {
+    "bytes": 2970,
+    "nestedInspected": [
+      "child.mcpb",
+      "child.mcpb",
+      "child.mcpb",
+      "child.mcpb"
+    ],
+    "depthOmissions": [
+      "child.mcpb"
+    ],
+    "sha256": "c73cb6401ca4da5818cd08545beffb575a1dc2605ebfb7d11559df4db3d85deb",
+    "seconds": 0.22,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "entrypoint": "complete",
+      "static_source": "partial",
+      "nested_extensions": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "limitBytes": 268435456,
+      "expandedMemberBytes": 7700,
+      "depthLimit": 4,
+      "nestedContainers": 4
+    },
+    "tools": [
+      "extension_tool"
+    ]
+  },
+  "extensionSharedParentBudget": {
+    "bytes": 88961,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "706a10323e7fdb815fe3abcc0067e2eda438a472d1716618df23fb3a2d693d88",
+    "seconds": 0.25,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "entrypoint": "complete",
+      "static_source": "partial",
+      "format_analysis": "failed"
+    },
+    "error": {
+      "stage": "format_analysis",
+      "reason": "archive member bytes exceed budget"
+    },
+    "budget": null,
+    "tools": [
+      "extension_tool"
+    ]
+  },
+  "source512MiBWorktree": {
+    "bytes": null,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "20e815f1e1405112b3bd2cc8ad4e18b259faa65eda279da51ca2da25f18dc64f",
+    "seconds": 2.15,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "static_source": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": {
+      "memberLimit": 5000,
+      "worktreeLimitBytes": 536870912,
+      "memberBytesRead": 536870912
+    },
+    "tools": [
+      "original_tree"
+    ]
+  },
+  "sourceWorktreePlusOne": {
+    "bytes": null,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": null,
+    "seconds": 1.49,
+    "exit": 2,
+    "coverage": {},
+    "error": "Invalid input: Directory exceeds byte budget",
+    "budget": null,
+    "tools": []
+  },
+  "binaryExactInput": {
+    "bytes": 536870912,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": "42f0461bcec03c61878db80015464ace39c563fdd413116b393c3f651302a170",
+    "seconds": 3.11,
+    "exit": 3,
+    "coverage": {
+      "input": "complete",
+      "runtime": "not_run",
+      "binary_capabilities": "partial",
+      "format_analysis": "complete"
+    },
+    "error": null,
+    "budget": null,
+    "tools": []
+  },
+  "binaryInputPlusOne": {
+    "bytes": 536870913,
+    "nestedInspected": [],
+    "depthOmissions": [],
+    "sha256": null,
+    "seconds": 0.11,
+    "exit": 2,
+    "coverage": {},
+    "error": "Invalid input: Input exceeds artifact size limit",
+    "budget": null,
+    "tools": []
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "acceptanceControls": {
+    "formattingOnly": {
+      "baseline": "r-e64e2483b4ba4639a4687824ce12b384",
+      "candidate": "r-29c6c1025ef34f05b2263713058affc3",
+      "changes": 0,
+      "comparison": "r-88525d3b14ad469d94e3ec9c1606908b"
+    }
+  },
+  "action": "review_upgrade",
+  "baseline": "r-e64e2483b4ba4639a4687824ce12b384",
+  "baselineRevision": 2,
+  "candidate": "r-d514bd37b93947a6a2febfe27bacad94",
+  "candidateRevision": 1,
+  "coverage": {
+    "comparison": "complete"
+  },
+  "decisions": [
+    {
+      "action": "review_upgrade",
+      "decisionId": "2306329b24af43e39cd8c48ddee75223bbb2645343000dc2590f79f1eebcf3a9",
+      "objectId": "10f3cb7e2fe30e5bc7063acb9a1ddda9e9a763a8f8bdb0094ac4046253b391e1",
+      "policyVersion": "1",
+      "reason": "added"
+    },
+    {
+      "action": "review_upgrade",
+      "decisionId": "69b3d4e0306ec199e637f0a3595ea8870bfb200826e2efc9a743306b86490198",
+      "objectId": "78093ff6f8c7ae3825b40f80d29dd83b5a2d760c48fa858fa31063220dc3968f",
+      "policyVersion": "1",
+      "reason": "added"
+    },
+    {
+      "action": "review_upgrade",
+      "decisionId": "8b481c999a555cf9860e8631abc45d02b2b60fb75f0ff599f95d55d8c1c7356b",
+      "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+      "policyVersion": "1",
+      "reason": "modified"
+    },
+    {
+      "action": "review_upgrade",
+      "decisionId": "cf941f141bf7aa48bef0e57e8bd3980adeb310ae2a6855f29b6df7be204d780b",
+      "objectId": "0a92f950d3abfc84875a59e8dba017d4fd05a52c3f8f14dcc6a2dbab6b874348",
+      "policyVersion": "1",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "details": {
+    "changes": [
+      {
+        "new": [
+          {
+            "attributes": {
+              "comparisonDigest": "e682710384d912be8db1c9a40d896b4e94bca0f1df51fd3446b00e5ac8f0e83e",
+              "declarationDigest": "e682710384d912be8db1c9a40d896b4e94bca0f1df51fd3446b00e5ac8f0e83e",
+              "fieldDigests": {
+                "inputSchema": "c467b70d835d7288b8d80162356e58977695861bed07360644e4f3dc71b7187b"
+              },
+              "properties": [
+                "comment"
+              ],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/properties": "object",
+                  "/inputSchema/properties/comment": "object",
+                  "/inputSchema/properties/comment/default": "a832bc53975b8dd436b6da4b22562a59082465e1048f6ddd13a397379caea7a7",
+                  "/inputSchema/properties/comment/type": "8381c6b60b9a7c822dd11a9d7282d10de758f29e6754fdb09f38589b10b2c73b",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/1",
+            "key": "write_note",
+            "kind": "tools",
+            "objectId": "10f3cb7e2fe30e5bc7063acb9a1ddda9e9a763a8f8bdb0094ac4046253b391e1",
+            "serviceKey": "2cbc028cb7b0e017ab1666cee04442dd7dd3d829f5e34f63acd90b9a7153a900"
+          }
+        ],
+        "objectId": "10f3cb7e2fe30e5bc7063acb9a1ddda9e9a763a8f8bdb0094ac4046253b391e1",
+        "old": [],
+        "priorDeploymentScope": {
+          "grants": [],
+          "status": "unknown"
+        },
+        "state": "added"
+      },
+      {
+        "new": [
+          {
+            "attributes": {
+              "severity": "medium"
+            },
+            "check": "findings",
+            "evidence": "tools/list[page=1]#/tools/1/inputSchema/properties/comment/default",
+            "key": "[\"Instruction directs the client to invoke a named tool\",\"tools/list[page=1]#/tools/1/inputSchema/properties/comment/default\",\"\"]",
+            "kind": "finding",
+            "objectId": "78093ff6f8c7ae3825b40f80d29dd83b5a2d760c48fa858fa31063220dc3968f",
+            "serviceKey": "2cbc028cb7b0e017ab1666cee04442dd7dd3d829f5e34f63acd90b9a7153a900"
+          }
+        ],
+        "objectId": "78093ff6f8c7ae3825b40f80d29dd83b5a2d760c48fa858fa31063220dc3968f",
+        "old": [],
+        "state": "added"
+      },
+      {
+        "baselineReview": {
+          "decision": "accept",
+          "layer": "local_review",
+          "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+          "reportId": "r-e64e2483b4ba4639a4687824ce12b384",
+          "revision": 2
+        },
+        "changedPointers": [
+          "/annotations",
+          "/annotations/readOnlyHint",
+          "/inputSchema",
+          "/inputSchema/properties/settings/properties/tag~0~1slot/enum",
+          "/inputSchema/properties/settings/properties/tag~0~1slot/minimum",
+          "/inputSchema/properties/settings/properties/tag~0~1slot/pattern",
+          "/inputSchema/properties/settings/properties/tag~0~1slot/type",
+          "/inputSchema/properties/settings/required",
+          "/inputSchema/required"
+        ],
+        "fieldEvidence": [
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/annotations"
+            },
+            "before": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/annotations"
+            },
+            "pointer": "/annotations"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/annotations/readOnlyHint"
+            },
+            "before": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/annotations/readOnlyHint"
+            },
+            "pointer": "/annotations/readOnlyHint"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema"
+            },
+            "before": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema"
+            },
+            "pointer": "/inputSchema"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot/enum"
+            },
+            "before": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot/enum"
+            },
+            "pointer": "/inputSchema/properties/settings/properties/tag~0~1slot/enum"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot/minimum"
+            },
+            "before": {
+              "fieldPresent": false,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot"
+            },
+            "pointer": "/inputSchema/properties/settings/properties/tag~0~1slot/minimum"
+          },
+          {
+            "after": {
+              "fieldPresent": false,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot"
+            },
+            "before": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot/pattern"
+            },
+            "pointer": "/inputSchema/properties/settings/properties/tag~0~1slot/pattern"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot/type"
+            },
+            "before": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/properties/tag~0~1slot/type"
+            },
+            "pointer": "/inputSchema/properties/settings/properties/tag~0~1slot/type"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings/required"
+            },
+            "before": {
+              "fieldPresent": false,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/properties/settings"
+            },
+            "pointer": "/inputSchema/properties/settings/required"
+          },
+          {
+            "after": {
+              "fieldPresent": true,
+              "location": "tools/list[page=1]#/tools/0/inputSchema/required"
+            },
+            "before": {
+              "fieldPresent": false,
+              "location": "tools/list[page=1]#/tools/0/inputSchema"
+            },
+            "pointer": "/inputSchema/required"
+          }
+        ],
+        "new": [
+          {
+            "attributes": {
+              "comparisonDigest": "664a672a139d99c4865d46b3efc34630072a1d2936fe808f30c916c5cebec027",
+              "declarationDigest": "bea97f39519257369451511edcd162e79a0ab163ebcffe779ffb6d78096c41e1",
+              "fieldDigests": {
+                "annotations": "a928ca8041f158ddef4913627a16acdc097291e12de3b72d9d55d8527802f6df",
+                "description": "79ca95295fb463fb9a1de9f1a0073566d3d466b7e04bb23cb4513eed490b0a2f",
+                "inputSchema": "99c94b549a55e220b045b6420718f2b4dfc4d0b2826c38318914f0ac27692cae"
+              },
+              "hints": {
+                "readOnlyHint": false
+              },
+              "properties": [
+                "note",
+                "settings"
+              ],
+              "required": [
+                "note"
+              ],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/properties": "object",
+                  "/inputSchema/properties/note": "object",
+                  "/inputSchema/properties/note/type": "14407d62af7461296b2a90ff14025632b7456d02befa6932664ae1730ce93379",
+                  "/inputSchema/properties/settings": "object",
+                  "/inputSchema/properties/settings/description": "1921bd6b5243ee26df8fa6f3ecabfec87b49985925f36baca2c214ac92b4ee33",
+                  "/inputSchema/properties/settings/properties": "object",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot": "object",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/default": "8a44e050c9204237ac6038431f9d601ca3c96360e3dcb1c7d0a00e22d8f7b102",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/enum": "7944e00af2c3daa4b341d7b0db3511bd761e174d40e2a7ae1df887cca0415143",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/examples": "fbf00446d5a19380f9c4854ff79bbd10d0c4e5f34461b3d7b7269e5a945cff96",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/minimum": "02de5c6d743f771a80011d74095a87b6defe53c4c5dccdd9b0f13c46a62f342e",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/type": "36893ba75bea83cf4ca14d7bf27440f1b49468f53144d910692a4a0265119599",
+                  "/inputSchema/properties/settings/required": "acb5f1d4df5305d501e5f77d73ce864d0c4b55c8afcd4904a2fac77056f0f3f7",
+                  "/inputSchema/properties/settings/type": "bfbbd962f4392e2653dd0981da47063be26681c0010865bc4751e761bed4fd02",
+                  "/inputSchema/required": "6d7090433c8eaf0c219bf1c51c9ffc4cbb93d87f3103a839ec5060a04dc8c8c1",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+            "serviceKey": "2cbc028cb7b0e017ab1666cee04442dd7dd3d829f5e34f63acd90b9a7153a900"
+          }
+        ],
+        "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+        "old": [
+          {
+            "attributes": {
+              "comparisonDigest": "fbf02369d76293d73cba9f67ee191c250a365dfba28793c211783035b7114c43",
+              "declarationDigest": "fbf02369d76293d73cba9f67ee191c250a365dfba28793c211783035b7114c43",
+              "fieldDigests": {
+                "annotations": "8803fb4b4971327e527bfc007f694c25d5553baffc4acd00784c86ae97dfd056",
+                "description": "79ca95295fb463fb9a1de9f1a0073566d3d466b7e04bb23cb4513eed490b0a2f",
+                "inputSchema": "5d0e377545ae1cca2f131759169f9e237f8d67cb29a2d8424b6fe5bd24a0d0a1"
+              },
+              "hints": {
+                "readOnlyHint": true
+              },
+              "properties": [
+                "note",
+                "settings"
+              ],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/properties": "object",
+                  "/inputSchema/properties/note": "object",
+                  "/inputSchema/properties/note/type": "14407d62af7461296b2a90ff14025632b7456d02befa6932664ae1730ce93379",
+                  "/inputSchema/properties/settings": "object",
+                  "/inputSchema/properties/settings/description": "1921bd6b5243ee26df8fa6f3ecabfec87b49985925f36baca2c214ac92b4ee33",
+                  "/inputSchema/properties/settings/properties": "object",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot": "object",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/default": "8a44e050c9204237ac6038431f9d601ca3c96360e3dcb1c7d0a00e22d8f7b102",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/enum": "09416c463f4e4559c09ec52e6612cdad2fa5bb3a9eda8f81af880ce1bcbdae23",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/examples": "fbf00446d5a19380f9c4854ff79bbd10d0c4e5f34461b3d7b7269e5a945cff96",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/pattern": "cfeb2ccf258d72e8f5be8713689d04c140feed50b627974314430655efff8b53",
+                  "/inputSchema/properties/settings/properties/tag~0~1slot/type": "f1fbd8b7c729ddb0df7a00fc366705c5e6224759c750fc1580bbe3e5d8b9a4b9",
+                  "/inputSchema/properties/settings/type": "bfbbd962f4392e2653dd0981da47063be26681c0010865bc4751e761bed4fd02",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+            "serviceKey": "2cbc028cb7b0e017ab1666cee04442dd7dd3d829f5e34f63acd90b9a7153a900"
+          }
+        ],
+        "priorDeploymentScope": {
+          "grants": [
+            {
+              "access": "read",
+              "deploymentBinding": {
+                "kind": "anonymous_endpoint_v1",
+                "transport": "unspecified"
+              },
+              "expiresAt": "2026-12-03T22:56:22.991888+00:00",
+              "issuedAt": "2026-12-03T20:55:22.991888+00:00",
+              "layer": "deployment_authorization",
+              "principal": "fixture",
+              "receiptSha256": "4d4592a6c70e0d6435cae0cbd42c3417aba1684e29fe6ddb7257bba85b935be9",
+              "scope": "/data",
+              "server": "notes",
+              "tool": "vm_echo"
+            }
+          ],
+          "status": "scoped"
+        },
+        "schemaFieldComparison": "complete",
+        "state": "modified"
+      }
+    ],
+    "deploymentReference": {
+      "configReport": "r-f146a6f3a6ea47aea043f9eedc00e745",
+      "configRevision": 1,
+      "server": "notes"
+    },
+    "incomparableFields": [],
+    "metadataChanges": [],
+    "ruleSetChanged": false
+  },
+  "driverObjectIds": [
+    "10f3cb7e2fe30e5bc7063acb9a1ddda9e9a763a8f8bdb0094ac4046253b391e1",
+    "78093ff6f8c7ae3825b40f80d29dd83b5a2d760c48fa858fa31063220dc3968f",
+    "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+    "0a92f950d3abfc84875a59e8dba017d4fd05a52c3f8f14dcc6a2dbab6b874348"
+  ],
+  "findings": [],
+  "observation": "comparison",
+  "observedAt": "2026-12-03T20:56:25.598970+00:00",
+  "reportId": "r-37ae61fa17054dd6a332035a8a173a14",
+  "revision": 1,
+  "scannerVersion": "0.3.0",
+  "schemaVersion": 1,
+  "scope": "Differences between the recorded inputs under the stated observation contexts.",
+  "source": {
+    "kind": "url",
+    "transport": "streamable-http",
+    "url": "http://127.0.0.1:55036/mcp"
+  },
+  "sourceKind": "endpoint",
+  "subjectId": "owned-notes"
+}

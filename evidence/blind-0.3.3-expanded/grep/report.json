@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:54+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://mcp.grep.app",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "not_applicable",
+    "resources/templates/list": "not_applicable",
+    "prompts/list": "not_applicable",
+    "schema_fields": "complete"
+  },
+  "findings": [],
+  "details": {
+    "observedAt": "2026-12-04T09:15:48.277050+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-06-18",
+    "objects": {
+      "tools": [
+        {
+          "name": "searchGitHub",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "349e2e01b3c48e3dbac547ca708b07f3cdaaddca0519c906ad3691b5d06e7d46",
+          "fieldDigests": {
+            "description": "913e75babc863e19c0663ce6d9968f38f2350de3b6de11336b93575cbc3760d9",
+            "inputSchema": "86b536c558333e7f7dcb4fff3954d5c87b5334697877836ce11e5d8502efa655"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/language": "object",
+              "/inputSchema/properties/language/description": "0648d4b00fecfeb6c0079262a014b986ebae9ffb5784e12a8cb74c9793c950c2",
+              "/inputSchema/properties/language/items": "object",
+              "/inputSchema/properties/language/items/type": "015264775df6db965567f83a599c33832ce25080517205378ce0e585220b7ee7",
+              "/inputSchema/properties/language/type": "64ec428a09e3afc017026dd94d695c5aaec262abad7de5462d3f50d123c6bad4",
+              "/inputSchema/properties/matchCase": "object",
+              "/inputSchema/properties/matchCase/default": "a2a6e690950f828713d54d3cb2e4167c8b44cd9d2d7e13537e85cf9af348317c",
+              "/inputSchema/properties/matchCase/description": "23a50d674f672be38284254d2a6179a491e71d7f29b5212f1500d4a2d4a27e86",
+              "/inputSchema/properties/matchCase/type": "b8bde41e51c09385f9abb1ebacd2cc3d246c0e7cd55d8d701c81cd20fbea66ff",
+              "/inputSchema/properties/matchWholeWords": "object",
+              "/inputSchema/properties/matchWholeWords/default": "17c9c7a8221bef6b15357191f51399addcfb43da4697e4ee9a8dd3717d4e274e",
+              "/inputSchema/properties/matchWholeWords/description": "9655abe44053c3d189bdfac2ac9ccf1d1ba2d3a680b1a9cfc851e535d859a74a",
+              "/inputSchema/properties/matchWholeWords/type": "71d5c75782134a8441875cdea98a13dfe0e6a2173c953b8bd99e843c6daa6045",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "ddb9593c1a8f82083386dec1b1ed7618ea79d9bc6c5010ebe52ce49a1d958b3b",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "26095b412b9f726407407d28d62baf82d608f33a48857da6f522a1c5276c0308",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/properties/repo": "object",
+              "/inputSchema/properties/repo/description": "176e8c90cab0a73bfcd5901ff41b2a6c30a5e6eb940eb58f4b98cc6d58d69194",
+              "/inputSchema/properties/repo/type": "3f3c12d6f0f9e4640b7c84c7018af9cee383b118600f1740942554727a1a8538",
+              "/inputSchema/properties/useRegexp": "object",
+              "/inputSchema/properties/useRegexp/default": "d0a79efdb8a2329376e1ba00d5ee43c5f61859adaef827448231983644ca05ba",
+              "/inputSchema/properties/useRegexp/description": "5c496f123602666b24f5792cb16dceeb620817dc8a1d82fcccb3cd9adb031021",
+              "/inputSchema/properties/useRegexp/type": "0a3e3e6956543983537c6fd5be4bed6e7d8126462f02313a60b661846425827c",
+              "/inputSchema/required": "2676586bbff0da22150eee1d63315d458770fbf1a3536186be14add5c294fa2d",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "349e2e01b3c48e3dbac547ca708b07f3cdaaddca0519c906ad3691b5d06e7d46",
+          "properties": [
+            "language",
+            "matchCase",
+            "matchWholeWords",
+            "path",
+            "query",
+            "repo",
+            "useRegexp"
+          ],
+          "required": [
+            "query"
+          ]
+        }
+      ]
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "c58b41e70c7fcd1703992d4a8bbddd9d3b192e964dce8b37f0c640fa9fb8c3b2"
+        }
+      ]
+    },
+    "errors": {},
+    "notApplicableReasons": {
+      "resources/list": "initialize did not advertise resources",
+      "resources/templates/list": "initialize did not advertise resources",
+      "prompts/list": "initialize did not advertise prompts"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "use_with_conditions",
+  "sourceId": "src-8e8ddf006b46516e4ba5b2344a259570740242825990911ae074b671d3766bf9",
+  "sourceKind": "endpoint",
+  "subjectId": "https://mcp.grep.app",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-06-18",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "bf4a449a7ff5abeb2df687d24b3f21b9ebc4aaf20d968638f62667439c89fefe",
+  "serviceBindings": {
+    "": "bf4a449a7ff5abeb2df687d24b3f21b9ebc4aaf20d968638f62667439c89fefe"
+  },
+  "inventory": {
+    "57e50013902753ab27cd7a72b7f13fb5c683058f6524397becddd5c5b23f9902": [
+      {
+        "objectId": "57e50013902753ab27cd7a72b7f13fb5c683058f6524397becddd5c5b23f9902",
+        "serviceKey": "bf4a449a7ff5abeb2df687d24b3f21b9ebc4aaf20d968638f62667439c89fefe",
+        "kind": "tools",
+        "key": "searchGitHub",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "349e2e01b3c48e3dbac547ca708b07f3cdaaddca0519c906ad3691b5d06e7d46",
+          "fieldDigests": {
+            "description": "913e75babc863e19c0663ce6d9968f38f2350de3b6de11336b93575cbc3760d9",
+            "inputSchema": "86b536c558333e7f7dcb4fff3954d5c87b5334697877836ce11e5d8502efa655"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "d5bf1e2a4444cc483021b7eb3fc4abc7eb04376f54977b3fa27d32ffb400c2f6",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/language": "object",
+              "/inputSchema/properties/language/description": "0648d4b00fecfeb6c0079262a014b986ebae9ffb5784e12a8cb74c9793c950c2",
+              "/inputSchema/properties/language/items": "object",
+              "/inputSchema/properties/language/items/type": "015264775df6db965567f83a599c33832ce25080517205378ce0e585220b7ee7",
+              "/inputSchema/properties/language/type": "64ec428a09e3afc017026dd94d695c5aaec262abad7de5462d3f50d123c6bad4",
+              "/inputSchema/properties/matchCase": "object",
+              "/inputSchema/properties/matchCase/default": "a2a6e690950f828713d54d3cb2e4167c8b44cd9d2d7e13537e85cf9af348317c",
+              "/inputSchema/properties/matchCase/description": "23a50d674f672be38284254d2a6179a491e71d7f29b5212f1500d4a2d4a27e86",
+              "/inputSchema/properties/matchCase/type": "b8bde41e51c09385f9abb1ebacd2cc3d246c0e7cd55d8d701c81cd20fbea66ff",
+              "/inputSchema/properties/matchWholeWords": "object",
+              "/inputSchema/properties/matchWholeWords/default": "17c9c7a8221bef6b15357191f51399addcfb43da4697e4ee9a8dd3717d4e274e",
+              "/inputSchema/properties/matchWholeWords/description": "9655abe44053c3d189bdfac2ac9ccf1d1ba2d3a680b1a9cfc851e535d859a74a",
+              "/inputSchema/properties/matchWholeWords/type": "71d5c75782134a8441875cdea98a13dfe0e6a2173c953b8bd99e843c6daa6045",
+              "/inputSchema/properties/path": "object",
+              "/inputSchema/properties/path/description": "ddb9593c1a8f82083386dec1b1ed7618ea79d9bc6c5010ebe52ce49a1d958b3b",
+              "/inputSchema/properties/path/type": "0a039351df7676d9b2049a7023d3d96ab7d8ac464012c74e475806babee9e7e7",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "26095b412b9f726407407d28d62baf82d608f33a48857da6f522a1c5276c0308",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/properties/repo": "object",
+              "/inputSchema/properties/repo/description": "176e8c90cab0a73bfcd5901ff41b2a6c30a5e6eb940eb58f4b98cc6d58d69194",
+              "/inputSchema/properties/repo/type": "3f3c12d6f0f9e4640b7c84c7018af9cee383b118600f1740942554727a1a8538",
+              "/inputSchema/properties/useRegexp": "object",
+              "/inputSchema/properties/useRegexp/default": "d0a79efdb8a2329376e1ba00d5ee43c5f61859adaef827448231983644ca05ba",
+              "/inputSchema/properties/useRegexp/description": "5c496f123602666b24f5792cb16dceeb620817dc8a1d82fcccb3cd9adb031021",
+              "/inputSchema/properties/useRegexp/type": "0a3e3e6956543983537c6fd5be4bed6e7d8126462f02313a60b661846425827c",
+              "/inputSchema/required": "2676586bbff0da22150eee1d63315d458770fbf1a3536186be14add5c294fa2d",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "349e2e01b3c48e3dbac547ca708b07f3cdaaddca0519c906ad3691b5d06e7d46",
+          "properties": [
+            "language",
+            "matchCase",
+            "matchWholeWords",
+            "path",
+            "query",
+            "repo",
+            "useRegexp"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ]
+  },
+  "reportId": "r-1eb3e36d65f24ea59b1082f4e0e642c9",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "29e275dbb92bc8ba65c5772ad2c99edd7078b89e84bd056961144b5422472286",
+      "objectId": "57e50013902753ab27cd7a72b7f13fb5c683058f6524397becddd5c5b23f9902",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e64f6c40bd491a47b8760998d80f3d277e8a9c425837fb72759251fe202ad0f8",
+      "objectId": "99a4438458abf5bbad8d11fbd1a03e2ac7fdc186e73411ef39b2c400c04d7ec1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "57e50013902753ab27cd7a72b7f13fb5c683058f6524397becddd5c5b23f9902",
+    "99a4438458abf5bbad8d11fbd1a03e2ac7fdc186e73411ef39b2c400c04d7ec1"
+  ]
+}

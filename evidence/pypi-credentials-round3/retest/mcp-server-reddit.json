@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:44:21+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_reddit-0.2.1-py3-none-any.whl",
+    "sha256": "a10d49cdbc46a2e7aa593706fb2a7b4d2d6ba816d1b8f03fa27a1728f741b119",
+    "name": "mcp-server-reddit",
+    "version": "0.2.1",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "pydantic",
+      "redditwarp"
+    ],
+    "entrypoints": {
+      "mcp-server-reddit": "mcp_server_reddit:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "09453341faf516eef1c86bdc600b0129a205e55f884124bc8137e761c8c0dd15",
+  "scannerDigest": "09453341faf516eef1c86bdc600b0129a205e55f884124bc8137e761c8c0dd15",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-reddit",
+  "sourceId": "src-5d6a37e1dbd1e7ea1adc69aa29e13a5f4f9c8182f3d4ea8827e86a4a549ad85b",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-reddit\",\"wheel\"]",
+  "immutableRef": "sha256:a10d49cdbc46a2e7aa593706fb2a7b4d2d6ba816d1b8f03fa27a1728f741b119",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "14fb45ad987b7e2d0f222dc94312c87aa545b9d139c07cbac77b286b0cc5b10b",
+  "serviceBindings": {
+    "mcp-server-reddit": "14fb45ad987b7e2d0f222dc94312c87aa545b9d139c07cbac77b286b0cc5b10b"
+  },
+  "inventory": {},
+  "reportId": "r-1b8095da8c7e48d8baf25108a637d2d6",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "f4d0565fa9639441d27d2f30a89f390a78f6ea4c4344f9f79c1e24293c83a960",
+      "objectId": "ffc50e8372291f7fb4d037f164d612322acd112bee405a7754b1a7db9073becd",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ffc50e8372291f7fb4d037f164d612322acd112bee405a7754b1a7db9073becd"
+  ]
+}

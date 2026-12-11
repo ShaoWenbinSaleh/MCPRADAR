@@ -1,0 +1,26 @@
+[
+  {
+    "name": "mcp-server-perplexity",
+    "version": "0.1.2",
+    "immutableRef": "sha256:037c2efb70ca46b6ae6b05eb167bc1856d7d60be6119dd8aa18a62b94564043f",
+    "filename": "mcp_server_perplexity-0.1.2-py3-none-any.whl"
+  },
+  {
+    "name": "mcp-server-qdrant",
+    "version": "0.8.1",
+    "immutableRef": "sha256:eb7b36105021b431989f5a0f794591e52d48d3a6afb1a033d65fd8a08a68991c",
+    "filename": "mcp_server_qdrant-0.8.1-py3-none-any.whl"
+  },
+  {
+    "name": "mcp-server-sqlite",
+    "version": "2025.4.25",
+    "immutableRef": "sha256:5ba5706aa29d249a3cde8226577e021c07792d3198e9db40fd005578d2a0801d",
+    "filename": "mcp_server_sqlite-2025.4.25-py3-none-any.whl"
+  },
+  {
+    "name": "mcp-obsidian",
+    "version": "0.2.3",
+    "immutableRef": "sha256:573491093065f0af7546c8a26b884974997e8d91f148cb9d8471d4857c1b6286",
+    "filename": "mcp_obsidian-0.2.3-py3-none-any.whl"
+  }
+]

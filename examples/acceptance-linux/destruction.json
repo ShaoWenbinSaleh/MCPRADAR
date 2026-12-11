@@ -1,0 +1,22 @@
+{
+  "npm": {
+    "runId": "2c6feed94a5717d1deeece1254c75d53",
+    "status": "destroyed",
+    "destroyed": true
+  },
+  "elf": {
+    "runId": "f4474e5daa2964f272a70273315284c4",
+    "status": "destroyed",
+    "destroyed": true
+  },
+  "fault": {
+    "runId": "09f0aad1dd5edee3a80ea9e5c60654dc",
+    "status": "destroyed",
+    "destroyed": true
+  },
+  "observe": {
+    "runId": "fc3e2169f14fa4987de44823b9d93b2f",
+    "status": "destroyed",
+    "destroyed": true
+  }
+}

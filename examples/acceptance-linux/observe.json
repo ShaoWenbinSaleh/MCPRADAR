@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-03T20:07:06+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "runtime",
+    "profile": "notes-linux-observe",
+    "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+    "arch": "arm64",
+    "guestOS": "linux"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "complete"
+  },
+  "details": {
+    "runId": "fc3e2169f14fa4987de44823b9d93b2f",
+    "profile": "notes-linux-observe",
+    "identityScope": "synthetic",
+    "destroyed": true,
+    "challengeMatched": true,
+    "events": [
+      {
+        "operationId": "owned-file-read",
+        "kind": "process_start",
+        "pid": 553
+      },
+      {
+        "operationId": "owned-file-read",
+        "kind": "process_exit",
+        "pid": 553,
+        "exitCode": 0
+      },
+      {
+        "operationId": "owned-file-read",
+        "kind": "file_read",
+        "file": "fixture-input.bin",
+        "basis": "inotify.IN_ACCESS"
+      },
+      {
+        "operationId": "owned-file-read",
+        "kind": "connection_accepted",
+        "destination": "guest_loopback",
+        "port": 59521
+      }
+    ],
+    "registeredImageSha256": "2665de8888fe8ba2501a1219a4e76a2756b5fa0c4005fd39a24f8101872c784e",
+    "guestOS": "linux",
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "no_issue_found",
+  "sourceId": "src-a32a356a0882a0c6c8902dfb690589e6473759baf2df2537db65bd583355aae5",
+  "sourceKind": "binary",
+  "subjectId": "mcp-radar-owned-notes",
+  "immutableRef": "sha256:082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+  "context": {
+    "transport": "runtime",
+    "arch": "arm64",
+    "guestOS": "linux",
+    "identityScope": "synthetic",
+    "profile": "notes-linux-observe"
+  },
+  "serviceKey": "93695161cdac61092650104fb167414b1f12f5aa1aaf6dd43cbd1f5e8731f6fa",
+  "serviceBindings": {
+    "": "93695161cdac61092650104fb167414b1f12f5aa1aaf6dd43cbd1f5e8731f6fa"
+  },
+  "inventory": {},
+  "reportId": "r-e1677cc065214d5a80ca83f225ff717b",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "bd5286eab3a3f364c77ceb7bb47ecef2baa997e71ecf45e1d2d3c8cc02cecfc0",
+      "objectId": "8ae0244f8e9811afc70be698a2f3e785db9a9d102c0135a40859d634f0559617",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "8ae0244f8e9811afc70be698a2f3e785db9a9d102c0135a40859d634f0559617"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "host": {
+    "os": "macOS",
+    "version": "27.0.1",
+    "hardwareModel": "MacBookPro18,1",
+    "arch": "arm64",
+    "kern.hv_support": 1
+  },
+  "tart": {
+    "version": "2.42.0",
+    "archiveSha256": "a95dda214b5f676298430d665a8174992e6b300dd20c653385b60481ae819ddf",
+    "appCodeSignatureVerified": true
+  },
+  "guest": {
+    "imageSeal": "d738e32e35516861e692fd6ef179c91352484e46e79455fbdf2ece4ed7781cbc",
+    "guestOS": "macos",
+    "guestVersion": "14.8.7",
+    "guestArch": "arm64",
+    "model": "VirtualMac2,1"
+  },
+  "fixtures": {
+    "nativeSha256": "f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+    "npmSha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+    "nodeExecutableSha256": "2e3f1286a7eb3736346ed1803e458a0ff909e2b2d5bc746144dcb76970e9b99d"
+  },
+  "verification": {
+    "command": "python -m unittest discover -s tests -p test_macos_provider.py -v",
+    "realGuestEnabled": true,
+    "passed": 11,
+    "skipped": 0,
+    "failed": 0,
+    "seconds": 114.765,
+    "observationsInOptInTest": [
+      "Mach-O stdio",
+      "Mach-O owned-file-read",
+      "npm stdio"
+    ]
+  }
+}

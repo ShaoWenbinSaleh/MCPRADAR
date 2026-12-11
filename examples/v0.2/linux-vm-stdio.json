@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:32:58+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "conditions": [],
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "stdio",
+    "profile": "linux-stdio",
+    "sha256": "269fb953a357da6d79d323c41848bdd9ce84947991094b2c9d37c13ab1bf5222",
+    "guestOS": "linux"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "complete"
+  },
+  "details": {
+    "runId": "e143cbd75515af2d0ae9e1e5a98c4c74",
+    "profile": "linux-stdio",
+    "identityScope": "synthetic",
+    "destroyed": true,
+    "objects": {
+      "tools": [
+        {
+          "name": "vm_echo",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "properties": []
+        }
+      ]
+    },
+    "protocolVersion": "2025-11-25",
+    "guestOS": "linux",
+    "nameCollisions": []
+  },
+  "action": "no_issue_found",
+  "sourceId": "src-9e8b78fa7b21b7ec5a1986427619c25c49993c2daa654da233c35e65b8d30354",
+  "sourceKind": "binary",
+  "subjectId": "owned-VM-fixture",
+  "immutableRef": "sha256:269fb953a357da6d79d323c41848bdd9ce84947991094b2c9d37c13ab1bf5222",
+  "context": {
+    "transport": "stdio",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "synthetic",
+    "profile": "linux-stdio",
+    "arch": "null"
+  },
+  "serviceKey": "9dc99e2c35edf3a681ae601cdc1cf1f80c42c1a0ac70f9ffac35198ae7fd6c6d",
+  "serviceBindings": {
+    "": "9dc99e2c35edf3a681ae601cdc1cf1f80c42c1a0ac70f9ffac35198ae7fd6c6d"
+  },
+  "inventory": {
+    "1c3365a6351bc5b98e60bc0948911263489ef1ba7c686fd363d67480ff8fab4a": [
+      {
+        "objectId": "1c3365a6351bc5b98e60bc0948911263489ef1ba7c686fd363d67480ff8fab4a",
+        "serviceKey": "9dc99e2c35edf3a681ae601cdc1cf1f80c42c1a0ac70f9ffac35198ae7fd6c6d",
+        "kind": "tools",
+        "key": "vm_echo",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "properties": []
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ]
+  },
+  "reportId": "r-01405ab9ef6c4d549057e7828c31b8f7",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "abc71534a9bbc005fec7eee8238cf49f776593e5b968cf95e1f29b1691d2d2bf",
+      "objectId": "1c3365a6351bc5b98e60bc0948911263489ef1ba7c686fd363d67480ff8fab4a",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "42f76d137445a487def9c204772273c060e1839420737f0b806c090d32a70b0a",
+      "objectId": "123c55892c6fb3119b85d40d1d377c5f227b4f2e058ef4a0b7962e01b3d14145",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "1c3365a6351bc5b98e60bc0948911263489ef1ba7c686fd363d67480ff8fab4a",
+    "123c55892c6fb3119b85d40d1d377c5f227b4f2e058ef4a0b7962e01b3d14145"
+  ]
+}

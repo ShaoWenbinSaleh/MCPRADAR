@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.4",
+  "observedAt": "2026-12-04T17:22:34+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "af047b632fb11f87a3ca176e2e015dd54cc5ad2a128ebf06b70a16e1de1370cb",
+    "name": "@modelcontextprotocol/server-google-maps",
+    "version": "0.6.2",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 7,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 172,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk",
+      "@types/node-fetch",
+      "node-fetch"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-google-maps",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "installationConditions": [
+      {
+        "condition": "Set GOOGLE_MAPS_API_KEY in the environment to pass the startup check.",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 7,
+            "column": 20,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 8,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 10,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "GOOGLE_MAPS_API_KEY",
+        "requirement": "required",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 7,
+            "column": 20,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 8,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 10,
+            "column": 9,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 1,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Set GOOGLE_MAPS_API_KEY in the environment to pass the startup check."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-354929cc2b0dca89bc728fa677cdc52bef64ff7ce66826b5a08c343e99c2cea1",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-google-maps",
+  "immutableRef": "sha256:af047b632fb11f87a3ca176e2e015dd54cc5ad2a128ebf06b70a16e1de1370cb",
+  "context": {},
+  "serviceKey": "ea2f2ae18cc2080640bdc5fd3d69930799c1d9068a76c7be6b7d2f914fe23dbe",
+  "serviceBindings": {
+    "mcp-server-google-maps": "ea2f2ae18cc2080640bdc5fd3d69930799c1d9068a76c7be6b7d2f914fe23dbe"
+  },
+  "inventory": {
+    "5ee487e3d766f904644366a2b11deed7d4853759494972561550349a53c4555f": [
+      {
+        "objectId": "5ee487e3d766f904644366a2b11deed7d4853759494972561550349a53c4555f",
+        "serviceKey": "ea2f2ae18cc2080640bdc5fd3d69930799c1d9068a76c7be6b7d2f914fe23dbe",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "38843a85df9eb9743aef0bdf47a0d7c66814d29b44dfbe4ec750aa7a2e84e28f": [
+      {
+        "objectId": "38843a85df9eb9743aef0bdf47a0d7c66814d29b44dfbe4ec750aa7a2e84e28f",
+        "serviceKey": "ea2f2ae18cc2080640bdc5fd3d69930799c1d9068a76c7be6b7d2f914fe23dbe",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 7,
+          "layer": "static"
+        }
+      }
+    ],
+    "4b3c2b4ebac08dca9b6145d85f6dd2b3dd059872c33a0c92b01b3428d21caf71": [
+      {
+        "objectId": "4b3c2b4ebac08dca9b6145d85f6dd2b3dd059872c33a0c92b01b3428d21caf71",
+        "serviceKey": "ea2f2ae18cc2080640bdc5fd3d69930799c1d9068a76c7be6b7d2f914fe23dbe",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 172,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-3670b95f48c543888eb36d0b06364093",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "81e54159959921ab64874bd51d999e466c99df16b5b49f0729f5601ff323efe1",
+      "objectId": "5ee487e3d766f904644366a2b11deed7d4853759494972561550349a53c4555f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "83b7c1a349a2053298a7fd7b32421d61e675c49db07c8e6296fa8cea5b2412f9",
+      "objectId": "38843a85df9eb9743aef0bdf47a0d7c66814d29b44dfbe4ec750aa7a2e84e28f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dc2e3f7f4a1e2228782b41746c657a96a5afb4b022b9a4cc39cbc0f98e389dc5",
+      "objectId": "4b3c2b4ebac08dca9b6145d85f6dd2b3dd059872c33a0c92b01b3428d21caf71",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "463a0e206e9f3e6d8a0c1651b4339149d8ffb60211747c0b51f70fdd70484d95",
+      "objectId": "631287879b7d0666c0bdf80405f75eb804316bd5107c42110845f9fbdc9c80a5",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "631287879b7d0666c0bdf80405f75eb804316bd5107c42110845f9fbdc9c80a5"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T12:42:14+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_sqlite-2025.4.25-py3-none-any.whl",
+    "sha256": "5ba5706aa29d249a3cde8226577e021c07792d3198e9db40fd005578d2a0801d",
+    "name": "mcp-server-sqlite",
+    "version": "2025.4.25",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_sqlite/server.py",
+        "layer": "static",
+        "line": 17
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp"
+    ],
+    "entrypoints": {
+      "mcp-server-sqlite": "mcp_server_sqlite:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "credentialRequirements": [
+      {
+        "variable": "PYTHONIOENCODING",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_server_sqlite/server.py",
+            "line": 17,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-sqlite",
+  "sourceId": "src-c19972d040935ca9995536ea034dde9f80f27184c207673f4cfd87a985a2a7a2",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-sqlite\",\"wheel\"]",
+  "immutableRef": "sha256:5ba5706aa29d249a3cde8226577e021c07792d3198e9db40fd005578d2a0801d",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "c017ebf7458650a2c02fc73e935ea201d9bd5288229bd93b08347c5504ea1e13",
+  "serviceBindings": {
+    "mcp-server-sqlite": "c017ebf7458650a2c02fc73e935ea201d9bd5288229bd93b08347c5504ea1e13"
+  },
+  "inventory": {
+    "570d637024bffc20f27e185d6430c6c82e7ce38eb0ac9e7a7f68e706216799e9": [
+      {
+        "objectId": "570d637024bffc20f27e185d6430c6c82e7ce38eb0ac9e7a7f68e706216799e9",
+        "serviceKey": "c017ebf7458650a2c02fc73e935ea201d9bd5288229bd93b08347c5504ea1e13",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_sqlite/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_sqlite/server.py",
+          "layer": "static",
+          "line": 17
+        }
+      }
+    ]
+  },
+  "reportId": "r-03bd8f040cd94b6b94f46ea07064f845",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "b183abd6e1551aa2646822cca31a8b03e16afc958d39a96c501ec6993995dcc2",
+      "objectId": "570d637024bffc20f27e185d6430c6c82e7ce38eb0ac9e7a7f68e706216799e9",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9264c8c76c3b127a04e4f5e3b1a5363c6048d063a26066d16ca8c8b2fc2168ef",
+      "objectId": "d68869f56086bdb91147947fa8348a4f1b33f4dc37cd9446aa29cdfb84fd131e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d68869f56086bdb91147947fa8348a4f1b33f4dc37cd9446aa29cdfb84fd131e"
+  ]
+}

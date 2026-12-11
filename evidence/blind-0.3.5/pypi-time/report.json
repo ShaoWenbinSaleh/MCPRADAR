@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-06T18:23:18+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_time-2026.12.5-py3-none-any.whl",
+    "sha256": "32a9f59b466c2b9b64c7e7dedbd39011f7fa52cff08c8e9d14fa222895ada40b",
+    "name": "mcp-server-time",
+    "version": "2026.12.5",
+    "format": "wheel",
+    "registryReleaseVerified": true
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "pydantic",
+      "tzdata",
+      "tzlocal"
+    ],
+    "entrypoints": {
+      "mcp-server-time": "mcp_server_time:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [
+      "mcp_server_time/server.py",
+      "mcp_server_time/server.py",
+      "mcp_server_time/server.py"
+    ],
+    "installationConditions": [
+      {
+        "condition": "When supplying --transport, choose one of stdio, streamable-http to pass the value check.",
+        "evidence": [
+          {
+            "member": "mcp_server_time/__init__.py",
+            "line": 14,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_time/transport.py",
+            "line": 27,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_time/__init__.py",
+            "line": 22,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_time/__init__.py",
+            "line": 23,
+            "column": 8,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_time/__init__.py",
+            "line": 29,
+            "column": 44,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "When supplying --transport, choose one of stdio, streamable-http to pass the value check."
+  ],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-time",
+  "sourceId": "src-6a604d2eae88acb7a9b6b6bf7a1a22a4491eee16ab992050dc35cd0f2a6fe6b2",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-time\",\"wheel\"]",
+  "immutableRef": "sha256:32a9f59b466c2b9b64c7e7dedbd39011f7fa52cff08c8e9d14fa222895ada40b",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "898020686d788de6662703da36f9b0c077eb3b7364f318084df486fb7b611a81",
+  "serviceBindings": {
+    "mcp-server-time": "898020686d788de6662703da36f9b0c077eb3b7364f318084df486fb7b611a81"
+  },
+  "inventory": {},
+  "reportId": "r-37065bffbf2d4cd8b912d01e035ca849",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "ededd40d2e29554c5df72e71f9c7a47ad901603f0223dab6dd7e12aa407fe964",
+      "objectId": "6dea09da52bd781b6386341933d1920a293e2faeac662ad717fa825f6ff8c7c3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "6dea09da52bd781b6386341933d1920a293e2faeac662ad717fa825f6ff8c7c3"
+  ]
+}

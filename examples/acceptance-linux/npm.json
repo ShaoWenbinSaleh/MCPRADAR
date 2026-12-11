@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-03T20:05:14+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "stdio",
+    "profile": "notes-linux-npm",
+    "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+    "arch": "arm64",
+    "guestOS": "linux"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "complete"
+  },
+  "details": {
+    "runId": "2c6feed94a5717d1deeece1254c75d53",
+    "profile": "notes-linux-npm",
+    "identityScope": "synthetic",
+    "destroyed": true,
+    "errors": {},
+    "packagePreparation": {
+      "mode": "dependency_free_tarball",
+      "installScriptsExecuted": false,
+      "skippedHooks": []
+    },
+    "objects": {
+      "tools": [
+        {
+          "name": "vm_echo",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "properties": []
+        }
+      ]
+    },
+    "protocolVersion": "2025-11-25",
+    "registeredImageSha256": "2665de8888fe8ba2501a1219a4e76a2756b5fa0c4005fd39a24f8101872c784e",
+    "guestOS": "linux",
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "no_issue_found",
+  "sourceId": "src-59f757ba242c65b895348d65eb3f9c79ff431c2e9d24275c987d8f6d682a76ae",
+  "sourceKind": "npm",
+  "subjectId": "mcp-radar-owned-notes",
+  "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+  "context": {
+    "transport": "stdio",
+    "arch": "arm64",
+    "guestOS": "linux",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "synthetic",
+    "profile": "notes-linux-npm"
+  },
+  "serviceKey": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958",
+  "serviceBindings": {
+    "": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958"
+  },
+  "inventory": {
+    "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db": [
+      {
+        "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+        "serviceKey": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958",
+        "kind": "tools",
+        "key": "vm_echo",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "properties": []
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ]
+  },
+  "reportId": "r-b72aca02b377493a85f64ff0591058d5",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "78aaffacd8a5571d8c4c89d1f0069f18ac1f20be3afea85e47f0d4f1f2fb4af3",
+      "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fc9a185aff163a6ae47617cbaad9f5f3d2a4d9d4d18781abd505e1c69c262d51",
+      "objectId": "7aefe7773a7da8570d6a55e4a7221f8ce6d56911c0ac444eeb90f1543eca6310",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+    "7aefe7773a7da8570d6a55e4a7221f8ce6d56911c0ac444eeb90f1543eca6310"
+  ]
+}

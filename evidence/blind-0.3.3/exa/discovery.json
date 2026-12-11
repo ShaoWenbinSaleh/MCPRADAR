@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://mcp.exa.ai/mcp",
+  "release": "0.3.3",
+  "startUtc": "2026-12-04T07:07:34.174449+00:00",
+  "endUtc": "2026-12-04T07:07:35.494508+00:00",
+  "exitCode": 3,
+  "requests": [
+    {
+      "http": "POST",
+      "method": "initialize",
+      "id": 1,
+      "authorizationHeaderPresent": false,
+      "transportError": "ObservationError"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "input": "@modelcontextprotocol/server-brave-search",
+  "action": "insufficient_evidence",
+  "findings": 3,
+  "conditions": [],
+  "registry": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-brave-search/0.6.2",
+  "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-brave-search/-/server-brave-search-0.6.2.tgz",
+  "sha256": "91733a4e1e0c0de6738d3542135c40bd4356aa48a336191c855e4f9feac40f85",
+  "integrity": "sha512-AtdnPh8zVsEooXWZD21Negz3JL6iRmKf4sUtwCrLe0e83QBJD6Hf5B3rOFkwsrnTew/6xL7oyRkhc6YuXhuuhQ==",
+  "version": "0.6.2",
+  "bin": {
+    "mcp-server-brave-search": "dist/index.js"
+  },
+  "findingLocatorsChecked": 3,
+  "manualReview": {
+    "member": "package/dist/index.js",
+    "memberSha256": "77e25b486799780f565f1428388da699b4bfc7fa9628c24745fcaf9e3ea4fa05",
+    "locations": [
+      {
+        "line": 68,
+        "column": 23,
+        "token": "process.env.BRAVE_API_KEY"
+      },
+      {
+        "line": 71,
+        "column": 5,
+        "token": "process.exit(1)"
+      }
+    ],
+    "meaning": "Exits when the search API key is missing."
+  }
+}

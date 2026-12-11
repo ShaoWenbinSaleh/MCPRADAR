@@ -1,0 +1,3 @@
+Registered mcp-server-mermaid, mcp-server-markdownify, mcp-server-coinmarketcap, mcp-server-pandoc and mcp-server-youtube-transcript before reading the samples. The baseline is the archived wheel from the third round's binding-retest. Failed names are kept.
+All five first choices returned 404. Before looking at any source, mcp-pandoc, mcp-hn, mcp-youtube and mcp-wolfram-alpha were added.
+The first four packages have no positive example of an optional credential. Before changing rules, pubmed-mcp-server was added, still using the same archived wheel; the targeted extra sample's results are listed separately.

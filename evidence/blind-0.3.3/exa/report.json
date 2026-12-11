@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T07:07:35+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://mcp.exa.ai/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "failed",
+    "tools/list": "not_run",
+    "resources/list": "not_run",
+    "resources/templates/list": "not_run",
+    "prompts/list": "not_run",
+    "schema_fields": "not_run"
+  },
+  "findings": [],
+  "details": {
+    "observedAt": "2026-12-04T07:07:34.242838+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": null,
+    "objects": {},
+    "pages": {},
+    "errors": {
+      "initialize": {
+        "reason": "insufficient_scope",
+        "httpStatus": 403
+      }
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-3a0bbb005a1f778f219379d20626ea33284035b8be4fd1fe676dfbb08be96917",
+  "sourceKind": "endpoint",
+  "subjectId": "https://mcp.exa.ai/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": null,
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "c3aecb5a473357562591f815dd41c52e90b76096ae74b1e27deaa3f499e92f12",
+  "serviceBindings": {
+    "": "c3aecb5a473357562591f815dd41c52e90b76096ae74b1e27deaa3f499e92f12"
+  },
+  "inventory": {},
+  "reportId": "r-efac54d859a74e4c9e934cb4d523a91b",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "0adce10686dea8b058c4ba997987662bdd6be2d191ca5c5b77062821a6829fce",
+      "objectId": "5a5e9935e805e156e965063e28e4fdf0d75859ced3be23cfc4bf68bf307e9f5f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "5a5e9935e805e156e965063e28e4fdf0d75859ced3be23cfc4bf68bf307e9f5f"
+  ]
+}

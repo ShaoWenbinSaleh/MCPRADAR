@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T12:42:14+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_qdrant-0.8.1-py3-none-any.whl",
+    "sha256": "eb7b36105021b431989f5a0f794591e52d48d3a6afb1a033d65fd8a08a68991c",
+    "name": "mcp-server-qdrant",
+    "version": "0.8.1",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "fastembed",
+      "fastmcp",
+      "pydantic",
+      "qdrant-client"
+    ],
+    "entrypoints": {
+      "mcp-server-qdrant": "mcp_server_qdrant.main:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "When supplying --transport, choose one of stdio, sse, streamable-http to pass the value check.",
+        "evidence": [
+          {
+            "member": "mcp_server_qdrant/main.py",
+            "line": 13,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_qdrant/main.py",
+            "line": 18,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_qdrant/main.py",
+            "line": 24,
+            "column": 23,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "When supplying --transport, choose one of stdio, sse, streamable-http to pass the value check."
+  ],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-qdrant",
+  "sourceId": "src-3e45ab71cb1c5534702f1fd41e46b0312dbeb4b3b219054ddac1b2c5e6be10d9",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-qdrant\",\"wheel\"]",
+  "immutableRef": "sha256:eb7b36105021b431989f5a0f794591e52d48d3a6afb1a033d65fd8a08a68991c",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "1b124ba38b656c80db2dc8d4047cf7a2fb9e86750dcec0b1a7d98d2989a4da27",
+  "serviceBindings": {
+    "mcp-server-qdrant": "1b124ba38b656c80db2dc8d4047cf7a2fb9e86750dcec0b1a7d98d2989a4da27"
+  },
+  "inventory": {},
+  "reportId": "r-a8b7aca85b1047d69abbcccb09bacdcf",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "14e732ccd82cf0c9e6726912ace7b10d341142f5ff31d9507a908d892f683861",
+      "objectId": "9ffb65f1eed2af189f3827518b59604b963a7e79d1cfd0b914d3205d3dcf74d4",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "9ffb65f1eed2af189f3827518b59604b963a7e79d1cfd0b914d3205d3dcf74d4"
+  ]
+}

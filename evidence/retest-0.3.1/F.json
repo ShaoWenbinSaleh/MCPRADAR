@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.1",
+  "observedAt": "2026-12-04T06:04:22+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "requiredChecks": [
+    "config_projection"
+  ],
+  "coverage": {
+    "config_projection": "complete",
+    "effective_authorization": "not_run"
+  },
+  "details": {
+    "client": "vscode",
+    "clientVersion": null,
+    "configScope": "unknown",
+    "effectiveAuthorization": "unknown",
+    "limitations": [
+      "Configuration is a declaration; effective grants require separate verified evidence.",
+      "Unknown positional arguments and unrecognised option values are omitted."
+    ],
+    "projectionVersion": 3,
+    "servers": [
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "npx",
+        "name": "ESLint",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "kind": "npm",
+          "name": "eslint",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "other",
+        "name": "aspire",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "npx",
+        "name": "chrome-devtools",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "fixed": false,
+          "kind": "npm",
+          "name": "chrome-devtools-mcp",
+          "tag": "latest",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "npx",
+        "name": "context7",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "fixed": false,
+          "kind": "npm",
+          "name": "@upstash/context7-mcp",
+          "tag": "latest",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": false,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "mcp.deepwiki.com",
+          "port": null,
+          "route": "/sse",
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "deepwiki",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": false,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "api.githubcopilot.com",
+          "port": null,
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "github",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": true,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "huggingface.co",
+          "port": null,
+          "route": "/mcp",
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "huggingface",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "uvx",
+        "name": "markitdown",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "kind": "pypi",
+          "name": "markitdown-mcp",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [
+          "MEMORY_FILE_PATH"
+        ],
+        "launcher": "npx",
+        "name": "memory",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "kind": "npm",
+          "name": "@modelcontextprotocol/server-memory",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": false,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "learn.microsoft.com",
+          "port": null,
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "microsoft-docs",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "npx",
+        "name": "playwright",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "fixed": false,
+          "kind": "npm",
+          "name": "@playwright/mcp",
+          "tag": "latest",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "npx",
+        "name": "sequentialthinking",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "kind": "npm",
+          "name": "@modelcontextprotocol/server-sequential-thinking",
+          "version": null
+        },
+        "transport": "stdio"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "credentialHeaderDeclared": false,
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "endpointHint": {
+          "hostname": "mcp.svelte.dev",
+          "port": null,
+          "route": "/mcp",
+          "scheme": "https"
+        },
+        "environmentNames": [],
+        "name": "svelte",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "transport": "http"
+      },
+      {
+        "confirmationClaim": "unknown",
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "docker",
+        "name": "terraform",
+        "receiptBinding": null,
+        "scopeClaims": [],
+        "sourceHint": {
+          "fixed": false,
+          "kind": "oci",
+          "name": "hashicorp/terraform-mcp-server"
+        },
+        "transport": "stdio"
+      }
+    ],
+    "unparsedEntries": 0,
+    "nameCollisions": []
+  },
+  "findings": [],
+  "source": {
+    "kind": "config",
+    "sha256": "1cbba9e1d7894b805da37a9b4ab2293f1d4f450ffdeaaf65ec5b3ece89bab0ca"
+  },
+  "conditions": [
+    "Pin and audit an exact version of chrome-devtools-mcp before installation.",
+    "Pin and audit an exact version of @upstash/context7-mcp before installation.",
+    "Pin and audit an exact version of @playwright/mcp before installation."
+  ],
+  "action": "use_with_conditions",
+  "sourceId": "src-c2f652e7ea51ff93b9e0e9ef45796a147825faaa58f276c2d9160d62c8e94ee9",
+  "sourceKind": "config",
+  "subjectId": "config:mcp.json",
+  "immutableRef": "sha256:e4e1b5cdb79ae78388c636cb9e58154c302dba3f46b04f695a87909c6d126c14",
+  "context": {},
+  "serviceKey": "fcba774bf103e43d1b4e89182cbe5ce876d5aa244f8a83a88b40761c9da297c4",
+  "serviceBindings": {
+    "": "fcba774bf103e43d1b4e89182cbe5ce876d5aa244f8a83a88b40761c9da297c4"
+  },
+  "inventory": {},
+  "reportId": "r-916847ae81b64b139dde02e335cb3767",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "7c800e8d2e362ec4cb01958ddef71e530316a01791f661496f19a15e03516a52",
+      "objectId": "a28fd4a10c5263bdbe21f3a4d986b26976e983f81aeb2eb9fa75aa903e7a0a97",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "a28fd4a10c5263bdbe21f3a4d986b26976e983f81aeb2eb9fa75aa903e7a0a97"
+  ]
+}

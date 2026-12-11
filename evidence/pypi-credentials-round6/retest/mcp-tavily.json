@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T14:20:24+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_tavily-0.1.10-py3-none-any.whl",
+    "sha256": "35976615f259afb428b394fc7cbaaee83d63c7acce0f8bad35fc4e350b96b459",
+    "name": "mcp-tavily",
+    "version": "0.1.10",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tavily/__init__.py",
+        "layer": "static",
+        "line": 26
+      }
+    },
+    {
+      "title": "Source references os.getenv",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_tavily/server.py",
+        "layer": "static",
+        "line": 425
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "pydantic",
+      "python-dotenv",
+      "tavily-python",
+      "pytest",
+      "pytest-asyncio",
+      "pytest-mock",
+      "pytest-cov"
+    ],
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "Supply --api-key or set TAVILY_API_KEY in the environment when starting this CLI.",
+        "evidence": [
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 17,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 23,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 26,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 28,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "Set TAVILY_API_KEY when running mcp_server_tavily/server.py as __main__.",
+        "evidence": [
+          {
+            "member": "mcp_server_tavily/server.py",
+            "line": 417,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/server.py",
+            "line": 425,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/server.py",
+            "line": 427,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "TAVILY_API_KEY",
+        "requirement": "optional",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 17,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 23,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 26,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_tavily/__init__.py",
+            "line": 28,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "uses": [
+          {
+            "kind": "cli_alternative",
+            "flag": "--api-key",
+            "evidence": [
+              {
+                "member": "mcp_server_tavily/__init__.py",
+                "line": 17,
+                "column": 5,
+                "layer": "static"
+              },
+              {
+                "member": "mcp_server_tavily/__init__.py",
+                "line": 23,
+                "column": 5,
+                "layer": "static"
+              },
+              {
+                "member": "mcp_server_tavily/__init__.py",
+                "line": 26,
+                "column": 5,
+                "layer": "static"
+              },
+              {
+                "member": "mcp_server_tavily/__init__.py",
+                "line": 28,
+                "column": 9,
+                "layer": "static"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Supply --api-key or set TAVILY_API_KEY in the environment when starting this CLI.",
+    "Set TAVILY_API_KEY when running mcp_server_tavily/server.py as __main__."
+  ],
+  "inspectorDigest": "2f979c3de0e686d186891a7ab534b23eee8ec141301382ed61a9e33d7e10bcb1",
+  "scannerDigest": "2f979c3de0e686d186891a7ab534b23eee8ec141301382ed61a9e33d7e10bcb1",
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-tavily",
+  "sourceId": "src-5ef04334eca0763ca1bacd375469fa9abbe5c7d0a73738ee3a2f20a28e24fd38",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-tavily\",\"wheel\"]",
+  "immutableRef": "sha256:35976615f259afb428b394fc7cbaaee83d63c7acce0f8bad35fc4e350b96b459",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "9809c71cfa1a216d7d8091c32eb6619c08ff6c02e4b4c87ea6f5d8d76cb7a5b7",
+  "serviceBindings": {
+    "": "9809c71cfa1a216d7d8091c32eb6619c08ff6c02e4b4c87ea6f5d8d76cb7a5b7"
+  },
+  "inventory": {
+    "b78f32ef9e6c70713eb282c7550c1007a405a3f74b3724eb1fe53f78ace7593f": [
+      {
+        "objectId": "b78f32ef9e6c70713eb282c7550c1007a405a3f74b3724eb1fe53f78ace7593f",
+        "serviceKey": "9809c71cfa1a216d7d8091c32eb6619c08ff6c02e4b4c87ea6f5d8d76cb7a5b7",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"mcp_server_tavily/__init__.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tavily/__init__.py",
+          "layer": "static",
+          "line": 26
+        }
+      }
+    ],
+    "a4e0d1126b55434ee906c2e99a571691cb73ec7ce539320b057481703c9d8043": [
+      {
+        "objectId": "a4e0d1126b55434ee906c2e99a571691cb73ec7ce539320b057481703c9d8043",
+        "serviceKey": "9809c71cfa1a216d7d8091c32eb6619c08ff6c02e4b4c87ea6f5d8d76cb7a5b7",
+        "kind": "finding",
+        "key": "[\"Source references os.getenv\",\"mcp_server_tavily/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_tavily/server.py",
+          "layer": "static",
+          "line": 425
+        }
+      }
+    ]
+  },
+  "reportId": "r-14d02307d5d24721bd1e2d5ca7389fdb",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "bf15c4e9979201d57e7eb136fb9ab61ae7c63d442cf693cb9a3a6079a1b5fe66",
+      "objectId": "b78f32ef9e6c70713eb282c7550c1007a405a3f74b3724eb1fe53f78ace7593f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "13dce22a6d267814e9b7c35728a1702fc6a693196f89dd0c2d66af6ce9bf019a",
+      "objectId": "a4e0d1126b55434ee906c2e99a571691cb73ec7ce539320b057481703c9d8043",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a6dde21dff21a010f7420e8e23b18c9519660e1f3cdd2fc815aa495d62850ac9",
+      "objectId": "58908776b0c7e61647fd64dceb56f117d494db8bc4f7ad32ea89942a9f7fef24",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "b78f32ef9e6c70713eb282c7550c1007a405a3f74b3724eb1fe53f78ace7593f",
+    "a4e0d1126b55434ee906c2e99a571691cb73ec7ce539320b057481703c9d8043",
+    "58908776b0c7e61647fd64dceb56f117d494db8bc4f7ad32ea89942a9f7fef24"
+  ]
+}

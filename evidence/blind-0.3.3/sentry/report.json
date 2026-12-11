@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T07:07:42+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "be35d51f21f5faf4c347b60e7d790fb667dc05a810dde6cee4b15100e95a183a",
+    "name": "@sentry/mcp-server",
+    "version": "4.0.0",
+    "registryReleaseVerified": true
+  },
+  "findings": [],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [],
+    "entrypoints": [
+      {
+        "label": "sentry-mcp",
+        "member": "package/dist/sentry-mcp.cjs",
+        "present": true
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [
+      "package/dist/sentry-mcp.cjs"
+    ],
+    "sourceFilesInspected": 0,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-ad81daf9cf6c426de9800899dcb13056ee8dcb730d6c0665ce755e1fb21ec5fb",
+  "sourceKind": "npm",
+  "subjectId": "npm:@sentry/mcp-server",
+  "immutableRef": "sha256:be35d51f21f5faf4c347b60e7d790fb667dc05a810dde6cee4b15100e95a183a",
+  "context": {},
+  "serviceKey": "ba883bf4f811a2680a7bcdb3c61f7cf62015e67dab77b3b8cf598e39ed8d16bb",
+  "serviceBindings": {
+    "sentry-mcp": "ba883bf4f811a2680a7bcdb3c61f7cf62015e67dab77b3b8cf598e39ed8d16bb"
+  },
+  "inventory": {},
+  "reportId": "r-ad774077bca84d27813a3be89ce55fc2",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "1a4e7c37569e7c10202a83c7d018b24ff1f3e29ec4ca2a83954f542aa9794b83",
+      "objectId": "9f5d4b171c645e2db69b1f2f4efd564a166ae7184f6c7a33b9e3c500094b9292",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "9f5d4b171c645e2db69b1f2f4efd564a166ae7184f6c7a33b9e3c500094b9292"
+  ]
+}

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+.ruff_cache/
+.mcp-radar/
+
+# Raw per-entry benchmark reports are large and regenerable; keep only summaries.
+benchmarks/results/*/*.json
+!benchmarks/results/*/summary.json
+.DS_Store

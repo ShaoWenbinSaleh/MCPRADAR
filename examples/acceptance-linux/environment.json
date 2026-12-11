@@ -1,0 +1,51 @@
+{
+  "guest": "Debian GNU/Linux 13 ARM64",
+  "hypervisor": "QEMU 11.1.4, TCG, no NIC / no host mount",
+  "baseImage": "official Debian trixie generic arm64",
+  "downloadedBaseSha512": "cb7b8eeebba4ba932fbae212e4753d01ea6df1886d896ce8aee90200744bae7ef9b737de117ac9c3fd89b65a1c282f0fbaf3143769d00c619390c9c3117c052f",
+  "preparedImageSha256": "2665de8888fe8ba2501a1219a4e76a2756b5fa0c4005fd39a24f8101872c784e",
+  "guestNode": "22.16.0",
+  "nativeCompiler": "go1.27.4",
+  "nativeBuild": "GOOS=linux GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -ldflags='-s -w -buildid='",
+  "ownerFixtureDigests": {
+    "package.json": "f87d70380997e92cecb7439c8de0e6ecc0349012aadc4687227cbc1999b6978c",
+    "server.js": "aa7493a6e045d0b00729f1b80cfc7032c145204dfe953e8b1485a54911f9637b",
+    "main.go": "64f3603bd88f83a779f6404641be125edfb586b6d90894b39f1057037aa87bc7"
+  },
+  "packagedArtifacts": {
+    "npm": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+    "ELF": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1"
+  },
+  "guestModuleDigests": {
+    "remote": "6b992f2c35e5967c72735229b51908bd30c799618128c5317a17a8278fe418ba",
+    "vm_guest": "f736d8b52238e17c4b7aebe6544dc8f4e09e1dc6614739f9885c1ef94305d187",
+    "__init__": "bf9ae469e7608727a063dc12260c5ae12ddb0a4da3e8149b5b7a84c93c97b6b7",
+    "vm_linux_witness": "f3958dbcbe4b3c8be593124b98428cc7aae8761fbfd310bfec985bba1e683568"
+  },
+  "results": {
+    "npm": {
+      "runId": "2c6feed94a5717d1deeece1254c75d53",
+      "coverage": "complete",
+      "reportId": "r-b72aca02b377493a85f64ff0591058d5"
+    },
+    "elf": {
+      "runId": "f4474e5daa2964f272a70273315284c4",
+      "coverage": "complete",
+      "reportId": "r-c411bc0db87b41bd9ea351bd49a6f891"
+    },
+    "fault": {
+      "runId": "09f0aad1dd5edee3a80ea9e5c60654dc",
+      "coverage": "partial",
+      "reportId": "r-1c73b575e4df492492872b9426447f48"
+    },
+    "observe": {
+      "runId": "fc3e2169f14fa4987de44823b9d93b2f",
+      "coverage": "complete",
+      "reportId": "r-e1677cc065214d5a80ca83f225ff717b"
+    }
+  },
+  "imagePreparationBoot": {
+    "distributionBanner": "Welcome to Debian GNU/Linux 13 (trixie)!",
+    "kernelRelease": "6.12.118+deb13-arm64"
+  }
+}

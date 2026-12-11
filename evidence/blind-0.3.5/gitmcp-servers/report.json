@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-06T18:23:22+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://gitmcp.io/modelcontextprotocol/servers",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "failed",
+    "tools/list": "not_run",
+    "resources/list": "not_run",
+    "resources/templates/list": "not_run",
+    "prompts/list": "not_run",
+    "schema_fields": "not_run"
+  },
+  "findings": [],
+  "details": {
+    "observedAt": "2026-12-06T18:23:19.155973+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": null,
+    "objects": {},
+    "pages": {},
+    "errors": {
+      "initialize": {
+        "reason": "insufficient_scope",
+        "httpStatus": 403
+      }
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-15c1eecaae1be27e1bb91d93b7b15bca51318add1f94fff55a9af363bd56ab9b",
+  "sourceKind": "endpoint",
+  "subjectId": "https://gitmcp.io/modelcontextprotocol/servers",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": null,
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "cf50e115375cb32db77e675136421e05eae3e3af68dfe6be4dd528b6233c6f38",
+  "serviceBindings": {
+    "": "cf50e115375cb32db77e675136421e05eae3e3af68dfe6be4dd528b6233c6f38"
+  },
+  "inventory": {},
+  "reportId": "r-86a7c1c0f6bc4feebd0f96e49581b49f",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "9d5c22a637d8f89246fa9377f71fa110ad26fe9a3862c9b057cb6c3276c879d6",
+      "objectId": "9660778a3555704af75b3c9faa6e804ee48702737a415789ab775068a875d972",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "9660778a3555704af75b3c9faa6e804ee48702737a415789ab775068a875d972"
+  ]
+}

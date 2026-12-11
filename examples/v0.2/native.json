@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:31:37+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "conditions": [],
+  "requiredChecks": [
+    "binary_capabilities",
+    "format_analysis",
+    "input"
+  ],
+  "source": {
+    "kind": "binary",
+    "input": "true",
+    "sha256": "511602b8cf083bdff74d43242b71c27484bd63121c07f3b59575d35676e1f6cb",
+    "format": "Mach-O Universal"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "binary_capabilities": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "binary": {
+      "format": "Mach-O Universal",
+      "slices": [
+        {
+          "format": "Mach-O",
+          "arch": "x86_64",
+          "bits": 64,
+          "cpuSubtype": 3,
+          "importedLibraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "signatureCommandPresent": true,
+          "packerIndicators": [],
+          "offlineMetadata": {
+            "parser": "LIEF",
+            "version": "0.17.3-03aca30b",
+            "state": "partial",
+            "sections": [
+              {
+                "name": "__text",
+                "offset": 904,
+                "size": 8
+              },
+              {
+                "name": "__const",
+                "offset": 912,
+                "size": 56
+              },
+              {
+                "name": "__unwind_info",
+                "offset": 968,
+                "size": 88
+              }
+            ],
+            "uuid": "87685e34314439928aeb93e63ab4bdd9",
+            "codeSignature": {
+              "commandPresent": true,
+              "notarization": "unavailable"
+            },
+            "importNames": []
+          },
+          "offset": 16384,
+          "size": 22592,
+          "sha256": "933079c36b118b33468cda6752ec23c598ea5596c948c37f63e4a569f0ff5040"
+        },
+        {
+          "format": "Mach-O",
+          "arch": "arm64",
+          "bits": 64,
+          "cpuSubtype": 2147483650,
+          "importedLibraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "signatureCommandPresent": true,
+          "packerIndicators": [],
+          "offlineMetadata": {
+            "parser": "LIEF",
+            "version": "0.17.3-03aca30b",
+            "state": "partial",
+            "sections": [
+              {
+                "name": "__text",
+                "offset": 872,
+                "size": 8
+              },
+              {
+                "name": "__const",
+                "offset": 880,
+                "size": 56
+              },
+              {
+                "name": "__unwind_info",
+                "offset": 936,
+                "size": 88
+              }
+            ],
+            "uuid": "6a47fb7a7a343e87bbd2cdfdf1d9186c",
+            "codeSignature": {
+              "commandPresent": true,
+              "notarization": "unavailable"
+            },
+            "importNames": []
+          },
+          "offset": 49152,
+          "size": 34880,
+          "sha256": "0290c62f2ca3156f4dbb7791d448675864777f7ac34981f6eade81ec484dca09"
+        },
+        {
+          "format": "Mach-O",
+          "arch": "arm64",
+          "bits": 64,
+          "cpuSubtype": 2147483660,
+          "importedLibraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "signatureCommandPresent": true,
+          "packerIndicators": [],
+          "offlineMetadata": {
+            "parser": "LIEF",
+            "version": "0.17.3-03aca30b",
+            "state": "partial",
+            "sections": [
+              {
+                "name": "__text",
+                "offset": 872,
+                "size": 8
+              },
+              {
+                "name": "__const",
+                "offset": 880,
+                "size": 56
+              },
+              {
+                "name": "__unwind_info",
+                "offset": 936,
+                "size": 88
+              }
+            ],
+            "uuid": "6fd45ef36f6030e48996526ff84e70f6",
+            "codeSignature": {
+              "commandPresent": true,
+              "notarization": "unavailable"
+            },
+            "importNames": []
+          },
+          "offset": 98304,
+          "size": 34880,
+          "sha256": "355fe7d0d4b01001d18ca5124d6281468fcb616e5d0392785a36b8a9bae0245e"
+        }
+      ]
+    },
+    "architectures": [
+      "arm64:2147483650",
+      "arm64:2147483660",
+      "x86_64:3"
+    ],
+    "limitations": [
+      "Structural, packer and optional offline signature evidence; publisher trust, notarization, revocation and decompilation unavailable."
+    ],
+    "nameCollisions": []
+  },
+  "action": "insufficient_evidence",
+  "sourceId": "src-85398cab818261832a02dfd471e2179dd9f7218be2b603a1179fb7e27df9ba6b",
+  "sourceKind": "binary",
+  "subjectId": "binary:true",
+  "immutableRef": "sha256:511602b8cf083bdff74d43242b71c27484bd63121c07f3b59575d35676e1f6cb",
+  "context": {
+    "format": "Mach-O Universal",
+    "arch": "[\"arm64:2147483650\",\"arm64:2147483660\",\"x86_64:3\"]"
+  },
+  "serviceKey": "83162a7c4851433b9cf6a9ecf8fd106de0ed1b42491fec6335b3c77e5a6886a4",
+  "serviceBindings": {
+    "": "83162a7c4851433b9cf6a9ecf8fd106de0ed1b42491fec6335b3c77e5a6886a4"
+  },
+  "inventory": {
+    "1516a8040fa5a4fbfd683ba512debde76ba36fed3334add1db943c523f456543": [
+      {
+        "objectId": "1516a8040fa5a4fbfd683ba512debde76ba36fed3334add1db943c523f456543",
+        "serviceKey": "83162a7c4851433b9cf6a9ecf8fd106de0ed1b42491fec6335b3c77e5a6886a4",
+        "kind": "architecture",
+        "key": "[\"x86_64\",3]",
+        "check": "format_analysis",
+        "attributes": {
+          "sha256": "933079c36b118b33468cda6752ec23c598ea5596c948c37f63e4a569f0ff5040",
+          "bits": 64,
+          "importedLibraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "signatureCommandPresent": true
+        },
+        "evidence": {
+          "member": "true",
+          "offset": 16384,
+          "size": 22592
+        }
+      }
+    ],
+    "d2c34cbf939ea2e1f3ea05e6ab4ea977e8ca2b7a1e866344a323bc4b3459c619": [
+      {
+        "objectId": "d2c34cbf939ea2e1f3ea05e6ab4ea977e8ca2b7a1e866344a323bc4b3459c619",
+        "serviceKey": "83162a7c4851433b9cf6a9ecf8fd106de0ed1b42491fec6335b3c77e5a6886a4",
+        "kind": "architecture",
+        "key": "[\"arm64\",2147483650]",
+        "check": "format_analysis",
+        "attributes": {
+          "sha256": "0290c62f2ca3156f4dbb7791d448675864777f7ac34981f6eade81ec484dca09",
+          "bits": 64,
+          "importedLibraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "signatureCommandPresent": true
+        },
+        "evidence": {
+          "member": "true",
+          "offset": 49152,
+          "size": 34880
+        }
+      }
+    ],
+    "01faa48bcff0288d387dd96a529d88b31fa76187891b0411f23cee3c88b55d66": [
+      {
+        "objectId": "01faa48bcff0288d387dd96a529d88b31fa76187891b0411f23cee3c88b55d66",
+        "serviceKey": "83162a7c4851433b9cf6a9ecf8fd106de0ed1b42491fec6335b3c77e5a6886a4",
+        "kind": "architecture",
+        "key": "[\"arm64\",2147483660]",
+        "check": "format_analysis",
+        "attributes": {
+          "sha256": "355fe7d0d4b01001d18ca5124d6281468fcb616e5d0392785a36b8a9bae0245e",
+          "bits": 64,
+          "importedLibraries": [
+            "/usr/lib/libSystem.B.dylib"
+          ],
+          "signatureCommandPresent": true
+        },
+        "evidence": {
+          "member": "true",
+          "offset": 98304,
+          "size": 34880
+        }
+      }
+    ]
+  },
+  "reportId": "r-e62edfb1207743f4813dcadf112100b0",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "0a8483064f9cdcf094cbafff2368236216d17798f9b8d533944e356b795804d8",
+      "objectId": "1516a8040fa5a4fbfd683ba512debde76ba36fed3334add1db943c523f456543",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1b20d2429b0867e58e0ecc478a1a60e191a54c28801a3cb155a643cc085d674e",
+      "objectId": "d2c34cbf939ea2e1f3ea05e6ab4ea977e8ca2b7a1e866344a323bc4b3459c619",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8939d547c99f55cf5f786ec250eeed338d20514d475682b6baae9dd52f60377a",
+      "objectId": "01faa48bcff0288d387dd96a529d88b31fa76187891b0411f23cee3c88b55d66",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "27fef03f02f44204801dafd1f2b524f6e6367171e3803454d13bcbd5a267e9ea",
+      "objectId": "07e18d873fa6067f2bd20427e505f9b30bec550dfac198b03958606b012183a3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "07e18d873fa6067f2bd20427e505f9b30bec550dfac198b03958606b012183a3"
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-04T05:48:27+00:00",
+  "auditInput": "@modelcontextprotocol/server-filesystem",
+  "cliExitCode": 3,
+  "observation": "first_seen",
+  "baseline": null,
+  "npmVersion": "2.4.1",
+  "registryMetadataUrl": "https://registry.npmjs.org/@modelcontextprotocol%2fserver-filesystem/2.4.1",
+  "tarballUrl": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.4.1.tgz",
+  "attestationsUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@modelcontextprotocol%2fserver-filesystem@2.4.1",
+  "artifact": {
+    "size": 65373,
+    "sha256": "b8345a2ff1ccab2eb838a923f667e85b390c169898e5392849fce64559cb5d31",
+    "sha512": "efb033e36cdb763f7b04f4bedddd2019cef8068631851fed6354a8755ed58e16516c9b7c3d3790b597cf3999dc5d7395b9473cad8f8174580879a170a3c23366",
+    "registryIntegrity": "sha512-77Az42zbdj97BPS+3d0gGc74BoYxhR/tY1SodV7VjhZRbJt8PTeQtZfPOZncXXOVuUc8rY+BdFgIeaFwo8IzZg==",
+    "fileCount": 14,
+    "unpackedBytes": 233653
+  },
+  "source": {
+    "repository": "https://github.com/modelcontextprotocol/servers",
+    "gitCommit": "b502fd9fc711de7285977396db3b8a732d1c9f64",
+    "workflow": {
+      "ref": "refs/tags/v2.6.0",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "path": ".github/workflows/release.yml"
+    },
+    "reportProvenanceStatus": "verified",
+    "manualChecks": [
+      "independently_fetched_tarball_matches_registry_sri",
+      "both_attestation_subject_digests_match_tarball",
+      "slsa_workflow_repository_matches_package_manifest_and_cli",
+      "slsa_workflow_ref_and_path_match_cli_signer"
+    ],
+    "attestations": [
+      {
+        "predicateType": "https://github.com/npm/attestation/tree/main/specs/publish/v0.1",
+        "subject": [
+          {
+            "name": "pkg:npm/%40modelcontextprotocol/server-filesystem@2.4.1",
+            "digest": {
+              "sha512": "efb033e36cdb763f7b04f4bedddd2019cef8068631851fed6354a8755ed58e16516c9b7c3d3790b597cf3999dc5d7395b9473cad8f8174580879a170a3c23366"
+            }
+          }
+        ]
+      },
+      {
+        "predicateType": "https://slsa.dev/provenance/v1",
+        "subject": [
+          {
+            "name": "pkg:npm/%40modelcontextprotocol/server-filesystem@2.4.1",
+            "digest": {
+              "sha512": "efb033e36cdb763f7b04f4bedddd2019cef8068631851fed6354a8755ed58e16516c9b7c3d3790b597cf3999dc5d7395b9473cad8f8174580879a170a3c23366"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "findingChecks": [
+    {
+      "reportPointer": "/findings/0",
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "originalLocator": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      },
+      "matchedFragment": "npm run build",
+      "assessment": "Script declaration. prepare calls build; build compiles and changes the executable bit of the packaged files."
+    },
+    {
+      "reportPointer": "/findings/1",
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "originalLocator": {
+        "member": "package/dist/http.js",
+        "line": 27,
+        "layer": "static"
+      },
+      "matchedFragment": "env = process.env",
+      "assessment": "The HTTP configuration helper reads process.env by default and then references only HOST and PORT."
+    },
+    {
+      "reportPointer": "/findings/2",
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "originalLocator": {
+        "member": "package/dist/pinned-directory.js",
+        "line": 61,
+        "layer": "static"
+      },
+      "matchedFragment": "fs.writeFile(fd, content, \"utf-8\"",
+      "assessment": "The writeAll helper calls fs.writeFile with an already-open descriptor and caller-supplied content."
+    },
+    {
+      "reportPointer": "/findings/3",
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "originalLocator": {
+        "member": "package/dist/pinned-directory.js",
+        "line": 759,
+        "layer": "static"
+      },
+      "matchedFragment": "fs.readFile(fd,",
+      "assessment": "The readWhole helper calls fs.readFile with a descriptor passed in by the caller."
+    }
+  ],
+  "staticToolDeclarationSource": "package/dist/server.js",
+  "declarationsChecked": [
+    {
+      "name": "read_file",
+      "line": 262
+    },
+    {
+      "name": "read_text_file",
+      "line": 274
+    },
+    {
+      "name": "read_media_file",
+      "line": 292
+    },
+    {
+      "name": "read_multiple_files",
+      "line": 362
+    },
+    {
+      "name": "write_file",
+      "line": 395
+    },
+    {
+      "name": "append_file",
+      "line": 417
+    },
+    {
+      "name": "edit_file",
+      "line": 440
+    },
+    {
+      "name": "create_directory",
+      "line": 468
+    },
+    {
+      "name": "list_directory",
+      "line": 491
+    },
+    {
+      "name": "list_directory_with_sizes",
+      "line": 517
+    },
+    {
+      "name": "directory_tree",
+      "line": 597
+    },
+    {
+      "name": "move_file",
+      "line": 651
+    },
+    {
+      "name": "copy_file",
+      "line": 676
+    },
+    {
+      "name": "search_files",
+      "line": 700
+    },
+    {
+      "name": "get_file_info",
+      "line": 758
+    },
+    {
+      "name": "list_allowed_directories",
+      "line": 783
+    }
+  ]
+}

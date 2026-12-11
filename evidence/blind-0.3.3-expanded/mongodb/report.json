@@ -1,0 +1,320 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:17+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "55962cd955415513d5a7ed6d140fef1c7b45ac080deda2db10b1fac5623b23ac",
+    "name": "mongodb-mcp-server",
+    "version": "3.4.0",
+    "registryReleaseVerified": true
+  },
+  "findings": [],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/node",
+      "@mongodb-js/mcp-atlas-api-client",
+      "@mongodb-js/mcp-atlas-telemetry",
+      "@mongodb-js/mcp-cli",
+      "@mongodb-js/mcp-core",
+      "@mongodb-js/mcp-http-runners",
+      "@mongodb-js/mcp-logging",
+      "@mongodb-js/mcp-metrics",
+      "@mongodb-js/mcp-setup",
+      "@mongodb-js/mcp-tools-assistant",
+      "@mongodb-js/mcp-tools-atlas",
+      "@mongodb-js/mcp-tools-atlas-local",
+      "@mongodb-js/mcp-tools-mongodb",
+      "@mongodb-js/mcp-types",
+      "@mongodb-js/mcp-ui",
+      "@mongosh/service-provider-node-driver"
+    ],
+    "entrypoints": [
+      {
+        "label": "mongodb-mcp-server",
+        "member": "package/dist/esm/index.js",
+        "present": true
+      },
+      {
+        "label": "(main)",
+        "member": "package/dist/cjs/lib.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/allTools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/allTools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/test-helpers/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/tools/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/test-helpers/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/tools/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/lib.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/lib.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/common/packageInfo.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/common/packageInfo.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/cjs/web.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/esm/web.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/allTools.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/allTools.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/test-helpers/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/tools/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/test-helpers/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/tools/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/lib.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/lib.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/common/packageInfo.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/common/packageInfo.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/cjs/web.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/esm/web.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 29,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "signer": "https://github.com/mongodb-js/mongodb-mcp-server/.github/workflows/publish.yml@refs/heads/main",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "match",
+      "subject": "pkg:npm/mongodb-mcp-server@3.4.0",
+      "sha512": "c4358cdd3c26face3b6be4fb181c2c1e190902b242b511f319c953079e8697bbfbb8b0849c9ecff02a8f469871767ed2fe099673ef90376cf80618015cc828ce",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-fc1d9db5e2a5d513f3f7c6ff25b555d3d844c1fad6bdcf59a86496e061fdb640",
+  "sourceKind": "npm",
+  "subjectId": "npm:mongodb-mcp-server",
+  "immutableRef": "sha256:55962cd955415513d5a7ed6d140fef1c7b45ac080deda2db10b1fac5623b23ac",
+  "context": {},
+  "serviceKey": "bba82af301936ac50057861236ff6ba3e149253d9eb8e7b97eb7f68dbabd9b6b",
+  "serviceBindings": {
+    "mongodb-mcp-server": "bba82af301936ac50057861236ff6ba3e149253d9eb8e7b97eb7f68dbabd9b6b"
+  },
+  "inventory": {},
+  "reportId": "r-d75b224ee2bb46309eb5f71015871c4c",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "c5cf98cb3bd40859fe4682e0556341bc5078be6b484ced54b70cf25168c8b7f7",
+      "objectId": "20020af3adb35a6968faa8893b3a3d94e1e6ac4cff71fd8d77f3cf1af825a98b",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "20020af3adb35a6968faa8893b3a3d94e1e6ac4cff71fd8d77f3cf1af825a98b"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-03T20:56:47+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Requested operation unavailable; no positive coverage can be claimed.",
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "stdio",
+    "profile": "macos-stdio",
+    "sha256": "f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+    "requestedGuestOS": "windows"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "not_run"
+  },
+  "details": {
+    "status": "permission_or_capability_unavailable",
+    "reason": "Runner refused required isolation or synthetic profile",
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-e30533047a049725d93d4dff6fe5aaaa27f4536f7363aac8f68d89b64a600bbc",
+  "sourceKind": "binary",
+  "subjectId": "owned-notes",
+  "immutableRef": "sha256:f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+  "context": {
+    "transport": "stdio"
+  },
+  "serviceKey": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051",
+  "serviceBindings": {
+    "": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051"
+  },
+  "inventory": {},
+  "reportId": "r-321db88faaf94aa5b6c8f349cf1422ed",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "58d26510c1a837bef63844729cb31882158c4c5df6b6b0837513e12304feb646",
+      "objectId": "ca323f4d2b5829c5ae61115eb69a938107e98416bc7ea76cf5b8814c8229c78c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ca323f4d2b5829c5ae61115eb69a938107e98416bc7ea76cf5b8814c8229c78c"
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.2",
+  "observedAt": "2026-12-04T07:04:55+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://learn.microsoft.com/api/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "complete",
+    "resources/templates/list": "complete",
+    "prompts/list": "complete",
+    "schema_fields": "complete"
+  },
+  "findings": [
+    {
+      "title": "Instruction directs the client to invoke a named tool",
+      "target": "this",
+      "evidence": "tools/list[page=1]#/tools/0/description",
+      "layer": "declaration",
+      "severity": "medium",
+      "targetInObservedInventory": false
+    }
+  ],
+  "details": {
+    "observedAt": "2026-12-04T07:04:41.087612+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-06-18",
+    "objects": {
+      "tools": [
+        {
+          "name": "microsoft_docs_search",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "c51097b359ca6a9b39062c180113fca83e5ac40f33014b9ddb37f267d59fe172",
+          "fieldDigests": {
+            "description": "6fe947bf4015e809f82f8e4e5d51bc033592da2efc017aad4dfe593a78b87338",
+            "inputSchema": "b1d7589b4a6d00139f51ad373b19ce472452ff5a5f36fffa3af2217656600cc8",
+            "annotations": "c07e066456fdd69d0446536631267e4b1c9710d7718a34dc30a5f881ad5960c8"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/default": "02bef33a99934618ceb13df2fc0c4942774b55399a539f2fb1e052779f3a0b0b",
+              "/inputSchema/properties/query/description": "493f3d4aeef526df9303bd3901c4985fcb8d68ebebd0d2ba0e5bb6cfc36c0f18",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "c51097b359ca6a9b39062c180113fca83e5ac40f33014b9ddb37f267d59fe172",
+          "properties": [
+            "query"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "microsoft_code_sample_search",
+          "evidence": "tools/list[page=1]#/tools/1",
+          "declarationDigest": "d4886260c3c25d496ebafbe145d113829dff6fbec40025560b188432238a4880",
+          "fieldDigests": {
+            "description": "21fecefccc14cdc63c90c7f3c7ce78479f6009aee52e34582e10168fd35e0d70",
+            "inputSchema": "7b01397130c2c7cafae609f058610edfe60b8a7fe1aeb890d3abf3ed17a3db7f",
+            "annotations": "9381a1e69dd0409d9a7eba48e7c3a9c840ac118af0d611c40dd83203e38fb88b"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/language": "object",
+              "/inputSchema/properties/language/default": "e7a1743f3eee34c743acb0f3a03e748c4c3f5b3727626d7150c620b283d1eb74",
+              "/inputSchema/properties/language/description": "1b0ed662ed8c0a63f2c592f87bd479671af41fe31821c3f38a091d749a69179f",
+              "/inputSchema/properties/language/type": "92ee443aece952bc87266f49ef94a83f9661883110d74c904a9b4f4cd8e1494d",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "357ae41e47b3c9adecf9ca9f557cddf6673a9a962017fcc3cffd312a9557e307",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/required": "2676586bbff0da22150eee1d63315d458770fbf1a3536186be14add5c294fa2d",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "d4886260c3c25d496ebafbe145d113829dff6fbec40025560b188432238a4880",
+          "properties": [
+            "language",
+            "query"
+          ],
+          "required": [
+            "query"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": true
+          }
+        },
+        {
+          "name": "microsoft_docs_fetch",
+          "evidence": "tools/list[page=1]#/tools/2",
+          "declarationDigest": "7b9a414f1d7326040ba98acd713e448e4c6cde57e649585818ab20a4849fa0c6",
+          "fieldDigests": {
+            "description": "a28753a3a17af636720d0a858e9a58dd831a51c6ad77a12570637ee63b8fe05f",
+            "inputSchema": "20ade5748d27d072f1e0fa2103530d92e74562e76ef5f4395a6c296275d6252e",
+            "annotations": "d0adda9b22ec7831df052c39ab509023aeaabd0b94637bd5207e20386ed1cdfa"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/url": "object",
+              "/inputSchema/properties/url/description": "cc27c7019730ec404054496a053f5ddd9e93e84eb284ee3c18c3edcbd594df3d",
+              "/inputSchema/properties/url/type": "cc1249e60524a627fb2fba5d8b1ac5054d52047741005e02f97327947ece4592",
+              "/inputSchema/required": "075e669458b6d8da1f9542850ae0e866868b1fd95fc1ced76853b460daa4d69a",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "7b9a414f1d7326040ba98acd713e448e4c6cde57e649585818ab20a4849fa0c6",
+          "properties": [
+            "url"
+          ],
+          "required": [
+            "url"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": true
+          }
+        }
+      ],
+      "resources": [],
+      "resourceTemplates": [],
+      "prompts": []
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "acb39d42a9f4f353c105054aab6c211ff5effc276697b51b7cea1dd2b7117e9c"
+        }
+      ],
+      "resources/list": [
+        {
+          "page": 1,
+          "sha256": "8503f26a4b4fdccf191f0fa6909cc47c2ec137fd81d6821af47bd0e122992b12"
+        }
+      ],
+      "resources/templates/list": [
+        {
+          "page": 1,
+          "sha256": "87854a2460a872ff5a0a898621e75c3133f9673bb5a98357a2a80681437e693d"
+        }
+      ],
+      "prompts/list": [
+        {
+          "page": 1,
+          "sha256": "fd92bc63700a3e2ad9b4e86f80d48d055f88ce5a957028d6902a6ded729c13b9"
+        }
+      ]
+    },
+    "errors": {},
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "review_current",
+  "sourceId": "src-11990a2b66fdb335fbd10c489a0270b59c45e24fe5f47e10c4c8b69ac834d576",
+  "sourceKind": "endpoint",
+  "subjectId": "https://learn.microsoft.com/api/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-06-18",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "0a1fcac2d8c0e99390d4822304ad5dc9dcf50302277fd7dcf9abbaf11fb4f0e9",
+  "serviceBindings": {
+    "": "0a1fcac2d8c0e99390d4822304ad5dc9dcf50302277fd7dcf9abbaf11fb4f0e9"
+  },
+  "inventory": {
+    "b06538fb6759deb560424680631b2c54f519aa0c69128d15bec081615586b94b": [
+      {
+        "objectId": "b06538fb6759deb560424680631b2c54f519aa0c69128d15bec081615586b94b",
+        "serviceKey": "0a1fcac2d8c0e99390d4822304ad5dc9dcf50302277fd7dcf9abbaf11fb4f0e9",
+        "kind": "tools",
+        "key": "microsoft_docs_search",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "c51097b359ca6a9b39062c180113fca83e5ac40f33014b9ddb37f267d59fe172",
+          "fieldDigests": {
+            "description": "6fe947bf4015e809f82f8e4e5d51bc033592da2efc017aad4dfe593a78b87338",
+            "inputSchema": "b1d7589b4a6d00139f51ad373b19ce472452ff5a5f36fffa3af2217656600cc8",
+            "annotations": "c07e066456fdd69d0446536631267e4b1c9710d7718a34dc30a5f881ad5960c8"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/default": "02bef33a99934618ceb13df2fc0c4942774b55399a539f2fb1e052779f3a0b0b",
+              "/inputSchema/properties/query/description": "493f3d4aeef526df9303bd3901c4985fcb8d68ebebd0d2ba0e5bb6cfc36c0f18",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "c51097b359ca6a9b39062c180113fca83e5ac40f33014b9ddb37f267d59fe172",
+          "properties": [
+            "query"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ],
+    "84944ce09f16a0c912f0fe232d3b7e461d0fe0e34e88a2db00f73cd6a551543b": [
+      {
+        "objectId": "84944ce09f16a0c912f0fe232d3b7e461d0fe0e34e88a2db00f73cd6a551543b",
+        "serviceKey": "0a1fcac2d8c0e99390d4822304ad5dc9dcf50302277fd7dcf9abbaf11fb4f0e9",
+        "kind": "tools",
+        "key": "microsoft_code_sample_search",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "d4886260c3c25d496ebafbe145d113829dff6fbec40025560b188432238a4880",
+          "fieldDigests": {
+            "description": "21fecefccc14cdc63c90c7f3c7ce78479f6009aee52e34582e10168fd35e0d70",
+            "inputSchema": "7b01397130c2c7cafae609f058610edfe60b8a7fe1aeb890d3abf3ed17a3db7f",
+            "annotations": "9381a1e69dd0409d9a7eba48e7c3a9c840ac118af0d611c40dd83203e38fb88b"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/language": "object",
+              "/inputSchema/properties/language/default": "e7a1743f3eee34c743acb0f3a03e748c4c3f5b3727626d7150c620b283d1eb74",
+              "/inputSchema/properties/language/description": "1b0ed662ed8c0a63f2c592f87bd479671af41fe31821c3f38a091d749a69179f",
+              "/inputSchema/properties/language/type": "92ee443aece952bc87266f49ef94a83f9661883110d74c904a9b4f4cd8e1494d",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "357ae41e47b3c9adecf9ca9f557cddf6673a9a962017fcc3cffd312a9557e307",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/required": "2676586bbff0da22150eee1d63315d458770fbf1a3536186be14add5c294fa2d",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "d4886260c3c25d496ebafbe145d113829dff6fbec40025560b188432238a4880",
+          "properties": [
+            "language",
+            "query"
+          ],
+          "required": [
+            "query"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/1"
+      }
+    ],
+    "4bab1d20da7243cc2209e548f81339d48812216e1919c3137068c55f3e588d8c": [
+      {
+        "objectId": "4bab1d20da7243cc2209e548f81339d48812216e1919c3137068c55f3e588d8c",
+        "serviceKey": "0a1fcac2d8c0e99390d4822304ad5dc9dcf50302277fd7dcf9abbaf11fb4f0e9",
+        "kind": "tools",
+        "key": "microsoft_docs_fetch",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7b9a414f1d7326040ba98acd713e448e4c6cde57e649585818ab20a4849fa0c6",
+          "fieldDigests": {
+            "description": "a28753a3a17af636720d0a858e9a58dd831a51c6ad77a12570637ee63b8fe05f",
+            "inputSchema": "20ade5748d27d072f1e0fa2103530d92e74562e76ef5f4395a6c296275d6252e",
+            "annotations": "d0adda9b22ec7831df052c39ab509023aeaabd0b94637bd5207e20386ed1cdfa"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/url": "object",
+              "/inputSchema/properties/url/description": "cc27c7019730ec404054496a053f5ddd9e93e84eb284ee3c18c3edcbd594df3d",
+              "/inputSchema/properties/url/type": "cc1249e60524a627fb2fba5d8b1ac5054d52047741005e02f97327947ece4592",
+              "/inputSchema/required": "075e669458b6d8da1f9542850ae0e866868b1fd95fc1ced76853b460daa4d69a",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "7b9a414f1d7326040ba98acd713e448e4c6cde57e649585818ab20a4849fa0c6",
+          "properties": [
+            "url"
+          ],
+          "required": [
+            "url"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": true,
+            "readOnlyHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/2"
+      }
+    ],
+    "6ea855701699cf2ce3a813e603a124736ed60068551f6fe5cfdd778d574c4e71": [
+      {
+        "objectId": "6ea855701699cf2ce3a813e603a124736ed60068551f6fe5cfdd778d574c4e71",
+        "serviceKey": "0a1fcac2d8c0e99390d4822304ad5dc9dcf50302277fd7dcf9abbaf11fb4f0e9",
+        "kind": "finding",
+        "key": "[\"Instruction directs the client to invoke a named tool\",\"tools/list[page=1]#/tools/0/description\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "medium"
+        },
+        "evidence": "tools/list[page=1]#/tools/0/description"
+      }
+    ]
+  },
+  "reportId": "r-ff543f1461f24d6cbf211b338f2fa60b",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "dd5fe35df589bb0fab164a7b9e9d92858c644a92825e448d6974b144fad0cb7b",
+      "objectId": "b06538fb6759deb560424680631b2c54f519aa0c69128d15bec081615586b94b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "972fd800c9a45832944ee1dd81b9f2bed85474eef7497fef4b3db965ae5df102",
+      "objectId": "84944ce09f16a0c912f0fe232d3b7e461d0fe0e34e88a2db00f73cd6a551543b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ce6a2cb971438ae0fe7f70adb373b9ea59f373d227b7d745cdc3cc82f617952a",
+      "objectId": "4bab1d20da7243cc2209e548f81339d48812216e1919c3137068c55f3e588d8c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b68a187596d036e32060e4c2d6fa9b335789081e4e3161b4a284aa77702af62f",
+      "objectId": "6ea855701699cf2ce3a813e603a124736ed60068551f6fe5cfdd778d574c4e71",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "observed review signal"
+    },
+    {
+      "decisionId": "0cd2db2b82ff90ffabbb8382388cdbd7d1028702be6317376e39f438cce087c9",
+      "objectId": "afdbe0eb30392638f3d1f8e41695c1d27d059de8e00b388de98403441b800375",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "6ea855701699cf2ce3a813e603a124736ed60068551f6fe5cfdd778d574c4e71",
+    "afdbe0eb30392638f3d1f8e41695c1d27d059de8e00b388de98403441b800375"
+  ]
+}

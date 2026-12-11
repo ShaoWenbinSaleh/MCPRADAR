@@ -1,0 +1,34 @@
+{
+  "input": "@notionhq/notion-mcp-server",
+  "action": "insufficient_evidence",
+  "findings": 13,
+  "conditions": [
+    "Check the listed low-severity signals in the intended deployment."
+  ],
+  "registry": "https://registry.npmjs.org/%40notionhq%2Fnotion-mcp-server/2.6.1",
+  "tarball": "https://registry.npmjs.org/@notionhq/notion-mcp-server/-/notion-mcp-server-2.6.1.tgz",
+  "sha256": "dda051e78271e754b6c6fe6907bfb71ee28b3cd81efe8d39fb39268c3b10aec5",
+  "integrity": "sha512-CJ83Z6o93d85RbQnJWYlKTdY2vplU02yvHCSIRSGcuQppzeV3roaiuj3yM28v85mOUr6aQgsUR9CrxxTvO62jQ==",
+  "version": "2.6.1",
+  "bin": {
+    "notion-mcp-server": "bin/cli.mjs"
+  },
+  "findingLocatorsChecked": 13,
+  "manualReview": {
+    "member": "package/bin/cli.mjs",
+    "memberSha256": "3651096ba5b38140ea01f49fcba3160f4967acee2b549ebd6ea372e2bb8887fc",
+    "locations": [
+      {
+        "line": 201,
+        "column": 8966,
+        "token": "===\"--unsafe-disable-auth\"?a=!0"
+      },
+      {
+        "line": 232,
+        "column": 2430,
+        "token": "!i.unsafeDisableAuth)s.use(\"/mcp\",l)"
+      }
+    ],
+    "meaning": "In HTTP mode, a switch controls whether bearer-authentication middleware is installed on /mcp. This is a basis for approval; the actual deployment state is unknown."
+  }
+}

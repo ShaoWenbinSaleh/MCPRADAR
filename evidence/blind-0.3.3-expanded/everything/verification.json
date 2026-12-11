@@ -1,0 +1,47 @@
+{
+  "input": "@modelcontextprotocol/server-everything",
+  "action": "insufficient_evidence",
+  "findings": 10,
+  "conditions": [],
+  "registry": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-everything/2.4.0",
+  "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-everything/-/server-everything-2.4.0.tgz",
+  "sha256": "bfe9672a396567d3f646e103f03669741205e74362677477238dd13c31d1350c",
+  "integrity": "sha512-UmDlgGHtETDRXDlnOGZtBCLkfY8Gjq45RsyJ0i3qMbfculso+nK33n5bJahAzL68Gi80BZqdhzE/lCiUG3HCBA==",
+  "version": "2.4.0",
+  "bin": {
+    "mcp-server-everything": "dist/index.js"
+  },
+  "findingLocatorsChecked": 10,
+  "manualReview": {
+    "member": "package/dist/index.js",
+    "memberSha256": "0244ad5c027d18a7a10c0b27e51b8b50866e79be0a4ad739b3116de365343d4b",
+    "locations": [
+      {
+        "line": 20,
+        "column": 13,
+        "token": "case \"stdio\""
+      },
+      {
+        "line": 26,
+        "column": 13,
+        "token": "case \"sse\""
+      },
+      {
+        "line": 32,
+        "column": 13,
+        "token": "case \"streamableHttp\""
+      },
+      {
+        "line": 49,
+        "column": 17,
+        "token": "process.exit(1)"
+      },
+      {
+        "line": 74,
+        "column": 15,
+        "token": "process.argv[2] || \"stdio\""
+      }
+    ],
+    "meaning": "A positional startup argument selects the transport (default stdio); unrecognized values exit."
+  }
+}

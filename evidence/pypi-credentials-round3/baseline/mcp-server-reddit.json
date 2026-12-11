@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:39:37+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_reddit-0.2.1-py3-none-any.whl",
+    "sha256": "a10d49cdbc46a2e7aa593706fb2a7b4d2d6ba816d1b8f03fa27a1728f741b119",
+    "name": "mcp-server-reddit",
+    "version": "0.2.1",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "pydantic",
+      "redditwarp"
+    ],
+    "entrypoints": {
+      "mcp-server-reddit": "mcp_server_reddit:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-reddit",
+  "sourceId": "src-5d6a37e1dbd1e7ea1adc69aa29e13a5f4f9c8182f3d4ea8827e86a4a549ad85b",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-reddit\",\"wheel\"]",
+  "immutableRef": "sha256:a10d49cdbc46a2e7aa593706fb2a7b4d2d6ba816d1b8f03fa27a1728f741b119",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "14fb45ad987b7e2d0f222dc94312c87aa545b9d139c07cbac77b286b0cc5b10b",
+  "serviceBindings": {
+    "mcp-server-reddit": "14fb45ad987b7e2d0f222dc94312c87aa545b9d139c07cbac77b286b0cc5b10b"
+  },
+  "inventory": {},
+  "reportId": "r-af665ffc068540eb95953bc920961054",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "49140ebecc74dafceffc4729bbadc2223ff1edf67389b2bf5c0fc0d917341ead",
+      "objectId": "ffc50e8372291f7fb4d037f164d612322acd112bee405a7754b1a7db9073becd",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ffc50e8372291f7fb4d037f164d612322acd112bee405a7754b1a7db9073becd"
+  ]
+}

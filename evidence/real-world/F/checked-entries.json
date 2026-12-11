@@ -1,0 +1,198 @@
+{
+  "upstreamUrl": "https://github.com/microsoft/skills/blob/47eb3888eb42aef074fcb617931bf6e5934e45d9/.vscode/mcp.json",
+  "upstreamFileSha256": "99ac547cb697e67d104d17375642f7a8f73cd34f2444d27eada8196d68cda926",
+  "upstreamGitBlob": "bd54b06f83bebe4f1aa9b0f06ed7670c3bec4b71",
+  "reportProjectionSha256": "d19a02a4c854aa33a8dd0446275ef3b588aaaec4b8d192052f126bfc6946a0df",
+  "credentialValuesStored": false,
+  "rows": [
+    {
+      "name": "ESLint",
+      "upstreamPointer": "/servers/ESLint",
+      "reportPointer": "/details/servers/0",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "npx",
+      "reportedLauncher": "npx",
+      "declaredArgs": [
+        "eslint",
+        "--mcp"
+      ],
+      "reportedSourceHint": {
+        "kind": "npm",
+        "name": "eslint",
+        "version": null
+      }
+    },
+    {
+      "name": "aspire",
+      "upstreamPointer": "/servers/aspire",
+      "reportPointer": "/details/servers/1",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "aspire",
+      "reportedLauncher": "other",
+      "declaredArgs": [
+        "mcp",
+        "start"
+      ],
+      "reportedSourceHint": null
+    },
+    {
+      "name": "chrome-devtools",
+      "upstreamPointer": "/servers/chrome-devtools",
+      "reportPointer": "/details/servers/2",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "npx",
+      "reportedLauncher": "npx",
+      "declaredArgs": [
+        "chrome-devtools-mcp@latest"
+      ],
+      "reportedSourceHint": null
+    },
+    {
+      "name": "context7",
+      "upstreamPointer": "/servers/context7",
+      "reportPointer": "/details/servers/3",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "npx",
+      "reportedLauncher": "npx",
+      "declaredArgs": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ],
+      "reportedSourceHint": null
+    },
+    {
+      "name": "deepwiki",
+      "upstreamPointer": "/servers/deepwiki",
+      "reportPointer": "/details/servers/4",
+      "declaredTransport": "http",
+      "host": "mcp.deepwiki.com",
+      "publicSourceRoute": "/sse",
+      "reportedRoute": "/sse",
+      "credentialHeaderDeclared": false
+    },
+    {
+      "name": "github",
+      "upstreamPointer": "/servers/github",
+      "reportPointer": "/details/servers/5",
+      "declaredTransport": "http",
+      "host": "api.githubcopilot.com",
+      "publicSourceRoute": "/mcp/",
+      "reportedRoute": null,
+      "credentialHeaderDeclared": false
+    },
+    {
+      "name": "huggingface",
+      "upstreamPointer": "/servers/huggingface",
+      "reportPointer": "/details/servers/6",
+      "declaredTransport": "http",
+      "host": "huggingface.co",
+      "publicSourceRoute": "/mcp",
+      "reportedRoute": "/mcp",
+      "credentialHeaderDeclared": true
+    },
+    {
+      "name": "markitdown",
+      "upstreamPointer": "/servers/markitdown",
+      "reportPointer": "/details/servers/7",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "uvx",
+      "reportedLauncher": "uvx",
+      "declaredArgs": [
+        "markitdown-mcp"
+      ],
+      "reportedSourceHint": {
+        "kind": "pypi",
+        "name": "markitdown-mcp",
+        "version": null
+      }
+    },
+    {
+      "name": "memory",
+      "upstreamPointer": "/servers/memory",
+      "reportPointer": "/details/servers/8",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "npx",
+      "reportedLauncher": "npx",
+      "declaredArgs": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "reportedSourceHint": {
+        "kind": "npm",
+        "name": "@modelcontextprotocol/server-memory",
+        "version": null
+      },
+      "reportedEnvironmentNames": [
+        "MEMORY_FILE_PATH"
+      ]
+    },
+    {
+      "name": "microsoft-docs",
+      "upstreamPointer": "/servers/microsoft-docs",
+      "reportPointer": "/details/servers/9",
+      "declaredTransport": "http",
+      "host": "learn.microsoft.com",
+      "publicSourceRoute": "/api/mcp",
+      "reportedRoute": null,
+      "credentialHeaderDeclared": false
+    },
+    {
+      "name": "playwright",
+      "upstreamPointer": "/servers/playwright",
+      "reportPointer": "/details/servers/10",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "npx",
+      "reportedLauncher": "npx",
+      "declaredArgs": [
+        "@playwright/mcp@latest"
+      ],
+      "reportedSourceHint": null
+    },
+    {
+      "name": "sequentialthinking",
+      "upstreamPointer": "/servers/sequentialthinking",
+      "reportPointer": "/details/servers/11",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "npx",
+      "reportedLauncher": "npx",
+      "declaredArgs": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ],
+      "reportedSourceHint": {
+        "kind": "npm",
+        "name": "@modelcontextprotocol/server-sequential-thinking",
+        "version": null
+      }
+    },
+    {
+      "name": "svelte",
+      "upstreamPointer": "/servers/svelte",
+      "reportPointer": "/details/servers/12",
+      "declaredTransport": "http",
+      "host": "mcp.svelte.dev",
+      "publicSourceRoute": "/mcp",
+      "reportedRoute": "/mcp",
+      "credentialHeaderDeclared": false
+    },
+    {
+      "name": "terraform",
+      "upstreamPointer": "/servers/terraform",
+      "reportPointer": "/details/servers/13",
+      "declaredTransport": "stdio",
+      "declaredLauncher": "docker",
+      "reportedLauncher": "docker",
+      "declaredArgs": [
+        "run",
+        "-i",
+        "--rm",
+        "hashicorp/terraform-mcp-server"
+      ],
+      "reportedSourceHint": {
+        "fixed": false,
+        "kind": "oci",
+        "name": "hashicorp/terraform-mcp-server"
+      }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-03T20:52:26+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "stdio",
+    "profile": "macos-stdio",
+    "sha256": "f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+    "arch": "arm64",
+    "guestOS": "macos"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "complete"
+  },
+  "details": {
+    "runId": "cfd7120f68ac3383349568a3c7c3756b",
+    "profile": "macos-stdio",
+    "identityScope": "synthetic",
+    "destroyed": true,
+    "providerEvidence": {
+      "imageSeal": "d738e32e35516861e692fd6ef179c91352484e46e79455fbdf2ece4ed7781cbc",
+      "guestOS": "macos",
+      "guestVersion": "14.8.7",
+      "guestArch": "arm64"
+    },
+    "isolationChecks": {
+      "networkAttachment": "disconnected_datagram_pair",
+      "ipv4DefaultRoutes": 0,
+      "ipv6DefaultRoutes": 4,
+      "virtiofsMounts": 0
+    },
+    "errors": {},
+    "objects": {
+      "tools": [
+        {
+          "name": "vm_echo",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "properties": []
+        }
+      ]
+    },
+    "protocolVersion": "2025-11-25",
+    "guestOS": "macos",
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "no_issue_found",
+  "sourceId": "src-e30533047a049725d93d4dff6fe5aaaa27f4536f7363aac8f68d89b64a600bbc",
+  "sourceKind": "binary",
+  "subjectId": "owned-notes",
+  "immutableRef": "sha256:f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+  "context": {
+    "transport": "stdio",
+    "arch": "arm64",
+    "guestOS": "macos",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "synthetic",
+    "profile": "macos-stdio"
+  },
+  "serviceKey": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051",
+  "serviceBindings": {
+    "": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051"
+  },
+  "inventory": {
+    "2dbcd141c6ee570062c0569c62cce8df4c961d8be7a1abd8f18120253a96005c": [
+      {
+        "objectId": "2dbcd141c6ee570062c0569c62cce8df4c961d8be7a1abd8f18120253a96005c",
+        "serviceKey": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051",
+        "kind": "tools",
+        "key": "vm_echo",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "fieldDigests": {
+            "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+          },
+          "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+          "properties": []
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ]
+  },
+  "reportId": "r-d2ddc240afe842e683b0aa9a298fb6fb",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "59f64ad7d130b43691bea3da707a24dadaae6c59a8db7943b08fabe1bd082f9d",
+      "objectId": "2dbcd141c6ee570062c0569c62cce8df4c961d8be7a1abd8f18120253a96005c",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c6eca0463744098b7a7ff839ba649d527db271ad214aa7425a90a4ebd67a8a58",
+      "objectId": "ca323f4d2b5829c5ae61115eb69a938107e98416bc7ea76cf5b8814c8229c78c",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "2dbcd141c6ee570062c0569c62cce8df4c961d8be7a1abd8f18120253a96005c",
+    "ca323f4d2b5829c5ae61115eb69a938107e98416bc7ea76cf5b8814c8229c78c"
+  ]
+}

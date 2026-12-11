@@ -1,0 +1,1801 @@
+{
+  "deploymentAssessment": {
+    "action": "insufficient_evidence",
+    "baseline": null,
+    "conditions": [],
+    "coverage": {
+      "correlation": "partial",
+      "effective_authorization": "not_run",
+      "runtime_correlation": "partial"
+    },
+    "decisions": [
+      {
+        "action": "insufficient_evidence",
+        "decisionId": "a33cfe989ec917f6ee48009a540aa1aaa87e14fbddce4184f3432f860247854f",
+        "objectId": "ea2fc59f938c0516d6a01052ed6ff18f1341c818029e166ba3093158f98a4ea7",
+        "policyVersion": "1",
+        "reason": "aggregate coverage, metadata and findings"
+      }
+    ],
+    "details": {
+      "conditionalCombinations": [],
+      "grantContexts": [],
+      "inputs": [
+        "r-e818213de4634b63b7f696aa1c3dcae3",
+        "r-ab7d5934b8614d3eb34600a867296b3c",
+        "r-24881cc57aaa4754ab3969a2b99f2417",
+        "r-9a292ac58ee1460daf737eea881cb6d2",
+        "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+        "r-b72aca02b377493a85f64ff0591058d5",
+        "r-c411bc0db87b41bd9ea351bd49a6f891"
+      ],
+      "limitations": [
+        "Configuration, release metadata and addresses describe candidate deployments; actual client execution was not observed."
+      ],
+      "selectedSources": [
+        {
+          "immutableRef": "1761e2cd8731dbeb7cc4c35892dc8f296ece11ba",
+          "reportId": "r-e818213de4634b63b7f696aa1c3dcae3",
+          "revision": 1,
+          "sha256": "5392c39f9051e138475fe9d55f02600c7609ffd5cd72a46dc3f506b2d906760a",
+          "sourceKind": "git",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "0f2851e158003af7b9807ff4b1d7ac74224bde0191d86994c5af2ab0b3fe63fd"
+              }
+            ]
+          },
+          "transport": null
+        },
+        {
+          "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "reportId": "r-ab7d5934b8614d3eb34600a867296b3c",
+          "revision": 1,
+          "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "sourceKind": "npm",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db"
+              }
+            ]
+          },
+          "transport": null
+        },
+        {
+          "immutableRef": "sha256:a353e65d6cd4ab3dee66a292d754fd832abd5a8da0cec043d54aa56a17e7886a",
+          "reportId": "r-24881cc57aaa4754ab3969a2b99f2417",
+          "revision": 1,
+          "sha256": "a353e65d6cd4ab3dee66a292d754fd832abd5a8da0cec043d54aa56a17e7886a",
+          "sourceKind": "oci",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "b0e9d1a937cbd92b52766b0164300aabd19411b93ba7372c59c4dbd8bba4cb5a"
+              }
+            ]
+          },
+          "transport": null
+        },
+        {
+          "immutableRef": null,
+          "reportId": "r-9a292ac58ee1460daf737eea881cb6d2",
+          "revision": 1,
+          "sha256": null,
+          "sourceKind": "endpoint",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2"
+              }
+            ]
+          },
+          "transport": "streamable-http"
+        },
+        {
+          "immutableRef": null,
+          "reportId": "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+          "revision": 1,
+          "sha256": null,
+          "sourceKind": "endpoint",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2"
+              }
+            ]
+          },
+          "transport": "sse"
+        },
+        {
+          "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "reportId": "r-b72aca02b377493a85f64ff0591058d5",
+          "revision": 1,
+          "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "sourceKind": "npm",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db"
+              }
+            ]
+          },
+          "transport": "stdio"
+        },
+        {
+          "immutableRef": "sha256:082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "reportId": "r-c411bc0db87b41bd9ea351bd49a6f891",
+          "revision": 1,
+          "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "sourceKind": "binary",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "a1ba0e7f1f6405ee02f80873ab6258f6d0e8fc3448d7b864a3829df2740dff39"
+              }
+            ]
+          },
+          "transport": "stdio"
+        }
+      ],
+      "servers": [
+        {
+          "claims": [],
+          "effectiveAuthorization": "unknown",
+          "effectiveGrants": [],
+          "enabledClaim": null,
+          "matches": [
+            {
+              "digest": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+              "relationship": "manifest_identity_match",
+              "scan": "r-ab7d5934b8614d3eb34600a867296b3c",
+              "sourceId": "src-59f757ba242c65b895348d65eb3f9c79ff431c2e9d24275c987d8f6d682a76ae"
+            }
+          ],
+          "server": "package",
+          "state": "unresolved",
+          "surfaces": [],
+          "toolGrantBindings": []
+        },
+        {
+          "claims": [],
+          "effectiveAuthorization": "unknown",
+          "effectiveGrants": [],
+          "enabledClaim": null,
+          "matches": [
+            {
+              "digest": null,
+              "relationship": "endpoint_address_match",
+              "scan": "r-9a292ac58ee1460daf737eea881cb6d2",
+              "sourceId": "src-5f8d05ea108cf997123468ea54d11c7a1bb66c7ad0d6e9b6e0973d5f4952986e"
+            }
+          ],
+          "server": "remote",
+          "state": "matched",
+          "surfaces": [],
+          "toolGrantBindings": []
+        }
+      ]
+    },
+    "driverObjectIds": [
+      "ea2fc59f938c0516d6a01052ed6ff18f1341c818029e166ba3093158f98a4ea7"
+    ],
+    "findings": [],
+    "observation": "deployment_assessment",
+    "observedAt": "2026-12-03T20:56:14.634994+00:00",
+    "reportId": "r-0a9ba85066f9457ab4aaa31c44ed8eb0",
+    "requiredChecks": [
+      "correlation",
+      "runtime_correlation"
+    ],
+    "revision": 1,
+    "scannerVersion": "0.3.0",
+    "schemaVersion": 1,
+    "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+    "source": {
+      "configReport": "r-79e83cbf7f7e4e689a6db43983aef431",
+      "kind": "deployment"
+    },
+    "sourceKind": "config",
+    "subjectId": "mcp-radar-owned-notes"
+  },
+  "fixture": "mcp-radar-owned-notes@1.0.0",
+  "gitCommit": "1761e2cd8731dbeb7cc4c35892dc8f296ece11ba",
+  "npmSha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+  "ociEntrypointSha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+  "ociManifest": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6",
+  "remoteObservations": [
+    {
+      "action": "use_with_conditions",
+      "baseline": null,
+      "conditions": [
+        "Conclusion applies only to the observed protocol surface and identity."
+      ],
+      "context": {
+        "identityScope": "anonymous",
+        "protocolVersion": "2025-11-25",
+        "transport": "streamable-http"
+      },
+      "coverage": {
+        "initialize": "complete",
+        "prompts/list": "not_applicable",
+        "resources/list": "not_applicable",
+        "resources/templates/list": "not_applicable",
+        "schema_fields": "complete",
+        "tools/list": "complete"
+      },
+      "decisions": [
+        {
+          "action": "use_with_conditions",
+          "decisionId": "c29fb1c4ba890c5a92fe788c7865a9958aca433a944cd24f4687100f32c91cbe",
+          "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "use_with_conditions",
+          "decisionId": "fb175a4e903d9a4c6edba285278e9b0e0cc1a6a8e11f43857f4b9fd18da4bc13",
+          "objectId": "2e4010acdf75c4873994c1283e3d4ea39ab99d6c10a794062ba84530de45436c",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "authorizationHeader": false,
+        "errors": {},
+        "identityScope": "anonymous",
+        "nameCollisions": [],
+        "notApplicableReasons": {
+          "prompts/list": "initialize did not advertise prompts",
+          "resources/list": "initialize did not advertise resources",
+          "resources/templates/list": "initialize did not advertise resources"
+        },
+        "objects": {
+          "tools": [
+            {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "evidence": "tools/list[page=1]#/tools/0",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "name": "vm_echo",
+              "properties": [],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            }
+          ]
+        },
+        "observedAt": "2026-12-03T20:56:14.026626+00:00",
+        "pages": {
+          "tools/list": [
+            {
+              "page": 1,
+              "sha256": "1c192762ca419e754822d7cba9235eaa243583bb9570feaea7e2b9e351918414"
+            }
+          ]
+        },
+        "protocolVersion": "2025-11-25"
+      },
+      "driverObjectIds": [
+        "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2",
+        "2e4010acdf75c4873994c1283e3d4ea39ab99d6c10a794062ba84530de45436c"
+      ],
+      "findings": [],
+      "immutableRef": null,
+      "inventory": {
+        "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2": [
+          {
+            "attributes": {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "properties": [],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2",
+            "serviceKey": "27f1d283e47569d08ab4d93e0214ffb55bfce10828db044f8ff1937d11ad1c72"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:56:14+00:00",
+      "reportId": "r-9a292ac58ee1460daf737eea881cb6d2",
+      "requiredChecks": [
+        "initialize",
+        "prompts/list",
+        "resources/list",
+        "resources/templates/list",
+        "schema_fields",
+        "tools/list"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+      "serviceBindings": {
+        "": "27f1d283e47569d08ab4d93e0214ffb55bfce10828db044f8ff1937d11ad1c72"
+      },
+      "serviceKey": "27f1d283e47569d08ab4d93e0214ffb55bfce10828db044f8ff1937d11ad1c72",
+      "source": {
+        "kind": "url",
+        "transport": "streamable-http",
+        "url": "http://127.0.0.1:54898/mcp"
+      },
+      "sourceId": "src-5f8d05ea108cf997123468ea54d11c7a1bb66c7ad0d6e9b6e0973d5f4952986e",
+      "sourceKind": "endpoint",
+      "subjectId": "mcp-radar-owned-notes"
+    },
+    {
+      "action": "use_with_conditions",
+      "baseline": null,
+      "conditions": [
+        "Conclusion applies only to the observed protocol surface and identity."
+      ],
+      "context": {
+        "identityScope": "anonymous",
+        "protocolVersion": "2025-11-25",
+        "transport": "sse"
+      },
+      "coverage": {
+        "initialize": "complete",
+        "prompts/list": "not_applicable",
+        "resources/list": "not_applicable",
+        "resources/templates/list": "not_applicable",
+        "schema_fields": "complete",
+        "tools/list": "complete"
+      },
+      "decisions": [
+        {
+          "action": "use_with_conditions",
+          "decisionId": "621890be715b02d1127b262a29a3c53aba4f24b02005c0cf703db5a83ec5c427",
+          "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "use_with_conditions",
+          "decisionId": "4bbcb5f69082b3c71bad3054c8c49eda1c727dec8b558df0c128e13a44ac2b44",
+          "objectId": "2e4010acdf75c4873994c1283e3d4ea39ab99d6c10a794062ba84530de45436c",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "authorizationHeader": false,
+        "errors": {},
+        "identityScope": "anonymous",
+        "nameCollisions": [],
+        "notApplicableReasons": {
+          "prompts/list": "initialize did not advertise prompts",
+          "resources/list": "initialize did not advertise resources",
+          "resources/templates/list": "initialize did not advertise resources"
+        },
+        "objects": {
+          "tools": [
+            {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "evidence": "tools/list[page=1]#/tools/0",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "name": "vm_echo",
+              "properties": [],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            }
+          ]
+        },
+        "observedAt": "2026-12-03T20:56:14.279139+00:00",
+        "pages": {
+          "tools/list": [
+            {
+              "page": 1,
+              "sha256": "1c192762ca419e754822d7cba9235eaa243583bb9570feaea7e2b9e351918414"
+            }
+          ]
+        },
+        "protocolVersion": "2025-11-25"
+      },
+      "driverObjectIds": [
+        "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2",
+        "2e4010acdf75c4873994c1283e3d4ea39ab99d6c10a794062ba84530de45436c"
+      ],
+      "findings": [],
+      "immutableRef": null,
+      "inventory": {
+        "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2": [
+          {
+            "attributes": {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "properties": [],
+              "schemaFieldIndex": {
+                "fields": {
+                  "/inputSchema": "object",
+                  "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+                },
+                "status": "complete",
+                "version": 1
+              }
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2",
+            "serviceKey": "27f1d283e47569d08ab4d93e0214ffb55bfce10828db044f8ff1937d11ad1c72"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:56:14+00:00",
+      "reportId": "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+      "requiredChecks": [
+        "initialize",
+        "prompts/list",
+        "resources/list",
+        "resources/templates/list",
+        "schema_fields",
+        "tools/list"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+      "serviceBindings": {
+        "": "27f1d283e47569d08ab4d93e0214ffb55bfce10828db044f8ff1937d11ad1c72"
+      },
+      "serviceKey": "27f1d283e47569d08ab4d93e0214ffb55bfce10828db044f8ff1937d11ad1c72",
+      "source": {
+        "kind": "url",
+        "transport": "sse",
+        "url": "http://127.0.0.1:54898/sse"
+      },
+      "sourceId": "src-469a6ac40d6a8594c2ff354ece414eba44ce7ba49f4be42b77e3c415b9df1d2e",
+      "sourceKind": "endpoint",
+      "subjectId": "mcp-radar-owned-notes"
+    }
+  ],
+  "sourceScans": [
+    {
+      "action": "insufficient_evidence",
+      "baseline": null,
+      "conditions": [],
+      "context": {},
+      "coverage": {
+        "format_analysis": "complete",
+        "input": "complete",
+        "runtime": "not_run",
+        "static_source": "partial"
+      },
+      "decisions": [
+        {
+          "action": "insufficient_evidence",
+          "decisionId": "afd8410e1b7d60782a594ffbc4fcad1255a20c5fe77e9b046583ceb79702c463",
+          "objectId": "0f2851e158003af7b9807ff4b1d7ac74224bde0191d86994c5af2ab0b3fe63fd",
+          "policyVersion": "1",
+          "reason": "incomplete object check"
+        },
+        {
+          "action": "no_issue_found",
+          "decisionId": "8ad47a74ae7bcc5d298f3752b9d051907e9e13235758a8a5f97e3e272dff157f",
+          "objectId": "1d38be79325333d563d09b3e907383206a6cc9e24afd251a8e347dde1d4e5a4d",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "no_issue_found",
+          "decisionId": "41a16926766f37cfa4d43c6883bd1869d74cd27a80fabdcbb180c748beef01e3",
+          "objectId": "3552d9b41f1d3b75995e06d90b2ec199a192c32e1387e5c4ce94447706d82e4f",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "insufficient_evidence",
+          "decisionId": "dd68aa74dbb0aad7177b67798b4fb07a8a0a03f5bd1e97ffe10fddbfde17962c",
+          "objectId": "38401c778d3a983316c813cd691a03519d6906293261e2f93210c3af156166ea",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "buildFiles": [
+          "package.json"
+        ],
+        "components": [],
+        "entrypoints": [
+          {
+            "evidence": {
+              "layer": "static",
+              "member": "package.json",
+              "pointer": "/bin/radar-notes"
+            },
+            "label": "radar-notes",
+            "member": "server.js",
+            "present": true
+          }
+        ],
+        "jsLimitations": {
+          "server.js": [
+            "unresolved_handler"
+          ]
+        },
+        "languageParsers": [
+          {
+            "language": "Go",
+            "member": "main.go",
+            "parser": "tree-sitter",
+            "reason": "literal registrations and known direct call patterns",
+            "state": "partial"
+          },
+          {
+            "handlersResolved": 1,
+            "language": "JavaScript",
+            "member": "server.js",
+            "parser": "tree-sitter",
+            "reason": "direct syntactic calls only",
+            "state": "partial"
+          }
+        ],
+        "languages": [
+          "Go",
+          "JS/TS"
+        ],
+        "nameCollisions": [],
+        "omittedLinksAndSubmodules": [],
+        "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+        "sourceReadBudget": {
+          "memberBytesRead": 2945,
+          "memberLimit": 5000,
+          "worktreeLimitBytes": 536870912
+        },
+        "submoduleReferences": [],
+        "toolDeclarations": [
+          {
+            "destinationIndicators": [],
+            "evidence": {
+              "column": 21,
+              "layer": "static",
+              "line": 11,
+              "member": "server.js"
+            },
+            "handlerCallIndicators": [],
+            "name": "vm_echo"
+          }
+        ],
+        "uninspectedMembers": []
+      },
+      "driverObjectIds": [
+        "0f2851e158003af7b9807ff4b1d7ac74224bde0191d86994c5af2ab0b3fe63fd",
+        "38401c778d3a983316c813cd691a03519d6906293261e2f93210c3af156166ea"
+      ],
+      "findings": [
+        {
+          "evidence": {
+            "column": 22,
+            "layer": "static",
+            "line": 16,
+            "member": "main.go",
+            "parser": "tree-sitter"
+          },
+          "severity": "informational",
+          "title": "Source references os.ReadFile"
+        },
+        {
+          "evidence": {
+            "column": 52,
+            "layer": "static",
+            "line": 18,
+            "member": "main.go",
+            "parser": "tree-sitter"
+          },
+          "severity": "informational",
+          "title": "Source references os.Getenv"
+        }
+      ],
+      "immutableRef": "1761e2cd8731dbeb7cc4c35892dc8f296ece11ba",
+      "inventory": {
+        "0f2851e158003af7b9807ff4b1d7ac74224bde0191d86994c5af2ab0b3fe63fd": [
+          {
+            "attributes": {
+              "destinationIndicators": [],
+              "handlerCallIndicators": []
+            },
+            "check": "static_source",
+            "evidence": {
+              "column": 21,
+              "layer": "static",
+              "line": 11,
+              "member": "server.js"
+            },
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "0f2851e158003af7b9807ff4b1d7ac74224bde0191d86994c5af2ab0b3fe63fd",
+            "serviceKey": "3e77cc9b589b878cfb0e3ae0cbd2a480b88f06b1a79f68b7bfac3f3807ad47bc"
+          }
+        ],
+        "1d38be79325333d563d09b3e907383206a6cc9e24afd251a8e347dde1d4e5a4d": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "column": 22,
+              "layer": "static",
+              "line": 16,
+              "member": "main.go",
+              "parser": "tree-sitter"
+            },
+            "key": "[\"Source references os.ReadFile\",\"main.go\",\"\"]",
+            "kind": "finding",
+            "objectId": "1d38be79325333d563d09b3e907383206a6cc9e24afd251a8e347dde1d4e5a4d",
+            "serviceKey": "3e77cc9b589b878cfb0e3ae0cbd2a480b88f06b1a79f68b7bfac3f3807ad47bc"
+          }
+        ],
+        "3552d9b41f1d3b75995e06d90b2ec199a192c32e1387e5c4ce94447706d82e4f": [
+          {
+            "attributes": {
+              "severity": "informational"
+            },
+            "check": "findings",
+            "evidence": {
+              "column": 52,
+              "layer": "static",
+              "line": 18,
+              "member": "main.go",
+              "parser": "tree-sitter"
+            },
+            "key": "[\"Source references os.Getenv\",\"main.go\",\"\"]",
+            "kind": "finding",
+            "objectId": "3552d9b41f1d3b75995e06d90b2ec199a192c32e1387e5c4ce94447706d82e4f",
+            "serviceKey": "3e77cc9b589b878cfb0e3ae0cbd2a480b88f06b1a79f68b7bfac3f3807ad47bc"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:56:12+00:00",
+      "reportId": "r-e818213de4634b63b7f696aa1c3dcae3",
+      "requiredChecks": [
+        "format_analysis",
+        "input",
+        "static_source"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+      "serviceBindings": {
+        "radar-notes": "3e77cc9b589b878cfb0e3ae0cbd2a480b88f06b1a79f68b7bfac3f3807ad47bc"
+      },
+      "serviceKey": "3e77cc9b589b878cfb0e3ae0cbd2a480b88f06b1a79f68b7bfac3f3807ad47bc",
+      "source": {
+        "input": "source.tar.gz",
+        "kind": "source",
+        "sha256": "5392c39f9051e138475fe9d55f02600c7609ffd5cd72a46dc3f506b2d906760a"
+      },
+      "sourceId": "src-539ca99ec49085397edd76d3294a25511045de71d2e20eee7dd45487425c5bc9",
+      "sourceKind": "git",
+      "subjectId": "mcp-radar-owned-notes"
+    },
+    {
+      "action": "insufficient_evidence",
+      "baseline": null,
+      "conditions": [],
+      "context": {},
+      "coverage": {
+        "acquisition": "complete",
+        "archive": "complete",
+        "manifest": "complete",
+        "package_integrity": "not_applicable",
+        "provenance": "not_run",
+        "runtime": "not_run",
+        "static_source": "partial"
+      },
+      "decisions": [
+        {
+          "action": "insufficient_evidence",
+          "decisionId": "7ae7ff71f434c4b7c13db6949441e1c39186c1294738ada8c6f80db218da94d8",
+          "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+          "policyVersion": "1",
+          "reason": "incomplete object check"
+        },
+        {
+          "action": "insufficient_evidence",
+          "decisionId": "6296851e3a39271c6b35693416f38a56b764f79b0c1ce8f9179ca608a65a298e",
+          "objectId": "7aefe7773a7da8570d6a55e4a7221f8ce6d56911c0ac444eeb90f1543eca6310",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "attributionGaps": [
+          {
+            "member": "package/server.js",
+            "reasons": [
+              "unresolved_handler"
+            ]
+          }
+        ],
+        "dependencies": [],
+        "entrypoints": [
+          {
+            "label": "radar-notes",
+            "member": "package/server.js",
+            "present": true
+          }
+        ],
+        "integrity": "local digest only",
+        "languageParsers": [
+          {
+            "handlersResolved": 1,
+            "language": "JavaScript",
+            "member": "package/server.js",
+            "parser": "tree-sitter",
+            "reason": "direct syntactic calls only",
+            "state": "partial"
+          }
+        ],
+        "limitations": [
+          "Static lexical indicators do not establish execution or reachability.",
+          "Dependencies are inventoried from the manifest; their code is not resolved.",
+          "Publisher provenance and runtime behavior were not verified."
+        ],
+        "nameCollisions": [],
+        "provenance": {
+          "reason": "incomplete_verification_material",
+          "status": "unavailable"
+        },
+        "sourceFilesInspected": 1,
+        "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+        "toolDeclarations": [
+          {
+            "destinationIndicators": [],
+            "evidence": {
+              "column": 21,
+              "layer": "static",
+              "line": 11,
+              "member": "package/server.js"
+            },
+            "handlerCallIndicators": [],
+            "name": "vm_echo"
+          }
+        ],
+        "uninspectedMembers": []
+      },
+      "driverObjectIds": [
+        "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+        "7aefe7773a7da8570d6a55e4a7221f8ce6d56911c0ac444eeb90f1543eca6310"
+      ],
+      "findings": [],
+      "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+      "inventory": {
+        "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db": [
+          {
+            "attributes": {
+              "destinationIndicators": [],
+              "handlerCallIndicators": []
+            },
+            "check": "static_source",
+            "evidence": {
+              "column": 21,
+              "layer": "static",
+              "line": 11,
+              "member": "package/server.js"
+            },
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+            "serviceKey": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:56:12+00:00",
+      "reportId": "r-ab7d5934b8614d3eb34600a867296b3c",
+      "requiredChecks": [
+        "acquisition",
+        "archive",
+        "manifest",
+        "package_integrity",
+        "static_source"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+      "serviceBindings": {
+        "radar-notes": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958"
+      },
+      "serviceKey": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958",
+      "source": {
+        "input": "notes.tgz",
+        "kind": "npm",
+        "name": "mcp-radar-owned-notes",
+        "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+        "version": "1.0.0"
+      },
+      "sourceId": "src-59f757ba242c65b895348d65eb3f9c79ff431c2e9d24275c987d8f6d682a76ae",
+      "sourceKind": "npm",
+      "subjectId": "mcp-radar-owned-notes"
+    },
+    {
+      "action": "insufficient_evidence",
+      "baseline": null,
+      "conditions": [],
+      "context": {
+        "platform": [
+          [
+            "linux",
+            "arm64",
+            ""
+          ]
+        ]
+      },
+      "coverage": {
+        "format_analysis": "complete",
+        "input": "complete",
+        "oci_layers": "complete",
+        "runtime": "not_run",
+        "static_source": "partial"
+      },
+      "decisions": [
+        {
+          "action": "insufficient_evidence",
+          "decisionId": "69c8f0c79357bcc5e74f0de08c16ab9199a339862eb00766b7a559b257ec7c31",
+          "objectId": "b0e9d1a937cbd92b52766b0164300aabd19411b93ba7372c59c4dbd8bba4cb5a",
+          "policyVersion": "1",
+          "reason": "incomplete object check"
+        },
+        {
+          "action": "no_issue_found",
+          "decisionId": "eb984be8f62921d8e191aa76ac47e302256974399b4a20840b0580d7f37882d8",
+          "objectId": "c1b352f297db0bbda4923cb18a6edb27eab0cf14758dd153be4283736521519d",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "insufficient_evidence",
+          "decisionId": "31cb6f142a4cb07958de8d29272c808dba1aea2783dbd8fb31a1acad4c376619",
+          "objectId": "6a63794efeb17f3af9b29675eef92c9494652c1b5d0f6bbdc28cef3d625ad8a6",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "architectures": [
+          "linux/arm64/unknown"
+        ],
+        "buildFiles": [
+          "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/package.json"
+        ],
+        "components": [
+          {
+            "arch": "arm64",
+            "bits": 64,
+            "format": "ELF",
+            "member": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/notes",
+            "nativeCodeRegions": [
+              {
+                "name": ".text",
+                "offset": 4096,
+                "size": 1350468
+              }
+            ],
+            "offlineMetadata": {
+              "importNames": [],
+              "libraries": [],
+              "parser": "LIEF",
+              "sections": [
+                {
+                  "name": "",
+                  "offset": 0,
+                  "size": 0
+                },
+                {
+                  "name": ".text",
+                  "offset": 4096,
+                  "size": 1350468
+                },
+                {
+                  "name": ".rodata",
+                  "offset": 1376256,
+                  "size": 85537
+                },
+                {
+                  "name": ".gopclntab",
+                  "offset": 1461800,
+                  "size": 1217628
+                },
+                {
+                  "name": ".go.type",
+                  "offset": 2679440,
+                  "size": 306960
+                },
+                {
+                  "name": ".go.func",
+                  "offset": 2986400,
+                  "size": 2416
+                },
+                {
+                  "name": ".go.buildinfo",
+                  "offset": 3014656,
+                  "size": 240
+                },
+                {
+                  "name": ".go.fipsinfo",
+                  "offset": 3014912,
+                  "size": 120
+                },
+                {
+                  "name": ".go.module",
+                  "offset": 3015040,
+                  "size": 568
+                },
+                {
+                  "name": ".noptrdata",
+                  "offset": 3015616,
+                  "size": 52449
+                },
+                {
+                  "name": ".data",
+                  "offset": 3068096,
+                  "size": 31154
+                },
+                {
+                  "name": ".bss",
+                  "offset": 3099264,
+                  "size": 160376
+                },
+                {
+                  "name": ".noptrbss",
+                  "offset": 3259648,
+                  "size": 33643920
+                },
+                {
+                  "name": ".shstrtab",
+                  "offset": 3145728,
+                  "size": 124
+                }
+              ],
+              "state": "partial",
+              "version": "0.17.3-03aca30b"
+            },
+            "packerIndicators": [],
+            "sectionNames": [
+              "",
+              ".text",
+              ".rodata",
+              ".gopclntab",
+              ".go.type",
+              ".go.func",
+              ".go.buildinfo",
+              ".go.fipsinfo",
+              ".go.module",
+              ".noptrdata",
+              ".data",
+              ".bss",
+              ".noptrbss",
+              ".shstrtab"
+            ],
+            "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+            "staticSymbolTablePresent": false
+          }
+        ],
+        "inputLimitBytes": 2147483648,
+        "jsLimitations": {
+          "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/server.js": [
+            "unresolved_handler"
+          ]
+        },
+        "languageParsers": [
+          {
+            "handlersResolved": 1,
+            "language": "JavaScript",
+            "member": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/server.js",
+            "parser": "tree-sitter",
+            "reason": "direct syntactic calls only",
+            "state": "partial"
+          }
+        ],
+        "languages": [
+          "JS/TS"
+        ],
+        "nameCollisions": [],
+        "ociReadBudget": {
+          "expandedLimitBytes": 4294967296,
+          "expandedTarBytesRead": 3153920,
+          "inputLimitBytes": 2147483648,
+          "layerLimit": 64,
+          "layersRead": 1
+        },
+        "platforms": [
+          {
+            "arch": "arm64",
+            "argumentCount": 0,
+            "digest": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6",
+            "effectiveFileCount": 3,
+            "entrypoint": "/app/notes",
+            "entrypointState": "present",
+            "envNames": [],
+            "layerCount": 1,
+            "layerHistory": [
+              {
+                "digest": "sha256:f0d4732feb934cdc5dd2b1aad690bf38cff6e6e6bd38befbbb40e794e2e237c1",
+                "displaced": [],
+                "fileCount": 3,
+                "whiteouts": []
+              }
+            ],
+            "os": "linux",
+            "user": "65534",
+            "variant": null
+          }
+        ],
+        "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+        "toolDeclarations": [
+          {
+            "destinationIndicators": [],
+            "evidence": {
+              "column": 21,
+              "layer": "static",
+              "line": 11,
+              "member": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/server.js"
+            },
+            "handlerCallIndicators": [],
+            "name": "vm_echo"
+          }
+        ],
+        "uninspectedMembers": []
+      },
+      "driverObjectIds": [
+        "b0e9d1a937cbd92b52766b0164300aabd19411b93ba7372c59c4dbd8bba4cb5a",
+        "6a63794efeb17f3af9b29675eef92c9494652c1b5d0f6bbdc28cef3d625ad8a6"
+      ],
+      "findings": [],
+      "immutableRef": "sha256:a353e65d6cd4ab3dee66a292d754fd832abd5a8da0cec043d54aa56a17e7886a",
+      "inventory": {
+        "b0e9d1a937cbd92b52766b0164300aabd19411b93ba7372c59c4dbd8bba4cb5a": [
+          {
+            "attributes": {
+              "destinationIndicators": [],
+              "handlerCallIndicators": []
+            },
+            "check": "static_source",
+            "evidence": {
+              "column": 21,
+              "layer": "static",
+              "line": 11,
+              "member": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/server.js"
+            },
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "b0e9d1a937cbd92b52766b0164300aabd19411b93ba7372c59c4dbd8bba4cb5a",
+            "serviceKey": "18b5ab63a50686ae7da8405e069139909708392638ec938e7919cb025557a64b"
+          }
+        ],
+        "c1b352f297db0bbda4923cb18a6edb27eab0cf14758dd153be4283736521519d": [
+          {
+            "attributes": {
+              "arch": "arm64",
+              "format": "ELF",
+              "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1"
+            },
+            "check": "format_analysis",
+            "evidence": {
+              "member": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/notes"
+            },
+            "key": "linux/arm64/app/notes",
+            "kind": "component",
+            "objectId": "c1b352f297db0bbda4923cb18a6edb27eab0cf14758dd153be4283736521519d",
+            "serviceKey": "18b5ab63a50686ae7da8405e069139909708392638ec938e7919cb025557a64b"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:56:13+00:00",
+      "reportId": "r-24881cc57aaa4754ab3969a2b99f2417",
+      "requiredChecks": [
+        "format_analysis",
+        "input",
+        "oci_layers",
+        "static_source"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+      "serviceBindings": {
+        "": "18b5ab63a50686ae7da8405e069139909708392638ec938e7919cb025557a64b"
+      },
+      "serviceKey": "18b5ab63a50686ae7da8405e069139909708392638ec938e7919cb025557a64b",
+      "source": {
+        "input": "image.tar",
+        "kind": "oci",
+        "platforms": [
+          {
+            "arch": "arm64",
+            "digest": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6",
+            "os": "linux",
+            "variant": null
+          }
+        ],
+        "sha256": "a353e65d6cd4ab3dee66a292d754fd832abd5a8da0cec043d54aa56a17e7886a"
+      },
+      "sourceId": "src-9ba1a7c6a3d63fae356b12ca783da11583357b6425ed14e45b7aadeb7c7b1236",
+      "sourceKind": "oci",
+      "subjectId": "mcp-radar-owned-notes"
+    }
+  ],
+  "stdioObservations": [
+    {
+      "action": "no_issue_found",
+      "baseline": null,
+      "conditions": [],
+      "context": {
+        "arch": "arm64",
+        "guestOS": "linux",
+        "identityScope": "synthetic",
+        "profile": "notes-linux-npm",
+        "protocolVersion": "2025-11-25",
+        "transport": "stdio"
+      },
+      "coverage": {
+        "runtime": "complete"
+      },
+      "decisions": [
+        {
+          "action": "no_issue_found",
+          "decisionId": "78aaffacd8a5571d8c4c89d1f0069f18ac1f20be3afea85e47f0d4f1f2fb4af3",
+          "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "no_issue_found",
+          "decisionId": "fc9a185aff163a6ae47617cbaad9f5f3d2a4d9d4d18781abd505e1c69c262d51",
+          "objectId": "7aefe7773a7da8570d6a55e4a7221f8ce6d56911c0ac444eeb90f1543eca6310",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "destroyed": true,
+        "errors": {},
+        "guestOS": "linux",
+        "identityScope": "synthetic",
+        "nameCollisions": [],
+        "objects": {
+          "tools": [
+            {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "evidence": "tools/list[page=1]#/tools/0",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "name": "vm_echo",
+              "properties": []
+            }
+          ]
+        },
+        "packagePreparation": {
+          "installScriptsExecuted": false,
+          "mode": "dependency_free_tarball",
+          "skippedHooks": []
+        },
+        "profile": "notes-linux-npm",
+        "protocolVersion": "2025-11-25",
+        "registeredImageSha256": "2665de8888fe8ba2501a1219a4e76a2756b5fa0c4005fd39a24f8101872c784e",
+        "runId": "2c6feed94a5717d1deeece1254c75d53"
+      },
+      "driverObjectIds": [
+        "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+        "7aefe7773a7da8570d6a55e4a7221f8ce6d56911c0ac444eeb90f1543eca6310"
+      ],
+      "findings": [],
+      "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+      "inventory": {
+        "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db": [
+          {
+            "attributes": {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "properties": []
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db",
+            "serviceKey": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:05:14+00:00",
+      "reportId": "r-b72aca02b377493a85f64ff0591058d5",
+      "requiredChecks": [
+        "runtime"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+      "serviceBindings": {
+        "": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958"
+      },
+      "serviceKey": "04a4d431adbd180f95e259be4ca997c20aec8d2d6bf71cde56d4bf9d60ec0958",
+      "source": {
+        "arch": "arm64",
+        "guestOS": "linux",
+        "kind": "runtime",
+        "profile": "notes-linux-npm",
+        "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+        "transport": "stdio"
+      },
+      "sourceId": "src-59f757ba242c65b895348d65eb3f9c79ff431c2e9d24275c987d8f6d682a76ae",
+      "sourceKind": "npm",
+      "subjectId": "mcp-radar-owned-notes"
+    },
+    {
+      "action": "no_issue_found",
+      "baseline": null,
+      "conditions": [],
+      "context": {
+        "arch": "arm64",
+        "guestOS": "linux",
+        "identityScope": "synthetic",
+        "profile": "notes-linux-elf",
+        "protocolVersion": "2025-11-25",
+        "transport": "stdio"
+      },
+      "coverage": {
+        "runtime": "complete"
+      },
+      "decisions": [
+        {
+          "action": "no_issue_found",
+          "decisionId": "37d828f495bd595a7d7550934705c377b11196b44ca4bf53e86567dee3d124af",
+          "objectId": "a1ba0e7f1f6405ee02f80873ab6258f6d0e8fc3448d7b864a3829df2740dff39",
+          "policyVersion": "1",
+          "reason": "limited to recorded checks and observation context"
+        },
+        {
+          "action": "no_issue_found",
+          "decisionId": "0b27eb748561c2c0cce6ffe48eb92b84036146715255ab30c36aa18ec2b6e111",
+          "objectId": "8ae0244f8e9811afc70be698a2f3e785db9a9d102c0135a40859d634f0559617",
+          "policyVersion": "1",
+          "reason": "aggregate coverage, metadata and findings"
+        }
+      ],
+      "details": {
+        "destroyed": true,
+        "errors": {},
+        "guestOS": "linux",
+        "identityScope": "synthetic",
+        "nameCollisions": [],
+        "objects": {
+          "tools": [
+            {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "evidence": "tools/list[page=1]#/tools/0",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "name": "vm_echo",
+              "properties": []
+            }
+          ]
+        },
+        "profile": "notes-linux-elf",
+        "protocolVersion": "2025-11-25",
+        "registeredImageSha256": "2665de8888fe8ba2501a1219a4e76a2756b5fa0c4005fd39a24f8101872c784e",
+        "runId": "f4474e5daa2964f272a70273315284c4"
+      },
+      "driverObjectIds": [
+        "a1ba0e7f1f6405ee02f80873ab6258f6d0e8fc3448d7b864a3829df2740dff39",
+        "8ae0244f8e9811afc70be698a2f3e785db9a9d102c0135a40859d634f0559617"
+      ],
+      "findings": [],
+      "immutableRef": "sha256:082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+      "inventory": {
+        "a1ba0e7f1f6405ee02f80873ab6258f6d0e8fc3448d7b864a3829df2740dff39": [
+          {
+            "attributes": {
+              "comparisonDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "declarationDigest": "7f1f6a0928f5c20e358bec7b2d2538f60f4d1425267ad7ac57fe00829394c572",
+              "fieldDigests": {
+                "inputSchema": "a2c799262a3ce3c19ef5cdd983bf3d12b43ab3c426227091b909dcb7054738c0"
+              },
+              "properties": []
+            },
+            "check": "tools/list",
+            "evidence": "tools/list[page=1]#/tools/0",
+            "key": "vm_echo",
+            "kind": "tools",
+            "objectId": "a1ba0e7f1f6405ee02f80873ab6258f6d0e8fc3448d7b864a3829df2740dff39",
+            "serviceKey": "93695161cdac61092650104fb167414b1f12f5aa1aaf6dd43cbd1f5e8731f6fa"
+          }
+        ]
+      },
+      "observation": "first_seen",
+      "observedAt": "2026-12-03T20:05:52+00:00",
+      "reportId": "r-c411bc0db87b41bd9ea351bd49a6f891",
+      "requiredChecks": [
+        "runtime"
+      ],
+      "revision": 1,
+      "scannerVersion": "0.3.0",
+      "schemaVersion": 1,
+      "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+      "serviceBindings": {
+        "": "93695161cdac61092650104fb167414b1f12f5aa1aaf6dd43cbd1f5e8731f6fa"
+      },
+      "serviceKey": "93695161cdac61092650104fb167414b1f12f5aa1aaf6dd43cbd1f5e8731f6fa",
+      "source": {
+        "arch": "arm64",
+        "guestOS": "linux",
+        "kind": "runtime",
+        "profile": "notes-linux-elf",
+        "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+        "transport": "stdio"
+      },
+      "sourceId": "src-a32a356a0882a0c6c8902dfb690589e6473759baf2df2537db65bd583355aae5",
+      "sourceKind": "binary",
+      "subjectId": "mcp-radar-owned-notes"
+    }
+  ],
+  "surfaceAssessment": {
+    "action": "insufficient_evidence",
+    "baseline": null,
+    "conditions": [],
+    "coverage": {
+      "surface_correlation": "partial"
+    },
+    "decisions": [
+      {
+        "action": "insufficient_evidence",
+        "decisionId": "2f42e9fd1d7faef93633bb05bb79c395ae2b6e10affd1e0f084fa0d10824d29e",
+        "objectId": "ea2fc59f938c0516d6a01052ed6ff18f1341c818029e166ba3093158f98a4ea7",
+        "policyVersion": "1",
+        "reason": "aggregate coverage, metadata and findings"
+      }
+    ],
+    "details": {
+      "limitations": [
+        "A shared subject groups user-selected evidence. An endpoint inventory does not identify which binary the server or client executed."
+      ],
+      "selectedSources": [
+        {
+          "immutableRef": "1761e2cd8731dbeb7cc4c35892dc8f296ece11ba",
+          "reportId": "r-e818213de4634b63b7f696aa1c3dcae3",
+          "revision": 1,
+          "sha256": "5392c39f9051e138475fe9d55f02600c7609ffd5cd72a46dc3f506b2d906760a",
+          "sourceKind": "git",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "0f2851e158003af7b9807ff4b1d7ac74224bde0191d86994c5af2ab0b3fe63fd"
+              }
+            ]
+          },
+          "transport": null
+        },
+        {
+          "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "reportId": "r-ab7d5934b8614d3eb34600a867296b3c",
+          "revision": 1,
+          "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "sourceKind": "npm",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db"
+              }
+            ]
+          },
+          "transport": null
+        },
+        {
+          "immutableRef": "sha256:a353e65d6cd4ab3dee66a292d754fd832abd5a8da0cec043d54aa56a17e7886a",
+          "reportId": "r-24881cc57aaa4754ab3969a2b99f2417",
+          "revision": 1,
+          "sha256": "a353e65d6cd4ab3dee66a292d754fd832abd5a8da0cec043d54aa56a17e7886a",
+          "sourceKind": "oci",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "b0e9d1a937cbd92b52766b0164300aabd19411b93ba7372c59c4dbd8bba4cb5a"
+              }
+            ]
+          },
+          "transport": null
+        },
+        {
+          "immutableRef": null,
+          "reportId": "r-9a292ac58ee1460daf737eea881cb6d2",
+          "revision": 1,
+          "sha256": null,
+          "sourceKind": "endpoint",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2"
+              }
+            ]
+          },
+          "transport": "streamable-http"
+        },
+        {
+          "immutableRef": null,
+          "reportId": "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+          "revision": 1,
+          "sha256": null,
+          "sourceKind": "endpoint",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "74bbc6ce68d85c0e5eaf7eed366bfc7a85cf1f2bd167756fee0ed87f3ffcbbb2"
+              }
+            ]
+          },
+          "transport": "sse"
+        },
+        {
+          "immutableRef": "sha256:3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "reportId": "r-b72aca02b377493a85f64ff0591058d5",
+          "revision": 1,
+          "sha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "sourceKind": "npm",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "b75e2b5fba7982acaeed7651ba41fdb6c21079fa266889190afa369bdec178db"
+              }
+            ]
+          },
+          "transport": "stdio"
+        },
+        {
+          "immutableRef": "sha256:082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "reportId": "r-c411bc0db87b41bd9ea351bd49a6f891",
+          "revision": 1,
+          "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "sourceKind": "binary",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {
+            "vm_echo": [
+              {
+                "attribution": null,
+                "objectId": "a1ba0e7f1f6405ee02f80873ab6258f6d0e8fc3448d7b864a3829df2740dff39"
+              }
+            ]
+          },
+          "transport": "stdio"
+        }
+      ],
+      "surfaces": [
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-9a292ac58ee1460daf737eea881cb6d2",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-e818213de4634b63b7f696aa1c3dcae3",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-e818213de4634b63b7f696aa1c3dcae3",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-b72aca02b377493a85f64ff0591058d5",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-e818213de4634b63b7f696aa1c3dcae3",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-c411bc0db87b41bd9ea351bd49a6f891",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-e818213de4634b63b7f696aa1c3dcae3",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-9a292ac58ee1460daf737eea881cb6d2",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-ab7d5934b8614d3eb34600a867296b3c",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-ab7d5934b8614d3eb34600a867296b3c",
+          "staticRevision": 1
+        },
+        {
+          "artifactSha256": "3fe9fc78bdf61923ac461e4449ca3d38a8564474676b94922f9d32289facc7b9",
+          "binding": "same_artifact_digest",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-b72aca02b377493a85f64ff0591058d5",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-ab7d5934b8614d3eb34600a867296b3c",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-c411bc0db87b41bd9ea351bd49a6f891",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-ab7d5934b8614d3eb34600a867296b3c",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-9a292ac58ee1460daf737eea881cb6d2",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-24881cc57aaa4754ab3969a2b99f2417",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-baf5b7ef25e147de99f8c0bba2e4a87b",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-24881cc57aaa4754ab3969a2b99f2417",
+          "staticRevision": 1
+        },
+        {
+          "binding": "operator_selected_subject",
+          "coverage": "partial",
+          "differences": [],
+          "observationReport": "r-b72aca02b377493a85f64ff0591058d5",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-24881cc57aaa4754ab3969a2b99f2417",
+          "staticRevision": 1
+        },
+        {
+          "binding": "same_entrypoint_bytes",
+          "componentSha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "coverage": "partial",
+          "differences": [],
+          "imageExecution": "not_observed",
+          "manifestDigest": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6",
+          "member": "sha256:af5f04a4c7716a44dcdb3b1869a665512a99ea39b277dd7adc08948dbb8301a6/app/notes",
+          "observationReport": "r-c411bc0db87b41bd9ea351bd49a6f891",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "staticCoverage": "partial",
+          "staticReport": "r-24881cc57aaa4754ab3969a2b99f2417",
+          "staticRevision": 1
+        }
+      ]
+    },
+    "driverObjectIds": [
+      "ea2fc59f938c0516d6a01052ed6ff18f1341c818029e166ba3093158f98a4ea7"
+    ],
+    "findings": [],
+    "observation": "surface_assessment",
+    "observedAt": "2026-12-03T20:56:14+00:00",
+    "reportId": "r-cd7fae130c3043048aa1eec37173f94c",
+    "requiredChecks": [
+      "surface_correlation"
+    ],
+    "revision": 1,
+    "scannerVersion": "0.3.0",
+    "schemaVersion": 1,
+    "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+    "source": {
+      "kind": "surface_assessment",
+      "staticReport": "r-e818213de4634b63b7f696aa1c3dcae3"
+    },
+    "sourceKind": "git",
+    "subjectId": "mcp-radar-owned-notes"
+  },
+  "workflowAssessment": {
+    "action": "no_issue_found",
+    "baseline": null,
+    "conditions": [],
+    "coverage": {
+      "surface_correlation": "complete"
+    },
+    "decisions": [
+      {
+        "action": "no_issue_found",
+        "decisionId": "302572a0200c3ac13281f80e1fa4e66eb7eda73c5e683912173b54f9b503816b",
+        "objectId": "ea2fc59f938c0516d6a01052ed6ff18f1341c818029e166ba3093158f98a4ea7",
+        "policyVersion": "1",
+        "reason": "aggregate coverage, metadata and findings"
+      }
+    ],
+    "details": {
+      "limitations": [
+        "A shared subject groups user-selected evidence. An endpoint inventory does not identify which binary the server or client executed."
+      ],
+      "selectedSources": [
+        {
+          "immutableRef": "sha256:082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "reportId": "r-c02a0b75459943809558b171c5fd5994",
+          "revision": 1,
+          "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "sourceKind": "binary",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {},
+          "transport": null
+        },
+        {
+          "immutableRef": "sha256:082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "reportId": "r-e1677cc065214d5a80ca83f225ff717b",
+          "revision": 1,
+          "sha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "sourceKind": "binary",
+          "subjectId": "mcp-radar-owned-notes",
+          "toolObjects": {},
+          "transport": "runtime"
+        }
+      ],
+      "surfaces": [
+        {
+          "artifactSha256": "082a3069e5c817ca51370c9f2ff69bd8dcf2123a09230975dfbe06af134604f1",
+          "binding": "same_artifact_digest",
+          "comparisonKind": "owned_workflow",
+          "coverage": "complete",
+          "differences": [],
+          "observationReport": "r-e1677cc065214d5a80ca83f225ff717b",
+          "observationRevision": 1,
+          "observedCoverage": "complete",
+          "operationEvidence": [
+            {
+              "kind": "process_start",
+              "observationPointer": "/details/events/0",
+              "operationId": "owned-file-read"
+            },
+            {
+              "kind": "process_exit",
+              "observationPointer": "/details/events/1",
+              "operationId": "owned-file-read"
+            },
+            {
+              "kind": "file_read",
+              "observationPointer": "/details/events/2",
+              "operationId": "owned-file-read"
+            },
+            {
+              "kind": "connection_accepted",
+              "observationPointer": "/details/events/3",
+              "operationId": "owned-file-read"
+            }
+          ],
+          "staticCoverage": "not_run",
+          "staticReport": "r-c02a0b75459943809558b171c5fd5994",
+          "staticRevision": 1
+        }
+      ]
+    },
+    "driverObjectIds": [
+      "ea2fc59f938c0516d6a01052ed6ff18f1341c818029e166ba3093158f98a4ea7"
+    ],
+    "findings": [],
+    "observation": "surface_assessment",
+    "observedAt": "2026-12-03T20:56:13+00:00",
+    "reportId": "r-514e54e7305b444baf1608d328eb0100",
+    "requiredChecks": [
+      "surface_correlation"
+    ],
+    "revision": 1,
+    "scannerVersion": "0.3.0",
+    "schemaVersion": 1,
+    "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+    "source": {
+      "kind": "surface_assessment",
+      "staticReport": "r-c02a0b75459943809558b171c5fd5994"
+    },
+    "sourceKind": "binary",
+    "subjectId": "mcp-radar-owned-notes"
+  }
+}

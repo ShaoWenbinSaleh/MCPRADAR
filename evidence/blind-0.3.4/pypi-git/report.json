@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.4",
+  "observedAt": "2026-12-04T17:22:07+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_git-2026.11.27-py3-none-any.whl",
+    "sha256": "8a360969892c06388f6260c46ac1ceff3b6c10ecadfd35c5fc9ca0f8d35a36e3",
+    "name": "mcp-server-git",
+    "version": "2026.11.27",
+    "format": "wheel",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_git/server.py",
+        "layer": "static",
+        "line": 273
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "click",
+      "gitpython",
+      "mcp",
+      "pydantic"
+    ],
+    "entrypoints": {
+      "mcp-server-git": "mcp_server_git:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py",
+      "mcp_server_git/server.py"
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-git",
+  "sourceId": "src-9565f94f5cde911de8e169082b38972c4f02f5b9cb740acbb1c4202e5623d076",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-git\",\"wheel\"]",
+  "immutableRef": "sha256:8a360969892c06388f6260c46ac1ceff3b6c10ecadfd35c5fc9ca0f8d35a36e3",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf",
+  "serviceBindings": {
+    "mcp-server-git": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf"
+  },
+  "inventory": {
+    "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092": [
+      {
+        "objectId": "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+        "serviceKey": "6518510f60f3bb26cd2f93ef5ba586530fa1ff2943b89f2ccdc0348f9a035ecf",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_git/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_git/server.py",
+          "layer": "static",
+          "line": 273
+        }
+      }
+    ]
+  },
+  "reportId": "r-e4f3f7e2467d40248b44508593c07d01",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "72ab8e640e53d43dd0edb6704a193585405dcb3eaa95c1709870139ae9660c95",
+      "objectId": "1d9d035724d5a0befd899258acb07db3e77c8a8cb860df9f9501ba7483acc092",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8031bcf17aa69460bc4b6f37e26d575f8081a38b94f6369f5ad755131e86f919",
+      "objectId": "1cca0b9623c7294a0402a9f4ef7176ee254e6f2412254189d37e6133413a0db5",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "1cca0b9623c7294a0402a9f4ef7176ee254e6f2412254189d37e6133413a0db5"
+  ]
+}

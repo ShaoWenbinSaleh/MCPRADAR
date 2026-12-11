@@ -1,0 +1,425 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-06T18:22:44+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_fetch-2026.12.5-py3-none-any.whl",
+    "sha256": "6832c9516c8683654bc29fc52c842bce9d69eb6519dd9576e2278a90bd60ecae",
+    "name": "mcp-server-fetch",
+    "version": "2026.12.5",
+    "format": "wheel",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Source references subprocess.Popen",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/readability_js.py",
+        "layer": "static",
+        "line": 167
+      }
+    },
+    {
+      "title": "Source references subprocess.run",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/readability_js.py",
+        "layer": "static",
+        "line": 107
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/readability_js.py",
+        "layer": "static",
+        "line": 231
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/server.py",
+        "layer": "static",
+        "line": 307
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/timeout.py",
+        "layer": "static",
+        "line": 51
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "beautifulsoup4",
+      "httpx",
+      "markdownify",
+      "mcp",
+      "protego",
+      "pydantic",
+      "readabilipy",
+      "requests"
+    ],
+    "entrypoints": {
+      "mcp-server-fetch": "mcp_server_fetch:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "fetch",
+        "evidence": {
+          "member": "mcp_server_fetch/server.py",
+          "layer": "static",
+          "line": 1036
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "Passing --ignore-robots-txt relaxes default restrictions; omit it unless explicitly needed.",
+        "evidence": [
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 31,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 65,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 83,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "Passing --allow-private-ips relaxes default restrictions; omit it unless explicitly needed.",
+        "evidence": [
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 37,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 65,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 85,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "Pass --allowed-hosts when starting this CLI to restrict scope.",
+        "evidence": [
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 42,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 65,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 86,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "When supplying --transport, choose one of stdio, streamable-http to pass the value check.",
+        "evidence": [
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 57,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/transport.py",
+            "line": 27,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 65,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 74,
+            "column": 8,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/__init__.py",
+            "line": 88,
+            "column": 13,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "FETCH_TIMEOUT_MS",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_server_fetch/timeout.py",
+            "line": 51,
+            "column": 13,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_fetch/timeout.py",
+            "line": 24,
+            "column": 1,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Passing --ignore-robots-txt relaxes default restrictions; omit it unless explicitly needed.",
+    "Passing --allow-private-ips relaxes default restrictions; omit it unless explicitly needed.",
+    "Pass --allowed-hosts when starting this CLI to restrict scope.",
+    "When supplying --transport, choose one of stdio, streamable-http to pass the value check."
+  ],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-fetch",
+  "sourceId": "src-bf4ba8051460eeb37bf9ab3c25fe398e93e5c4c2db6b58a00ddbb45c0e38ee2b",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-fetch\",\"wheel\"]",
+  "immutableRef": "sha256:6832c9516c8683654bc29fc52c842bce9d69eb6519dd9576e2278a90bd60ecae",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+  "serviceBindings": {
+    "mcp-server-fetch": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9"
+  },
+  "inventory": {
+    "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc": [
+      {
+        "objectId": "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "tools",
+        "key": "fetch",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/server.py",
+          "layer": "static",
+          "line": 1036
+        }
+      }
+    ],
+    "070f0387a4873b96f604e13273fd22828f996128bf1d3c1c79937e5a7c7d3f89": [
+      {
+        "objectId": "070f0387a4873b96f604e13273fd22828f996128bf1d3c1c79937e5a7c7d3f89",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.Popen\",\"mcp_server_fetch/readability_js.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/readability_js.py",
+          "layer": "static",
+          "line": 167
+        }
+      }
+    ],
+    "448ae5c983e6c0b0964bdaca5af73bfd07da4dc1d1f2f78ab32e4eb99870db9e": [
+      {
+        "objectId": "448ae5c983e6c0b0964bdaca5af73bfd07da4dc1d1f2f78ab32e4eb99870db9e",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.run\",\"mcp_server_fetch/readability_js.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/readability_js.py",
+          "layer": "static",
+          "line": 107
+        }
+      }
+    ],
+    "2b30cba7a394f43467ebc162c2fe0cfc0ef1a0dbf800cd36dbb3d182747bce73": [
+      {
+        "objectId": "2b30cba7a394f43467ebc162c2fe0cfc0ef1a0dbf800cd36dbb3d182747bce73",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_server_fetch/readability_js.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/readability_js.py",
+          "layer": "static",
+          "line": 231
+        }
+      }
+    ],
+    "26ed056398c498d4597a741f410043092ac7fb763ad428b75c1c075a208c762e": [
+      {
+        "objectId": "26ed056398c498d4597a741f410043092ac7fb763ad428b75c1c075a208c762e",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_fetch/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/server.py",
+          "layer": "static",
+          "line": 307
+        }
+      }
+    ],
+    "6450780d0b19ba505557cd77cb73fd9a46d501073d45d24ed98f460ba13eb489": [
+      {
+        "objectId": "6450780d0b19ba505557cd77cb73fd9a46d501073d45d24ed98f460ba13eb489",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_fetch/timeout.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/timeout.py",
+          "layer": "static",
+          "line": 51
+        }
+      }
+    ]
+  },
+  "reportId": "r-eafa7c27dbcb425391b96ebe52f5ce38",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "874e2317d0a7a714a98dd004163440f7507844d80a5115c6f96c130fca8597f9",
+      "objectId": "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "5d756f541e15ed66562797cffdb38e17b1d4827575c92ba161370a7af7d6baa5",
+      "objectId": "070f0387a4873b96f604e13273fd22828f996128bf1d3c1c79937e5a7c7d3f89",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "735bf1f78e51dee228c20b71ace4a31e73d792b5f8533412788b62ed55393962",
+      "objectId": "448ae5c983e6c0b0964bdaca5af73bfd07da4dc1d1f2f78ab32e4eb99870db9e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c1dd02323880bdbda3c525ed7a95cef9ba75aa1d58834627d49a0c442496f138",
+      "objectId": "2b30cba7a394f43467ebc162c2fe0cfc0ef1a0dbf800cd36dbb3d182747bce73",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "301b33d2add9b3ab3487a2ec03443f90bad258c51b9d240efd3778e6dd0efb41",
+      "objectId": "26ed056398c498d4597a741f410043092ac7fb763ad428b75c1c075a208c762e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f72ef8ed683ca610d9563be156178f7a6ed152a91f6927e5fb55494949b20a41",
+      "objectId": "6450780d0b19ba505557cd77cb73fd9a46d501073d45d24ed98f460ba13eb489",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bdff6929fe0ca38a70c9f516058b9512a398ccf5fda13fd4e4c065334057de03",
+      "objectId": "472a82a6a206bb528c0e4d74b8e9ae5b0fcecb1725c1df2a345ca4052a1baa42",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc",
+    "472a82a6a206bb528c0e4d74b8e9ae5b0fcecb1725c1df2a345ca4052a1baa42"
+  ]
+}

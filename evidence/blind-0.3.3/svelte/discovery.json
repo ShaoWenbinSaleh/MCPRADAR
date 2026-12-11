@@ -1,0 +1,1645 @@
+{
+  "endpoint": "https://mcp.svelte.dev/mcp",
+  "release": "0.3.3",
+  "startUtc": "2026-12-04T07:07:34.174447+00:00",
+  "endUtc": "2026-12-04T07:07:45.320634+00:00",
+  "exitCode": 0,
+  "requests": [
+    {
+      "http": "POST",
+      "method": "initialize",
+      "id": 1,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "text/event-stream",
+      "result": {
+        "protocolVersion": "2025-06-18",
+        "adapter": {},
+        "capabilities": {
+          "tools": {},
+          "prompts": {},
+          "resources": {},
+          "completions": {}
+        },
+        "instructions": "This is the official Svelte MCP server. It MUST be used whenever svelte development is involved. It can provide official documentation, code examples and correct your code. After you correct the component call this tool again to confirm all the issues are fixed.",
+        "serverInfo": {
+          "name": "Svelte MCP",
+          "version": "0.0.1",
+          "description": "The official Svelte MCP server implementation",
+          "websiteUrl": "https://mcp.svelte.dev",
+          "icons": [
+            {
+              "src": "https://mcp.svelte.dev/logo.svg",
+              "mimeType": "image/svg+xml"
+            },
+            {
+              "src": "https://mcp.svelte.dev/logo.png",
+              "mimeType": "image/png"
+            },
+            {
+              "src": "data:image/png;base64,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",
+              "mimeType": "image/png"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "http": "POST",
+      "method": "notifications/initialized",
+      "id": null,
+      "authorizationHeaderPresent": false,
+      "status": 202,
+      "responseType": "text/plain"
+    },
+    {
+      "http": "POST",
+      "method": "tools/list",
+      "id": 2,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "text/event-stream",
+      "result": {
+        "tools": [
+          {
+            "name": "get-documentation",
+            "title": "Get Documentation",
+            "description": "Retrieves full documentation content for Svelte 5 or SvelteKit sections. Supports flexible search by title (e.g., \"$state\", \"routing\") or file path (e.g., \"cli/overview\"). Can accept a single section name or an array of sections. Before running this, make sure to analyze the users query, as well as the output from list-sections (which should be called first). Then ask for ALL relevant sections the user might require. For example, if the user asks to build anything interactive, you will need to fetch all relevant runes, and so on. Before calling this tool, try to implement Svelte components using your own knowledge and the `svelte-autofixer` tool, since calling this tool is token intensive.",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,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",
+                "mimeType": "image/png"
+              }
+            ],
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "section": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "description": "The section name(s) to retrieve. Can search by title (e.g., \"$state\", \"load functions\") or file path (e.g., \"cli/overview\"). Supports single string and array of strings"
+                }
+              },
+              "required": [
+                "section"
+              ],
+              "$schema": "http://json-schema.org/draft-07/schema#"
+            },
+            "annotations": {
+              "title": "Get Documentation",
+              "destructiveHint": false,
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "list-sections",
+            "title": "List Sections",
+            "description": "Lists all available Svelte 5 and SvelteKit documentation sections in a structured format. Each section includes a \"use_cases\" field that describes WHEN this documentation would be useful. You should carefully analyze the use_cases field to determine which sections are relevant for the user's query. The use_cases contain comma-separated keywords describing project types (e.g., \"e-commerce\", \"blog\"), features (e.g., \"authentication\", \"forms\"), components (e.g., \"slider\", \"modal\"), development stages (e.g., \"deployment\", \"testing\"), or \"always\" for fundamental concepts. Match these use_cases against the user's intent - for example, if building an e-commerce site, fetch sections with use_cases containing \"e-commerce\", \"product listings\", \"shopping cart\", etc. If building a slider, look for \"slider\", \"carousel\", \"animation\", etc. Returns sections as \"* title: [section_title], use_cases: [use_cases], path: [file_path]\". Always run list-sections FIRST for any Svelte query, then analyze ALL use_cases to identify relevant sections, and finally use get-documentation to fetch ALL relevant sections at once.",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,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",
+                "mimeType": "image/png"
+              }
+            ],
+            "inputSchema": {
+              "type": "object",
+              "properties": {}
+            },
+            "annotations": {
+              "title": "List Sections",
+              "destructiveHint": false,
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "playground-link",
+            "title": "Playground Link",
+            "description": "Generates a Playground link given a Svelte code snippet. Once you have the final version of the code you want to send to the user, ALWAYS ask the user if it wants a playground link to allow it to quickly check the code in the playground before calling this tool. NEVER use this tool if you have written the component to a file in the user project. The playground accept multiple files so if are importing from other files just include them all at the root level.",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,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",
+                "mimeType": "image/png"
+              }
+            ],
+            "_meta": {
+              "ui": {
+                "resourceUri": "ui://svelte/playground-link"
+              }
+            },
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "The name of the Playground, it should reflect the user task"
+                },
+                "tailwind": {
+                  "type": "boolean",
+                  "description": "If the code requires Tailwind CSS to work...only send true if it it's using tailwind classes in the code"
+                },
+                "files": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "An object where all the keys are the filenames (with extensions) and the values are the file content. For example: { 'Component.svelte': '<script>...</script>', 'utils.js': 'export function ...' }. The playground accept multiple files so if are importing from other files just include them all at the root level."
+                }
+              },
+              "required": [
+                "name",
+                "tailwind",
+                "files"
+              ],
+              "$schema": "http://json-schema.org/draft-07/schema#"
+            },
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "url"
+              ],
+              "$schema": "http://json-schema.org/draft-07/schema#"
+            },
+            "annotations": {
+              "title": "Playground Link",
+              "destructiveHint": false,
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          },
+          {
+            "name": "svelte-autofixer",
+            "title": "Svelte Autofixer",
+            "description": "Given a svelte component or module returns a list of suggestions to fix any issues it has. This tool MUST be used whenever the user is asking to write svelte code before sending the code back to the user",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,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",
+                "mimeType": "image/png"
+              }
+            ],
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "desired_svelte_version": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "number"
+                    }
+                  ],
+                  "description": "The desired svelte version as a full semver string (e.g. \"5.16.0\", the major MUST be 4 or 5)...you MUST read this from the package.json of the user project (or from the installed node_modules/svelte/package.json) since some suggestions are only enabled for newer versions. If you can't find it use some hint from the wording (if the user asks for runes it wants version 5) and pass only the major. Default to 5 in case of doubt."
+                },
+                "async": {
+                  "type": "boolean",
+                  "description": "If true the code is an async component/module and might use await in the markup or top-level awaits in the script tag. If possible check the svelte.config.js/svelte.config.ts to check if the option is enabled otherwise asks the user if they prefer using it or not. You can only use this option if the version is 5."
+                },
+                "filename": {
+                  "type": "string",
+                  "description": "The filename of the component if available, it MUST be only the Component name with .svelte or .svelte.ts extension and not the entire path."
+                }
+              },
+              "required": [
+                "code",
+                "desired_svelte_version"
+              ],
+              "$schema": "http://json-schema.org/draft-07/schema#"
+            },
+            "outputSchema": {
+              "type": "object",
+              "properties": {
+                "issues": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "suggestions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "require_another_tool_call_after_fixing": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "issues",
+                "suggestions",
+                "require_another_tool_call_after_fixing"
+              ],
+              "$schema": "http://json-schema.org/draft-07/schema#"
+            },
+            "annotations": {
+              "title": "Svelte Autofixer",
+              "destructiveHint": false,
+              "readOnlyHint": true,
+              "openWorldHint": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "http": "POST",
+      "method": "resources/list",
+      "id": 3,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "text/event-stream",
+      "result": {
+        "resources": [
+          {
+            "name": "playground-link-ui",
+            "title": "UI resource for the Svelte Playground widget",
+            "description": "UI resource for the Svelte Playground widget",
+            "uri": "ui://svelte/playground-link",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAACvdJREFUeJztXQuQVMUVHT5GCYmSDwaVMhQWmpSRRIEkJqmdFVQCRuRjCiVq8MMGKKTYGESEREAFhI2iSGkCFURCJKASimgpSviVrApEPoKLIGEF0aAIAgLCwsk927NxmZ2duf36zesZnFN1qqCU926fO6/79u3b3bFYAQUUUEABBRRQQAF5DsRjp6Eo1lbYW1gqHCcsE05J/HmYsI+wg/y/Z/i2N+8hQjYQni3sJZwmXC/8SHhciHrI/7ZHuEk4WzhIeL6wse/25BVEsFbCB4UfpxFby0PCZcJOvtuV8xCR2gj/IjwagvCpyK+or3RRp/hua05BRGkqLBFWZkn42jwinCe82He7cwIixLeF5Rn69mxwr/BXvtvvDdL4ZsIJiV9klMIncwYjLN96RAZpcEMOiMJXhMc8i4+EDXPECV/3rU3WIY1kXz9ZWJUDwidzwUk7OEvjGgtvEu4MTbDOXwH6tAFuuhC44QLg6m8C8Qauz53tW6vQIY1qLZwJE48HF+fy04D+PwJmjgVWvQzs2Azsfh/Yswv4+ANg51Zg7TLg7w8CQ7sAXc4I2h39VtjAt27OSPzq+yKMydTgOPDW60BVFdTYtQN4aCDQ8RTb930qbOdbPyeA+Zii2HJn4W9rB6xcqBc9FXZsAe7savvuDcLTfetoDRotHC7c5SQ8+/eHB5suJgx8ug+YcgdQ3MjGjjt862kFMbi9cI3zr/7G7wIVq8IRvjaOH5Px434ZqBtqbdkuzP2oSIw8S/g4XCdU3ZoD86YARw6HL35tJ/BL0Nt1v29964UY10jYDSbBFVz4yxoDv+tsBtkocOgAMOhnWvsqhE19a10HYlQT4QiYiCG4+F1OB2aNBw4fjEb8GqxbrrWRE8af+tb7BIhBLYQrnIRnaFj2GxO/+wJDVJ29E31r/n+IMecKVzqJz0H2pVnS13/mLiKjm+2bhG8DBz6x+7dvrwY6naqxeTPisUa+ta8JMVc59fX81dsKVR8WzQZ6tzZfE3md/PnFJ/X//ugRoO/3dLbHY+f6Fb+4esB9IbD4HPTCGmT/swEo7VT/ux4t1T/rjwO0bejiT3yzOM7JlX3quGszYMYYYO9H7sIzemGep+c56d95RRNg02rdM5+frm3LAJ8OYFXBfmvxB/7EJMzCwNb1QL/2+ndrv4KNr2mfOcKP+MXViycvWwl/zbeAF2YAVUfdhf9kN/DIEPuE2ujrdc9/f5v2mQ/4cUBR7DLYrNXe8n3T1x8/7iY8nff6i8CtFwfL8Zd0AFa+BOzbnf49lRXaZ07w5YD56kbf+J1w4vr9e4CxfW0TZ6nZq6VJPdTniNWLtM+6L3rx47Fz5MWH1Q3lgogL+Kt/9lGgewt34ZNJZ47pA7xbceI7nxitfUZp9A4oit2jMo7xPfv8oGB3RWFG9Q7nV5+OjKCemggc3G/erV8nuC5a8YurQ89ylXFMpLn86v/xmMkJZVP4ZN5eBLyzzuZr+2G0DojHmkO7qBJ0xWrNUjNYRil88perG+D3iR5NonVAUewH0JSO8JP+7JCd8FxEf2KMmaT5Et+O8yMVP+GAa1TGPT7MTvwN5SYZ519UG/b24YABKuOWPK0Xf84koNOXggtxZVNgeDfgr+OApc+YnD7nHOtfkb8/K4PrBDOQc2UtPPHZDTf34YA7VQZufFUn/tY3TY4miAgMcaeOALasybxceazKVEHMnWQmhfr13/r4ZOTiJxzwB5WBzExqwF+tbeMp3sR+wSd3HJuemWy+nGDiH5bBt5UvBwxVGckkmQZ/Gm7XeKavtV9XJux8BxhwaRAHjPMifsIB/VVGsh/WYMFUXaMZGU0baSKlMMGvKN0aQl0yAmzl0wHdVIZqZ8AH9gK/+Eb6Z/VrF176OhWYD2JyT++Enj4dcBE084Cxv9YLwGKra1vWfUaPs8JLX2fCB5XmfToHLPXpgDOFH2Y08qqvfZ5X0aDyLTN3GCLdwZCOJlO5baN7+toGC/6sjY5YaHaBHwfEq3NButKTxXOiEy8s6Auzyrw4oNoJRbFRKiOZz8k3cOKmc8C/4WuTt7z4PGjWA/g587OOCuyu2G2x+2I3xu6M3Rq7Ny3YbbL7zOwA7sxv4cUBCScsVv1SOLBxgMs2OFBzwE41kHLGbFNVzQAic9sYiPjbTywv76r8VIGb2wK7tmdN++r09W2XpLeBoa525rxwprYb+qVPB7SEzY5GTnbCrvfkpIyTM236mpM+DfQFuoN8OmC8WvwaMt3MhFgYeHOFffpamyJnglD3zLt8iX8htIvyyWQCbPooU+EQBFwj5iJ6kGzm7DLdO5hI1D1zlC8HTA0kfg0pHlPCTA3ziziWYYcjU81MOTP13CvFjFlDprz5y9aAyb5c/QJkIsaZ8H+dHJD8RXDH49S7zWIKF1G4mLJW+uElc4HHhppB3H5L6efkYg9rPbXge3XPvj16BxTFrg9N/CgYpPp6cqn2+d19OGCud1E1rKm+tk1fc7EmU5W1ISvCo920zQMr5KUHMxrHkg6WdvgSv/+Pg6evy5/XvodrwmdG6wCzyz2zcT3ONpHEyB7RCh9G+npwsfZ9K1ikFrUDrlUZx7I+gnkVlvvpPungZNkiqx4Yorqkr+k8/Zd7b6TiJxxQqjKOu85rg7tguIiejfrOHi2AZfPMRmsXcDMfj7XRvfeodMctfThAl4Z+Y0nqRnLpj1UQXGJ0FZ5hKUPUoBO62uBchOcK6d8/J3LxEw54QGVgZUX6BtMR3CQRpP6TAzzXb7lJw3Wpkt0VQ1ROCu3s8HPOqNoB3N6jAftt21/99NHh7J6vqb7++VdtxV8obOjLAcNURm5Q1u0wOaZt+F1XA9uUxV6ZwPQ1T9iy7/p4nOX5XsRPOKBEZah22s8to5nKEhlBcQsqt6K6gsFA8OprTrzu4Zq4TwdcrjJ2YolelGm/r/85DGc/fM9deMK9+np+5HF/HQfEqxdhMhvL0wptzvZZPNfkbJiYu+LLZpfK8nnhCM+VuPtucJ2ZLxI28yp+wgE8lmBzRoN50IV2R3oNeE4EY3EesMGDNlzBAz948If7noM34LMUMRlizL0qw8ff4i5iUHDpc2TPMCZ+i4W5deGDGHQptGvBa5UFumGB4SkPeXLf2MfVPk46o93/pQHMcfIbVQ1hvx5G9KIBJ1TclemeheWxlN2RyzdrQLtJg2RE5JqnSQcO9jwxN/hmixqy3nMS8uFMUDGS6wJbVA3j+i8r1bJR4Vz+XFgb+9jXd/CtqxWgzYySHAzphDCiG4KHtvLwVh7i6ib8buHdyIUQ0xZi9KnCdVYNLmlvQk0XrPhn8MqIE/kvYWvfOjoBpj5oj1XDmVDjiScs/dAunrCfZ9WyvnQ8HXkXDe8Uy91BVguYI8sGI8jNRjxCnkfJM8/Do+V5ogrjdy6is4vhmi6PoucAy8QZj6h3E55H5D+V97/6VIA5nthNIKYguCLFzdQspHXZuF2X7wk7w1caOduAuQ/A3Qnhk6HlaOTjIGsLxKtvPpqF3Ll85zXhlSftrz4VYA7tfigHfvWcKH5xrp9KBsxe4h0exOcteOf5bn9OACZEfRrRXMb2rnAgcvE4eZ+AuZitI8yOwmwIz/CXdwZHf2xMvgHmhjzOPt2urDLk4vgjyKWFknyAREoMV9skuou/wVyuzJl0pouYuSWUt3Hw8mbems1jM/P/Pi/f4PXiMAW/TA2w5GVcokspS/y5NCF42y/UpZoFFFBAAQUUUEABJy3+B6BFBuObiHkkAAAAAElFTkSuQmCC",
+                "mimeType": "image/png"
+              }
+            ]
+          },
+          {
+            "name": "ai/overview",
+            "description": "ai tools setup, using ai assistants with svelte, agent-based development, ai code generation, llm integration with svelte projects",
+            "uri": "svelte://ai/overview.md",
+            "title": "Overview"
+          },
+          {
+            "name": "ai/instructions",
+            "description": "ai agent setup, mcp server configuration, ai-assisted development, agent tool integration, claude code setup, gemini setup",
+            "uri": "svelte://ai/instructions.md",
+            "title": "AGENTS.md"
+          },
+          {
+            "name": "ai/mcp",
+            "description": "ai-assisted coding, llm code generation, claude integration, copilot setup, automated svelte development, code analysis tools",
+            "uri": "svelte://ai/mcp.md",
+            "title": "Overview"
+          },
+          {
+            "name": "ai/local-setup",
+            "description": "ai-assisted development, mcp server setup, claude integration, cursor setup, vs code configuration, copilot integration, ai coding tools",
+            "uri": "svelte://ai/local-setup.md",
+            "title": "Local setup"
+          },
+          {
+            "name": "ai/remote-setup",
+            "description": "ai coding assistants, claude, cursor, copilot, vs code, mcp server setup, ai-assisted development, code generation tools",
+            "uri": "svelte://ai/remote-setup.md",
+            "title": "Remote setup"
+          },
+          {
+            "name": "ai/tools",
+            "description": "ai development, llm integration, code generation tools, chatbot features, ai-assisted coding, automated code analysis, testing generated code",
+            "uri": "svelte://ai/tools.md",
+            "title": "Tools"
+          },
+          {
+            "name": "ai/resources",
+            "description": "mcp server setup, ai-assisted development, llm integration, documentation embedding, automated code generation",
+            "uri": "svelte://ai/resources.md",
+            "title": "Resources"
+          },
+          {
+            "name": "ai/prompts",
+            "description": "ai agent workflows, llm integration, mcp server usage, ai-assisted development, automated svelte coding, ai code generation",
+            "uri": "svelte://ai/prompts.md",
+            "title": "Prompts"
+          },
+          {
+            "name": "ai/cli",
+            "description": "ai agents, automation scripts, cli tools, documentation lookup, code migration, svelte 4 to 5 upgrade, quick reference checks, programmatic doc access",
+            "uri": "svelte://ai/cli.md",
+            "title": "CLI"
+          },
+          {
+            "name": "ai/skills",
+            "description": "ai-assisted development, using ai coding tools, claude/copilot plugins, debugging ai-generated code, improving ai code quality",
+            "uri": "svelte://ai/skills.md",
+            "title": "Overview"
+          },
+          {
+            "name": "ai/subagent",
+            "description": "ai agent development, llm integration, code generation tools, automated svelte editing, ai-powered development workflows",
+            "uri": "svelte://ai/subagent.md",
+            "title": "Overview"
+          },
+          {
+            "name": "ai/claude-plugin",
+            "description": "ai-assisted development, using claude code, llm code generation, automated svelte coding, ai pair programming",
+            "uri": "svelte://ai/claude-plugin.md",
+            "title": "Claude Code"
+          },
+          {
+            "name": "ai/opencode-plugin",
+            "description": "opencode integration, ai-assisted development, svelte tooling setup, configuring development environment, mcp servers, ai agents for svelte",
+            "uri": "svelte://ai/opencode-plugin.md",
+            "title": "OpenCode"
+          },
+          {
+            "name": "ai/cursor-plugin",
+            "description": "ai-assisted development, cursor ide setup, svelte tooling, code generation with ai, project automation",
+            "uri": "svelte://ai/cursor-plugin.md",
+            "title": "Cursor"
+          },
+          {
+            "name": "ai/copilot-plugin",
+            "description": "ai-assisted development, github copilot integration, llm code generation, vs code setup, automated svelte coding, ai pair programming",
+            "uri": "svelte://ai/copilot-plugin.md",
+            "title": "GitHub Copilot CLI"
+          },
+          {
+            "name": "ai/codex-plugin",
+            "description": "ai-assisted development, llm code generation, codex cli setup, automated svelte coding, ai agent integration",
+            "uri": "svelte://ai/codex-plugin.md",
+            "title": "Codex CLI"
+          },
+          {
+            "name": "ai/pi-plugin",
+            "description": "use title and path to estimate use case",
+            "uri": "svelte://ai/pi-plugin.md",
+            "title": "Pi"
+          },
+          {
+            "name": "cli/overview",
+            "description": "project setup, creating new svelte apps, scaffolding, cli tools, initializing projects, development workflow",
+            "uri": "svelte://cli/overview.md",
+            "title": "Overview"
+          },
+          {
+            "name": "cli/faq",
+            "description": "project setup, initializing new svelte projects, troubleshooting cli installation, package manager configuration",
+            "uri": "svelte://cli/faq.md",
+            "title": "Frequently asked questions"
+          },
+          {
+            "name": "cli/sv-create",
+            "description": "project setup, starting new sveltekit project, initializing app, creating library, building addon, playground import",
+            "uri": "svelte://cli/sv-create.md",
+            "title": "sv create"
+          },
+          {
+            "name": "cli/sv-add",
+            "description": "adding features, integrating tools, setting up linting, adding auth, database setup, styling setup, testing setup, deployment adapters, markdown support, internationalization",
+            "uri": "svelte://cli/sv-add.md",
+            "title": "sv add"
+          },
+          {
+            "name": "cli/sv-check",
+            "description": "ci/cd pipelines, code quality checks, error detection, typescript validation, accessibility audits, pre-commit hooks, continuous integration, automated testing",
+            "uri": "svelte://cli/sv-check.md",
+            "title": "sv check"
+          },
+          {
+            "name": "cli/sv-migrate",
+            "description": "upgrading svelte versions, migrating sveltekit projects, updating dependencies, version migration, codebase modernization",
+            "uri": "svelte://cli/sv-migrate.md",
+            "title": "sv migrate"
+          },
+          {
+            "name": "cli/ai-tools",
+            "description": "ai-assisted development, llm code generation, claude integration, cursor setup, ai coding tools, project setup with ai",
+            "uri": "svelte://cli/ai-tools.md",
+            "title": "ai-tools"
+          },
+          {
+            "name": "cli/better-auth",
+            "description": "authentication, login systems, user management, registration, oauth integration, email/password auth, github login, database setup",
+            "uri": "svelte://cli/better-auth.md",
+            "title": "better-auth"
+          },
+          {
+            "name": "cli/drizzle",
+            "description": "database setup, sql queries, orm integration, data modeling, postgresql, mysql, sqlite, server-side data access, database migrations, type-safe queries",
+            "uri": "svelte://cli/drizzle.md",
+            "title": "drizzle"
+          },
+          {
+            "name": "cli/enhanced-img",
+            "description": "image optimization, responsive images, performance, photo galleries, content-heavy sites, reducing bundle size, lazy loading images",
+            "uri": "svelte://cli/enhanced-img.md",
+            "title": "enhanced-img"
+          },
+          {
+            "name": "cli/devtools",
+            "description": "use title and path to estimate use case",
+            "uri": "svelte://cli/devtools.md",
+            "title": "devtools"
+          },
+          {
+            "name": "cli/eslint",
+            "description": "code quality, linting, error detection, project setup, code standards, team collaboration, typescript projects",
+            "uri": "svelte://cli/eslint.md",
+            "title": "eslint"
+          },
+          {
+            "name": "cli/experimental",
+            "description": "experimental features, async components, remote functions, forked preloading, testing new svelte features, early adoption",
+            "uri": "svelte://cli/experimental.md",
+            "title": "experimental"
+          },
+          {
+            "name": "cli/mdsvex",
+            "description": "blog, content sites, markdown rendering, documentation sites, technical writing, cms integration",
+            "uri": "svelte://cli/mdsvex.md",
+            "title": "mdsvex"
+          },
+          {
+            "name": "cli/paraglide",
+            "description": "internationalization, multi-language sites, i18n, translation, localization, language switching, global apps",
+            "uri": "svelte://cli/paraglide.md",
+            "title": "paraglide"
+          },
+          {
+            "name": "cli/playwright",
+            "description": "browser testing, e2e testing, integration testing, test automation, quality assurance, ci/cd pipelines, testing user flows",
+            "uri": "svelte://cli/playwright.md",
+            "title": "playwright"
+          },
+          {
+            "name": "cli/prettier",
+            "description": "code formatting, project setup, code style consistency, team collaboration, linting configuration",
+            "uri": "svelte://cli/prettier.md",
+            "title": "prettier"
+          },
+          {
+            "name": "cli/storybook",
+            "description": "component development, design systems, ui library, isolated component testing, documentation, visual testing, component showcase",
+            "uri": "svelte://cli/storybook.md",
+            "title": "storybook"
+          },
+          {
+            "name": "cli/sveltekit-adapter",
+            "description": "deployment, production builds, hosting setup, choosing deployment platform, configuring adapters, static site generation, node server, vercel, cloudflare, netlify",
+            "uri": "svelte://cli/sveltekit-adapter.md",
+            "title": "sveltekit-adapter"
+          },
+          {
+            "name": "cli/tailwind",
+            "description": "project setup, styling, css framework, rapid prototyping, utility-first css, design systems, responsive design, modern ui development",
+            "uri": "svelte://cli/tailwind.md",
+            "title": "tailwindcss"
+          },
+          {
+            "name": "cli/vitest",
+            "description": "testing, unit tests, component tests, test setup, quality assurance, ci/cd pipelines",
+            "uri": "svelte://cli/vitest.md",
+            "title": "vitest"
+          },
+          {
+            "name": "cli/community",
+            "description": "creating cli addons, extending svelte tooling, custom project scaffolding, team standardization, publishing community tools, testing cli extensions",
+            "uri": "svelte://cli/community.md",
+            "title": "[create your own]"
+          },
+          {
+            "name": "cli/sv",
+            "description": "creating custom addons, extending sv cli, project scaffolding tools, code generation, automated project setup, file transformations, ast manipulation",
+            "uri": "svelte://cli/sv.md",
+            "title": "sv"
+          },
+          {
+            "name": "cli/sv-utils",
+            "description": "codemod tools, ast manipulation, file transformation, cli tools, code generation, migration scripts, build tooling, automated refactoring",
+            "uri": "svelte://cli/sv-utils.md",
+            "title": "sv-utils"
+          },
+          {
+            "name": "kit/introduction",
+            "description": "learning sveltekit, project setup, understanding framework basics, choosing between svelte and sveltekit, getting started with full-stack apps",
+            "uri": "svelte://kit/introduction.md",
+            "title": "Introduction"
+          },
+          {
+            "name": "kit/creating-a-project",
+            "description": "project setup, starting new sveltekit app, initial development environment, first-time sveltekit users, scaffolding projects",
+            "uri": "svelte://kit/creating-a-project.md",
+            "title": "Creating a project"
+          },
+          {
+            "name": "kit/project-types",
+            "description": "deployment, project setup, choosing adapters, ssr vs csr vs ssg vs spa, static sites, serverless, mobile apps, desktop apps, browser extensions, pwa, offline apps",
+            "uri": "svelte://kit/project-types.md",
+            "title": "Project types"
+          },
+          {
+            "name": "kit/project-structure",
+            "description": "project setup, understanding sveltekit structure, file organization, new project, learning sveltekit basics, configuring project files",
+            "uri": "svelte://kit/project-structure.md",
+            "title": "Project structure"
+          },
+          {
+            "name": "kit/web-standards",
+            "description": "data fetching, api routes, server endpoints, form handling, file uploads, streaming data, query parameters, authentication headers, ssr data loading",
+            "uri": "svelte://kit/web-standards.md",
+            "title": "Web standards"
+          },
+          {
+            "name": "kit/routing",
+            "description": "routing, navigation, multi-page apps, project setup, always, file structure, dynamic routes, api endpoints, data loading, error handling, layouts, nested pages",
+            "uri": "svelte://kit/routing.md",
+            "title": "Routing"
+          },
+          {
+            "name": "kit/load",
+            "description": "data fetching, api calls, database queries, loading state, ssr data, page props, dynamic routes, authentication checks, parent data access, streaming data",
+            "uri": "svelte://kit/load.md",
+            "title": "Loading data"
+          },
+          {
+            "name": "kit/form-actions",
+            "description": "forms, user input, data submission, authentication, login systems, user registration, validation errors, progressive enhancement",
+            "uri": "svelte://kit/form-actions.md",
+            "title": "Form actions"
+          },
+          {
+            "name": "kit/page-options",
+            "description": "prerendering static sites, ssr/csr control, spa configuration, static site generation, deployment optimization, edge functions, trailing slash handling, seo optimization",
+            "uri": "svelte://kit/page-options.md",
+            "title": "Page options"
+          },
+          {
+            "name": "kit/state-management",
+            "description": "server-side rendering, ssr apps, multi-user applications, state management, authentication, data persistence, load functions, context api, navigation state, reactive data",
+            "uri": "svelte://kit/state-management.md",
+            "title": "State management"
+          },
+          {
+            "name": "kit/remote-functions",
+            "description": "remote functions, server-client communication, data fetching, forms, mutations, type-safe api, database queries, real-time data, server-only code, authentication",
+            "uri": "svelte://kit/remote-functions.md",
+            "title": "Remote functions"
+          },
+          {
+            "name": "kit/environment-variables",
+            "description": "api keys, secrets management, configuration, analytics integration, feature flags, deployment, environment-specific settings, third-party services",
+            "uri": "svelte://kit/environment-variables.md",
+            "title": "Environment variables"
+          },
+          {
+            "name": "kit/building-your-app",
+            "description": "deployment, production builds, adapters, build process, preview production app, conditional code execution during build",
+            "uri": "svelte://kit/building-your-app.md",
+            "title": "Building your app"
+          },
+          {
+            "name": "kit/adapters",
+            "description": "deployment, production builds, hosting setup, choosing deployment platform, configuring adapters",
+            "uri": "svelte://kit/adapters.md",
+            "title": "Adapters"
+          },
+          {
+            "name": "kit/adapter-auto",
+            "description": "deployment, production builds, hosting setup, choosing deployment platform, ci/cd configuration",
+            "uri": "svelte://kit/adapter-auto.md",
+            "title": "Zero-config deployments"
+          },
+          {
+            "name": "kit/adapter-node",
+            "description": "deployment, production builds, node server, hosting setup, reverse proxy, environment variables, custom server, docker, systemd",
+            "uri": "svelte://kit/adapter-node.md",
+            "title": "Node servers"
+          },
+          {
+            "name": "kit/adapter-bun",
+            "description": "deployment, production builds, bun runtime, hosting setup, server configuration, standalone server",
+            "uri": "svelte://kit/adapter-bun.md",
+            "title": "Bun servers"
+          },
+          {
+            "name": "kit/adapter-static",
+            "description": "static site generation, ssg, prerendering, deployment to static hosts, github pages, spa mode, zero-config hosting",
+            "uri": "svelte://kit/adapter-static.md",
+            "title": "Static site generation"
+          },
+          {
+            "name": "kit/single-page-apps",
+            "description": "spa mode, single-page apps, client-only rendering, static hosting, mobile app wrappers, no server-side logic, adapter-static setup, fallback pages",
+            "uri": "svelte://kit/single-page-apps.md",
+            "title": "Single-page apps"
+          },
+          {
+            "name": "kit/adapter-cloudflare",
+            "description": "deployment, cloudflare workers, cloudflare pages, hosting setup, production builds, serverless deployment, edge computing",
+            "uri": "svelte://kit/adapter-cloudflare.md",
+            "title": "Cloudflare"
+          },
+          {
+            "name": "kit/adapter-cloudflare-workers",
+            "description": "deploying to cloudflare workers, cloudflare workers sites deployment, legacy cloudflare adapter, wrangler configuration, cloudflare platform bindings",
+            "uri": "svelte://kit/adapter-cloudflare-workers.md",
+            "title": "Cloudflare Workers"
+          },
+          {
+            "name": "kit/adapter-netlify",
+            "description": "deployment, netlify hosting, production builds, serverless functions, edge functions, static site generation, prerendering, forms, redirects, headers",
+            "uri": "svelte://kit/adapter-netlify.md",
+            "title": "Netlify"
+          },
+          {
+            "name": "kit/adapter-vercel",
+            "description": "deployment, vercel hosting, production builds, serverless functions, isr, image optimization, environment variables, vercel-specific configuration",
+            "uri": "svelte://kit/adapter-vercel.md",
+            "title": "Vercel"
+          },
+          {
+            "name": "kit/writing-adapters",
+            "description": "custom deployment, building adapters, platform integration, advanced sveltekit configuration, hosting on unsupported platforms",
+            "uri": "svelte://kit/writing-adapters.md",
+            "title": "Writing adapters"
+          },
+          {
+            "name": "kit/advanced-routing",
+            "description": "advanced routing, dynamic routes, file viewers, nested paths, custom 404 pages, route parameters, url validation, route matching, complex navigation structures",
+            "uri": "svelte://kit/advanced-routing.md",
+            "title": "Advanced routing"
+          },
+          {
+            "name": "kit/hooks",
+            "description": "server middleware, request interception, authentication, logging, error tracking, custom headers, api proxying, database initialization, url rewriting, internationalization",
+            "uri": "svelte://kit/hooks.md",
+            "title": "Hooks"
+          },
+          {
+            "name": "kit/errors",
+            "description": "error handling, 404 pages, 500 errors, custom error pages, logging errors, error boundaries, handleerror hook, production error tracking",
+            "uri": "svelte://kit/errors.md",
+            "title": "Errors"
+          },
+          {
+            "name": "kit/link-options",
+            "description": "navigation, routing, multi-page apps, performance optimization, preloading, link behavior, external links, scroll management, focus management, search forms",
+            "uri": "svelte://kit/link-options.md",
+            "title": "Link options"
+          },
+          {
+            "name": "kit/service-workers",
+            "description": "offline support, pwa, caching strategies, performance optimization, precaching assets, network resilience, progressive web apps",
+            "uri": "svelte://kit/service-workers.md",
+            "title": "Service workers"
+          },
+          {
+            "name": "kit/server-only-modules",
+            "description": "api keys, environment variables, sensitive data protection, backend security, server-side utilities, file system access, configuration management",
+            "uri": "svelte://kit/server-only-modules.md",
+            "title": "Server-only modules"
+          },
+          {
+            "name": "kit/snapshots",
+            "description": "forms, user input, preserving form data, navigation state, multi-step forms, comment systems, draft content, scroll position, session recovery",
+            "uri": "svelte://kit/snapshots.md",
+            "title": "Snapshots"
+          },
+          {
+            "name": "kit/shallow-routing",
+            "description": "modals, dialogs, overlays, photo galleries, lightboxes, mobile-friendly navigation, history management, url state synchronization",
+            "uri": "svelte://kit/shallow-routing.md",
+            "title": "Page state & shallow routing"
+          },
+          {
+            "name": "kit/observability",
+            "description": "performance monitoring, debugging, observability, production troubleshooting, request tracing, load function analysis, form action debugging, api endpoint monitoring",
+            "uri": "svelte://kit/observability.md",
+            "title": "Observability"
+          },
+          {
+            "name": "kit/packaging",
+            "description": "building component libraries, publishing npm packages, creating reusable svelte components, library development, package distribution",
+            "uri": "svelte://kit/packaging.md",
+            "title": "Packaging"
+          },
+          {
+            "name": "kit/auth",
+            "description": "authentication, login systems, user management, session handling, jwt tokens, protected routes, user credentials",
+            "uri": "svelte://kit/auth.md",
+            "title": "Auth"
+          },
+          {
+            "name": "kit/performance",
+            "description": "performance optimization, slow loading pages, production deployment, debugging speed issues, asset optimization, code splitting, reducing bundle size",
+            "uri": "svelte://kit/performance.md",
+            "title": "Performance"
+          },
+          {
+            "name": "kit/icons",
+            "description": "icons, ui design, css frameworks, tailwind, unocss, vite optimization, dependency management",
+            "uri": "svelte://kit/icons.md",
+            "title": "Icons"
+          },
+          {
+            "name": "kit/images",
+            "description": "image optimization, performance, responsive images, hero images, product photos, galleries, cms content, cdn integration, build setup",
+            "uri": "svelte://kit/images.md",
+            "title": "Images"
+          },
+          {
+            "name": "kit/accessibility",
+            "description": "always, screen reader support, keyboard navigation, multi-page apps, internationalization, multilingual sites, client-side routing",
+            "uri": "svelte://kit/accessibility.md",
+            "title": "Accessibility"
+          },
+          {
+            "name": "kit/seo",
+            "description": "seo optimization, search engine ranking, content sites, blogs, e-commerce, public-facing websites, sitemap generation, meta tags setup, performance optimization",
+            "uri": "svelte://kit/seo.md",
+            "title": "SEO"
+          },
+          {
+            "name": "kit/faq",
+            "description": "troubleshooting package imports, library compatibility issues, including external dependencies, vite configuration, cors and api proxies, middleware setup, client-side only code",
+            "uri": "svelte://kit/faq.md",
+            "title": "Frequently asked questions"
+          },
+          {
+            "name": "kit/integrations",
+            "description": "project setup, css preprocessors, typescript configuration, sass/scss/less/stylus, adding integrations, tooling setup",
+            "uri": "svelte://kit/integrations.md",
+            "title": "Integrations"
+          },
+          {
+            "name": "kit/debugging",
+            "description": "debugging, breakpoints, development workflow, troubleshooting issues, vscode setup, ide configuration, inspecting code execution",
+            "uri": "svelte://kit/debugging.md",
+            "title": "Breakpoint Debugging"
+          },
+          {
+            "name": "kit/migrating-to-sveltekit-2",
+            "description": "migration, upgrading from sveltekit 1 to 2, breaking changes, version updates",
+            "uri": "svelte://kit/migrating-to-sveltekit-2.md",
+            "title": "Migrating to SvelteKit v2"
+          },
+          {
+            "name": "kit/migrating-to-sveltekit-3",
+            "description": "DO NOT READ IN GREENFIELD v3 PROJECTS, upgrading to sveltekit 3, migration from sveltekit 2, breaking changes, dependency updates, configuration changes, modernizing existing projects",
+            "uri": "svelte://kit/migrating-to-sveltekit-3.md",
+            "title": "Migrating to SvelteKit v3"
+          },
+          {
+            "name": "kit/additional-resources",
+            "description": "troubleshooting, getting help, learning from examples, project templates, common issues, starting new projects, finding solutions",
+            "uri": "svelte://kit/additional-resources.md",
+            "title": "Additional resources"
+          },
+          {
+            "name": "kit/glossary",
+            "description": "rendering configuration, performance optimization, deployment strategy, seo requirements, static sites, progressive web apps, understanding sveltekit architecture",
+            "uri": "svelte://kit/glossary.md",
+            "title": "Glossary"
+          },
+          {
+            "name": "kit/@sveltejs-kit",
+            "description": "forms, form validation, error handling, authentication, data submission, user input, server actions, api endpoints, redirects, http errors",
+            "uri": "svelte://kit/@sveltejs-kit.md",
+            "title": "@sveltejs/kit"
+          },
+          {
+            "name": "kit/@sveltejs-kit-adapter",
+            "description": "adapter development, custom adapters, serverless deployment, catch-all handlers, url rewriting, reroute hook implementation",
+            "uri": "svelte://kit/@sveltejs-kit-adapter.md",
+            "title": "@sveltejs/kit/adapter"
+          },
+          {
+            "name": "kit/@sveltejs-kit-env",
+            "description": "environment variables, configuration, api keys, deployment setup, validation, type-safe env vars, public/private config",
+            "uri": "svelte://kit/@sveltejs-kit-env.md",
+            "title": "@sveltejs/kit/env"
+          },
+          {
+            "name": "kit/@sveltejs-kit-hooks",
+            "description": "middleware, request interception, authentication, logging, error handling, custom headers, api proxies, request modification",
+            "uri": "svelte://kit/@sveltejs-kit-hooks.md",
+            "title": "@sveltejs/kit/hooks"
+          },
+          {
+            "name": "kit/@sveltejs-kit-node",
+            "description": "node.js adapter, custom server setup, http integration, streaming files, node deployment, server configuration",
+            "uri": "svelte://kit/@sveltejs-kit-node.md",
+            "title": "@sveltejs/kit/node"
+          },
+          {
+            "name": "kit/@sveltejs-kit-params",
+            "description": "advanced routing, custom route parameters, url validation, type-safe routing, dynamic routes with constraints",
+            "uri": "svelte://kit/@sveltejs-kit-params.md",
+            "title": "@sveltejs/kit/params"
+          },
+          {
+            "name": "kit/@sveltejs-kit-vite",
+            "description": "project setup, vite configuration, build settings, deployment configuration, adapters, prerendering, routing setup, csp security, csrf protection, service workers, environment variables",
+            "uri": "svelte://kit/@sveltejs-kit-vite.md",
+            "title": "@sveltejs/kit/vite"
+          },
+          {
+            "name": "kit/$app-env",
+            "description": "environment detection, conditional logic, client-server differences, build-time checks, development vs production, prerendering, version tracking",
+            "uri": "svelte://kit/$app-env.md",
+            "title": "$app/env"
+          },
+          {
+            "name": "kit/$app-env-private",
+            "description": "environment variables, configuration, api keys, secrets management, deployment setup, production builds",
+            "uri": "svelte://kit/$app-env-private.md",
+            "title": "$app/env/private"
+          },
+          {
+            "name": "kit/$app-env-public",
+            "description": "environment variables, configuration, api keys, public config, deployment setup, environment-specific settings",
+            "uri": "svelte://kit/$app-env-public.md",
+            "title": "$app/env/public"
+          },
+          {
+            "name": "kit/$app-forms",
+            "description": "forms, user input, data submission, progressive enhancement, custom form handling, form validation, login systems, contact forms",
+            "uri": "svelte://kit/$app-forms.md",
+            "title": "$app/forms"
+          },
+          {
+            "name": "kit/$app-manifest",
+            "description": "service workers, offline support, pwa, caching strategies, build manifest inspection, route introspection, static asset management",
+            "uri": "svelte://kit/$app-manifest.md",
+            "title": "$app/manifest"
+          },
+          {
+            "name": "kit/$app-navigation",
+            "description": "programmatic navigation, routing, navigation lifecycle, shallow routing, preloading, scroll handling, history management, view transitions, navigation interception",
+            "uri": "svelte://kit/$app-navigation.md",
+            "title": "$app/navigation"
+          },
+          {
+            "name": "kit/$app-paths",
+            "description": "static assets, image paths, file references, base path configuration, route matching, dynamic routing, url resolution, pathname handling",
+            "uri": "svelte://kit/$app-paths.md",
+            "title": "$app/paths"
+          },
+          {
+            "name": "kit/$app-server",
+            "description": "remote functions, server-client communication, data fetching, forms, mutations, live queries, real-time data, validation, prerendering, batch requests",
+            "uri": "svelte://kit/$app-server.md",
+            "title": "$app/server"
+          },
+          {
+            "name": "kit/$app-service-worker",
+            "description": "service workers, offline support, pwa, caching strategies, background sync, push notifications",
+            "uri": "svelte://kit/$app-service-worker.md",
+            "title": "$app/service-worker"
+          },
+          {
+            "name": "kit/$app-state",
+            "description": "routing, navigation, multi-page apps, loading indicators, url parameters, form actions, error handling, shallow routing, version updates, page state management",
+            "uri": "svelte://kit/$app-state.md",
+            "title": "$app/state"
+          },
+          {
+            "name": "kit/$app-tsconfig",
+            "description": "project setup, typescript configuration, type safety, service workers, module resolution, build configuration",
+            "uri": "svelte://kit/$app-tsconfig.md",
+            "title": "$app/tsconfig"
+          },
+          {
+            "name": "kit/$app-tsconfig-service-worker",
+            "description": "service worker setup, offline functionality, pwa development, caching strategies, background sync, push notifications",
+            "uri": "svelte://kit/$app-tsconfig-service-worker.md",
+            "title": "$app/tsconfig/service-worker"
+          },
+          {
+            "name": "kit/$app-types",
+            "description": "type-safe routing, navigation with types, route parameters validation, api endpoints typing, static asset paths, typescript projects",
+            "uri": "svelte://kit/$app-types.md",
+            "title": "$app/types"
+          },
+          {
+            "name": "kit/$lib",
+            "description": "project setup, organizing code, importing components, code structure, module aliases, migrating from $lib to #lib",
+            "uri": "svelte://kit/$lib.md",
+            "title": "#lib"
+          },
+          {
+            "name": "kit/cli",
+            "description": "project setup, typescript configuration, generated types, ./$types imports, initial project configuration",
+            "uri": "svelte://kit/cli.md",
+            "title": "Command Line Interface"
+          },
+          {
+            "name": "kit/types",
+            "description": "typescript, type safety, route parameters, api endpoints, load functions, form actions, platform-specific context, error handling",
+            "uri": "svelte://kit/types.md",
+            "title": "Types"
+          },
+          {
+            "name": "kit/$service-worker",
+            "description": "service workers, pwa, offline support, caching strategies, migration from sveltekit 2",
+            "uri": "svelte://kit/$service-worker.md",
+            "title": "$service-worker"
+          },
+          {
+            "name": "kit/$app-environment",
+            "description": "migration from sveltekit 2 to 3, upgrading deprecated modules, legacy code maintenance",
+            "uri": "svelte://kit/$app-environment.md",
+            "title": "$app/environment"
+          },
+          {
+            "name": "kit/$app-stores",
+            "description": "migration from svelte 4, upgrading legacy stores, replacing deprecated app state stores",
+            "uri": "svelte://kit/$app-stores.md",
+            "title": "$app/stores"
+          },
+          {
+            "name": "kit/$env-dynamic-private",
+            "description": "migration from sveltekit 2 to 3, upgrading deprecated features, environment variable configuration",
+            "uri": "svelte://kit/$env-dynamic-private.md",
+            "title": "$env/dynamic/private"
+          },
+          {
+            "name": "kit/$env-dynamic-public",
+            "description": "migration from sveltekit 2 to 3, legacy projects, updating deprecated code, environment variable configuration",
+            "uri": "svelte://kit/$env-dynamic-public.md",
+            "title": "$env/dynamic/public"
+          },
+          {
+            "name": "kit/$env-static-private",
+            "description": "migration from sveltekit 2 to 3, legacy projects, updating deprecated code, environment variable configuration",
+            "uri": "svelte://kit/$env-static-private.md",
+            "title": "$env/static/private"
+          },
+          {
+            "name": "kit/$env-static-public",
+            "description": "migration from sveltekit 2 to 3, legacy projects, updating deprecated code, environment variable configuration",
+            "uri": "svelte://kit/$env-static-public.md",
+            "title": "$env/static/public"
+          },
+          {
+            "name": "svelte/overview",
+            "description": "always, any svelte project, getting started, learning svelte basics, understanding framework fundamentals, new to svelte",
+            "uri": "svelte://svelte/overview.md",
+            "title": "Overview"
+          },
+          {
+            "name": "svelte/getting-started",
+            "description": "project setup, starting new svelte project, initial installation, choosing between sveltekit and vite, editor configuration, development environment setup",
+            "uri": "svelte://svelte/getting-started.md",
+            "title": "Getting started"
+          },
+          {
+            "name": "svelte/svelte-files",
+            "description": "always, any svelte project, component creation, project setup, learning svelte basics",
+            "uri": "svelte://svelte/svelte-files.md",
+            "title": ".svelte files"
+          },
+          {
+            "name": "svelte/svelte-js-files",
+            "description": "shared reactive state, reusable reactive logic, state management across components, global stores, cross-module reactivity",
+            "uri": "svelte://svelte/svelte-js-files.md",
+            "title": ".svelte.js and .svelte.ts files"
+          },
+          {
+            "name": "svelte/what-are-runes",
+            "description": "always, any svelte 5 project, understanding core syntax, learning svelte 5, migration from svelte 4",
+            "uri": "svelte://svelte/what-are-runes.md",
+            "title": "What are runes?"
+          },
+          {
+            "name": "svelte/$state",
+            "description": "always, any svelte project, core reactivity, state management, counters, forms, todo apps, interactive ui, data updates, class-based components",
+            "uri": "svelte://svelte/$state.md",
+            "title": "$state"
+          },
+          {
+            "name": "svelte/$derived",
+            "description": "always, any svelte project, computed values, reactive calculations, derived data, real-time updates, counters, totals, filtered lists, optimistic ui",
+            "uri": "svelte://svelte/$derived.md",
+            "title": "$derived"
+          },
+          {
+            "name": "svelte/$effect",
+            "description": "canvas drawing, third-party library integration, dom manipulation, side effects, network requests, timers, intervals, reactive cleanup",
+            "uri": "svelte://svelte/$effect.md",
+            "title": "$effect"
+          },
+          {
+            "name": "svelte/$props",
+            "description": "always, any svelte project, passing data to components, component communication, reusable components, parent-child data flow",
+            "uri": "svelte://svelte/$props.md",
+            "title": "$props"
+          },
+          {
+            "name": "svelte/$bindable",
+            "description": "bindable props, two-way data binding, parent-child communication, form components, input wrappers, shared state between components",
+            "uri": "svelte://svelte/$bindable.md",
+            "title": "$bindable"
+          },
+          {
+            "name": "svelte/$inspect",
+            "description": "debugging, development, tracking state changes, troubleshooting reactivity, finding bugs, monitoring variable updates, reactive state inspection",
+            "uri": "svelte://svelte/$inspect.md",
+            "title": "$inspect"
+          },
+          {
+            "name": "svelte/$host",
+            "description": "custom elements, web components, dispatching events, component library, design systems, embeddable widgets, third-party integrations",
+            "uri": "svelte://svelte/$host.md",
+            "title": "$host"
+          },
+          {
+            "name": "svelte/basic-markup",
+            "description": "always, any svelte project, basic markup, component syntax, attributes, props, events, rendering content",
+            "uri": "svelte://svelte/basic-markup.md",
+            "title": "Basic markup"
+          },
+          {
+            "name": "svelte/if",
+            "description": "always, conditional rendering, showing/hiding content, dynamic ui, user permissions, loading states, error handling, form validation",
+            "uri": "svelte://svelte/if.md",
+            "title": "{#if ...}"
+          },
+          {
+            "name": "svelte/each",
+            "description": "always, lists, arrays, iteration, product listings, todo apps, tables, grids, dynamic content, shopping carts, user lists, comments, feeds",
+            "uri": "svelte://svelte/each.md",
+            "title": "{#each ...}"
+          },
+          {
+            "name": "svelte/key",
+            "description": "animations, transitions, component reinitialization, forcing component remount, value-based ui updates, resetting component state",
+            "uri": "svelte://svelte/key.md",
+            "title": "{#key ...}"
+          },
+          {
+            "name": "svelte/await",
+            "description": "async data fetching, api calls, loading states, promises, error handling, lazy loading components, dynamic imports",
+            "uri": "svelte://svelte/await.md",
+            "title": "{#await ...}"
+          },
+          {
+            "name": "svelte/snippet",
+            "description": "reusable markup, component composition, passing content to components, tables, lists, custom layouts, avoiding code duplication, render props pattern",
+            "uri": "svelte://svelte/snippet.md",
+            "title": "{#snippet ...}"
+          },
+          {
+            "name": "svelte/@render",
+            "description": "reusable ui patterns, component composition, conditional rendering, fallback content, layout components, slot alternatives, template reuse",
+            "uri": "svelte://svelte/@render.md",
+            "title": "{@render ...}"
+          },
+          {
+            "name": "svelte/@html",
+            "description": "rendering html strings, cms content, rich text editors, markdown to html, blog posts, wysiwyg output, sanitized html injection, dynamic html content",
+            "uri": "svelte://svelte/@html.md",
+            "title": "{@html ...}"
+          },
+          {
+            "name": "svelte/@attach",
+            "description": "tooltips, popovers, third-party integrations, dom manipulation, canvas rendering, wrapper components, reactive dom updates, element lifecycle management",
+            "uri": "svelte://svelte/@attach.md",
+            "title": "{@attach ...}"
+          },
+          {
+            "name": "svelte/@const",
+            "description": "loops, computed values in templates, derived calculations in each blocks, local variables in conditionals",
+            "uri": "svelte://svelte/@const.md",
+            "title": "{@const ...}"
+          },
+          {
+            "name": "svelte/@debug",
+            "description": "debugging, development, troubleshooting, tracking state changes, monitoring variables, reactive data inspection",
+            "uri": "svelte://svelte/@debug.md",
+            "title": "{@debug ...}"
+          },
+          {
+            "name": "svelte/declaration-tags",
+            "description": "computed values in markup, derived calculations, scoped variables in loops, conditional reactive state, form editing workflows",
+            "uri": "svelte://svelte/declaration-tags.md",
+            "title": "{let/const ...}"
+          },
+          {
+            "name": "svelte/bind",
+            "description": "forms, user input, two-way data binding, interactive ui, checkboxes, radio buttons, file uploads, media players, contenteditable, component communication",
+            "uri": "svelte://svelte/bind.md",
+            "title": "bind:"
+          },
+          {
+            "name": "svelte/use",
+            "description": "custom directives, dom manipulation, third-party library integration, tooltips, click outside, gestures, focus management, element lifecycle hooks",
+            "uri": "svelte://svelte/use.md",
+            "title": "use:"
+          },
+          {
+            "name": "svelte/transition",
+            "description": "animation, transitions, interactive ui, conditional rendering, modals, dropdowns, tooltips, notifications, accordions, tabs",
+            "uri": "svelte://svelte/transition.md",
+            "title": "transition:"
+          },
+          {
+            "name": "svelte/in-and-out",
+            "description": "animation, transitions, interactive ui, conditional rendering, show/hide elements, modals, dropdowns, tooltips, notifications",
+            "uri": "svelte://svelte/in-and-out.md",
+            "title": "in: and out:"
+          },
+          {
+            "name": "svelte/animate",
+            "description": "sortable lists, drag and drop, reorderable items, todo lists, kanban boards, playlist editors, priority queues, animated list reordering",
+            "uri": "svelte://svelte/animate.md",
+            "title": "animate:"
+          },
+          {
+            "name": "svelte/style",
+            "description": "dynamic styling, conditional styles, theming, dark mode, css variables, responsive design, interactive ui, style manipulation",
+            "uri": "svelte://svelte/style.md",
+            "title": "style:"
+          },
+          {
+            "name": "svelte/class",
+            "description": "always, conditional styling, dynamic classes, tailwind css, component styling, reusable components, responsive design",
+            "uri": "svelte://svelte/class.md",
+            "title": "class"
+          },
+          {
+            "name": "svelte/await-expressions",
+            "description": "async data fetching, loading states, server-side rendering, form validation, data-dependent ui, preloading navigation, error boundaries",
+            "uri": "svelte://svelte/await-expressions.md",
+            "title": "await"
+          },
+          {
+            "name": "svelte/scoped-styles",
+            "description": "always, styling components, scoped css, component-specific styles, preventing style conflicts, animations, keyframes",
+            "uri": "svelte://svelte/scoped-styles.md",
+            "title": "Scoped styles"
+          },
+          {
+            "name": "svelte/global-styles",
+            "description": "global styles, third-party libraries, css resets, animations, styling body/html, overriding component styles, shared keyframes, base styles",
+            "uri": "svelte://svelte/global-styles.md",
+            "title": "Global styles"
+          },
+          {
+            "name": "svelte/custom-properties",
+            "description": "theming, custom styling, reusable components, design systems, dynamic colors, component libraries, ui customization",
+            "uri": "svelte://svelte/custom-properties.md",
+            "title": "Custom properties"
+          },
+          {
+            "name": "svelte/nested-style-elements",
+            "description": "component styling, scoped styles, dynamic styles, conditional styling, nested style tags, custom styling logic",
+            "uri": "svelte://svelte/nested-style-elements.md",
+            "title": "Nested <style> elements"
+          },
+          {
+            "name": "svelte/svelte-boundary",
+            "description": "error handling, loading states, async data fetching, flaky components, error boundaries, user feedback, error reporting, ssr error handling",
+            "uri": "svelte://svelte/svelte-boundary.md",
+            "title": "<svelte:boundary>"
+          },
+          {
+            "name": "svelte/svelte-window",
+            "description": "keyboard shortcuts, scroll tracking, window resize handling, online/offline detection, viewport dimensions, global event listeners, responsive layouts",
+            "uri": "svelte://svelte/svelte-window.md",
+            "title": "<svelte:window>"
+          },
+          {
+            "name": "svelte/svelte-document",
+            "description": "document events, visibility tracking, fullscreen detection, pointer lock, focus management, active element tracking",
+            "uri": "svelte://svelte/svelte-document.md",
+            "title": "<svelte:document>"
+          },
+          {
+            "name": "svelte/svelte-body",
+            "description": "mouse tracking, cursor effects, global body events, drag and drop, actions on body element, document-level interactions",
+            "uri": "svelte://svelte/svelte-body.md",
+            "title": "<svelte:body>"
+          },
+          {
+            "name": "svelte/svelte-head",
+            "description": "seo optimization, page titles, meta tags, social media sharing, dynamic head content, multi-page apps, blog posts, product pages",
+            "uri": "svelte://svelte/svelte-head.md",
+            "title": "<svelte:head>"
+          },
+          {
+            "name": "svelte/svelte-element",
+            "description": "dynamic content, cms integration, user-generated content, configurable ui, runtime element selection, flexible components",
+            "uri": "svelte://svelte/svelte-element.md",
+            "title": "<svelte:element>"
+          },
+          {
+            "name": "svelte/svelte-options",
+            "description": "component configuration, custom elements, web components, runes mode toggle, legacy mode, svg components, mathml components, css injection, compiler options",
+            "uri": "svelte://svelte/svelte-options.md",
+            "title": "<svelte:options>"
+          },
+          {
+            "name": "svelte/stores",
+            "description": "shared state, cross-component data, reactive values, async data streams, manual control over updates, rxjs integration, extracting logic",
+            "uri": "svelte://svelte/stores.md",
+            "title": "Stores"
+          },
+          {
+            "name": "svelte/context",
+            "description": "avoiding prop drilling, shared state across components, theme providers, user authentication state, configuration settings, component testing with context",
+            "uri": "svelte://svelte/context.md",
+            "title": "Context"
+          },
+          {
+            "name": "svelte/lifecycle-hooks",
+            "description": "component initialization, cleanup tasks, timers, subscriptions, dom measurements, chat windows, autoscroll features, migration from svelte 4",
+            "uri": "svelte://svelte/lifecycle-hooks.md",
+            "title": "Lifecycle hooks"
+          },
+          {
+            "name": "svelte/imperative-component-api",
+            "description": "project setup, client-side rendering, server-side rendering, ssr, hydration, testing, mounting components, unmounting components, cleanup, transitions on unmount",
+            "uri": "svelte://svelte/imperative-component-api.md",
+            "title": "Imperative component API"
+          },
+          {
+            "name": "svelte/hydratable",
+            "description": "ssr with async data, preventing duplicate api calls during hydration, server rendering with client hydration, data fetching optimization, csp configuration",
+            "uri": "svelte://svelte/hydratable.md",
+            "title": "Hydratable data"
+          },
+          {
+            "name": "svelte/best-practices",
+            "description": "always, any svelte project, core reactivity, state management, best practices, code optimization, performance tuning, debugging reactivity issues",
+            "uri": "svelte://svelte/best-practices.md",
+            "title": "Best practices"
+          },
+          {
+            "name": "svelte/testing",
+            "description": "testing, quality assurance, unit tests, integration tests, component tests, e2e tests, vitest setup, playwright setup, test automation",
+            "uri": "svelte://svelte/testing.md",
+            "title": "Testing"
+          },
+          {
+            "name": "svelte/typescript",
+            "description": "typescript setup, type safety, component props typing, generic components, wrapper components, state typing, dynamic components, dom type augmentation",
+            "uri": "svelte://svelte/typescript.md",
+            "title": "TypeScript"
+          },
+          {
+            "name": "svelte/custom-elements",
+            "description": "web components, custom elements, component library, design system, framework-agnostic components, reusable ui elements, embedding svelte in non-svelte apps",
+            "uri": "svelte://svelte/custom-elements.md",
+            "title": "Custom elements"
+          },
+          {
+            "name": "svelte/browser-support",
+            "description": "browser compatibility, legacy browser support, production deployment, client requirements, minimum version checking, polyfill decisions",
+            "uri": "svelte://svelte/browser-support.md",
+            "title": "Browser support"
+          },
+          {
+            "name": "svelte/v4-migration-guide",
+            "description": "upgrading svelte 3 to 4, version migration, updating dependencies, breaking changes, legacy project maintenance",
+            "uri": "svelte://svelte/v4-migration-guide.md",
+            "title": "Svelte 4 migration guide"
+          },
+          {
+            "name": "svelte/v5-migration-guide",
+            "description": "migrating from svelte 4 to 5, upgrading projects, learning svelte 5 syntax changes, runes migration, event handler updates",
+            "uri": "svelte://svelte/v5-migration-guide.md",
+            "title": "Svelte 5 migration guide"
+          },
+          {
+            "name": "svelte/custom-renderers",
+            "description": "use title and path to estimate use case",
+            "uri": "svelte://svelte/custom-renderers.md",
+            "title": "Custom renderers"
+          },
+          {
+            "name": "svelte/faq",
+            "description": "getting started, learning svelte, beginner setup, project initialization, tooling setup, vs code configuration, formatting, documentation, testing, routing, mobile apps, troubleshooting",
+            "uri": "svelte://svelte/faq.md",
+            "title": "Frequently asked questions"
+          },
+          {
+            "name": "svelte/svelte",
+            "description": "migration from svelte 4 to 5, component lifecycle hooks, context api, mounting components, event dispatchers, snippets, programmatic component instantiation",
+            "uri": "svelte://svelte/svelte.md",
+            "title": "svelte"
+          },
+          {
+            "name": "svelte/svelte-action",
+            "description": "typescript types, actions, use directive, dom manipulation, element lifecycle, custom behaviors, reusable element logic",
+            "uri": "svelte://svelte/svelte-action.md",
+            "title": "svelte/action"
+          },
+          {
+            "name": "svelte/svelte-animate",
+            "description": "animated lists, sortable items, drag and drop, reordering elements, todo lists, kanban boards, playlist management, smooth position transitions",
+            "uri": "svelte://svelte/svelte-animate.md",
+            "title": "svelte/animate"
+          },
+          {
+            "name": "svelte/svelte-attachments",
+            "description": "library development, component libraries, programmatic element manipulation, migrating from actions to attachments, spreading props onto elements",
+            "uri": "svelte://svelte/svelte-attachments.md",
+            "title": "svelte/attachments"
+          },
+          {
+            "name": "svelte/svelte-compiler",
+            "description": "build tools, custom compilers, ast manipulation, preprocessors, code transformation, migration scripts, syntax parsing, custom bundlers, dev tools",
+            "uri": "svelte://svelte/svelte-compiler.md",
+            "title": "svelte/compiler"
+          },
+          {
+            "name": "svelte/svelte-easing",
+            "description": "animations, transitions, interactive ui, motion effects, smooth scrolling, modals, dropdowns, sliders, carousels, page transitions",
+            "uri": "svelte://svelte/svelte-easing.md",
+            "title": "svelte/easing"
+          },
+          {
+            "name": "svelte/svelte-events",
+            "description": "window events, document events, global event listeners, media queries, programmatic event handling, cleanup functions, event delegation",
+            "uri": "svelte://svelte/svelte-events.md",
+            "title": "svelte/events"
+          },
+          {
+            "name": "svelte/svelte-legacy",
+            "description": "migration from svelte 4 to svelte 5, upgrading legacy code, event modifiers, class components, imperative component instantiation",
+            "uri": "svelte://svelte/svelte-legacy.md",
+            "title": "svelte/legacy"
+          },
+          {
+            "name": "svelte/svelte-motion",
+            "description": "animation, smooth transitions, interactive ui, sliders, drag gestures, physics-based motion, accessibility, reduced motion preferences",
+            "uri": "svelte://svelte/svelte-motion.md",
+            "title": "svelte/motion"
+          },
+          {
+            "name": "svelte/svelte-reactivity-window",
+            "description": "responsive design, viewport tracking, scroll effects, window resize handling, online/offline detection, zoom level tracking",
+            "uri": "svelte://svelte/svelte-reactivity-window.md",
+            "title": "svelte/reactivity/window"
+          },
+          {
+            "name": "svelte/svelte-reactivity",
+            "description": "reactive data structures, state management with maps/sets, game boards, dynamic collections, url manipulation, query params, real-time clocks, media queries, responsive design",
+            "uri": "svelte://svelte/svelte-reactivity.md",
+            "title": "svelte/reactivity"
+          },
+          {
+            "name": "svelte/svelte-renderer",
+            "description": "use title and path to estimate use case",
+            "uri": "svelte://svelte/svelte-renderer.md",
+            "title": "svelte/renderer"
+          },
+          {
+            "name": "svelte/svelte-server",
+            "description": "server-side rendering, ssr, custom server setup, non-sveltekit projects, static site generation, html generation, initial page load optimization",
+            "uri": "svelte://svelte/svelte-server.md",
+            "title": "svelte/server"
+          },
+          {
+            "name": "svelte/svelte-store",
+            "description": "state management, shared data, reactive stores, cross-component communication, global state, data synchronization, computed values, legacy svelte projects",
+            "uri": "svelte://svelte/svelte-store.md",
+            "title": "svelte/store"
+          },
+          {
+            "name": "svelte/svelte-transition",
+            "description": "animations, transitions, interactive ui, modals, dropdowns, tooltips, notifications, svg animations, list items, page transitions",
+            "uri": "svelte://svelte/svelte-transition.md",
+            "title": "svelte/transition"
+          },
+          {
+            "name": "svelte/compiler-errors",
+            "description": "animation, transitions, keyed each blocks, list animations, interactive ui, dynamic lists",
+            "uri": "svelte://svelte/compiler-errors.md",
+            "title": "Compiler errors"
+          },
+          {
+            "name": "svelte/compiler-warnings",
+            "description": "accessibility, a11y compliance, wcag standards, screen reader support, keyboard navigation, aria attributes, semantic html, form validation",
+            "uri": "svelte://svelte/compiler-warnings.md",
+            "title": "Compiler warnings"
+          },
+          {
+            "name": "svelte/runtime-errors",
+            "description": "debugging errors, error handling, troubleshooting runtime issues, component lifecycle, state management, effects, derived values, hydration issues",
+            "uri": "svelte://svelte/runtime-errors.md",
+            "title": "Runtime errors"
+          },
+          {
+            "name": "svelte/runtime-warnings",
+            "description": "debugging state proxies, console logging reactive values, inspecting state changes, development troubleshooting",
+            "uri": "svelte://svelte/runtime-warnings.md",
+            "title": "Runtime warnings"
+          },
+          {
+            "name": "svelte/legacy-overview",
+            "description": "migration from svelte 3/4 to svelte 5, maintaining legacy components, understanding deprecated features, upgrading existing projects",
+            "uri": "svelte://svelte/legacy-overview.md",
+            "title": "Overview"
+          },
+          {
+            "name": "svelte/legacy-let",
+            "description": "migration from legacy mode, understanding old svelte code, maintaining pre-svelte-5 projects, learning reactivity differences",
+            "uri": "svelte://svelte/legacy-let.md",
+            "title": "Reactive let/var declarations"
+          },
+          {
+            "name": "svelte/legacy-reactive-assignments",
+            "description": "legacy mode, migration from svelte 4, reactive statements, computed values, derived state, side effects",
+            "uri": "svelte://svelte/legacy-reactive-assignments.md",
+            "title": "Reactive $: statements"
+          },
+          {
+            "name": "svelte/legacy-export-let",
+            "description": "legacy mode, migration from svelte 4, maintaining older projects, component props, exporting component methods",
+            "uri": "svelte://svelte/legacy-export-let.md",
+            "title": "export let"
+          },
+          {
+            "name": "svelte/legacy-$$props-and-$$restProps",
+            "description": "legacy mode migration, component wrappers, prop forwarding, button components, reusable ui components, spreading props to child elements",
+            "uri": "svelte://svelte/legacy-$$props-and-$$restProps.md",
+            "title": "$$props and $$restProps"
+          },
+          {
+            "name": "svelte/legacy-on",
+            "description": "legacy mode, event handling, button clicks, form submission, component communication, event forwarding, custom events, interactive ui",
+            "uri": "svelte://svelte/legacy-on.md",
+            "title": "on:"
+          },
+          {
+            "name": "svelte/legacy-slots",
+            "description": "legacy svelte projects, component composition, reusable components, passing content to components, migration from older svelte versions",
+            "uri": "svelte://svelte/legacy-slots.md",
+            "title": "<slot>"
+          },
+          {
+            "name": "svelte/legacy-$$slots",
+            "description": "legacy mode, conditional slot rendering, optional content sections, checking if slots provided, migrating from slots to snippets",
+            "uri": "svelte://svelte/legacy-$$slots.md",
+            "title": "$$slots"
+          },
+          {
+            "name": "svelte/legacy-svelte-fragment",
+            "description": "named slots, component composition, layout components, avoiding wrapper divs, legacy svelte projects, slot content organization",
+            "uri": "svelte://svelte/legacy-svelte-fragment.md",
+            "title": "<svelte:fragment>"
+          },
+          {
+            "name": "svelte/legacy-svelte-component",
+            "description": "dynamic components, component switching, conditional rendering, tabs, wizards, legacy mode migration",
+            "uri": "svelte://svelte/legacy-svelte-component.md",
+            "title": "<svelte:component>"
+          },
+          {
+            "name": "svelte/legacy-svelte-self",
+            "description": "recursive components, tree structures, nested menus, file explorers, comment threads, hierarchical data",
+            "uri": "svelte://svelte/legacy-svelte-self.md",
+            "title": "<svelte:self>"
+          },
+          {
+            "name": "svelte/legacy-component-api",
+            "description": "migration from svelte 3/4 to 5, legacy component api, maintaining old projects, understanding deprecated patterns",
+            "uri": "svelte://svelte/legacy-component-api.md",
+            "title": "Imperative component API"
+          }
+        ]
+      }
+    },
+    {
+      "http": "POST",
+      "method": "resources/templates/list",
+      "id": 4,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "text/event-stream",
+      "result": {
+        "resourceTemplates": [
+          {
+            "name": "Svelte-Doc-Section",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAACvdJREFUeJztXQuQVMUVHT5GCYmSDwaVMhQWmpSRRIEkJqmdFVQCRuRjCiVq8MMGKKTYGESEREAFhI2iSGkCFURCJKASimgpSviVrApEPoKLIGEF0aAIAgLCwsk927NxmZ2duf36zesZnFN1qqCU926fO6/79u3b3bFYAQUUUEABBRRQQAF5DsRjp6Eo1lbYW1gqHCcsE05J/HmYsI+wg/y/Z/i2N+8hQjYQni3sJZwmXC/8SHhciHrI/7ZHuEk4WzhIeL6wse/25BVEsFbCB4UfpxFby0PCZcJOvtuV8xCR2gj/IjwagvCpyK+or3RRp/hua05BRGkqLBFWZkn42jwinCe82He7cwIixLeF5Rn69mxwr/BXvtvvDdL4ZsIJiV9klMIncwYjLN96RAZpcEMOiMJXhMc8i4+EDXPECV/3rU3WIY1kXz9ZWJUDwidzwUk7OEvjGgtvEu4MTbDOXwH6tAFuuhC44QLg6m8C8Qauz53tW6vQIY1qLZwJE48HF+fy04D+PwJmjgVWvQzs2Azsfh/Yswv4+ANg51Zg7TLg7w8CQ7sAXc4I2h39VtjAt27OSPzq+yKMydTgOPDW60BVFdTYtQN4aCDQ8RTb930qbOdbPyeA+Zii2HJn4W9rB6xcqBc9FXZsAe7savvuDcLTfetoDRotHC7c5SQ8+/eHB5suJgx8ug+YcgdQ3MjGjjt862kFMbi9cI3zr/7G7wIVq8IRvjaOH5Px434ZqBtqbdkuzP2oSIw8S/g4XCdU3ZoD86YARw6HL35tJ/BL0Nt1v29964UY10jYDSbBFVz4yxoDv+tsBtkocOgAMOhnWvsqhE19a10HYlQT4QiYiCG4+F1OB2aNBw4fjEb8GqxbrrWRE8af+tb7BIhBLYQrnIRnaFj2GxO/+wJDVJ29E31r/n+IMecKVzqJz0H2pVnS13/mLiKjm+2bhG8DBz6x+7dvrwY6naqxeTPisUa+ta8JMVc59fX81dsKVR8WzQZ6tzZfE3md/PnFJ/X//ugRoO/3dLbHY+f6Fb+4esB9IbD4HPTCGmT/swEo7VT/ux4t1T/rjwO0bejiT3yzOM7JlX3quGszYMYYYO9H7sIzemGep+c56d95RRNg02rdM5+frm3LAJ8OYFXBfmvxB/7EJMzCwNb1QL/2+ndrv4KNr2mfOcKP+MXViycvWwl/zbeAF2YAVUfdhf9kN/DIEPuE2ujrdc9/f5v2mQ/4cUBR7DLYrNXe8n3T1x8/7iY8nff6i8CtFwfL8Zd0AFa+BOzbnf49lRXaZ07w5YD56kbf+J1w4vr9e4CxfW0TZ6nZq6VJPdTniNWLtM+6L3rx47Fz5MWH1Q3lgogL+Kt/9lGgewt34ZNJZ47pA7xbceI7nxitfUZp9A4oit2jMo7xPfv8oGB3RWFG9Q7nV5+OjKCemggc3G/erV8nuC5a8YurQ89ylXFMpLn86v/xmMkJZVP4ZN5eBLyzzuZr+2G0DojHmkO7qBJ0xWrNUjNYRil88perG+D3iR5NonVAUewH0JSO8JP+7JCd8FxEf2KMmaT5Et+O8yMVP+GAa1TGPT7MTvwN5SYZ519UG/b24YABKuOWPK0Xf84koNOXggtxZVNgeDfgr+OApc+YnD7nHOtfkb8/K4PrBDOQc2UtPPHZDTf34YA7VQZufFUn/tY3TY4miAgMcaeOALasybxceazKVEHMnWQmhfr13/r4ZOTiJxzwB5WBzExqwF+tbeMp3sR+wSd3HJuemWy+nGDiH5bBt5UvBwxVGckkmQZ/Gm7XeKavtV9XJux8BxhwaRAHjPMifsIB/VVGsh/WYMFUXaMZGU0baSKlMMGvKN0aQl0yAmzl0wHdVIZqZ8AH9gK/+Eb6Z/VrF176OhWYD2JyT++Enj4dcBE084Cxv9YLwGKra1vWfUaPs8JLX2fCB5XmfToHLPXpgDOFH2Y08qqvfZ5X0aDyLTN3GCLdwZCOJlO5baN7+toGC/6sjY5YaHaBHwfEq3NButKTxXOiEy8s6Auzyrw4oNoJRbFRKiOZz8k3cOKmc8C/4WuTt7z4PGjWA/g587OOCuyu2G2x+2I3xu6M3Rq7Ny3YbbL7zOwA7sxv4cUBCScsVv1SOLBxgMs2OFBzwE41kHLGbFNVzQAic9sYiPjbTywv76r8VIGb2wK7tmdN++r09W2XpLeBoa525rxwprYb+qVPB7SEzY5GTnbCrvfkpIyTM236mpM+DfQFuoN8OmC8WvwaMt3MhFgYeHOFffpamyJnglD3zLt8iX8htIvyyWQCbPooU+EQBFwj5iJ6kGzm7DLdO5hI1D1zlC8HTA0kfg0pHlPCTA3ziziWYYcjU81MOTP13CvFjFlDprz5y9aAyb5c/QJkIsaZ8H+dHJD8RXDH49S7zWIKF1G4mLJW+uElc4HHhppB3H5L6efkYg9rPbXge3XPvj16BxTFrg9N/CgYpPp6cqn2+d19OGCud1E1rKm+tk1fc7EmU5W1ISvCo920zQMr5KUHMxrHkg6WdvgSv/+Pg6evy5/XvodrwmdG6wCzyz2zcT3ONpHEyB7RCh9G+npwsfZ9K1ikFrUDrlUZx7I+gnkVlvvpPungZNkiqx4Yorqkr+k8/Zd7b6TiJxxQqjKOu85rg7tguIiejfrOHi2AZfPMRmsXcDMfj7XRvfeodMctfThAl4Z+Y0nqRnLpj1UQXGJ0FZ5hKUPUoBO62uBchOcK6d8/J3LxEw54QGVgZUX6BtMR3CQRpP6TAzzXb7lJw3Wpkt0VQ1ROCu3s8HPOqNoB3N6jAftt21/99NHh7J6vqb7++VdtxV8obOjLAcNURm5Q1u0wOaZt+F1XA9uUxV6ZwPQ1T9iy7/p4nOX5XsRPOKBEZah22s8to5nKEhlBcQsqt6K6gsFA8OprTrzu4Zq4TwdcrjJ2YolelGm/r/85DGc/fM9deMK9+np+5HF/HQfEqxdhMhvL0wptzvZZPNfkbJiYu+LLZpfK8nnhCM+VuPtucJ2ZLxI28yp+wgE8lmBzRoN50IV2R3oNeE4EY3EesMGDNlzBAz948If7noM34LMUMRlizL0qw8ff4i5iUHDpc2TPMCZ+i4W5deGDGHQptGvBa5UFumGB4SkPeXLf2MfVPk46o93/pQHMcfIbVQ1hvx5G9KIBJ1TclemeheWxlN2RyzdrQLtJg2RE5JqnSQcO9jwxN/hmixqy3nMS8uFMUDGS6wJbVA3j+i8r1bJR4Vz+XFgb+9jXd/CtqxWgzYySHAzphDCiG4KHtvLwVh7i6ib8buHdyIUQ0xZi9KnCdVYNLmlvQk0XrPhn8MqIE/kvYWvfOjoBpj5oj1XDmVDjiScs/dAunrCfZ9WyvnQ8HXkXDe8Uy91BVguYI8sGI8jNRjxCnkfJM8/Do+V5ogrjdy6is4vhmi6PoucAy8QZj6h3E55H5D+V97/6VIA5nthNIKYguCLFzdQspHXZuF2X7wk7w1caOduAuQ/A3Qnhk6HlaOTjIGsLxKtvPpqF3Ll85zXhlSftrz4VYA7tfigHfvWcKH5xrp9KBsxe4h0exOcteOf5bn9OACZEfRrRXMb2rnAgcvE4eZ+AuZitI8yOwmwIz/CXdwZHf2xMvgHmhjzOPt2urDLk4vgjyKWFknyAREoMV9skuou/wVyuzJl0pouYuSWUt3Hw8mbems1jM/P/Pi/f4PXiMAW/TA2w5GVcokspS/y5NCF42y/UpZoFFFBAAQUUUEABJy3+B6BFBuObiHkkAAAAAElFTkSuQmCC",
+                "mimeType": "image/png"
+              }
+            ],
+            "title": "Svelte-Doc-Section",
+            "description": "A single documentation section",
+            "uriTemplate": "svelte://{/slug*}.md"
+          }
+        ]
+      }
+    },
+    {
+      "http": "POST",
+      "method": "prompts/list",
+      "id": 5,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "text/event-stream",
+      "result": {
+        "prompts": [
+          {
+            "name": "svelte-task",
+            "title": "Svelte-Task-Prompt",
+            "icons": [
+              {
+                "src": "https://mcp.svelte.dev/logo.svg",
+                "mimeType": "image/svg+xml"
+              },
+              {
+                "src": "https://mcp.svelte.dev/logo.png",
+                "mimeType": "image/png"
+              },
+              {
+                "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAAXNSR0IB2cksfwAAAAlwSFlzAAALEwAACxMBAJqcGAAACvdJREFUeJztXQuQVMUVHT5GCYmSDwaVMhQWmpSRRIEkJqmdFVQCRuRjCiVq8MMGKKTYGESEREAFhI2iSGkCFURCJKASimgpSviVrApEPoKLIGEF0aAIAgLCwsk927NxmZ2duf36zesZnFN1qqCU926fO6/79u3b3bFYAQUUUEABBRRQQAF5DsRjp6Eo1lbYW1gqHCcsE05J/HmYsI+wg/y/Z/i2N+8hQjYQni3sJZwmXC/8SHhciHrI/7ZHuEk4WzhIeL6wse/25BVEsFbCB4UfpxFby0PCZcJOvtuV8xCR2gj/IjwagvCpyK+or3RRp/hua05BRGkqLBFWZkn42jwinCe82He7cwIixLeF5Rn69mxwr/BXvtvvDdL4ZsIJiV9klMIncwYjLN96RAZpcEMOiMJXhMc8i4+EDXPECV/3rU3WIY1kXz9ZWJUDwidzwUk7OEvjGgtvEu4MTbDOXwH6tAFuuhC44QLg6m8C8Qauz53tW6vQIY1qLZwJE48HF+fy04D+PwJmjgVWvQzs2Azsfh/Yswv4+ANg51Zg7TLg7w8CQ7sAXc4I2h39VtjAt27OSPzq+yKMydTgOPDW60BVFdTYtQN4aCDQ8RTb930qbOdbPyeA+Zii2HJn4W9rB6xcqBc9FXZsAe7savvuDcLTfetoDRotHC7c5SQ8+/eHB5suJgx8ug+YcgdQ3MjGjjt862kFMbi9cI3zr/7G7wIVq8IRvjaOH5Px434ZqBtqbdkuzP2oSIw8S/g4XCdU3ZoD86YARw6HL35tJ/BL0Nt1v29964UY10jYDSbBFVz4yxoDv+tsBtkocOgAMOhnWvsqhE19a10HYlQT4QiYiCG4+F1OB2aNBw4fjEb8GqxbrrWRE8af+tb7BIhBLYQrnIRnaFj2GxO/+wJDVJ29E31r/n+IMecKVzqJz0H2pVnS13/mLiKjm+2bhG8DBz6x+7dvrwY6naqxeTPisUa+ta8JMVc59fX81dsKVR8WzQZ6tzZfE3md/PnFJ/X//ugRoO/3dLbHY+f6Fb+4esB9IbD4HPTCGmT/swEo7VT/ux4t1T/rjwO0bejiT3yzOM7JlX3quGszYMYYYO9H7sIzemGep+c56d95RRNg02rdM5+frm3LAJ8OYFXBfmvxB/7EJMzCwNb1QL/2+ndrv4KNr2mfOcKP+MXViycvWwl/zbeAF2YAVUfdhf9kN/DIEPuE2ujrdc9/f5v2mQ/4cUBR7DLYrNXe8n3T1x8/7iY8nff6i8CtFwfL8Zd0AFa+BOzbnf49lRXaZ07w5YD56kbf+J1w4vr9e4CxfW0TZ6nZq6VJPdTniNWLtM+6L3rx47Fz5MWH1Q3lgogL+Kt/9lGgewt34ZNJZ47pA7xbceI7nxitfUZp9A4oit2jMo7xPfv8oGB3RWFG9Q7nV5+OjKCemggc3G/erV8nuC5a8YurQ89ylXFMpLn86v/xmMkJZVP4ZN5eBLyzzuZr+2G0DojHmkO7qBJ0xWrNUjNYRil88perG+D3iR5NonVAUewH0JSO8JP+7JCd8FxEf2KMmaT5Et+O8yMVP+GAa1TGPT7MTvwN5SYZ519UG/b24YABKuOWPK0Xf84koNOXggtxZVNgeDfgr+OApc+YnD7nHOtfkb8/K4PrBDOQc2UtPPHZDTf34YA7VQZufFUn/tY3TY4miAgMcaeOALasybxceazKVEHMnWQmhfr13/r4ZOTiJxzwB5WBzExqwF+tbeMp3sR+wSd3HJuemWy+nGDiH5bBt5UvBwxVGckkmQZ/Gm7XeKavtV9XJux8BxhwaRAHjPMifsIB/VVGsh/WYMFUXaMZGU0baSKlMMGvKN0aQl0yAmzl0wHdVIZqZ8AH9gK/+Eb6Z/VrF176OhWYD2JyT++Enj4dcBE084Cxv9YLwGKra1vWfUaPs8JLX2fCB5XmfToHLPXpgDOFH2Y08qqvfZ5X0aDyLTN3GCLdwZCOJlO5baN7+toGC/6sjY5YaHaBHwfEq3NButKTxXOiEy8s6Auzyrw4oNoJRbFRKiOZz8k3cOKmc8C/4WuTt7z4PGjWA/g587OOCuyu2G2x+2I3xu6M3Rq7Ny3YbbL7zOwA7sxv4cUBCScsVv1SOLBxgMs2OFBzwE41kHLGbFNVzQAic9sYiPjbTywv76r8VIGb2wK7tmdN++r09W2XpLeBoa525rxwprYb+qVPB7SEzY5GTnbCrvfkpIyTM236mpM+DfQFuoN8OmC8WvwaMt3MhFgYeHOFffpamyJnglD3zLt8iX8htIvyyWQCbPooU+EQBFwj5iJ6kGzm7DLdO5hI1D1zlC8HTA0kfg0pHlPCTA3ziziWYYcjU81MOTP13CvFjFlDprz5y9aAyb5c/QJkIsaZ8H+dHJD8RXDH49S7zWIKF1G4mLJW+uElc4HHhppB3H5L6efkYg9rPbXge3XPvj16BxTFrg9N/CgYpPp6cqn2+d19OGCud1E1rKm+tk1fc7EmU5W1ISvCo920zQMr5KUHMxrHkg6WdvgSv/+Pg6evy5/XvodrwmdG6wCzyz2zcT3ONpHEyB7RCh9G+npwsfZ9K1ikFrUDrlUZx7I+gnkVlvvpPungZNkiqx4Yorqkr+k8/Zd7b6TiJxxQqjKOu85rg7tguIiejfrOHi2AZfPMRmsXcDMfj7XRvfeodMctfThAl4Z+Y0nqRnLpj1UQXGJ0FZ5hKUPUoBO62uBchOcK6d8/J3LxEw54QGVgZUX6BtMR3CQRpP6TAzzXb7lJw3Wpkt0VQ1ROCu3s8HPOqNoB3N6jAftt21/99NHh7J6vqb7++VdtxV8obOjLAcNURm5Q1u0wOaZt+F1XA9uUxV6ZwPQ1T9iy7/p4nOX5XsRPOKBEZah22s8to5nKEhlBcQsqt6K6gsFA8OprTrzu4Zq4TwdcrjJ2YolelGm/r/85DGc/fM9deMK9+np+5HF/HQfEqxdhMhvL0wptzvZZPNfkbJiYu+LLZpfK8nnhCM+VuPtucJ2ZLxI28yp+wgE8lmBzRoN50IV2R3oNeE4EY3EesMGDNlzBAz948If7noM34LMUMRlizL0qw8ff4i5iUHDpc2TPMCZ+i4W5deGDGHQptGvBa5UFumGB4SkPeXLf2MfVPk46o93/pQHMcfIbVQ1hvx5G9KIBJ1TclemeheWxlN2RyzdrQLtJg2RE5JqnSQcO9jwxN/hmixqy3nMS8uFMUDGS6wJbVA3j+i8r1bJR4Vz+XFgb+9jXd/CtqxWgzYySHAzphDCiG4KHtvLwVh7i6ib8buHdyIUQ0xZi9KnCdVYNLmlvQk0XrPhn8MqIE/kvYWvfOjoBpj5oj1XDmVDjiScs/dAunrCfZ9WyvnQ8HXkXDe8Uy91BVguYI8sGI8jNRjxCnkfJM8/Do+V5ogrjdy6is4vhmi6PoucAy8QZj6h3E55H5D+V97/6VIA5nthNIKYguCLFzdQspHXZuF2X7wk7w1caOduAuQ/A3Qnhk6HlaOTjIGsLxKtvPpqF3Ll85zXhlSftrz4VYA7tfigHfvWcKH5xrp9KBsxe4h0exOcteOf5bn9OACZEfRrRXMb2rnAgcvE4eZ+AuZitI8yOwmwIz/CXdwZHf2xMvgHmhjzOPt2urDLk4vgjyKWFknyAREoMV9skuou/wVyuzJl0pouYuSWUt3Hw8mbems1jM/P/Pi/f4PXiMAW/TA2w5GVcokspS/y5NCF42y/UpZoFFFBAAQUUUEABJy3+B6BFBuObiHkkAAAAAElFTkSuQmCC",
+                "mimeType": "image/png"
+              }
+            ],
+            "description": "Use this Prompt to ask for any svelte related task. It will automatically instruct the LLM on how to best use the autofixer and how to query for documentation pages.",
+            "arguments": [
+              {
+                "name": "task",
+                "required": true,
+                "description": "The task to be performed"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "http": "DELETE",
+      "method": null,
+      "id": null,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "text/plain"
+    }
+  ]
+}

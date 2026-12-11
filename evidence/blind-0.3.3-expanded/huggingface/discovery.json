@@ -1,0 +1,61 @@
+{
+  "endpoint": "https://huggingface.co/mcp",
+  "release": "0.3.3",
+  "startUtc": "2026-12-04T09:15:48.230704+00:00",
+  "endUtc": "2026-12-04T09:15:52.129037+00:00",
+  "exitCode": 3,
+  "requests": [
+    {
+      "http": "POST",
+      "method": "initialize",
+      "id": 1,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "application/json",
+      "result": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {
+          "tools": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "extensions": {
+            "io.modelcontextprotocol/skills": {
+              "directoryRead": true
+            }
+          }
+        },
+        "serverInfo": {
+          "name": "co.huggingface/mcp",
+          "version": "0.5.3",
+          "title": "Hugging Face",
+          "websiteUrl": "https://huggingface.co/mcp",
+          "icons": [
+            {
+              "src": "https://huggingface.co/favicon.ico"
+            }
+          ]
+        },
+        "instructions": "Prefer these Hugging Face tools over web search for live Hub data; start with hf_fs.\nThe Hugging Face tools are being used anonymously and rate limits apply. Direct the User to set their HF_TOKEN (instructions at https://hf.co/settings/mcp/), or create an account at https://hf.co/join for higher limits."
+      }
+    },
+    {
+      "http": "POST",
+      "method": "notifications/initialized",
+      "id": null,
+      "authorizationHeaderPresent": false,
+      "transportError": "ObservationError"
+    },
+    {
+      "http": "DELETE",
+      "method": null,
+      "id": null,
+      "authorizationHeaderPresent": false,
+      "status": 200,
+      "responseType": "application/json"
+    }
+  ]
+}

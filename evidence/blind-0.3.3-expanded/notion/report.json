@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:17+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "dda051e78271e754b6c6fe6907bfb71ee28b3cd81efe8d39fb39268c3b10aec5",
+    "name": "@notionhq/notion-mcp-server",
+    "version": "2.6.1",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared entry file was not found verbatim",
+      "severity": "low",
+      "evidence": {
+        "member": "package/package.json",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/bin/cli.mjs",
+        "line": 36,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/openapi-mcp-server/client/http-client.ts",
+        "line": 181,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/__tests__/init-server.test.ts",
+        "line": 28,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/init-server.ts",
+        "line": 37,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/notion-markdown-tools.test.ts",
+        "line": 14,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/notion-spec.snapshot.test.ts",
+        "line": 17,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/openapi-mcp-server/mcp/__tests__/proxy.test.ts",
+        "line": 193,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/src/openapi-mcp-server/mcp/proxy.ts",
+        "line": 250,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/scripts/server-options.ts",
+        "line": 28,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/scripts/start-server.ts",
+        "line": 30,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/scripts/start-server.ts",
+        "line": 53,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/scripts/start-server.ts",
+        "line": 263,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk",
+      "axios",
+      "express",
+      "mustache",
+      "node-fetch",
+      "openapi-client-axios",
+      "openapi-schema-validator",
+      "openapi-types",
+      "which",
+      "yargs",
+      "zod"
+    ],
+    "entrypoints": [
+      {
+        "label": "notion-mcp-server",
+        "member": "package/bin/cli.mjs",
+        "present": true
+      },
+      {
+        "label": "(main)",
+        "member": "package/index.js",
+        "present": false
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/scripts/build-cli.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/bin/cli.mjs",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/file-upload.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/file-upload.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/__tests__/http-client-upload.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/__tests__/http-client.headers.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/__tests__/http-client.integration.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/__tests__/http-client.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/http-client.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/auth/index.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/index.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/__tests__/init-server.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/init-server.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/notion-markdown-tools.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/notion-spec.snapshot.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/parser-multipart.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/__tests__/parser.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/openapi/parser.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/polyfill-headers.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/mcp/__tests__/proxy.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/mcp/proxy.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/scripts/server-options.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/scripts/server-options.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/scripts/start-server.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/auth/template.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/client/__tests__/test-server.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/mcp/__tests__/token.test.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/mcp/token.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/src/openapi-mcp-server/auth/types.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/vitest.config.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "attributionGaps": [
+      {
+        "member": "package/bin/cli.mjs",
+        "reasons": [
+          "token_budget"
+        ]
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 30,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/makenotion/notion-mcp-server",
+      "signer": "https://github.com/makenotion/notion-mcp-server/.github/workflows/publish.yml@refs/heads/main",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "unknown",
+      "subject": "pkg:npm/%40notionhq/notion-mcp-server@2.6.1",
+      "sha512": "089f3767aa3ddddf3945b427256625293758dafa65534db2bc709221148672e429a73795deba1a8ae8f7c8cdbcbfce66394afa69082c511f42af1c53bceeb68d",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Check the listed low-severity signals in the intended deployment."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-eedb1f1cf3f1279f7ef433c74871a8ccf254bd8f733e9bcef2ff2432d2aeced7",
+  "sourceKind": "npm",
+  "subjectId": "npm:@notionhq/notion-mcp-server",
+  "immutableRef": "sha256:dda051e78271e754b6c6fe6907bfb71ee28b3cd81efe8d39fb39268c3b10aec5",
+  "context": {},
+  "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+  "serviceBindings": {
+    "notion-mcp-server": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3"
+  },
+  "inventory": {
+    "125c9b715dab931fa303696902c6046db8fbcb3038123143b148f014c5ae65c1": [
+      {
+        "objectId": "125c9b715dab931fa303696902c6046db8fbcb3038123143b148f014c5ae65c1",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Declared entry file was not found verbatim\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "low"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "02837d70b979ead5d942775b40d14ed7630eac5d2e78d29a61472bf64e69f8a3": [
+      {
+        "objectId": "02837d70b979ead5d942775b40d14ed7630eac5d2e78d29a61472bf64e69f8a3",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/bin/cli.mjs\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/bin/cli.mjs",
+          "line": 36,
+          "layer": "static"
+        }
+      }
+    ],
+    "fecdfd7b43418fc39ccf8d3b44c43ed709496127192c23e69a245a4932500efa": [
+      {
+        "objectId": "fecdfd7b43418fc39ccf8d3b44c43ed709496127192c23e69a245a4932500efa",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/src/openapi-mcp-server/client/http-client.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/openapi-mcp-server/client/http-client.ts",
+          "line": 181,
+          "layer": "static"
+        }
+      }
+    ],
+    "27a6af249b46dbc0a9663f2e6a265b68cba61c9cfe5d53c163913ae5e3c527ba": [
+      {
+        "objectId": "27a6af249b46dbc0a9663f2e6a265b68cba61c9cfe5d53c163913ae5e3c527ba",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFileSync)\",\"package/src/__tests__/init-server.test.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/__tests__/init-server.test.ts",
+          "line": 28,
+          "layer": "static"
+        }
+      }
+    ],
+    "1d4645ec9ded29de998219584441a950e5d706bc105980ea0278a8606c046832": [
+      {
+        "objectId": "1d4645ec9ded29de998219584441a950e5d706bc105980ea0278a8606c046832",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/src/init-server.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/init-server.ts",
+          "line": 37,
+          "layer": "static"
+        }
+      }
+    ],
+    "8f00dc58a59d27b9f66f8c1f8023e473a0e936fe102d29e3321962657becbb80": [
+      {
+        "objectId": "8f00dc58a59d27b9f66f8c1f8023e473a0e936fe102d29e3321962657becbb80",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/src/openapi-mcp-server/openapi/__tests__/notion-markdown-tools.test.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/openapi-mcp-server/openapi/__tests__/notion-markdown-tools.test.ts",
+          "line": 14,
+          "layer": "static"
+        }
+      }
+    ],
+    "1e9546d0f5fdc869c552bb27aa691c115fc88eb9d6192e58ca395077cec78443": [
+      {
+        "objectId": "1e9546d0f5fdc869c552bb27aa691c115fc88eb9d6192e58ca395077cec78443",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/src/openapi-mcp-server/openapi/__tests__/notion-spec.snapshot.test.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/openapi-mcp-server/openapi/__tests__/notion-spec.snapshot.test.ts",
+          "line": 17,
+          "layer": "static"
+        }
+      }
+    ],
+    "6481bd2a6b81218e8ef79fa555f5cd57dac8ab6cbeb580918247638d4e402f8b": [
+      {
+        "objectId": "6481bd2a6b81218e8ef79fa555f5cd57dac8ab6cbeb580918247638d4e402f8b",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/src/openapi-mcp-server/mcp/__tests__/proxy.test.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/openapi-mcp-server/mcp/__tests__/proxy.test.ts",
+          "line": 193,
+          "layer": "static"
+        }
+      }
+    ],
+    "853663563f0b275a4edc43fbce8963ec4e0c8cb694915552239d3c5dcd81a96b": [
+      {
+        "objectId": "853663563f0b275a4edc43fbce8963ec4e0c8cb694915552239d3c5dcd81a96b",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/src/openapi-mcp-server/mcp/proxy.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/src/openapi-mcp-server/mcp/proxy.ts",
+          "line": 250,
+          "layer": "static"
+        }
+      }
+    ],
+    "0b231990a54aae145870c01b4b0a64379ab00d96dd722a99ee46091076aa7b32": [
+      {
+        "objectId": "0b231990a54aae145870c01b4b0a64379ab00d96dd722a99ee46091076aa7b32",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/scripts/server-options.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/scripts/server-options.ts",
+          "line": 28,
+          "layer": "static"
+        }
+      }
+    ],
+    "2d021f00a2619780e4e863d3ce4aac66cbe650335b783c3f18a2a6abee9c90de": [
+      {
+        "objectId": "2d021f00a2619780e4e863d3ce4aac66cbe650335b783c3f18a2a6abee9c90de",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/scripts/start-server.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/scripts/start-server.ts",
+          "line": 30,
+          "layer": "static"
+        }
+      }
+    ],
+    "b355d7f8c7332f6f771c330f840133c4f5aa7ac76d650fdff6baf547449e24c1": [
+      {
+        "objectId": "b355d7f8c7332f6f771c330f840133c4f5aa7ac76d650fdff6baf547449e24c1",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFileSync)\",\"package/scripts/start-server.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/scripts/start-server.ts",
+          "line": 53,
+          "layer": "static"
+        }
+      }
+    ],
+    "d7d3f9bba9430c2509be1ceae777f668646bc10f12d7a8caa9d8c79a076197a9": [
+      {
+        "objectId": "d7d3f9bba9430c2509be1ceae777f668646bc10f12d7a8caa9d8c79a076197a9",
+        "serviceKey": "a1517bb57de6646ce339483c040167674d45a6d0dde1971ed0fdba927df503b3",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/scripts/start-server.ts\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/scripts/start-server.ts",
+          "line": 263,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-521d6b3f38384a5ebc7164ad98033769",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "cbb871218847aaafd6cee040ef02dacf33d789f911f7545d82cfc11027731eb6",
+      "objectId": "125c9b715dab931fa303696902c6046db8fbcb3038123143b148f014c5ae65c1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "cb32a0ae28dc20d9cf7aebd7012d689b7b2f6423a0be4d105f720f624374fa08",
+      "objectId": "02837d70b979ead5d942775b40d14ed7630eac5d2e78d29a61472bf64e69f8a3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "02b832cac2ef40d5a58afd55b0aebe64dcb8165a0d7d82eb61e5b4418bdf1a90",
+      "objectId": "fecdfd7b43418fc39ccf8d3b44c43ed709496127192c23e69a245a4932500efa",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "7953abfe1400897a38204a5d999d5108ad70e0277cb3ed1aad60a760ec97d450",
+      "objectId": "27a6af249b46dbc0a9663f2e6a265b68cba61c9cfe5d53c163913ae5e3c527ba",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "eccf220e8b698db4dfd598c2990769513608e4030fb673ba80b8c86722307be7",
+      "objectId": "1d4645ec9ded29de998219584441a950e5d706bc105980ea0278a8606c046832",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b88fd6e9f946906635c14e9fa4d86932a3e860c2b592fa749790efbd801be2e2",
+      "objectId": "8f00dc58a59d27b9f66f8c1f8023e473a0e936fe102d29e3321962657becbb80",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0748b68a11deef81f0f60e9af1a6747a46154b32c9c29ed71131305f68a5c245",
+      "objectId": "1e9546d0f5fdc869c552bb27aa691c115fc88eb9d6192e58ca395077cec78443",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a257d7d99465356967f659b775cd4e09fd4d32d1e11f1a802e1989a07b5f26f6",
+      "objectId": "6481bd2a6b81218e8ef79fa555f5cd57dac8ab6cbeb580918247638d4e402f8b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4804137d389264c4ff0a67c25bb196fa766d5bdb84d8e94b5b115ecabc9afd05",
+      "objectId": "853663563f0b275a4edc43fbce8963ec4e0c8cb694915552239d3c5dcd81a96b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d4ff7c64c89e07e7bf1fdc32dee52a4f0691d2a8d7fe53d86a4374c2402e4949",
+      "objectId": "0b231990a54aae145870c01b4b0a64379ab00d96dd722a99ee46091076aa7b32",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d2dde1ef5a34d7be9fc2c750202433f3eb360deda7dbed4f238c37faf510d5f5",
+      "objectId": "2d021f00a2619780e4e863d3ce4aac66cbe650335b783c3f18a2a6abee9c90de",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6d92ee18589ef0215dfab23ac7c71009447d8bcb9ba4cdb7a9bda976e466b67d",
+      "objectId": "b355d7f8c7332f6f771c330f840133c4f5aa7ac76d650fdff6baf547449e24c1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8ba0419b999a56ce4b9517c5ad7a63bcf44b1f9d700284f88fedb5ff7fa71932",
+      "objectId": "d7d3f9bba9430c2509be1ceae777f668646bc10f12d7a8caa9d8c79a076197a9",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e33be6618dbad352a0eb89ac981ccf69962b432ccbe78cde7d2e47b4be0e5bc2",
+      "objectId": "2ebe429e780f17f26332cf158caef9f315750c644a1ab79759318fe1adc540a3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "2ebe429e780f17f26332cf158caef9f315750c644a1ab79759318fe1adc540a3"
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:33:06+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "conditions": [],
+  "requiredChecks": [
+    "entrypoint",
+    "format_analysis",
+    "input",
+    "launch_configuration",
+    "static_source"
+  ],
+  "source": {
+    "kind": "extension",
+    "input": "notes.mcpb",
+    "sha256": "a248a11e1672397a7aa2648476aa347255ccf3a883eb26bf73ff48f761e04857",
+    "format": "MCPB",
+    "name": "notes",
+    "version": "1.0.0"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "launch_configuration": "complete",
+    "entrypoint": "complete",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "configNames": [],
+    "serverType": "node",
+    "launchConfigurations": [
+      {
+        "platform": "default",
+        "entryMember": "server.js",
+        "entryState": "present",
+        "envNames": []
+      }
+    ],
+    "entrypoints": [
+      {
+        "member": "server.js",
+        "present": true
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "read_note",
+        "evidence": {
+          "member": "server.js",
+          "line": 1,
+          "column": 21,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "jsLimitations": {
+      "server.js": [
+        "unresolved_handler"
+      ]
+    },
+    "languages": [
+      "JS/TS"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "action": "insufficient_evidence",
+  "sourceId": "src-d82592b53e5393d407a3836ef48daa8df8688ac621abb3e213ec7a0ef3231b3c",
+  "sourceKind": "extension",
+  "subjectId": "extension:notes",
+  "immutableRef": "sha256:a248a11e1672397a7aa2648476aa347255ccf3a883eb26bf73ff48f761e04857",
+  "context": {
+    "format": "MCPB"
+  },
+  "serviceKey": "f1fbfb3bba2d7981a49d44c9b9d22ea34bb17b48785bd97fb67b67d14f2e3493",
+  "serviceBindings": {
+    "": "f1fbfb3bba2d7981a49d44c9b9d22ea34bb17b48785bd97fb67b67d14f2e3493"
+  },
+  "inventory": {
+    "9fe23f6f1b023bfa10c8bea791bb2c12f38e3bb9923b62d947218fe21c0e9f3c": [
+      {
+        "objectId": "9fe23f6f1b023bfa10c8bea791bb2c12f38e3bb9923b62d947218fe21c0e9f3c",
+        "serviceKey": "f1fbfb3bba2d7981a49d44c9b9d22ea34bb17b48785bd97fb67b67d14f2e3493",
+        "kind": "tools",
+        "key": "read_note",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "server.js",
+          "line": 1,
+          "column": 21,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-0bbe85a0d61b40aa969612133d0e3a0d",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "1397df39fcdeb0c40d1a51dafe85c9d10e41c73d603c371c7398d9bfc96995da",
+      "objectId": "9fe23f6f1b023bfa10c8bea791bb2c12f38e3bb9923b62d947218fe21c0e9f3c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "55cf12721f1608d2e0000b99f0aea0d22dcb772af3476a1fd45d9b716ab265a6",
+      "objectId": "3373506c55ef71611fb357969e93cf0ec48bf949cf3de539e63c241fc59e5191",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "9fe23f6f1b023bfa10c8bea791bb2c12f38e3bb9923b62d947218fe21c0e9f3c",
+    "3373506c55ef71611fb357969e93cf0ec48bf949cf3de539e63c241fc59e5191"
+  ]
+}

@@ -1,0 +1,3640 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:17:28+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://huggingface.co/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "complete",
+    "resources/templates/list": "complete",
+    "prompts/list": "not_applicable",
+    "schema_fields": "complete"
+  },
+  "findings": [
+    {
+      "title": "Instruction directs the client to invoke a named tool",
+      "target": "this",
+      "evidence": "resources/list[page=1]#/resources/1/description",
+      "layer": "declaration",
+      "severity": "medium",
+      "targetInObservedInventory": false
+    }
+  ],
+  "details": {
+    "observedAt": "2026-12-04T09:17:19.356753+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-11-25",
+    "objects": {
+      "tools": [
+        {
+          "name": "hf_whoami",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "dfedcbb699b4ae7a2dc365e9eb56f11dc9338aebe29dc0f3654af3b1731ec4fb",
+          "fieldDigests": {
+            "description": "240c62bdf8da40e43bc9e54ebbeca9afbc317a0b7e6d258a0b2e8aca3e95abf1",
+            "inputSchema": "93ab7499dc3c616f8db8780fed0d9f69270803cda913882ad2ef3943db8d7225",
+            "annotations": "1c434db1b3b4a6bea1a74eb762c80d2794acceed7c002192aac1004c27e2b54f"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "dfedcbb699b4ae7a2dc365e9eb56f11dc9338aebe29dc0f3654af3b1731ec4fb",
+          "properties": [],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        {
+          "name": "hub_repo_details",
+          "evidence": "tools/list[page=1]#/tools/1",
+          "declarationDigest": "092827c6e31f9bf5d20d299fb69d0db6a02bb1b1a2d2c219e9a36d14cf6b9249",
+          "fieldDigests": {
+            "description": "e4bd5bb1c146bffa29af26a3a85377398703fc288dc20b4fc1ba6f22b49241a5",
+            "inputSchema": "58acdfab09402eb4bca20993abbe6a1987ff2b3c1e69d9f36780e3de921bcfe0",
+            "annotations": "a5b8d3c3e1a43431ccb0758b629788052ec6697d1f30c4ca72d81b76268716ac"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/config": "object",
+              "/inputSchema/properties/config/description": "389eaa23373590b1c946219fb72d292f9b619cae933dd1a4616cfff7adb6f19c",
+              "/inputSchema/properties/config/type": "6c058bd7529a1186ccc95d9f1b0dc926953e0aa73f6c02e60f985caa0c57cfab",
+              "/inputSchema/properties/limit": "object",
+              "/inputSchema/properties/limit/description": "50080a2ec1a8c28a4e453ac4c8611ca61e4daca86b9395ae899e644c81a7f1bb",
+              "/inputSchema/properties/limit/maximum": "ae30f550ed34639e73bc83b43cebd847c89fe0beecdb7eee775ac14841a9d820",
+              "/inputSchema/properties/limit/minimum": "386a2124f92b7ff5c7bac82a8376ba3e9813e824b08a96f8f03df566a0f74627",
+              "/inputSchema/properties/limit/type": "ad1885112d65d85a75c5c7eadf743ae0ced518c7221ae7f664bbdae559c01c1b",
+              "/inputSchema/properties/offset": "object",
+              "/inputSchema/properties/offset/description": "181eeb4a4fc988da3ea9c3bf82ad8044120b667450b7916d4368f2e6345aa4db",
+              "/inputSchema/properties/offset/maximum": "b5b0e7ea7ef2036202300450069b8e8f9df5f7fb925ae13b5d15009d6be7aa72",
+              "/inputSchema/properties/offset/minimum": "f2b7636e35cc3e19ea908e0e2bc5210cd9a5be8c8eb44013dfcf0f5349136012",
+              "/inputSchema/properties/offset/type": "07f64c3c580617369da87f8f63925c166d08f715d64be88848087107e6100e43",
+              "/inputSchema/properties/operations": "object",
+              "/inputSchema/properties/operations/description": "060adf32f2ef098ad55b2dae66205d4f31dc24fe10a791d3d1cb24d2dbf7fee7",
+              "/inputSchema/properties/operations/items": "object",
+              "/inputSchema/properties/operations/items/enum": "278106efa9a294ab12d8ec0d5744b29467333f0c46837707a960c66b7dc53a1a",
+              "/inputSchema/properties/operations/items/type": "dbd2841d45c2cba6034a1c352df1445cc173b0b624d6af7400a910a52152c8b4",
+              "/inputSchema/properties/operations/type": "b5ba05a919863c21a4b8720621030e55a36ce8134bf1c9e2de7762dcabbccb22",
+              "/inputSchema/properties/repo_ids": "object",
+              "/inputSchema/properties/repo_ids/description": "a12c21867cb5ca0c189250675df5d02d17ba6e38ec73bec3e301292485c1b6ba",
+              "/inputSchema/properties/repo_ids/items": "object",
+              "/inputSchema/properties/repo_ids/items/minLength": "f77cba9b58f2154f525a503177e8f5840f083b3d6e55e307fc87f3636ac46304",
+              "/inputSchema/properties/repo_ids/items/type": "c6f01572b23d0658638bfa4484afe0b007787bb2cc5246fb1fe8a9e1cc638ae6",
+              "/inputSchema/properties/repo_ids/maxItems": "b589b2054bfc0167da755599686ba7c8447fc22eec38f4400c932a2c37984539",
+              "/inputSchema/properties/repo_ids/minItems": "375a4fea1890ac221a98a7c63f812466ec34388c088399b153a9b51a46f2e925",
+              "/inputSchema/properties/repo_ids/type": "5eaceff811cd4e7987ec43d91db2ce899b09b84c5c4e3db96a1f216b1673407b",
+              "/inputSchema/properties/repo_type": "object",
+              "/inputSchema/properties/repo_type/description": "96316d7bc9f17a4afcdd0b038145a6dca44740bb8046037d6f5b583bdf641959",
+              "/inputSchema/properties/repo_type/enum": "1af795d81b9f3d4ca1a010088722bde2dce82cfe8be46b9f1990aec4762b2594",
+              "/inputSchema/properties/repo_type/type": "050ec4c31f79990c6c6c263451c0dbfad7069ab6aac15a97e40342e8760a613b",
+              "/inputSchema/properties/split": "object",
+              "/inputSchema/properties/split/description": "5b02249166dffedf5ae7f9272284883be15bfc2a85ebdd2a60437e83c8850f99",
+              "/inputSchema/properties/split/type": "a4e00cf6f5f80fdf6e679c15e927f5a5022813bbda7b8a93685518f729ddf3e2",
+              "/inputSchema/required": "1d02c8570f68906ba906c06e2efdb26a02382940fd26b7a3672ab121a12bafa2",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "092827c6e31f9bf5d20d299fb69d0db6a02bb1b1a2d2c219e9a36d14cf6b9249",
+          "properties": [
+            "config",
+            "limit",
+            "offset",
+            "operations",
+            "repo_ids",
+            "repo_type",
+            "split"
+          ],
+          "required": [
+            "repo_ids"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        {
+          "name": "hf_fs",
+          "evidence": "tools/list[page=1]#/tools/2",
+          "declarationDigest": "6fe57521db20c7db5433b2c418c5c85ea5a0c33f35639cf7e8745701d31fde11",
+          "fieldDigests": {
+            "description": "dcb10570e65e99d0d481711cb5accd56129524321dfcd94500ee7ab4acaad8d2",
+            "inputSchema": "696872c6bf602f148ef27b63a3bab748fe05fbf1c53954b18b8bcac37c3474fd",
+            "annotations": "fe46173b804ad1b605b9ed9dcef042d5a748a53e7c5f5ab7601463e879c12c4c"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/operations": "object",
+              "/inputSchema/properties/operations/items": "object",
+              "/inputSchema/properties/operations/items/additionalProperties": "cadedeb62eb57faa7c8ea912b9fd95a2c0047f1cc75cb9076dd03bd2fe62212e",
+              "/inputSchema/properties/operations/items/properties": "object",
+              "/inputSchema/properties/operations/items/properties/args": "object",
+              "/inputSchema/properties/operations/items/properties/args/description": "6c6f24dd7c1657aad8bab85ac115d785ff0ef60d3ba17c6f7b87ab0c991f6562",
+              "/inputSchema/properties/operations/items/properties/args/items": "object",
+              "/inputSchema/properties/operations/items/properties/args/items/type": "7a517ffa4ce60d98c447aafadc68c39bc069b3ffeb63db93ec7986d3a5425183",
+              "/inputSchema/properties/operations/items/properties/args/type": "d787fee451849451bd816243c4486b9b42c14cbcd311afaaab19a4e71ff4a10c",
+              "/inputSchema/properties/operations/items/properties/cmd": "object",
+              "/inputSchema/properties/operations/items/properties/cmd/description": "173744e14c122823ba4668b35efa30d6bb941943349e96eaad06c3c874882203",
+              "/inputSchema/properties/operations/items/properties/cmd/enum": "9206ab4281901f51697a885d00642f5bf717a7bf3425903d0f6fa82788f0e3e1",
+              "/inputSchema/properties/operations/items/properties/cmd/type": "b3f336797e772a434ddf182b1581c2fe8e6c7e65b8ab74a6aef2d88d27a46e2b",
+              "/inputSchema/properties/operations/items/required": "7b117e6736be19c3257af27fa6ffba7ed2a01958ff2c80e68abb6c067380b886",
+              "/inputSchema/properties/operations/items/type": "47617e665c2e1343a427f86f6e4aa35468abc1eea04f5c7a8ca3b2d14f27db33",
+              "/inputSchema/properties/operations/maxItems": "c41610c65027ad1144aad9d37ef66a21dcaeaefcf60803d30550cfabafd4337f",
+              "/inputSchema/properties/operations/minItems": "cdb54c0e433bf72fae6882bd10859d297b15001043f11c28c4332335539fd227",
+              "/inputSchema/properties/operations/type": "b5ba05a919863c21a4b8720621030e55a36ce8134bf1c9e2de7762dcabbccb22",
+              "/inputSchema/required": "60378ec9bff5e5333126a15dca5fbf048bdf3565f74404b3c01470d5ad8dd84a",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "c07edb470d3a571c36e21ac039f4a2675275347b3a140501dba2044dad248607",
+          "properties": [
+            "operations"
+          ],
+          "required": [
+            "operations"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        }
+      ],
+      "resources": [
+        {
+          "uri": "skill://hf-cli/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/0",
+          "declarationDigest": "9661d76d201b4ad3ddceec78ce33b133f8cf87f349f699cf9997968b6d576afd",
+          "fieldDigests": {
+            "description": "bb6683c00b001ff27485ea11893d1314b43503c32e295bec68c4644e5162f918"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-aws-context-discovery/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/1",
+          "declarationDigest": "0c22638a6828963ec9c44002c1bd733e1b88bbd5e2be1bc183c86f61a5a2c09f",
+          "fieldDigests": {
+            "description": "ce0d2f764ee8fa0cf72a867132a1d61019bf8d5e8dbb586e258d6cfa2fbdc0cc"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-python-env-setup/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/2",
+          "declarationDigest": "345b965807995ae600d4999f675176adb39833fc83bb8d97fd2f7d071dbc7a0a",
+          "fieldDigests": {
+            "description": "4cafc3331182ed0ef6a30da4dda8be8586747f8c574da4eb9495e7af1b13b872"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-python-env-setup/requirements.txt",
+          "evidence": "resources/list[page=1]#/resources/3",
+          "declarationDigest": "d651b347f69df7bcb12ad2a4e384c36c58e6e20503d220637052c38c6369cddb",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-python-env-setup/scripts/check_versions.py",
+          "evidence": "resources/list[page=1]#/resources/4",
+          "declarationDigest": "d19b2495cfeb2ca3491e848bcfef1b0bbecc2c2845a5081a085cb58fc6626506",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-python-env-setup/scripts/setup_env.py",
+          "evidence": "resources/list[page=1]#/resources/5",
+          "declarationDigest": "4bc8cb7798c87b3100076de3392d7fa7f7d315bca5bfb5684867c40438d5db6f",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-deployment-planner/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/6",
+          "declarationDigest": "898d0eb1b3ba9a21e008e1a6afd6f4a66714ce740ebf020bd32153a2a62c9595",
+          "fieldDigests": {
+            "description": "73012910e135deba4f7d8b375c2f1e77c571d090164a5ca2609d8b319ef20bb3"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-iam-preflight/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/7",
+          "declarationDigest": "cf0f9fd89443a11a93c4ea1140a198e9b7d5457cbc986482766bce61d064933f",
+          "fieldDigests": {
+            "description": "c00bd58e125986f8138e7cddea641ed54572bf2a432790f7e62c1f49f5979e04"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-iam-preflight/references/minimum-permissions.json",
+          "evidence": "resources/list[page=1]#/resources/8",
+          "declarationDigest": "9be19ef967464f4edb1d3753de462953fa872b24312bf9fece1d1b0b43592f8b",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-iam-preflight/references/trust-policy.json",
+          "evidence": "resources/list[page=1]#/resources/9",
+          "declarationDigest": "75d54a6fedd27ddd48986a2d90e9cf6fbaedb5f81d8975ffa00dda5f1fab1165",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-iam-preflight/scripts/check_role.py",
+          "evidence": "resources/list[page=1]#/resources/10",
+          "declarationDigest": "92ec24878f6ff44766dc0bf010c325df3409a00cd0fc4e7dbc8ce5e33fd2fa0a",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-iam-preflight/scripts/create_role.py",
+          "evidence": "resources/list[page=1]#/resources/11",
+          "declarationDigest": "87894cce021ad211e1d2e21d8aaef652fc9897c9eb90e92baeb858b055fa6bf7",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/12",
+          "declarationDigest": "ef3f7a673932cae3dc6a29177b5db3a000efd16059595a87a42245c8d221e877",
+          "fieldDigests": {
+            "description": "9f981388749d580bffb9fcb3d8139d836272438baf5bab80f9e6f313104584dd"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/references/deployment-template.md",
+          "evidence": "resources/list[page=1]#/resources/13",
+          "declarationDigest": "26c6b2b88f60becf4d96cdc3958cab30aa6830ee6715dc1961b664fb48861bec",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/scripts/_common.py",
+          "evidence": "resources/list[page=1]#/resources/14",
+          "declarationDigest": "3c7a82baa225cb2b0c8fec49db84103f7eb0750464f3ccda3519d498afca3ecd",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/scripts/deploy.py",
+          "evidence": "resources/list[page=1]#/resources/15",
+          "declarationDigest": "8f6225d0144d819fbdcf469852ced5ec4a47dc57c2a7920a6151248b0c3e8130",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/scripts/deploy_async.py",
+          "evidence": "resources/list[page=1]#/resources/16",
+          "declarationDigest": "cce98e4d31c70dd563f414478352d5c229d0e9c7db79795f0e1dbf6f8bbb9f83",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/scripts/deploy_ic.py",
+          "evidence": "resources/list[page=1]#/resources/17",
+          "declarationDigest": "f0271557a4033d036a9da35f20da785df55912799422a1ba3e13c0d5b9eb8a8c",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/scripts/invoke_endpoint.py",
+          "evidence": "resources/list[page=1]#/resources/18",
+          "declarationDigest": "aa4badad7531a73b27a3066e5695f6d7d561a378e805df503e379ff843219f41",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-sagemaker-production-defaults/scripts/teardown.py",
+          "evidence": "resources/list[page=1]#/resources/19",
+          "declarationDigest": "79bcbe3e511c1a04f08675a60198d62236f4539656bd6a7ade640d29aa6d91ae",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-serving-image-selection/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/20",
+          "declarationDigest": "dbeb13802ab3a44f7db75651cd7eb6644aefed545f3260153841825640e5283c",
+          "fieldDigests": {
+            "description": "34164361a73c65afe1dbf2ff0bc510bd32cd7cfada3246c567a8c5e6d2d762f4"
+          }
+        },
+        {
+          "uri": "skill://hf-cloud-serving-image-selection/references/model-to-image.md",
+          "evidence": "resources/list[page=1]#/resources/21",
+          "declarationDigest": "554d1c738a22cdd338b8783d4e9c6d18eb9fd7181f125c8a921e482ebb58da36",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-cloud-serving-image-selection/scripts/mirror_image.py",
+          "evidence": "resources/list[page=1]#/resources/22",
+          "declarationDigest": "5cf12a461b0531645aebf286f1bd1004e3091091029370e6718f606c26d3a160",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://hf-mem/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/23",
+          "declarationDigest": "f1492c78fc27a097de20d0f168e011be05061844f779c8dca2cb8eae1e33ca34",
+          "fieldDigests": {
+            "description": "d3d9927bfd239f87c4996213a3472a355d578db14f140a59237772ca8ef2e6b9"
+          }
+        },
+        {
+          "uri": "skill://huggingface-datasets/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/24",
+          "declarationDigest": "2a69521c2ea5be22d63b449ba20406be57a368f5c683103ca6bcfdb14331f383",
+          "fieldDigests": {
+            "description": "2952c145b063796b64f6b9742fd13e5d47010c45b8a3744909b9e7f97e373069"
+          }
+        },
+        {
+          "uri": "skill://huggingface-gradio/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/25",
+          "declarationDigest": "af5f74e702d3d1a37897495f847bae84edcdc060059354267f48847b9d5a74da",
+          "fieldDigests": {
+            "description": "56b93ee62b178bf577904ab2b00dd80e7e2c649fc07aa2733c89f8363831cbb4"
+          }
+        },
+        {
+          "uri": "skill://huggingface-gradio/references/api-signatures.md",
+          "evidence": "resources/list[page=1]#/resources/26",
+          "declarationDigest": "88d449b1e09ddb825748a2878f7bd7cab862634f235a409396cdb0b2d5636306",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-gradio/references/event-listeners.md",
+          "evidence": "resources/list[page=1]#/resources/27",
+          "declarationDigest": "724ed979b2e076f9c75702ee3c5d5bab862284979f11770c187e6a80a4b60bf9",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-gradio/references/examples.md",
+          "evidence": "resources/list[page=1]#/resources/28",
+          "declarationDigest": "2abb28c09628e4366e7d740a854e77e6c66508e06693d01c643cf1627a82b764",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/29",
+          "declarationDigest": "27fb788c45059cd1aea18f4267e9c70773d8776d9d90c4899fcd74de39584e89",
+          "fieldDigests": {
+            "description": "8e950dd980918fdbceac210946ea244900c6dc078d76d75cd7833db687a1dc6c"
+          }
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/adapting-to-the-lora.md",
+          "evidence": "resources/list[page=1]#/resources/30",
+          "declarationDigest": "f65adbf78df16bc4ac4dd8ed921013de27abf13d0e5dc56fbd0b9c3c9c0debdf",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/base-models/krea-2.md",
+          "evidence": "resources/list[page=1]#/resources/31",
+          "declarationDigest": "e309da203d124a6f7c3c9612326d54708cef518e502114893ee540bc21b0a133",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/base-models/ltx.md",
+          "evidence": "resources/list[page=1]#/resources/32",
+          "declarationDigest": "c718348b885eb0a0e8a7d449d2174d4d8b06b8cd98b35db71c631da311cc84d7",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/base-models/qwen-image.md",
+          "evidence": "resources/list[page=1]#/resources/33",
+          "declarationDigest": "a9d85a97a77d5e335a050208d6aec06e36dcd5ddc8a6c912275207219629fe4d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/creative-mode.md",
+          "evidence": "resources/list[page=1]#/resources/34",
+          "declarationDigest": "e97f9a960855dc39c8e2b78a7a9c19d4305b3cf54bb05bda8ab87e3b73b5e9dc",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/tasks.md",
+          "evidence": "resources/list[page=1]#/resources/35",
+          "declarationDigest": "dd7782cbd8ed536bfc574101540688d4fe2cebf5665a4ab096e4b6d2d163d330",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-lora-space-builder/references/zerogpu-and-publishing.md",
+          "evidence": "resources/list[page=1]#/resources/36",
+          "declarationDigest": "1108736ed20bb799fdfc8a6656b0c67ed986fd59358f877416365e48166d8e9d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-papers/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/37",
+          "declarationDigest": "776b2e24677693abd0e48460084bfc5d8516bd94fb85cb25a17a47a18e6ae5ab",
+          "fieldDigests": {
+            "description": "77624d70b2f6caab6bda7b79c4ac47a1c8a455d78ab9318f23169773dc82149a"
+          }
+        },
+        {
+          "uri": "skill://huggingface-spaces/README.md",
+          "evidence": "resources/list[page=1]#/resources/38",
+          "declarationDigest": "f9506fc97fe6caa65a0e6eaf94b22f564df190d0aa75aec808ed3513e78be5ab",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/39",
+          "declarationDigest": "fed289c2b53ae38538220d8d1d9eef4be90df7cf608ef4e8d52f4a7949f0f664",
+          "fieldDigests": {
+            "description": "38e764dfdafed51d0177231fbc6d70fc57ea4228c61ac0c13174b78b0398e8e0"
+          }
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/3d-cuda-extensions.md",
+          "evidence": "resources/list[page=1]#/resources/40",
+          "declarationDigest": "202f9b37426e50bd91540e4953c739676ce6040cfed124867c0cd0f64e9d3f2f",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/3d-generation.md",
+          "evidence": "resources/list[page=1]#/resources/41",
+          "declarationDigest": "4c670a2f32f825d6aef29f90564996593a423742019a3c3c6bd15c156ebc5e8c",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/3d-gsplat.md",
+          "evidence": "resources/list[page=1]#/resources/42",
+          "declarationDigest": "12063de043981cdb7adaf977a69a66219c37d3ff1b2e38c5e5ee292a83ef7e1f",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/3d-models.md",
+          "evidence": "resources/list[page=1]#/resources/43",
+          "declarationDigest": "c33f5ab57584c8a292503a9c959f11df3dd5dff053de3fd1418f765ff5765a69",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/3d-outputs.md",
+          "evidence": "resources/list[page=1]#/resources/44",
+          "declarationDigest": "c9c03e5832941e5b719680b47ba6c61cfac7fa5be4bb7219771bd54c5e3cd3f2",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/buckets.md",
+          "evidence": "resources/list[page=1]#/resources/45",
+          "declarationDigest": "bbfb6655dcb23d3695df61d82d6dea7997cd5bf5109dea212d7b8ea2b7ae407d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/debugging.md",
+          "evidence": "resources/list[page=1]#/resources/46",
+          "declarationDigest": "8222af7e3e25db8aed34d522a7532d6e65c4b6c26e3973c53da5dda57e633a19",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/gradio.md",
+          "evidence": "resources/list[page=1]#/resources/47",
+          "declarationDigest": "4b9e3ec94b12f1b5f0a50485a2fa3fd3f0e5c93af7bcd4f8d729d0a68227d3ae",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/grants.md",
+          "evidence": "resources/list[page=1]#/resources/48",
+          "declarationDigest": "56ffd21bf3af0084b52d7e36fbc644012f8d4ec3d69a0f0889b4bc2f371473ec",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/inference-providers.md",
+          "evidence": "resources/list[page=1]#/resources/49",
+          "declarationDigest": "81fc6f304d7fb2d6fa3d9cfa93abcc64c4bff97fdfcad8d09a2205ac6c071a46",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/known-errors.md",
+          "evidence": "resources/list[page=1]#/resources/50",
+          "declarationDigest": "d2e645e65ba6bc6fd9e90a08abcb81b71c77b9a932af2266cbe479a5b8cb288d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/requirements.md",
+          "evidence": "resources/list[page=1]#/resources/51",
+          "declarationDigest": "6796b779667fe4a70df30f31a80ca3386650bba5c3cd37861a0ca9f8f69e24d7",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-spaces/references/zerogpu.md",
+          "evidence": "resources/list[page=1]#/resources/52",
+          "declarationDigest": "12aa9df25f272fc1b561ce7ac1e2dfe73e5ccbd89f057e05f03ba7df21e5cc04",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-trackio/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/53",
+          "declarationDigest": "ea56ca894dc991eb5c473959fe6915792de1ed03b67b1192280fc9a599629d77",
+          "fieldDigests": {
+            "description": "60fc28c4b99fa09aa97bb6fa4ad7908a15e55a613d702077762aee2dfe2c85a6"
+          }
+        },
+        {
+          "uri": "skill://huggingface-trackio/references/alerts.md",
+          "evidence": "resources/list[page=1]#/resources/54",
+          "declarationDigest": "8071e0c3eaccdaf1c24a88e07f35aa2881573f3ef92570687790eea04a73f400",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-trackio/references/logging_metrics.md",
+          "evidence": "resources/list[page=1]#/resources/55",
+          "declarationDigest": "58d6759e043d1b813899edbe5ededafc6f37c44c02e828ef940f5e3fe5181515",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-trackio/references/retrieving_metrics.md",
+          "evidence": "resources/list[page=1]#/resources/56",
+          "declarationDigest": "16dc5e6dbf5bfc0b6ab12402f40e10df82aea1b34dc362840deb564ae3c67b96",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/57",
+          "declarationDigest": "a800481a7a62aa16545e9b53de3779da13118fad8a7a463f5060b58681913d1d",
+          "fieldDigests": {
+            "description": "613376b1733d8af040670c4226b45caf85cf1b6a47f1970cbcd2709fe613856f"
+          }
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/references/finetune_sam2_trainer.md",
+          "evidence": "resources/list[page=1]#/resources/58",
+          "declarationDigest": "67e0cf143a7898cf22f1fbd8a4317d7c37204bc7a6b6b1c95587db43a0f5531d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/references/hub_saving.md",
+          "evidence": "resources/list[page=1]#/resources/59",
+          "declarationDigest": "667d80daf4646e4cf671234f8ea370a77fe8d15bce86a98610340b2a2a87a8f8",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/references/image_classification_training_notebook.md",
+          "evidence": "resources/list[page=1]#/resources/60",
+          "declarationDigest": "44bf2d144e24ee784c46829efee4bbff21884049cf54d33d1ee3a4dd6c1787a2",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/references/object_detection_training_notebook.md",
+          "evidence": "resources/list[page=1]#/resources/61",
+          "declarationDigest": "aeffa28c6f4d6d85e01d02eab6d8dd3b2d2f942b0c89a4792c3c8fb0286ae05f",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/references/reliability_principles.md",
+          "evidence": "resources/list[page=1]#/resources/62",
+          "declarationDigest": "559f4b1b7ff19fc17a836b6c653f06f664741172fb0a9080217bf2eab1d4ad21",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/references/timm_trainer.md",
+          "evidence": "resources/list[page=1]#/resources/63",
+          "declarationDigest": "20b1c8ba2943ceeb7d13bca4db29ed6bf91c2fa7e7d11e7667a767237caffb08",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/scripts/dataset_inspector.py",
+          "evidence": "resources/list[page=1]#/resources/64",
+          "declarationDigest": "cd6a1bfa528cd2c2b4ff7905e3af06d7607af3cdc5097def7b6d516e3d156e6d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/scripts/estimate_cost.py",
+          "evidence": "resources/list[page=1]#/resources/65",
+          "declarationDigest": "0f37f310da2d073eca10e5cecdbb04978aa73cb13c92b80b053b43414b7792e6",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/scripts/image_classification_training.py",
+          "evidence": "resources/list[page=1]#/resources/66",
+          "declarationDigest": "b385f51ae5911892362aebc3e297ceac04eb688b196d9af4f444e6c56856aabf",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/scripts/object_detection_training.py",
+          "evidence": "resources/list[page=1]#/resources/67",
+          "declarationDigest": "ca6ea4712464e002870f7e162470a0ff44b7df9a97e3ec211171a09a9934a27d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-vision-trainer/scripts/sam_segmentation_training.py",
+          "evidence": "resources/list[page=1]#/resources/68",
+          "declarationDigest": "5edc51bf6ed6512d6cbc2b5f689dfb41a1ddad2277ec184215db27391c54533a",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-zerogpu/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/69",
+          "declarationDigest": "adf4feb4c24dd8acb6e1254d92a4ebfc195aa3cf10a585e32588c8fbc3767a23",
+          "fieldDigests": {
+            "description": "c490d94d4dc685622e42458fa7ecdbd5dd792b26d56d9b24de22ef13ab65c886"
+          }
+        },
+        {
+          "uri": "skill://huggingface-zerogpu/references/concurrency.md",
+          "evidence": "resources/list[page=1]#/resources/70",
+          "declarationDigest": "a994e646c5ff5cdc997a7ddc009a7a7eec5dc90cca354e7403f211ea05712b83",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-zerogpu/references/cuda-and-deps.md",
+          "evidence": "resources/list[page=1]#/resources/71",
+          "declarationDigest": "cfdfa16a565b6f693ed6aeaff279021d4c5e40eaf36cfe661607ad969f14bc16",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-zerogpu/references/how-quota-works.md",
+          "evidence": "resources/list[page=1]#/resources/72",
+          "declarationDigest": "c133d15e5878309ffce0d185c9d2a0f1a69f645d3d004bd07c147283234bf9f1",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://huggingface-zerogpu/references/how-zerogpu-works.md",
+          "evidence": "resources/list[page=1]#/resources/73",
+          "declarationDigest": "f157b4f21d0e12f3c5822b4dd5d08c04fd54559b2c471738229d18855faa8854",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/74",
+          "declarationDigest": "71db4e9a9c9c121451e96745982f1c80669270b1615fd84d61ebae62de794fca",
+          "fieldDigests": {
+            "description": "aa5f89e9847d6883bfec8e9dfa96ceffaf3e735bbd2cec1200c61505cf4f08b9"
+          }
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/base_model_selection.md",
+          "evidence": "resources/list[page=1]#/resources/75",
+          "declarationDigest": "6c9b62dba24cd1b55ff0e3f6e7a61def9ee73d64e03f5910d2342411cc0ab7b0",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/dataset_formats.md",
+          "evidence": "resources/list[page=1]#/resources/76",
+          "declarationDigest": "6d4130e4e626790245de02a941e2e7a609099981e2ed665bfc7d6745799e0cd2",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/evaluators_cross_encoder.md",
+          "evidence": "resources/list[page=1]#/resources/77",
+          "declarationDigest": "f4b1a3998d3de88070235eacb98fe2ac30fd7f69dca1206a4a218e33ce99bea5",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/evaluators_multi_vector_encoder.md",
+          "evidence": "resources/list[page=1]#/resources/78",
+          "declarationDigest": "b1dfc84a7ffcf5df9bdb06578a0a2056bbe0301eec89b03f84dc76333b16c9c3",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/evaluators_sentence_transformer.md",
+          "evidence": "resources/list[page=1]#/resources/79",
+          "declarationDigest": "77e008e8c7264d22b6343652fafef37cd4330e3d3524b2e26332bc43a16a482d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/evaluators_sparse_encoder.md",
+          "evidence": "resources/list[page=1]#/resources/80",
+          "declarationDigest": "744cb655815c97155677628b2b571e7f5bc4a859bda9f22d69d3af9c75e84fc1",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/hardware_guide.md",
+          "evidence": "resources/list[page=1]#/resources/81",
+          "declarationDigest": "1882ff96d445c9d80910714ae55dd0e06e50bc3cb4282b19741259ad4d5b6d4e",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/hf_jobs_execution.md",
+          "evidence": "resources/list[page=1]#/resources/82",
+          "declarationDigest": "6550e32ce45bb8f42b48e4d11e0a5f6166e54ca936e88f23dbfe5cab723e4218",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/losses_cross_encoder.md",
+          "evidence": "resources/list[page=1]#/resources/83",
+          "declarationDigest": "ef46ce6ff2fcf262825fc61832e0d25338a1a12a5145439e439021255c72f46d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/losses_multi_vector_encoder.md",
+          "evidence": "resources/list[page=1]#/resources/84",
+          "declarationDigest": "598c9d2fda8cebabfacf5ab7682684586cdc2cd619cdfdf03e8e8bea14768b3d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/losses_sentence_transformer.md",
+          "evidence": "resources/list[page=1]#/resources/85",
+          "declarationDigest": "3efe78fa833de3952e9dcd6dac30bc4b3fa6cac9864bc18b75bcba18797a66c4",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/losses_sparse_encoder.md",
+          "evidence": "resources/list[page=1]#/resources/86",
+          "declarationDigest": "88a9f988f5534ca000a6cebaa584341381ea41d376e8d83dd9f52ad094bbbaf4",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/model_architectures.md",
+          "evidence": "resources/list[page=1]#/resources/87",
+          "declarationDigest": "7bb30c181d28860ee34daf5dfedcbf705c2b85ff95524b4f995db423368d851e",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/prompts_and_instructions.md",
+          "evidence": "resources/list[page=1]#/resources/88",
+          "declarationDigest": "7728e4eeb236a76efd9298ee420e55d42ff73fddd0b242d238a5822250e6afa3",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/training_args.md",
+          "evidence": "resources/list[page=1]#/resources/89",
+          "declarationDigest": "f28386bc0479767b438219bec78db275f511c91c9f164aa48acaa7aed8b35365",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/references/troubleshooting.md",
+          "evidence": "resources/list[page=1]#/resources/90",
+          "declarationDigest": "261e42459b002c59af44daa1986804ed6ec9e0f4883ebce8f2357a3db1853a62",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/mine_hard_negatives.py",
+          "evidence": "resources/list[page=1]#/resources/91",
+          "declarationDigest": "f6880893b38d9e1e1a9635ab30d50374a55e4a3780a768e056c2d6b68ad6c32f",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_cross_encoder_distillation_example.py",
+          "evidence": "resources/list[page=1]#/resources/92",
+          "declarationDigest": "8db4d4ede2c74247ba2b77a763d08924b4d818829c19bf9985c7e36c0e7bdce4",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_cross_encoder_example.py",
+          "evidence": "resources/list[page=1]#/resources/93",
+          "declarationDigest": "e1bee564b0759e65cb2b8f7d1a5c4e61a137b637077a2b2a803101c2930da47c",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_cross_encoder_listwise_example.py",
+          "evidence": "resources/list[page=1]#/resources/94",
+          "declarationDigest": "6f16f2d11b5384b39e47af59c30a85ed4916c3ff726d146f1d94630ac2e33d76",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_multi_vector_encoder_example.py",
+          "evidence": "resources/list[page=1]#/resources/95",
+          "declarationDigest": "c038c7c5469e1844daf0ccacf9097f0f291f3d23ed523ec87221f325f102850d",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_distillation_example.py",
+          "evidence": "resources/list[page=1]#/resources/96",
+          "declarationDigest": "8b2c47945c00828666fac25661596a86ac6850f9d5a5c9aacab44061589abcbd",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_example.py",
+          "evidence": "resources/list[page=1]#/resources/97",
+          "declarationDigest": "d1886f0a314d57321c6e0b52639c8a2715e64d7bfdbcab6b26418700e8490bc1",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_make_multilingual_example.py",
+          "evidence": "resources/list[page=1]#/resources/98",
+          "declarationDigest": "34ee47495eebff38ac473fed180f5ff5fdbf7dab08ed6effdf4177412ee47bef",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_matryoshka_example.py",
+          "evidence": "resources/list[page=1]#/resources/99",
+          "declarationDigest": "c978b26fc9096820e78bb98b2bf18e56c22766a7b1f7e258119fda1ecc68ad20",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_multi_dataset_example.py",
+          "evidence": "resources/list[page=1]#/resources/100",
+          "declarationDigest": "b8c3c6d51b84c6c4c6290220b934cbc89f4832b3e0d04f915b791d5cccf66880",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_static_embedding_example.py",
+          "evidence": "resources/list[page=1]#/resources/101",
+          "declarationDigest": "6381b11eaba55cd0a26f5c789725b326a38213d90b0c4820394bd6a582bbf984",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sentence_transformer_with_lora_example.py",
+          "evidence": "resources/list[page=1]#/resources/102",
+          "declarationDigest": "0f02e6e113a23d829fb5b49a67a369cc232f32d6d3d1a77ea1ccc4771c940df7",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sparse_encoder_distillation_example.py",
+          "evidence": "resources/list[page=1]#/resources/103",
+          "declarationDigest": "e400895e0f49d5798d8200038cccff61924fffe86f3e594c60db89951ae937d0",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://train-sentence-transformers/scripts/train_sparse_encoder_example.py",
+          "evidence": "resources/list[page=1]#/resources/104",
+          "declarationDigest": "221708c0912980518553267c405812dd19bd802d44788740d6fbe9ba4f6a4dc7",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/105",
+          "declarationDigest": "9d3bc81baaa798c1f51ae8cc97495abcdba636d95bf8af0e7c28f926f910f483",
+          "fieldDigests": {
+            "description": "82e850f35d6e82aebd8f9e7d7127b9fe61253b3ae0dedbdb8913790a70cdb943"
+          }
+        },
+        {
+          "uri": "skill://transformers-js/references/CACHE.md",
+          "evidence": "resources/list[page=1]#/resources/106",
+          "declarationDigest": "06c87de1f089cf5ce45e7e2fdeefbf6789957c6db9fc683ddc18e3e1d581066e",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/references/CONFIGURATION.md",
+          "evidence": "resources/list[page=1]#/resources/107",
+          "declarationDigest": "c07169799f72f0fdd467d73a3b668fa898780a5b0b4870e3b164fb09d8ddb0b4",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/references/EXAMPLES.md",
+          "evidence": "resources/list[page=1]#/resources/108",
+          "declarationDigest": "1dfcb7b9ca060588c31977939b3100cf1817674fd1a954144e9f0dafc2063931",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/references/MODEL_ARCHITECTURES.md",
+          "evidence": "resources/list[page=1]#/resources/109",
+          "declarationDigest": "6749475b11cefefba5190df26e5dc19da014d1566270dacd23d70e84c49806cc",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/references/MODEL_REGISTRY.md",
+          "evidence": "resources/list[page=1]#/resources/110",
+          "declarationDigest": "6b0b2577c51ebc8b4c3d9170d14e4c396e3ddbd1105c83aee1b6ebb79bcd7c97",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/references/PIPELINE_OPTIONS.md",
+          "evidence": "resources/list[page=1]#/resources/111",
+          "declarationDigest": "7d67253a0f39e3954b9e97913f675a3849463d3492311448768ca337a2cb0e29",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://transformers-js/references/TEXT_GENERATION.md",
+          "evidence": "resources/list[page=1]#/resources/112",
+          "declarationDigest": "450e4e8a486c8801632f4bc633b6059246d5a20e1eb3a7a24004257688d9b7fd",
+          "fieldDigests": {}
+        },
+        {
+          "uri": "skill://trl-training/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/113",
+          "declarationDigest": "2f96fc9e3c1948c627251a915113f06162073605b2f73c2ef32638225fb6f1c1",
+          "fieldDigests": {
+            "description": "c164d919d6ac6a7ec3047b6f6d1b726c8ba63bfd17e5fe9d59e93f516d18dffa"
+          }
+        }
+      ],
+      "resourceTemplates": []
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "6c646dbee87abfc133f211a9d39c18bdf1da08cd73e06ef43e892abdc8b3b448"
+        }
+      ],
+      "resources/list": [
+        {
+          "page": 1,
+          "sha256": "6b1a83240b6751fff50a95c3c3595e1c8bce60035bf4a0488978319aad15f2b4"
+        }
+      ],
+      "resources/templates/list": [
+        {
+          "page": 1,
+          "sha256": "87854a2460a872ff5a0a898621e75c3133f9673bb5a98357a2a80681437e693d"
+        }
+      ]
+    },
+    "errors": {},
+    "notApplicableReasons": {
+      "prompts/list": "initialize did not advertise prompts"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "review_current",
+  "sourceId": "src-140ecc8cb9aafcc2231ba807aa06a62a819272325f7d3ca0c50aee98fec5e46b",
+  "sourceKind": "endpoint",
+  "subjectId": "https://huggingface.co/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+  "serviceBindings": {
+    "": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b"
+  },
+  "inventory": {
+    "d105efcfd6a3b5dfcb5911da0cfa39f009629f95442b859c86ba6dd5b6a03e57": [
+      {
+        "objectId": "d105efcfd6a3b5dfcb5911da0cfa39f009629f95442b859c86ba6dd5b6a03e57",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "tools",
+        "key": "hf_whoami",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "dfedcbb699b4ae7a2dc365e9eb56f11dc9338aebe29dc0f3654af3b1731ec4fb",
+          "fieldDigests": {
+            "description": "240c62bdf8da40e43bc9e54ebbeca9afbc317a0b7e6d258a0b2e8aca3e95abf1",
+            "inputSchema": "93ab7499dc3c616f8db8780fed0d9f69270803cda913882ad2ef3943db8d7225",
+            "annotations": "1c434db1b3b4a6bea1a74eb762c80d2794acceed7c002192aac1004c27e2b54f"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "dfedcbb699b4ae7a2dc365e9eb56f11dc9338aebe29dc0f3654af3b1731ec4fb",
+          "properties": [],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": true,
+            "openWorldHint": false
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ],
+    "3ba6e1ac9686e83184f01b3b5be8269259554afb2cb7c230b066752711f0848b": [
+      {
+        "objectId": "3ba6e1ac9686e83184f01b3b5be8269259554afb2cb7c230b066752711f0848b",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "tools",
+        "key": "hub_repo_details",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "092827c6e31f9bf5d20d299fb69d0db6a02bb1b1a2d2c219e9a36d14cf6b9249",
+          "fieldDigests": {
+            "description": "e4bd5bb1c146bffa29af26a3a85377398703fc288dc20b4fc1ba6f22b49241a5",
+            "inputSchema": "58acdfab09402eb4bca20993abbe6a1987ff2b3c1e69d9f36780e3de921bcfe0",
+            "annotations": "a5b8d3c3e1a43431ccb0758b629788052ec6697d1f30c4ca72d81b76268716ac"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/config": "object",
+              "/inputSchema/properties/config/description": "389eaa23373590b1c946219fb72d292f9b619cae933dd1a4616cfff7adb6f19c",
+              "/inputSchema/properties/config/type": "6c058bd7529a1186ccc95d9f1b0dc926953e0aa73f6c02e60f985caa0c57cfab",
+              "/inputSchema/properties/limit": "object",
+              "/inputSchema/properties/limit/description": "50080a2ec1a8c28a4e453ac4c8611ca61e4daca86b9395ae899e644c81a7f1bb",
+              "/inputSchema/properties/limit/maximum": "ae30f550ed34639e73bc83b43cebd847c89fe0beecdb7eee775ac14841a9d820",
+              "/inputSchema/properties/limit/minimum": "386a2124f92b7ff5c7bac82a8376ba3e9813e824b08a96f8f03df566a0f74627",
+              "/inputSchema/properties/limit/type": "ad1885112d65d85a75c5c7eadf743ae0ced518c7221ae7f664bbdae559c01c1b",
+              "/inputSchema/properties/offset": "object",
+              "/inputSchema/properties/offset/description": "181eeb4a4fc988da3ea9c3bf82ad8044120b667450b7916d4368f2e6345aa4db",
+              "/inputSchema/properties/offset/maximum": "b5b0e7ea7ef2036202300450069b8e8f9df5f7fb925ae13b5d15009d6be7aa72",
+              "/inputSchema/properties/offset/minimum": "f2b7636e35cc3e19ea908e0e2bc5210cd9a5be8c8eb44013dfcf0f5349136012",
+              "/inputSchema/properties/offset/type": "07f64c3c580617369da87f8f63925c166d08f715d64be88848087107e6100e43",
+              "/inputSchema/properties/operations": "object",
+              "/inputSchema/properties/operations/description": "060adf32f2ef098ad55b2dae66205d4f31dc24fe10a791d3d1cb24d2dbf7fee7",
+              "/inputSchema/properties/operations/items": "object",
+              "/inputSchema/properties/operations/items/enum": "278106efa9a294ab12d8ec0d5744b29467333f0c46837707a960c66b7dc53a1a",
+              "/inputSchema/properties/operations/items/type": "dbd2841d45c2cba6034a1c352df1445cc173b0b624d6af7400a910a52152c8b4",
+              "/inputSchema/properties/operations/type": "b5ba05a919863c21a4b8720621030e55a36ce8134bf1c9e2de7762dcabbccb22",
+              "/inputSchema/properties/repo_ids": "object",
+              "/inputSchema/properties/repo_ids/description": "a12c21867cb5ca0c189250675df5d02d17ba6e38ec73bec3e301292485c1b6ba",
+              "/inputSchema/properties/repo_ids/items": "object",
+              "/inputSchema/properties/repo_ids/items/minLength": "f77cba9b58f2154f525a503177e8f5840f083b3d6e55e307fc87f3636ac46304",
+              "/inputSchema/properties/repo_ids/items/type": "c6f01572b23d0658638bfa4484afe0b007787bb2cc5246fb1fe8a9e1cc638ae6",
+              "/inputSchema/properties/repo_ids/maxItems": "b589b2054bfc0167da755599686ba7c8447fc22eec38f4400c932a2c37984539",
+              "/inputSchema/properties/repo_ids/minItems": "375a4fea1890ac221a98a7c63f812466ec34388c088399b153a9b51a46f2e925",
+              "/inputSchema/properties/repo_ids/type": "5eaceff811cd4e7987ec43d91db2ce899b09b84c5c4e3db96a1f216b1673407b",
+              "/inputSchema/properties/repo_type": "object",
+              "/inputSchema/properties/repo_type/description": "96316d7bc9f17a4afcdd0b038145a6dca44740bb8046037d6f5b583bdf641959",
+              "/inputSchema/properties/repo_type/enum": "1af795d81b9f3d4ca1a010088722bde2dce82cfe8be46b9f1990aec4762b2594",
+              "/inputSchema/properties/repo_type/type": "050ec4c31f79990c6c6c263451c0dbfad7069ab6aac15a97e40342e8760a613b",
+              "/inputSchema/properties/split": "object",
+              "/inputSchema/properties/split/description": "5b02249166dffedf5ae7f9272284883be15bfc2a85ebdd2a60437e83c8850f99",
+              "/inputSchema/properties/split/type": "a4e00cf6f5f80fdf6e679c15e927f5a5022813bbda7b8a93685518f729ddf3e2",
+              "/inputSchema/required": "1d02c8570f68906ba906c06e2efdb26a02382940fd26b7a3672ab121a12bafa2",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "092827c6e31f9bf5d20d299fb69d0db6a02bb1b1a2d2c219e9a36d14cf6b9249",
+          "properties": [
+            "config",
+            "limit",
+            "offset",
+            "operations",
+            "repo_ids",
+            "repo_type",
+            "split"
+          ],
+          "required": [
+            "repo_ids"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/1"
+      }
+    ],
+    "775f98f1e81736a33f47f283eb4b323b8b8fc3b2d9f19246f0908c0637b97057": [
+      {
+        "objectId": "775f98f1e81736a33f47f283eb4b323b8b8fc3b2d9f19246f0908c0637b97057",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "tools",
+        "key": "hf_fs",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "6fe57521db20c7db5433b2c418c5c85ea5a0c33f35639cf7e8745701d31fde11",
+          "fieldDigests": {
+            "description": "dcb10570e65e99d0d481711cb5accd56129524321dfcd94500ee7ab4acaad8d2",
+            "inputSchema": "696872c6bf602f148ef27b63a3bab748fe05fbf1c53954b18b8bcac37c3474fd",
+            "annotations": "fe46173b804ad1b605b9ed9dcef042d5a748a53e7c5f5ab7601463e879c12c4c"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/operations": "object",
+              "/inputSchema/properties/operations/items": "object",
+              "/inputSchema/properties/operations/items/additionalProperties": "cadedeb62eb57faa7c8ea912b9fd95a2c0047f1cc75cb9076dd03bd2fe62212e",
+              "/inputSchema/properties/operations/items/properties": "object",
+              "/inputSchema/properties/operations/items/properties/args": "object",
+              "/inputSchema/properties/operations/items/properties/args/description": "6c6f24dd7c1657aad8bab85ac115d785ff0ef60d3ba17c6f7b87ab0c991f6562",
+              "/inputSchema/properties/operations/items/properties/args/items": "object",
+              "/inputSchema/properties/operations/items/properties/args/items/type": "7a517ffa4ce60d98c447aafadc68c39bc069b3ffeb63db93ec7986d3a5425183",
+              "/inputSchema/properties/operations/items/properties/args/type": "d787fee451849451bd816243c4486b9b42c14cbcd311afaaab19a4e71ff4a10c",
+              "/inputSchema/properties/operations/items/properties/cmd": "object",
+              "/inputSchema/properties/operations/items/properties/cmd/description": "173744e14c122823ba4668b35efa30d6bb941943349e96eaad06c3c874882203",
+              "/inputSchema/properties/operations/items/properties/cmd/enum": "9206ab4281901f51697a885d00642f5bf717a7bf3425903d0f6fa82788f0e3e1",
+              "/inputSchema/properties/operations/items/properties/cmd/type": "b3f336797e772a434ddf182b1581c2fe8e6c7e65b8ab74a6aef2d88d27a46e2b",
+              "/inputSchema/properties/operations/items/required": "7b117e6736be19c3257af27fa6ffba7ed2a01958ff2c80e68abb6c067380b886",
+              "/inputSchema/properties/operations/items/type": "47617e665c2e1343a427f86f6e4aa35468abc1eea04f5c7a8ca3b2d14f27db33",
+              "/inputSchema/properties/operations/maxItems": "c41610c65027ad1144aad9d37ef66a21dcaeaefcf60803d30550cfabafd4337f",
+              "/inputSchema/properties/operations/minItems": "cdb54c0e433bf72fae6882bd10859d297b15001043f11c28c4332335539fd227",
+              "/inputSchema/properties/operations/type": "b5ba05a919863c21a4b8720621030e55a36ce8134bf1c9e2de7762dcabbccb22",
+              "/inputSchema/required": "60378ec9bff5e5333126a15dca5fbf048bdf3565f74404b3c01470d5ad8dd84a",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "c07edb470d3a571c36e21ac039f4a2675275347b3a140501dba2044dad248607",
+          "properties": [
+            "operations"
+          ],
+          "required": [
+            "operations"
+          ],
+          "hints": {
+            "destructiveHint": false,
+            "idempotentHint": false,
+            "readOnlyHint": true,
+            "openWorldHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/2"
+      }
+    ],
+    "29c01be1c989b21dbf3fad7633d98abfe08eca29860cefa5b63b81fb17e579f0": [
+      {
+        "objectId": "29c01be1c989b21dbf3fad7633d98abfe08eca29860cefa5b63b81fb17e579f0",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cli/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "9661d76d201b4ad3ddceec78ce33b133f8cf87f349f699cf9997968b6d576afd",
+          "fieldDigests": {
+            "description": "bb6683c00b001ff27485ea11893d1314b43503c32e295bec68c4644e5162f918"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/0"
+      }
+    ],
+    "3ac90856202a3cc375ecbc74a38f174175b7454ca6dee11629a30a23eda35cdb": [
+      {
+        "objectId": "3ac90856202a3cc375ecbc74a38f174175b7454ca6dee11629a30a23eda35cdb",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-aws-context-discovery/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "0c22638a6828963ec9c44002c1bd733e1b88bbd5e2be1bc183c86f61a5a2c09f",
+          "fieldDigests": {
+            "description": "ce0d2f764ee8fa0cf72a867132a1d61019bf8d5e8dbb586e258d6cfa2fbdc0cc"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/1"
+      }
+    ],
+    "8658e040b2eff8bf7a4fb7960cad83714440c0aa8304b0cc405e428c4b17b2c7": [
+      {
+        "objectId": "8658e040b2eff8bf7a4fb7960cad83714440c0aa8304b0cc405e428c4b17b2c7",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-python-env-setup/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "345b965807995ae600d4999f675176adb39833fc83bb8d97fd2f7d071dbc7a0a",
+          "fieldDigests": {
+            "description": "4cafc3331182ed0ef6a30da4dda8be8586747f8c574da4eb9495e7af1b13b872"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/2"
+      }
+    ],
+    "32d8d5253a59f864cd0f1ed4151346e635b03ccd869932c97a9b78e9f0e43a1e": [
+      {
+        "objectId": "32d8d5253a59f864cd0f1ed4151346e635b03ccd869932c97a9b78e9f0e43a1e",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-python-env-setup/requirements.txt",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "d651b347f69df7bcb12ad2a4e384c36c58e6e20503d220637052c38c6369cddb",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/3"
+      }
+    ],
+    "e4c37bf9d14bb76268db6853624cd1b87260e28bacf30c9a3473e532850ee0e9": [
+      {
+        "objectId": "e4c37bf9d14bb76268db6853624cd1b87260e28bacf30c9a3473e532850ee0e9",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-python-env-setup/scripts/check_versions.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "d19b2495cfeb2ca3491e848bcfef1b0bbecc2c2845a5081a085cb58fc6626506",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/4"
+      }
+    ],
+    "145cd4e563f8033a247ae731b150aa797c4ff5ed79ae395d399f67bf859b2355": [
+      {
+        "objectId": "145cd4e563f8033a247ae731b150aa797c4ff5ed79ae395d399f67bf859b2355",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-python-env-setup/scripts/setup_env.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "4bc8cb7798c87b3100076de3392d7fa7f7d315bca5bfb5684867c40438d5db6f",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/5"
+      }
+    ],
+    "7ba86ce17ee7b3aefabe151df72fe320542ede5de2617d535fbdc949d8717438": [
+      {
+        "objectId": "7ba86ce17ee7b3aefabe151df72fe320542ede5de2617d535fbdc949d8717438",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-deployment-planner/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "898d0eb1b3ba9a21e008e1a6afd6f4a66714ce740ebf020bd32153a2a62c9595",
+          "fieldDigests": {
+            "description": "73012910e135deba4f7d8b375c2f1e77c571d090164a5ca2609d8b319ef20bb3"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/6"
+      }
+    ],
+    "261dd35312db4824cee75355ed262353bd3e873fe457d740d16f4d7d6b083fa7": [
+      {
+        "objectId": "261dd35312db4824cee75355ed262353bd3e873fe457d740d16f4d7d6b083fa7",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-iam-preflight/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "cf0f9fd89443a11a93c4ea1140a198e9b7d5457cbc986482766bce61d064933f",
+          "fieldDigests": {
+            "description": "c00bd58e125986f8138e7cddea641ed54572bf2a432790f7e62c1f49f5979e04"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/7"
+      }
+    ],
+    "f4eb5b07efd16f30eda381735c4b97e36a8c51f6c2cfcfc5e75e9be3895b8e4f": [
+      {
+        "objectId": "f4eb5b07efd16f30eda381735c4b97e36a8c51f6c2cfcfc5e75e9be3895b8e4f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-iam-preflight/references/minimum-permissions.json",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "9be19ef967464f4edb1d3753de462953fa872b24312bf9fece1d1b0b43592f8b",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/8"
+      }
+    ],
+    "482c9e5962e259c5bf8a53ef503b8a43f0ce74afb30b437e0f4ad6fd4203c7a0": [
+      {
+        "objectId": "482c9e5962e259c5bf8a53ef503b8a43f0ce74afb30b437e0f4ad6fd4203c7a0",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-iam-preflight/references/trust-policy.json",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "75d54a6fedd27ddd48986a2d90e9cf6fbaedb5f81d8975ffa00dda5f1fab1165",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/9"
+      }
+    ],
+    "7a986509f3784ffe399f16929f4ab99385f30a05fc80c267a1b46d9993731bff": [
+      {
+        "objectId": "7a986509f3784ffe399f16929f4ab99385f30a05fc80c267a1b46d9993731bff",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-iam-preflight/scripts/check_role.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "92ec24878f6ff44766dc0bf010c325df3409a00cd0fc4e7dbc8ce5e33fd2fa0a",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/10"
+      }
+    ],
+    "0606929211a82b27b1d00f183bd68ba5c8089fc67c1761861675e2cd86e79df3": [
+      {
+        "objectId": "0606929211a82b27b1d00f183bd68ba5c8089fc67c1761861675e2cd86e79df3",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-iam-preflight/scripts/create_role.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "87894cce021ad211e1d2e21d8aaef652fc9897c9eb90e92baeb858b055fa6bf7",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/11"
+      }
+    ],
+    "7e890ffaf18455929f8cfce12c3497a1bd90ee605ed009fe55a4a20ddac4102e": [
+      {
+        "objectId": "7e890ffaf18455929f8cfce12c3497a1bd90ee605ed009fe55a4a20ddac4102e",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "ef3f7a673932cae3dc6a29177b5db3a000efd16059595a87a42245c8d221e877",
+          "fieldDigests": {
+            "description": "9f981388749d580bffb9fcb3d8139d836272438baf5bab80f9e6f313104584dd"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/12"
+      }
+    ],
+    "1e3c79b8e64e441f7ae6960a34d2449be15ce0d8f2211ada83ca45bb963fe1a3": [
+      {
+        "objectId": "1e3c79b8e64e441f7ae6960a34d2449be15ce0d8f2211ada83ca45bb963fe1a3",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/references/deployment-template.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "26c6b2b88f60becf4d96cdc3958cab30aa6830ee6715dc1961b664fb48861bec",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/13"
+      }
+    ],
+    "4465efbee1c1974fcf5dcc9b4853618c25844742bc8bb9f89754d7fe8048e9c3": [
+      {
+        "objectId": "4465efbee1c1974fcf5dcc9b4853618c25844742bc8bb9f89754d7fe8048e9c3",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/scripts/_common.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "3c7a82baa225cb2b0c8fec49db84103f7eb0750464f3ccda3519d498afca3ecd",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/14"
+      }
+    ],
+    "c5d46157af1ef151051bd17856e20e76e441f78ac05d72d5d88dc049ccd020aa": [
+      {
+        "objectId": "c5d46157af1ef151051bd17856e20e76e441f78ac05d72d5d88dc049ccd020aa",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/scripts/deploy.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "8f6225d0144d819fbdcf469852ced5ec4a47dc57c2a7920a6151248b0c3e8130",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/15"
+      }
+    ],
+    "1273d3331ecf09aa53d9bc3d7393e2f2d6d202cb56572967cd054dbea4a12cd6": [
+      {
+        "objectId": "1273d3331ecf09aa53d9bc3d7393e2f2d6d202cb56572967cd054dbea4a12cd6",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/scripts/deploy_async.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "cce98e4d31c70dd563f414478352d5c229d0e9c7db79795f0e1dbf6f8bbb9f83",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/16"
+      }
+    ],
+    "66127dccc0c31362e5cababf1a74c64c5411dda71e13e5073cc8cdef65046f40": [
+      {
+        "objectId": "66127dccc0c31362e5cababf1a74c64c5411dda71e13e5073cc8cdef65046f40",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/scripts/deploy_ic.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f0271557a4033d036a9da35f20da785df55912799422a1ba3e13c0d5b9eb8a8c",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/17"
+      }
+    ],
+    "574803b765cea5f582b454b4d7c6c1d1fb55778cea33d9268f23500b67c32b9a": [
+      {
+        "objectId": "574803b765cea5f582b454b4d7c6c1d1fb55778cea33d9268f23500b67c32b9a",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/scripts/invoke_endpoint.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "aa4badad7531a73b27a3066e5695f6d7d561a378e805df503e379ff843219f41",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/18"
+      }
+    ],
+    "0a8fc73c14715e371781ceea7249fdf67b7a873ed123460a797ed4d82164b3f3": [
+      {
+        "objectId": "0a8fc73c14715e371781ceea7249fdf67b7a873ed123460a797ed4d82164b3f3",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-sagemaker-production-defaults/scripts/teardown.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "79bcbe3e511c1a04f08675a60198d62236f4539656bd6a7ade640d29aa6d91ae",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/19"
+      }
+    ],
+    "4c8cfd4efb34b1a6735ed9dc463300300b780091a479c9f5520c99558d50ca2f": [
+      {
+        "objectId": "4c8cfd4efb34b1a6735ed9dc463300300b780091a479c9f5520c99558d50ca2f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-serving-image-selection/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "dbeb13802ab3a44f7db75651cd7eb6644aefed545f3260153841825640e5283c",
+          "fieldDigests": {
+            "description": "34164361a73c65afe1dbf2ff0bc510bd32cd7cfada3246c567a8c5e6d2d762f4"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/20"
+      }
+    ],
+    "3e71ba6d0bc73cad0ff53f66a24b344269f318100aba1bdcd9e63c054fc6ed50": [
+      {
+        "objectId": "3e71ba6d0bc73cad0ff53f66a24b344269f318100aba1bdcd9e63c054fc6ed50",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-serving-image-selection/references/model-to-image.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "554d1c738a22cdd338b8783d4e9c6d18eb9fd7181f125c8a921e482ebb58da36",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/21"
+      }
+    ],
+    "0b05fdc719a330684ce3906e5acf5dc583ebd291d560fd36a421b9b9f231c212": [
+      {
+        "objectId": "0b05fdc719a330684ce3906e5acf5dc583ebd291d560fd36a421b9b9f231c212",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-cloud-serving-image-selection/scripts/mirror_image.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "5cf12a461b0531645aebf286f1bd1004e3091091029370e6718f606c26d3a160",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/22"
+      }
+    ],
+    "7f4e4ee7cb5e17d12fe7d7cb87612720d3483eda1d15465c48035a9de50f6845": [
+      {
+        "objectId": "7f4e4ee7cb5e17d12fe7d7cb87612720d3483eda1d15465c48035a9de50f6845",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://hf-mem/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f1492c78fc27a097de20d0f168e011be05061844f779c8dca2cb8eae1e33ca34",
+          "fieldDigests": {
+            "description": "d3d9927bfd239f87c4996213a3472a355d578db14f140a59237772ca8ef2e6b9"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/23"
+      }
+    ],
+    "1b2fb52525b372d0a6cb4efba81c79898f94a75b77e28f52546da1eaea0e4d51": [
+      {
+        "objectId": "1b2fb52525b372d0a6cb4efba81c79898f94a75b77e28f52546da1eaea0e4d51",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-datasets/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "2a69521c2ea5be22d63b449ba20406be57a368f5c683103ca6bcfdb14331f383",
+          "fieldDigests": {
+            "description": "2952c145b063796b64f6b9742fd13e5d47010c45b8a3744909b9e7f97e373069"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/24"
+      }
+    ],
+    "2275f2788941bffad499a4e5510c3abe74b531e80af48705dcf3061942511d80": [
+      {
+        "objectId": "2275f2788941bffad499a4e5510c3abe74b531e80af48705dcf3061942511d80",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-gradio/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "af5f74e702d3d1a37897495f847bae84edcdc060059354267f48847b9d5a74da",
+          "fieldDigests": {
+            "description": "56b93ee62b178bf577904ab2b00dd80e7e2c649fc07aa2733c89f8363831cbb4"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/25"
+      }
+    ],
+    "c402cf6129b4ec90233535b9660b7bfafc430232da39f38a994cedd217e5ad7d": [
+      {
+        "objectId": "c402cf6129b4ec90233535b9660b7bfafc430232da39f38a994cedd217e5ad7d",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-gradio/references/api-signatures.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "88d449b1e09ddb825748a2878f7bd7cab862634f235a409396cdb0b2d5636306",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/26"
+      }
+    ],
+    "7f3d04f8cc4cbbc715feabeee8002eb85942e0f29e4adf4056aa9a3792c0247c": [
+      {
+        "objectId": "7f3d04f8cc4cbbc715feabeee8002eb85942e0f29e4adf4056aa9a3792c0247c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-gradio/references/event-listeners.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "724ed979b2e076f9c75702ee3c5d5bab862284979f11770c187e6a80a4b60bf9",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/27"
+      }
+    ],
+    "15c53c89cecf27cedfcab32e956d3f5c17784c65e7dbc4eef778c4fb752daba2": [
+      {
+        "objectId": "15c53c89cecf27cedfcab32e956d3f5c17784c65e7dbc4eef778c4fb752daba2",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-gradio/references/examples.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "2abb28c09628e4366e7d740a854e77e6c66508e06693d01c643cf1627a82b764",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/28"
+      }
+    ],
+    "d4d1602b8044bf84f211b54c52a6c169b340a491d5412cd9acf2d717e213fc68": [
+      {
+        "objectId": "d4d1602b8044bf84f211b54c52a6c169b340a491d5412cd9acf2d717e213fc68",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "27fb788c45059cd1aea18f4267e9c70773d8776d9d90c4899fcd74de39584e89",
+          "fieldDigests": {
+            "description": "8e950dd980918fdbceac210946ea244900c6dc078d76d75cd7833db687a1dc6c"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/29"
+      }
+    ],
+    "1dd09bf785dc0eb90f50de5f061073e01677092f323360eaa57ab9536325f37b": [
+      {
+        "objectId": "1dd09bf785dc0eb90f50de5f061073e01677092f323360eaa57ab9536325f37b",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/adapting-to-the-lora.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f65adbf78df16bc4ac4dd8ed921013de27abf13d0e5dc56fbd0b9c3c9c0debdf",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/30"
+      }
+    ],
+    "1a7f06b3a7cd9befab3f8a342de219f63ae0510b38b4c99013acc8887fac288c": [
+      {
+        "objectId": "1a7f06b3a7cd9befab3f8a342de219f63ae0510b38b4c99013acc8887fac288c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/base-models/krea-2.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "e309da203d124a6f7c3c9612326d54708cef518e502114893ee540bc21b0a133",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/31"
+      }
+    ],
+    "8217f04cc8e0587be72ab0bdeb6e39251e7c703b28e099597c08c0cbce21f9f2": [
+      {
+        "objectId": "8217f04cc8e0587be72ab0bdeb6e39251e7c703b28e099597c08c0cbce21f9f2",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/base-models/ltx.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c718348b885eb0a0e8a7d449d2174d4d8b06b8cd98b35db71c631da311cc84d7",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/32"
+      }
+    ],
+    "786cef4a305d96b3a2f7c75519985ef8cf48a88677895cb12e40e8d0df9dca2f": [
+      {
+        "objectId": "786cef4a305d96b3a2f7c75519985ef8cf48a88677895cb12e40e8d0df9dca2f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/base-models/qwen-image.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "a9d85a97a77d5e335a050208d6aec06e36dcd5ddc8a6c912275207219629fe4d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/33"
+      }
+    ],
+    "fb6815d174d72235d100d49f91e3d89157c76461c8bb94986f05629d42ef83be": [
+      {
+        "objectId": "fb6815d174d72235d100d49f91e3d89157c76461c8bb94986f05629d42ef83be",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/creative-mode.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "e97f9a960855dc39c8e2b78a7a9c19d4305b3cf54bb05bda8ab87e3b73b5e9dc",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/34"
+      }
+    ],
+    "f317df438da82cb8be3b048ccd3eaa47ba1fb50fbb00d6a8cca16195e3cea8fd": [
+      {
+        "objectId": "f317df438da82cb8be3b048ccd3eaa47ba1fb50fbb00d6a8cca16195e3cea8fd",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/tasks.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "dd7782cbd8ed536bfc574101540688d4fe2cebf5665a4ab096e4b6d2d163d330",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/35"
+      }
+    ],
+    "25536196ec43cee1932509f971727556c5eaa6ad4198f5728752b09811d0712e": [
+      {
+        "objectId": "25536196ec43cee1932509f971727556c5eaa6ad4198f5728752b09811d0712e",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-lora-space-builder/references/zerogpu-and-publishing.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "1108736ed20bb799fdfc8a6656b0c67ed986fd59358f877416365e48166d8e9d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/36"
+      }
+    ],
+    "7b6b850ac1c21dd05c78e3d1243608366e5b6bfc082863d3ce8a5902b438050e": [
+      {
+        "objectId": "7b6b850ac1c21dd05c78e3d1243608366e5b6bfc082863d3ce8a5902b438050e",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-papers/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "776b2e24677693abd0e48460084bfc5d8516bd94fb85cb25a17a47a18e6ae5ab",
+          "fieldDigests": {
+            "description": "77624d70b2f6caab6bda7b79c4ac47a1c8a455d78ab9318f23169773dc82149a"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/37"
+      }
+    ],
+    "900fd8fab8b0365b433435467a4fd4f5bf6068cc924db97e13efccd145ca0d5f": [
+      {
+        "objectId": "900fd8fab8b0365b433435467a4fd4f5bf6068cc924db97e13efccd145ca0d5f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/README.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f9506fc97fe6caa65a0e6eaf94b22f564df190d0aa75aec808ed3513e78be5ab",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/38"
+      }
+    ],
+    "5a246cbef9d95d125116ffbeb6fd0e3ddb404e4b088993e3754e80b1d280e3d0": [
+      {
+        "objectId": "5a246cbef9d95d125116ffbeb6fd0e3ddb404e4b088993e3754e80b1d280e3d0",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "fed289c2b53ae38538220d8d1d9eef4be90df7cf608ef4e8d52f4a7949f0f664",
+          "fieldDigests": {
+            "description": "38e764dfdafed51d0177231fbc6d70fc57ea4228c61ac0c13174b78b0398e8e0"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/39"
+      }
+    ],
+    "9e4fa4d6edc94340faa4791c271d0bdb1204d9efabaed931bacb8e094c549145": [
+      {
+        "objectId": "9e4fa4d6edc94340faa4791c271d0bdb1204d9efabaed931bacb8e094c549145",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/3d-cuda-extensions.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "202f9b37426e50bd91540e4953c739676ce6040cfed124867c0cd0f64e9d3f2f",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/40"
+      }
+    ],
+    "6fb9a476d510fd348da68e081a46b8c3d8c3d846a4ac1b71215a6fddc3c7a673": [
+      {
+        "objectId": "6fb9a476d510fd348da68e081a46b8c3d8c3d846a4ac1b71215a6fddc3c7a673",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/3d-generation.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "4c670a2f32f825d6aef29f90564996593a423742019a3c3c6bd15c156ebc5e8c",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/41"
+      }
+    ],
+    "b5fc97fc5bb0bdb76d2384ab40b375090d9bb99fa1bf9a5b7e78b2f1c7b384ab": [
+      {
+        "objectId": "b5fc97fc5bb0bdb76d2384ab40b375090d9bb99fa1bf9a5b7e78b2f1c7b384ab",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/3d-gsplat.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "12063de043981cdb7adaf977a69a66219c37d3ff1b2e38c5e5ee292a83ef7e1f",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/42"
+      }
+    ],
+    "fedd23867a6ea8cf2f6367b4126e30a5578cc02670bbd15d403c15eeb9aa8ddd": [
+      {
+        "objectId": "fedd23867a6ea8cf2f6367b4126e30a5578cc02670bbd15d403c15eeb9aa8ddd",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/3d-models.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c33f5ab57584c8a292503a9c959f11df3dd5dff053de3fd1418f765ff5765a69",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/43"
+      }
+    ],
+    "c86d0cab7d98f7dfb2ca6ac9b09365d170aad67feabecb41ec4404b8f7938217": [
+      {
+        "objectId": "c86d0cab7d98f7dfb2ca6ac9b09365d170aad67feabecb41ec4404b8f7938217",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/3d-outputs.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c9c03e5832941e5b719680b47ba6c61cfac7fa5be4bb7219771bd54c5e3cd3f2",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/44"
+      }
+    ],
+    "07cb76e49b7aa8aef384691f5b1e6182e8ed7c890ae81b068cdadeedde847ca5": [
+      {
+        "objectId": "07cb76e49b7aa8aef384691f5b1e6182e8ed7c890ae81b068cdadeedde847ca5",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/buckets.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "bbfb6655dcb23d3695df61d82d6dea7997cd5bf5109dea212d7b8ea2b7ae407d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/45"
+      }
+    ],
+    "56451322b1e6d3228073ea4fd708f77871e556d2844b97ea074c25db2bcb84ed": [
+      {
+        "objectId": "56451322b1e6d3228073ea4fd708f77871e556d2844b97ea074c25db2bcb84ed",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/debugging.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "8222af7e3e25db8aed34d522a7532d6e65c4b6c26e3973c53da5dda57e633a19",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/46"
+      }
+    ],
+    "1c4cd7786a2523824e1392013960aa89f1c8a45b1b7ea9d4bef27f0c1e7e03eb": [
+      {
+        "objectId": "1c4cd7786a2523824e1392013960aa89f1c8a45b1b7ea9d4bef27f0c1e7e03eb",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/gradio.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "4b9e3ec94b12f1b5f0a50485a2fa3fd3f0e5c93af7bcd4f8d729d0a68227d3ae",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/47"
+      }
+    ],
+    "41af41de0f530db3d4082dda892d8c4f3b75b0a3b7ce42a85f3cf6f820a232b6": [
+      {
+        "objectId": "41af41de0f530db3d4082dda892d8c4f3b75b0a3b7ce42a85f3cf6f820a232b6",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/grants.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "56ffd21bf3af0084b52d7e36fbc644012f8d4ec3d69a0f0889b4bc2f371473ec",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/48"
+      }
+    ],
+    "be3271d10e46afc0fc4c9c0259eda327c88121d7439cb01f69535978df6248a2": [
+      {
+        "objectId": "be3271d10e46afc0fc4c9c0259eda327c88121d7439cb01f69535978df6248a2",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/inference-providers.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "81fc6f304d7fb2d6fa3d9cfa93abcc64c4bff97fdfcad8d09a2205ac6c071a46",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/49"
+      }
+    ],
+    "c878a73c41dd1bf98f734fbd811949af681c7756a5f0e4b49d06a1c22c4a170c": [
+      {
+        "objectId": "c878a73c41dd1bf98f734fbd811949af681c7756a5f0e4b49d06a1c22c4a170c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/known-errors.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "d2e645e65ba6bc6fd9e90a08abcb81b71c77b9a932af2266cbe479a5b8cb288d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/50"
+      }
+    ],
+    "13ae34c6ab98d9d3f37df89ae7b794d68cae76157fc2cb0b76d56c5a13fe8025": [
+      {
+        "objectId": "13ae34c6ab98d9d3f37df89ae7b794d68cae76157fc2cb0b76d56c5a13fe8025",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/requirements.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6796b779667fe4a70df30f31a80ca3386650bba5c3cd37861a0ca9f8f69e24d7",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/51"
+      }
+    ],
+    "b85c3e82273eb539c7d70e58eb7791cb534fcdb3697ac5691c8722e759fa25ff": [
+      {
+        "objectId": "b85c3e82273eb539c7d70e58eb7791cb534fcdb3697ac5691c8722e759fa25ff",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-spaces/references/zerogpu.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "12aa9df25f272fc1b561ce7ac1e2dfe73e5ccbd89f057e05f03ba7df21e5cc04",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/52"
+      }
+    ],
+    "cdb345287d3d2a6156502b05417351b9770ae0d8fcd39e2e3391872a9f986fd3": [
+      {
+        "objectId": "cdb345287d3d2a6156502b05417351b9770ae0d8fcd39e2e3391872a9f986fd3",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-trackio/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "ea56ca894dc991eb5c473959fe6915792de1ed03b67b1192280fc9a599629d77",
+          "fieldDigests": {
+            "description": "60fc28c4b99fa09aa97bb6fa4ad7908a15e55a613d702077762aee2dfe2c85a6"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/53"
+      }
+    ],
+    "793561c3f391ee5044ceaceebbc81b958530c16cc9da336d51bb752b3b47f5a7": [
+      {
+        "objectId": "793561c3f391ee5044ceaceebbc81b958530c16cc9da336d51bb752b3b47f5a7",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-trackio/references/alerts.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "8071e0c3eaccdaf1c24a88e07f35aa2881573f3ef92570687790eea04a73f400",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/54"
+      }
+    ],
+    "a4a1e42960b46fb36c8fcf0fa3eb655666766d97f4e5190f9330cc4840e20268": [
+      {
+        "objectId": "a4a1e42960b46fb36c8fcf0fa3eb655666766d97f4e5190f9330cc4840e20268",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-trackio/references/logging_metrics.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "58d6759e043d1b813899edbe5ededafc6f37c44c02e828ef940f5e3fe5181515",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/55"
+      }
+    ],
+    "76f3cdcc3e81ed534c89b0793db0eb619179528e6c0dfe8c2b92d273e01745bd": [
+      {
+        "objectId": "76f3cdcc3e81ed534c89b0793db0eb619179528e6c0dfe8c2b92d273e01745bd",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-trackio/references/retrieving_metrics.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "16dc5e6dbf5bfc0b6ab12402f40e10df82aea1b34dc362840deb564ae3c67b96",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/56"
+      }
+    ],
+    "5cc4a5b6bd2b7ce3b6b641c9b31733e8947962a01ae3ef648570f6d6b186630f": [
+      {
+        "objectId": "5cc4a5b6bd2b7ce3b6b641c9b31733e8947962a01ae3ef648570f6d6b186630f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "a800481a7a62aa16545e9b53de3779da13118fad8a7a463f5060b58681913d1d",
+          "fieldDigests": {
+            "description": "613376b1733d8af040670c4226b45caf85cf1b6a47f1970cbcd2709fe613856f"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/57"
+      }
+    ],
+    "d1d3220f205a2ca3fdba24cb4f6dd68c4f01d2082c5a01507fda3016e2c2310b": [
+      {
+        "objectId": "d1d3220f205a2ca3fdba24cb4f6dd68c4f01d2082c5a01507fda3016e2c2310b",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/references/finetune_sam2_trainer.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "67e0cf143a7898cf22f1fbd8a4317d7c37204bc7a6b6b1c95587db43a0f5531d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/58"
+      }
+    ],
+    "21906bd6d035d385cc07b4b94ee58c82bbc06c000cb923d47727814eab80d43c": [
+      {
+        "objectId": "21906bd6d035d385cc07b4b94ee58c82bbc06c000cb923d47727814eab80d43c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/references/hub_saving.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "667d80daf4646e4cf671234f8ea370a77fe8d15bce86a98610340b2a2a87a8f8",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/59"
+      }
+    ],
+    "f608370980e35c87c48ae005a2b9821b0c2b95e81788b2c57a51c6a336eabf5a": [
+      {
+        "objectId": "f608370980e35c87c48ae005a2b9821b0c2b95e81788b2c57a51c6a336eabf5a",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/references/image_classification_training_notebook.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "44bf2d144e24ee784c46829efee4bbff21884049cf54d33d1ee3a4dd6c1787a2",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/60"
+      }
+    ],
+    "36cfa130e4b2ccd285b3273c88457f4a377b34a2ae76da7cc2b7dc476f9a3e6a": [
+      {
+        "objectId": "36cfa130e4b2ccd285b3273c88457f4a377b34a2ae76da7cc2b7dc476f9a3e6a",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/references/object_detection_training_notebook.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "aeffa28c6f4d6d85e01d02eab6d8dd3b2d2f942b0c89a4792c3c8fb0286ae05f",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/61"
+      }
+    ],
+    "c6e4569ad706efcee153d5a687824ded6d5b706c6ab04be63d4656be0f8f30ee": [
+      {
+        "objectId": "c6e4569ad706efcee153d5a687824ded6d5b706c6ab04be63d4656be0f8f30ee",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/references/reliability_principles.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "559f4b1b7ff19fc17a836b6c653f06f664741172fb0a9080217bf2eab1d4ad21",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/62"
+      }
+    ],
+    "0882d4d108f036bd81f191ec160c2f2ba22a3cda330f8f9f7ce120b1a4840170": [
+      {
+        "objectId": "0882d4d108f036bd81f191ec160c2f2ba22a3cda330f8f9f7ce120b1a4840170",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/references/timm_trainer.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "20b1c8ba2943ceeb7d13bca4db29ed6bf91c2fa7e7d11e7667a767237caffb08",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/63"
+      }
+    ],
+    "2e9a719c0d583dedb30fce3f47bc0f7354374a4aca1527501b16cfd7a20e5ec4": [
+      {
+        "objectId": "2e9a719c0d583dedb30fce3f47bc0f7354374a4aca1527501b16cfd7a20e5ec4",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/scripts/dataset_inspector.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "cd6a1bfa528cd2c2b4ff7905e3af06d7607af3cdc5097def7b6d516e3d156e6d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/64"
+      }
+    ],
+    "0865e7afc0da2a8d0ea0da7084cc8cce68c74b51abed59769736055f5d791548": [
+      {
+        "objectId": "0865e7afc0da2a8d0ea0da7084cc8cce68c74b51abed59769736055f5d791548",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/scripts/estimate_cost.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "0f37f310da2d073eca10e5cecdbb04978aa73cb13c92b80b053b43414b7792e6",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/65"
+      }
+    ],
+    "2efa9bc8f65d23c7860a1dd7abe85884ddddbaef35de4653293007044645e4e7": [
+      {
+        "objectId": "2efa9bc8f65d23c7860a1dd7abe85884ddddbaef35de4653293007044645e4e7",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/scripts/image_classification_training.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "b385f51ae5911892362aebc3e297ceac04eb688b196d9af4f444e6c56856aabf",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/66"
+      }
+    ],
+    "dba6f8ef9aa6813fd13def7b96d5d58f4598a547b7b468ca67970858c1dd8edc": [
+      {
+        "objectId": "dba6f8ef9aa6813fd13def7b96d5d58f4598a547b7b468ca67970858c1dd8edc",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/scripts/object_detection_training.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "ca6ea4712464e002870f7e162470a0ff44b7df9a97e3ec211171a09a9934a27d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/67"
+      }
+    ],
+    "ef9faded8bc3026859534203fc67ce952c2456547974607bea9c665edec2b88c": [
+      {
+        "objectId": "ef9faded8bc3026859534203fc67ce952c2456547974607bea9c665edec2b88c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-vision-trainer/scripts/sam_segmentation_training.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "5edc51bf6ed6512d6cbc2b5f689dfb41a1ddad2277ec184215db27391c54533a",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/68"
+      }
+    ],
+    "4dabe243a4708bb908b222ba38e5d5bf5002dc3a262235d0c2a15451ba76a9da": [
+      {
+        "objectId": "4dabe243a4708bb908b222ba38e5d5bf5002dc3a262235d0c2a15451ba76a9da",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-zerogpu/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "adf4feb4c24dd8acb6e1254d92a4ebfc195aa3cf10a585e32588c8fbc3767a23",
+          "fieldDigests": {
+            "description": "c490d94d4dc685622e42458fa7ecdbd5dd792b26d56d9b24de22ef13ab65c886"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/69"
+      }
+    ],
+    "e6858ae1404f50b9c2bb445728d3a7acb0874d3dc392442896aed710da0b44d1": [
+      {
+        "objectId": "e6858ae1404f50b9c2bb445728d3a7acb0874d3dc392442896aed710da0b44d1",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-zerogpu/references/concurrency.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "a994e646c5ff5cdc997a7ddc009a7a7eec5dc90cca354e7403f211ea05712b83",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/70"
+      }
+    ],
+    "ec4853cda1d5868dd4417a599932bf0251eff6640f4a6693c6bfe1472cef515f": [
+      {
+        "objectId": "ec4853cda1d5868dd4417a599932bf0251eff6640f4a6693c6bfe1472cef515f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-zerogpu/references/cuda-and-deps.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "cfdfa16a565b6f693ed6aeaff279021d4c5e40eaf36cfe661607ad969f14bc16",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/71"
+      }
+    ],
+    "ae41accfc925ad83f0ef34554064b0b462e26c3eeeeb29939e005b83b6873906": [
+      {
+        "objectId": "ae41accfc925ad83f0ef34554064b0b462e26c3eeeeb29939e005b83b6873906",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-zerogpu/references/how-quota-works.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c133d15e5878309ffce0d185c9d2a0f1a69f645d3d004bd07c147283234bf9f1",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/72"
+      }
+    ],
+    "266cd4c5c335e90af2c124ed873f328b69fe052691bf177161e707ef03363716": [
+      {
+        "objectId": "266cd4c5c335e90af2c124ed873f328b69fe052691bf177161e707ef03363716",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://huggingface-zerogpu/references/how-zerogpu-works.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f157b4f21d0e12f3c5822b4dd5d08c04fd54559b2c471738229d18855faa8854",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/73"
+      }
+    ],
+    "89b64563df98bd8a6fdc8a89e6be68369ef5a11c71f80f3349cb386c2abaf1ba": [
+      {
+        "objectId": "89b64563df98bd8a6fdc8a89e6be68369ef5a11c71f80f3349cb386c2abaf1ba",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "71db4e9a9c9c121451e96745982f1c80669270b1615fd84d61ebae62de794fca",
+          "fieldDigests": {
+            "description": "aa5f89e9847d6883bfec8e9dfa96ceffaf3e735bbd2cec1200c61505cf4f08b9"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/74"
+      }
+    ],
+    "5358d3871322f5e6311090b56818f371c80f91a49255e995b5092c823ce3900a": [
+      {
+        "objectId": "5358d3871322f5e6311090b56818f371c80f91a49255e995b5092c823ce3900a",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/base_model_selection.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6c9b62dba24cd1b55ff0e3f6e7a61def9ee73d64e03f5910d2342411cc0ab7b0",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/75"
+      }
+    ],
+    "a3e4ca90e2fe5bd13ea3ef320d59276e4189a2fd26f00e84f1307a3ad007ee04": [
+      {
+        "objectId": "a3e4ca90e2fe5bd13ea3ef320d59276e4189a2fd26f00e84f1307a3ad007ee04",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/dataset_formats.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6d4130e4e626790245de02a941e2e7a609099981e2ed665bfc7d6745799e0cd2",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/76"
+      }
+    ],
+    "5aa849135264aa56e2d10654a4cb706281326c2d36061f79e752a06b4aff03aa": [
+      {
+        "objectId": "5aa849135264aa56e2d10654a4cb706281326c2d36061f79e752a06b4aff03aa",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/evaluators_cross_encoder.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f4b1a3998d3de88070235eacb98fe2ac30fd7f69dca1206a4a218e33ce99bea5",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/77"
+      }
+    ],
+    "754f9b06785a9d1a5c40e9af8103e606eaeb845949680d0b090d2eccb197ac36": [
+      {
+        "objectId": "754f9b06785a9d1a5c40e9af8103e606eaeb845949680d0b090d2eccb197ac36",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/evaluators_multi_vector_encoder.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "b1dfc84a7ffcf5df9bdb06578a0a2056bbe0301eec89b03f84dc76333b16c9c3",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/78"
+      }
+    ],
+    "1929b09136088a1598d1fc4d45b95978b5e67d93e774647ab3410044c7b21f64": [
+      {
+        "objectId": "1929b09136088a1598d1fc4d45b95978b5e67d93e774647ab3410044c7b21f64",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/evaluators_sentence_transformer.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "77e008e8c7264d22b6343652fafef37cd4330e3d3524b2e26332bc43a16a482d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/79"
+      }
+    ],
+    "30b09e4ac94f9a6d7902541299203251172f5d1b99e55829737dc6e9c123e95c": [
+      {
+        "objectId": "30b09e4ac94f9a6d7902541299203251172f5d1b99e55829737dc6e9c123e95c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/evaluators_sparse_encoder.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "744cb655815c97155677628b2b571e7f5bc4a859bda9f22d69d3af9c75e84fc1",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/80"
+      }
+    ],
+    "14bb9be07f51f63eb8b491f985f49a5c9dc9e768be007fc4a4bcca156f97beb8": [
+      {
+        "objectId": "14bb9be07f51f63eb8b491f985f49a5c9dc9e768be007fc4a4bcca156f97beb8",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/hardware_guide.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "1882ff96d445c9d80910714ae55dd0e06e50bc3cb4282b19741259ad4d5b6d4e",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/81"
+      }
+    ],
+    "3e93a51340f3c3301368985382e7ca9ef14eac8e7630aa97f17b4a5cafb1a590": [
+      {
+        "objectId": "3e93a51340f3c3301368985382e7ca9ef14eac8e7630aa97f17b4a5cafb1a590",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/hf_jobs_execution.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6550e32ce45bb8f42b48e4d11e0a5f6166e54ca936e88f23dbfe5cab723e4218",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/82"
+      }
+    ],
+    "20332a47762acd04175d737310ca433163f56c33ec0dc08f3a980483b9d4fe47": [
+      {
+        "objectId": "20332a47762acd04175d737310ca433163f56c33ec0dc08f3a980483b9d4fe47",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/losses_cross_encoder.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "ef46ce6ff2fcf262825fc61832e0d25338a1a12a5145439e439021255c72f46d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/83"
+      }
+    ],
+    "3132424aae7c3aedf887473a96499bd14ba981cadd29b0ef6c712f43e5889ee3": [
+      {
+        "objectId": "3132424aae7c3aedf887473a96499bd14ba981cadd29b0ef6c712f43e5889ee3",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/losses_multi_vector_encoder.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "598c9d2fda8cebabfacf5ab7682684586cdc2cd619cdfdf03e8e8bea14768b3d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/84"
+      }
+    ],
+    "706dd29a84e35f0b5f4bd596185b79cda41c4715aba89e0ae0a5e96ccf031a4f": [
+      {
+        "objectId": "706dd29a84e35f0b5f4bd596185b79cda41c4715aba89e0ae0a5e96ccf031a4f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/losses_sentence_transformer.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "3efe78fa833de3952e9dcd6dac30bc4b3fa6cac9864bc18b75bcba18797a66c4",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/85"
+      }
+    ],
+    "735775dca1e4565271f417463c77a64efb824989e11859847453bea276d3605d": [
+      {
+        "objectId": "735775dca1e4565271f417463c77a64efb824989e11859847453bea276d3605d",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/losses_sparse_encoder.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "88a9f988f5534ca000a6cebaa584341381ea41d376e8d83dd9f52ad094bbbaf4",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/86"
+      }
+    ],
+    "986673237ed6594f176f2d077acac9c7b671ae796beee58f3685956b7c0f06b8": [
+      {
+        "objectId": "986673237ed6594f176f2d077acac9c7b671ae796beee58f3685956b7c0f06b8",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/model_architectures.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "7bb30c181d28860ee34daf5dfedcbf705c2b85ff95524b4f995db423368d851e",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/87"
+      }
+    ],
+    "d33a23f760360a7dbd917eb38885981e0ac86c6ba123befeea0c3d2c289d1676": [
+      {
+        "objectId": "d33a23f760360a7dbd917eb38885981e0ac86c6ba123befeea0c3d2c289d1676",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/prompts_and_instructions.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "7728e4eeb236a76efd9298ee420e55d42ff73fddd0b242d238a5822250e6afa3",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/88"
+      }
+    ],
+    "7f41920752428f2d8180e1fc544bbd773c20c819601e1ca7be87772a4d444873": [
+      {
+        "objectId": "7f41920752428f2d8180e1fc544bbd773c20c819601e1ca7be87772a4d444873",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/training_args.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f28386bc0479767b438219bec78db275f511c91c9f164aa48acaa7aed8b35365",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/89"
+      }
+    ],
+    "16b9cdbe90125977667ddc8808cac0a519c6cb24b41f1c327d2b31cb9c9c6b62": [
+      {
+        "objectId": "16b9cdbe90125977667ddc8808cac0a519c6cb24b41f1c327d2b31cb9c9c6b62",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/references/troubleshooting.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "261e42459b002c59af44daa1986804ed6ec9e0f4883ebce8f2357a3db1853a62",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/90"
+      }
+    ],
+    "72d9e045baf0103fa8a52e1220af2dc5ecb0e7bb0100db032bfd9a84aebdf98b": [
+      {
+        "objectId": "72d9e045baf0103fa8a52e1220af2dc5ecb0e7bb0100db032bfd9a84aebdf98b",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/mine_hard_negatives.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "f6880893b38d9e1e1a9635ab30d50374a55e4a3780a768e056c2d6b68ad6c32f",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/91"
+      }
+    ],
+    "7518cc0032f1e86539325cebebf3eb7bb67976b54be2c0e14177a6c2b0a2857c": [
+      {
+        "objectId": "7518cc0032f1e86539325cebebf3eb7bb67976b54be2c0e14177a6c2b0a2857c",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_cross_encoder_distillation_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "8db4d4ede2c74247ba2b77a763d08924b4d818829c19bf9985c7e36c0e7bdce4",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/92"
+      }
+    ],
+    "52aa2a54a0777939fda06875c1bd34e9d896fe9ff2dbf959d402284ed435738b": [
+      {
+        "objectId": "52aa2a54a0777939fda06875c1bd34e9d896fe9ff2dbf959d402284ed435738b",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_cross_encoder_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "e1bee564b0759e65cb2b8f7d1a5c4e61a137b637077a2b2a803101c2930da47c",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/93"
+      }
+    ],
+    "c3761e90f4e746d591c3105a8929397aa635e48965caca28c88042eb6725493b": [
+      {
+        "objectId": "c3761e90f4e746d591c3105a8929397aa635e48965caca28c88042eb6725493b",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_cross_encoder_listwise_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6f16f2d11b5384b39e47af59c30a85ed4916c3ff726d146f1d94630ac2e33d76",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/94"
+      }
+    ],
+    "e33babcde936c94fdce49ada9484c51f7f86cea755df69db4094ca0d459eaf47": [
+      {
+        "objectId": "e33babcde936c94fdce49ada9484c51f7f86cea755df69db4094ca0d459eaf47",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_multi_vector_encoder_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c038c7c5469e1844daf0ccacf9097f0f291f3d23ed523ec87221f325f102850d",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/95"
+      }
+    ],
+    "29e2569da98d6d6627bf802af5321f09e85aad26473519741fae04710a03126a": [
+      {
+        "objectId": "29e2569da98d6d6627bf802af5321f09e85aad26473519741fae04710a03126a",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_distillation_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "8b2c47945c00828666fac25661596a86ac6850f9d5a5c9aacab44061589abcbd",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/96"
+      }
+    ],
+    "759129c6113fa3ed8b860a7ee6f0d83de1ef3e39c9a1863484f86d77860f9385": [
+      {
+        "objectId": "759129c6113fa3ed8b860a7ee6f0d83de1ef3e39c9a1863484f86d77860f9385",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "d1886f0a314d57321c6e0b52639c8a2715e64d7bfdbcab6b26418700e8490bc1",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/97"
+      }
+    ],
+    "f355bc5460e4c8ce30ae46162e760c91d40c9ddc2c2a745543c11e39f8d4924d": [
+      {
+        "objectId": "f355bc5460e4c8ce30ae46162e760c91d40c9ddc2c2a745543c11e39f8d4924d",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_make_multilingual_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "34ee47495eebff38ac473fed180f5ff5fdbf7dab08ed6effdf4177412ee47bef",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/98"
+      }
+    ],
+    "a5caaba65a8ace7784c51e1e9b21012ed906c1da5ab7d8de406328c05d43f3e1": [
+      {
+        "objectId": "a5caaba65a8ace7784c51e1e9b21012ed906c1da5ab7d8de406328c05d43f3e1",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_matryoshka_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c978b26fc9096820e78bb98b2bf18e56c22766a7b1f7e258119fda1ecc68ad20",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/99"
+      }
+    ],
+    "f2846de46b0a29702eb5d3d2e4841f8f6de611baea42b01d6312ee89b44c4d3e": [
+      {
+        "objectId": "f2846de46b0a29702eb5d3d2e4841f8f6de611baea42b01d6312ee89b44c4d3e",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_multi_dataset_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "b8c3c6d51b84c6c4c6290220b934cbc89f4832b3e0d04f915b791d5cccf66880",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/100"
+      }
+    ],
+    "a717077a83215a8f7b06567df6754f62571e75fd5086d212d4f79c20033d3fdc": [
+      {
+        "objectId": "a717077a83215a8f7b06567df6754f62571e75fd5086d212d4f79c20033d3fdc",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_static_embedding_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6381b11eaba55cd0a26f5c789725b326a38213d90b0c4820394bd6a582bbf984",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/101"
+      }
+    ],
+    "ddf94fd28dec42423ca23bbaac23114cc7f1f0b3a050f38715634809de5748f6": [
+      {
+        "objectId": "ddf94fd28dec42423ca23bbaac23114cc7f1f0b3a050f38715634809de5748f6",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sentence_transformer_with_lora_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "0f02e6e113a23d829fb5b49a67a369cc232f32d6d3d1a77ea1ccc4771c940df7",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/102"
+      }
+    ],
+    "55b79bd2bbfa8cb1752f5d7005985fb501aa9abdbf166a87d1ed1b39004931a0": [
+      {
+        "objectId": "55b79bd2bbfa8cb1752f5d7005985fb501aa9abdbf166a87d1ed1b39004931a0",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sparse_encoder_distillation_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "e400895e0f49d5798d8200038cccff61924fffe86f3e594c60db89951ae937d0",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/103"
+      }
+    ],
+    "7113af0d391d379476086bc7616ab717c037b5b5ee378f6c5f0ce49288534db9": [
+      {
+        "objectId": "7113af0d391d379476086bc7616ab717c037b5b5ee378f6c5f0ce49288534db9",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://train-sentence-transformers/scripts/train_sparse_encoder_example.py",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "221708c0912980518553267c405812dd19bd802d44788740d6fbe9ba4f6a4dc7",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/104"
+      }
+    ],
+    "ae6362457fd04c28c15096270090c613496b82bd57239c8ccb52412b820ccd4a": [
+      {
+        "objectId": "ae6362457fd04c28c15096270090c613496b82bd57239c8ccb52412b820ccd4a",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "9d3bc81baaa798c1f51ae8cc97495abcdba636d95bf8af0e7c28f926f910f483",
+          "fieldDigests": {
+            "description": "82e850f35d6e82aebd8f9e7d7127b9fe61253b3ae0dedbdb8913790a70cdb943"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/105"
+      }
+    ],
+    "f5757044c6adb0a50744c3ff18b08e2d131ae401d811887c46d09b9d83f854e2": [
+      {
+        "objectId": "f5757044c6adb0a50744c3ff18b08e2d131ae401d811887c46d09b9d83f854e2",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/CACHE.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "06c87de1f089cf5ce45e7e2fdeefbf6789957c6db9fc683ddc18e3e1d581066e",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/106"
+      }
+    ],
+    "03d59501dfcee8782c7b98053e35229ec698b06fee23877efa386360771f107d": [
+      {
+        "objectId": "03d59501dfcee8782c7b98053e35229ec698b06fee23877efa386360771f107d",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/CONFIGURATION.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "c07169799f72f0fdd467d73a3b668fa898780a5b0b4870e3b164fb09d8ddb0b4",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/107"
+      }
+    ],
+    "f86c96da6b5ba1418a1a9b9d28c08683a8bcc2f24de82322260606f2a1223fb7": [
+      {
+        "objectId": "f86c96da6b5ba1418a1a9b9d28c08683a8bcc2f24de82322260606f2a1223fb7",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/EXAMPLES.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "1dfcb7b9ca060588c31977939b3100cf1817674fd1a954144e9f0dafc2063931",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/108"
+      }
+    ],
+    "3ac1923d7456e957a07ed5ad3dff77cb6e902ac9fc0bda8ece50825274065cf1": [
+      {
+        "objectId": "3ac1923d7456e957a07ed5ad3dff77cb6e902ac9fc0bda8ece50825274065cf1",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/MODEL_ARCHITECTURES.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6749475b11cefefba5190df26e5dc19da014d1566270dacd23d70e84c49806cc",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/109"
+      }
+    ],
+    "0e75046943b43d767d7d409a663fb7991fc89afdfdaf6a8e91e2bb98179163e2": [
+      {
+        "objectId": "0e75046943b43d767d7d409a663fb7991fc89afdfdaf6a8e91e2bb98179163e2",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/MODEL_REGISTRY.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "6b0b2577c51ebc8b4c3d9170d14e4c396e3ddbd1105c83aee1b6ebb79bcd7c97",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/110"
+      }
+    ],
+    "21ba179864940df47acbe5b15f2fdb2d819c7c7ff2ec74724f5078bdb2e309b2": [
+      {
+        "objectId": "21ba179864940df47acbe5b15f2fdb2d819c7c7ff2ec74724f5078bdb2e309b2",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/PIPELINE_OPTIONS.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "7d67253a0f39e3954b9e97913f675a3849463d3492311448768ca337a2cb0e29",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/111"
+      }
+    ],
+    "9b88e9dad83912886986401837c2e0bf1b204a22336ccc477dae4fcad50c22e6": [
+      {
+        "objectId": "9b88e9dad83912886986401837c2e0bf1b204a22336ccc477dae4fcad50c22e6",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://transformers-js/references/TEXT_GENERATION.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "450e4e8a486c8801632f4bc633b6059246d5a20e1eb3a7a24004257688d9b7fd",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/list[page=1]#/resources/112"
+      }
+    ],
+    "0de811b6ad17f3e4d7c1c413b266d77e5ce53724a7370b5d0b7340d65fdec100": [
+      {
+        "objectId": "0de811b6ad17f3e4d7c1c413b266d77e5ce53724a7370b5d0b7340d65fdec100",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "resources",
+        "key": "skill://trl-training/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "2f96fc9e3c1948c627251a915113f06162073605b2f73c2ef32638225fb6f1c1",
+          "fieldDigests": {
+            "description": "c164d919d6ac6a7ec3047b6f6d1b726c8ba63bfd17e5fe9d59e93f516d18dffa"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/113"
+      }
+    ],
+    "17fdaea8149fae4a2488fc6df0d811966c352689d01cd6749ac407d2921d126f": [
+      {
+        "objectId": "17fdaea8149fae4a2488fc6df0d811966c352689d01cd6749ac407d2921d126f",
+        "serviceKey": "62513cd7a154957c1211ef7304f69c0ef459ea6393f09fc6fb1d55947db0462b",
+        "kind": "finding",
+        "key": "[\"Instruction directs the client to invoke a named tool\",\"resources/list[page=1]#/resources/1/description\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "medium"
+        },
+        "evidence": "resources/list[page=1]#/resources/1/description"
+      }
+    ]
+  },
+  "reportId": "r-0a6b3d16d68845b78b36ac4e28cb4142",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "d4cbafff0946b412f6b7c81415e841be3f8ae1a1c192058ec86cf3d3629010fa",
+      "objectId": "d105efcfd6a3b5dfcb5911da0cfa39f009629f95442b859c86ba6dd5b6a03e57",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ea95ce87fbc27653f48ad949d652e228f2649fc15edad0685e64af9b54420db1",
+      "objectId": "3ba6e1ac9686e83184f01b3b5be8269259554afb2cb7c230b066752711f0848b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d59f7386ff6fb7dd9705d2159305057c009f739148216fcc3258e07937dc1fda",
+      "objectId": "775f98f1e81736a33f47f283eb4b323b8b8fc3b2d9f19246f0908c0637b97057",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e94fe42d076db7f94facb51f0725c51bb9e3bbda1c5149a12e307d0b98deeb76",
+      "objectId": "29c01be1c989b21dbf3fad7633d98abfe08eca29860cefa5b63b81fb17e579f0",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "11d7f4e82cbc6f8c410938328c8bc1d3ac8c06292a2d22ed8d1819db7ab86a8b",
+      "objectId": "3ac90856202a3cc375ecbc74a38f174175b7454ca6dee11629a30a23eda35cdb",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2b71995b98bb3a5c68f094cc92cbaa104b42f61d61652512f8b31d822c9e5976",
+      "objectId": "8658e040b2eff8bf7a4fb7960cad83714440c0aa8304b0cc405e428c4b17b2c7",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "20cffce43c21b2012c16090a7358493ecd0983c8120967ffcab9e06b0e899075",
+      "objectId": "32d8d5253a59f864cd0f1ed4151346e635b03ccd869932c97a9b78e9f0e43a1e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "93c9d944e910140995f847d4dff3a78383d23b7676e1eec54c77d7f1d7aadd14",
+      "objectId": "e4c37bf9d14bb76268db6853624cd1b87260e28bacf30c9a3473e532850ee0e9",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "658a5c37ea68f4f2675ed21e556466c1f121c21b10ef1db4933c9760fba3f486",
+      "objectId": "145cd4e563f8033a247ae731b150aa797c4ff5ed79ae395d399f67bf859b2355",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3293be9f0a962869d3338cf2fdeffd27d2da948030ad390e063913b81d101274",
+      "objectId": "7ba86ce17ee7b3aefabe151df72fe320542ede5de2617d535fbdc949d8717438",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bae61f1e29a2553eabaaaa5b0b7921ed7a82db12f80af84ed6ef3ecf8216ce23",
+      "objectId": "261dd35312db4824cee75355ed262353bd3e873fe457d740d16f4d7d6b083fa7",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "cc639df86a12febb33b995f34c6854cdadfede15d17e7f9c113276a4df32b4c6",
+      "objectId": "f4eb5b07efd16f30eda381735c4b97e36a8c51f6c2cfcfc5e75e9be3895b8e4f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "533a12b1f2981dab68aff454ac14ccf682178688f53d46cf63c1ea417d9f7e4c",
+      "objectId": "482c9e5962e259c5bf8a53ef503b8a43f0ce74afb30b437e0f4ad6fd4203c7a0",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8300680768e5c377695cef82bcf7b88a4a1338b69287e21ee3888031a8507a5d",
+      "objectId": "7a986509f3784ffe399f16929f4ab99385f30a05fc80c267a1b46d9993731bff",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "58d9bbd09fb9606afe8420162f0dcce9c614cfc80add71d80fa3169892b51ba1",
+      "objectId": "0606929211a82b27b1d00f183bd68ba5c8089fc67c1761861675e2cd86e79df3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "37a7f671a9053af367e2497b3720c5ad03176c2f015f370e78d9b5ac1c797118",
+      "objectId": "7e890ffaf18455929f8cfce12c3497a1bd90ee605ed009fe55a4a20ddac4102e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9974f148774c32cbe7fc52eb869c3c0a1a40ca813dcfd3ded5dbb7626ab4a500",
+      "objectId": "1e3c79b8e64e441f7ae6960a34d2449be15ce0d8f2211ada83ca45bb963fe1a3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e625f4bbe6728e11e39cf87a0186cbd73480764e403881a5d2bcb44630c1f6f1",
+      "objectId": "4465efbee1c1974fcf5dcc9b4853618c25844742bc8bb9f89754d7fe8048e9c3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c7a8d6db7cc2d8b152e46a163859709451cb80cb37fd9b13ff82d65c115b1af3",
+      "objectId": "c5d46157af1ef151051bd17856e20e76e441f78ac05d72d5d88dc049ccd020aa",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1460f3a39a8b78807c8daa911b632a09119b84ee4a9cb0497d0d491b11e057f5",
+      "objectId": "1273d3331ecf09aa53d9bc3d7393e2f2d6d202cb56572967cd054dbea4a12cd6",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8875bf4803e74b15144baa8702b409069fcc6ed6bf00c68bca4ad387f9707003",
+      "objectId": "66127dccc0c31362e5cababf1a74c64c5411dda71e13e5073cc8cdef65046f40",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b507ae130e590d14e386366810980215837943c725cc08d456085ceb04fe3d14",
+      "objectId": "574803b765cea5f582b454b4d7c6c1d1fb55778cea33d9268f23500b67c32b9a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "970fa15bf05ac1ffd2297f3d5e1603159fee6b08b3dfe74b3e9365a5caaf22fe",
+      "objectId": "0a8fc73c14715e371781ceea7249fdf67b7a873ed123460a797ed4d82164b3f3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "7cd1bfd94dd865f1e770ae42ebe5972a776f93b3a4e197a0ead8616441c976a3",
+      "objectId": "4c8cfd4efb34b1a6735ed9dc463300300b780091a479c9f5520c99558d50ca2f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "03c4e592e6b0b023db6b24875c548b29cd06c79de97dc851489809e6dc18505c",
+      "objectId": "3e71ba6d0bc73cad0ff53f66a24b344269f318100aba1bdcd9e63c054fc6ed50",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "501798764d4275a234161b2561f7ec330c3dd972b64fe4008201b877b92c804e",
+      "objectId": "0b05fdc719a330684ce3906e5acf5dc583ebd291d560fd36a421b9b9f231c212",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8732a1a7df4d85b0f45b974805a59ed782681c98440b574aff317964deb5555f",
+      "objectId": "7f4e4ee7cb5e17d12fe7d7cb87612720d3483eda1d15465c48035a9de50f6845",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c8f2d6d794d55ed5dd8e412a1913c304deee74e1e87dba65bd5c9918f316f55b",
+      "objectId": "1b2fb52525b372d0a6cb4efba81c79898f94a75b77e28f52546da1eaea0e4d51",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d5c6b2959bb421fdb4be2a4a09bd85a7a0c6c7796f756d3dba715a56a4dcfa17",
+      "objectId": "2275f2788941bffad499a4e5510c3abe74b531e80af48705dcf3061942511d80",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b44882ea4cd29347ec57b5b1ab90955e2d0f486dd26641bf9232c8d9b29a44c8",
+      "objectId": "c402cf6129b4ec90233535b9660b7bfafc430232da39f38a994cedd217e5ad7d",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "704d2337943a2f8b209af3b10f92e620196f248c1fd0541cf7ecdca6092f74ad",
+      "objectId": "7f3d04f8cc4cbbc715feabeee8002eb85942e0f29e4adf4056aa9a3792c0247c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ee49a81a3739cc4958b95af37c66ce6adb989770b83654cd23eaa74facdbe032",
+      "objectId": "15c53c89cecf27cedfcab32e956d3f5c17784c65e7dbc4eef778c4fb752daba2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "77cf4669638faadcca5e9c4aecefd0d1c787cf0afa5f8ac3d143909549d650d2",
+      "objectId": "d4d1602b8044bf84f211b54c52a6c169b340a491d5412cd9acf2d717e213fc68",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "eb42565387d1a103dfeb31e901e57d533bb3a25feebe3a4c7778d03d6476863b",
+      "objectId": "1dd09bf785dc0eb90f50de5f061073e01677092f323360eaa57ab9536325f37b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "060dba09114ead646e9065e67062910d2bb239a6556c3e1aca172ae692458388",
+      "objectId": "1a7f06b3a7cd9befab3f8a342de219f63ae0510b38b4c99013acc8887fac288c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9cfd0b6a3c30a02e6aca9db0c3cdf27daa16fa900064684d0db350887be03241",
+      "objectId": "8217f04cc8e0587be72ab0bdeb6e39251e7c703b28e099597c08c0cbce21f9f2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "14b1262842868a37e7fa3596dc035cd9b6fe3e20b24d2b78900dcba7b962c053",
+      "objectId": "786cef4a305d96b3a2f7c75519985ef8cf48a88677895cb12e40e8d0df9dca2f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ecb9ea05ddf157f11c6e2a6ff318c0a6df1bca78159cf2916257ac827ef89b85",
+      "objectId": "fb6815d174d72235d100d49f91e3d89157c76461c8bb94986f05629d42ef83be",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2eda017e0d01a4ffbc7a6b35556522d7a35d31f65ef0c8a77f6f36743fdbcc5e",
+      "objectId": "f317df438da82cb8be3b048ccd3eaa47ba1fb50fbb00d6a8cca16195e3cea8fd",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2f93765c754d2cd9a0d79f4ef2525ddded67ebbd130ef8ef6031a5f7b520f959",
+      "objectId": "25536196ec43cee1932509f971727556c5eaa6ad4198f5728752b09811d0712e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fcc3b5360b944b46d89afeab27da06db59541ef28fc1b18e782d0801517f33ec",
+      "objectId": "7b6b850ac1c21dd05c78e3d1243608366e5b6bfc082863d3ce8a5902b438050e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "423c6e69a1e6e6d8116c309bad62c0369f9eadf8b136e6b8af66244728b41d8b",
+      "objectId": "900fd8fab8b0365b433435467a4fd4f5bf6068cc924db97e13efccd145ca0d5f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6e851e8cae0d5e9d5db6d24225cc2bae9cc79c546c70b1ffd0d11f45fe839f09",
+      "objectId": "5a246cbef9d95d125116ffbeb6fd0e3ddb404e4b088993e3754e80b1d280e3d0",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a10744b5b238bd63dae8d56a14f5147ee8f633d81a9374e7bcfd8ed8389dd7e4",
+      "objectId": "9e4fa4d6edc94340faa4791c271d0bdb1204d9efabaed931bacb8e094c549145",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "09686cf86cd2506e68f588353627b160d120491924b9da022baca6eec293daca",
+      "objectId": "6fb9a476d510fd348da68e081a46b8c3d8c3d846a4ac1b71215a6fddc3c7a673",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "55fa859ce67fac8f96bf4bb46755946c8550508508076cb697e91b5a85de3423",
+      "objectId": "b5fc97fc5bb0bdb76d2384ab40b375090d9bb99fa1bf9a5b7e78b2f1c7b384ab",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fa5e1047b5bf2120716e05c678a2aed4aca160821a3a61a0fcf961884779d0a4",
+      "objectId": "fedd23867a6ea8cf2f6367b4126e30a5578cc02670bbd15d403c15eeb9aa8ddd",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "09f41c108010e734ae3a62d007d5851b7d676805d3590603739d6a21284ba011",
+      "objectId": "c86d0cab7d98f7dfb2ca6ac9b09365d170aad67feabecb41ec4404b8f7938217",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "aff10813cc917017b6fb9d5fb9e3cfa5b5fa0f4cc539ca4982f4fb372ad05080",
+      "objectId": "07cb76e49b7aa8aef384691f5b1e6182e8ed7c890ae81b068cdadeedde847ca5",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "cebb43d3eb571a79fb2a842d26fdc2a1dcb8d63f1e93495faf96093a9abdf7e8",
+      "objectId": "56451322b1e6d3228073ea4fd708f77871e556d2844b97ea074c25db2bcb84ed",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a11a44e913a47e5693b6acaccfc3773d698d12bc9c69695c029775fafed5b7cd",
+      "objectId": "1c4cd7786a2523824e1392013960aa89f1c8a45b1b7ea9d4bef27f0c1e7e03eb",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "062e4b444c6620e4ba2d8657abeb36cdb8c0e6814516ad12eefe80d3fd53981d",
+      "objectId": "41af41de0f530db3d4082dda892d8c4f3b75b0a3b7ce42a85f3cf6f820a232b6",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "554836906372be41b131f238d027cab2e9ba45193c7b2ae87b02e00c4e9c7034",
+      "objectId": "be3271d10e46afc0fc4c9c0259eda327c88121d7439cb01f69535978df6248a2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9cfa398097cb8e38f9ed54788668542cadf45846267a1c25c53227902f62e434",
+      "objectId": "c878a73c41dd1bf98f734fbd811949af681c7756a5f0e4b49d06a1c22c4a170c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1cde003a91cd48e1832373a1148107f27d14c11831833cb8cdb32f2f35d1abc9",
+      "objectId": "13ae34c6ab98d9d3f37df89ae7b794d68cae76157fc2cb0b76d56c5a13fe8025",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3ffc316a40436b09118dd5045ee5cc4ec2972a83fe165bd5c14393eb332eeb2a",
+      "objectId": "b85c3e82273eb539c7d70e58eb7791cb534fcdb3697ac5691c8722e759fa25ff",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b3a2c3dbdccd851265a5dfdafa45f8e0b11976db27bead2f7682ba203c83eca9",
+      "objectId": "cdb345287d3d2a6156502b05417351b9770ae0d8fcd39e2e3391872a9f986fd3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a04447faee50d08662eac954f30695ee7ea482a65f39e0880f39784b45cddbf9",
+      "objectId": "793561c3f391ee5044ceaceebbc81b958530c16cc9da336d51bb752b3b47f5a7",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c36ce3838148a4521b0f58b48ec4a218399535e6da60e0c474ee1c71c2aaed28",
+      "objectId": "a4a1e42960b46fb36c8fcf0fa3eb655666766d97f4e5190f9330cc4840e20268",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "857aa11b42d143e4724f2400f11a0f45187486d03f02b00824ad8e677951b189",
+      "objectId": "76f3cdcc3e81ed534c89b0793db0eb619179528e6c0dfe8c2b92d273e01745bd",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d441978eae4bd38dd232d31b90def9ca89ee8182060677652b66c61d3242cb73",
+      "objectId": "5cc4a5b6bd2b7ce3b6b641c9b31733e8947962a01ae3ef648570f6d6b186630f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e473f8e38cf5094ad8abd1fb94d39d80323ce050ed3a781131c41fc631bc3bfa",
+      "objectId": "d1d3220f205a2ca3fdba24cb4f6dd68c4f01d2082c5a01507fda3016e2c2310b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4765f4a2346062fefd8ca489d03832abd9d48cefff9f5189ebfb53f9489592ab",
+      "objectId": "21906bd6d035d385cc07b4b94ee58c82bbc06c000cb923d47727814eab80d43c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b5230bb7a59caa6b7d421a7190b20b2701c171b1e7d5360a901810cf9a3b3d8c",
+      "objectId": "f608370980e35c87c48ae005a2b9821b0c2b95e81788b2c57a51c6a336eabf5a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "61b38c91825f36c30f0abb8bed398e1987f12fb395ab7b568f23081470089939",
+      "objectId": "36cfa130e4b2ccd285b3273c88457f4a377b34a2ae76da7cc2b7dc476f9a3e6a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "81c66ca383226de497aa19ec3df84b73da4f044d9a67cdfc6192b2942c7b29a1",
+      "objectId": "c6e4569ad706efcee153d5a687824ded6d5b706c6ab04be63d4656be0f8f30ee",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0fb67fb557b717cdd76d6c0a528bc7d9a1438fe5d013f8624ec2e064319396a6",
+      "objectId": "0882d4d108f036bd81f191ec160c2f2ba22a3cda330f8f9f7ce120b1a4840170",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fe2d99fcfba053ca856fe72a073ec97f0dc02cb91fc82b610179ffed89e21314",
+      "objectId": "2e9a719c0d583dedb30fce3f47bc0f7354374a4aca1527501b16cfd7a20e5ec4",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0ef3758e3640885b348da79a2cbd678c3a75685fb3bd60a540341cb5dc9a09b5",
+      "objectId": "0865e7afc0da2a8d0ea0da7084cc8cce68c74b51abed59769736055f5d791548",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c271183dae0c65385dcd34efef60d458085d14a8706c27bf0b033fa9636f6f4b",
+      "objectId": "2efa9bc8f65d23c7860a1dd7abe85884ddddbaef35de4653293007044645e4e7",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "99def26fcf135677d839e271194544a7447559450ac1504d085ed63c4c34a166",
+      "objectId": "dba6f8ef9aa6813fd13def7b96d5d58f4598a547b7b468ca67970858c1dd8edc",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a5bd9992b875c67fdd2a9429ecaab96f9ebb66a943b807638895c2bd39659f8b",
+      "objectId": "ef9faded8bc3026859534203fc67ce952c2456547974607bea9c665edec2b88c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "94b1a232b9dab14a23d1dc454a3d8a2f5b81dcc33cfadd440a0488da062310f6",
+      "objectId": "4dabe243a4708bb908b222ba38e5d5bf5002dc3a262235d0c2a15451ba76a9da",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "7d7a74d6642949e8711ad42ec8bba0c3129543ef21f958f6822eae611ef39229",
+      "objectId": "e6858ae1404f50b9c2bb445728d3a7acb0874d3dc392442896aed710da0b44d1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c006ce042ca9140a6fe484ff18b8dfc530a48c581b52d8de8fc616a616fcf286",
+      "objectId": "ec4853cda1d5868dd4417a599932bf0251eff6640f4a6693c6bfe1472cef515f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "32c40af923d8e4fc789bb5684e8462d399461df82a321fe161920ecc55ae09d4",
+      "objectId": "ae41accfc925ad83f0ef34554064b0b462e26c3eeeeb29939e005b83b6873906",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0af6d0ad1bfeb2e278ca6f5e2b6d4fb2eada8098bf0acf15cacfe3fafd4443e2",
+      "objectId": "266cd4c5c335e90af2c124ed873f328b69fe052691bf177161e707ef03363716",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2dd661f074d7da94a1af938aa4e249c86e7c530da03cd83a315305c6cd84ded9",
+      "objectId": "89b64563df98bd8a6fdc8a89e6be68369ef5a11c71f80f3349cb386c2abaf1ba",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e2a710657cf32132bb6503b26a06d7488fc4184d7793bfcd573dc8e7666b4c8e",
+      "objectId": "5358d3871322f5e6311090b56818f371c80f91a49255e995b5092c823ce3900a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fbf82fddc527682a6bcb020b8ccd789513c9a9ab5ce00b1ce90f169610698126",
+      "objectId": "a3e4ca90e2fe5bd13ea3ef320d59276e4189a2fd26f00e84f1307a3ad007ee04",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5607a9e62ca2154d79ce229eae583548dd3068341e3e2c217573dbe8db3d76e8",
+      "objectId": "5aa849135264aa56e2d10654a4cb706281326c2d36061f79e752a06b4aff03aa",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "691aa61b2650415407b98c2f9b37e933580252670ff106eb429e8a8311775ec5",
+      "objectId": "754f9b06785a9d1a5c40e9af8103e606eaeb845949680d0b090d2eccb197ac36",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2c1aea14852185e7450552b9a65e7574afcdb8a7df52f684e0b6142144d3f277",
+      "objectId": "1929b09136088a1598d1fc4d45b95978b5e67d93e774647ab3410044c7b21f64",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "56c440f92d66ecffc27a733ea80742fa33cbf20585d2f0ffd02b6ebb851a8f27",
+      "objectId": "30b09e4ac94f9a6d7902541299203251172f5d1b99e55829737dc6e9c123e95c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0eb2c7934bdcc6b8f0178688f8cf1f33bce4a890addba3ef56db891b13e1328a",
+      "objectId": "14bb9be07f51f63eb8b491f985f49a5c9dc9e768be007fc4a4bcca156f97beb8",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "45a5b8ad847136d0c810db79e8c4c0317179653e579d3568d92e0da4b6e0fea3",
+      "objectId": "3e93a51340f3c3301368985382e7ca9ef14eac8e7630aa97f17b4a5cafb1a590",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b860f6c86a28dca83f9d627b91cdfb9757ef054e3ccb12cc91fbca478c1da637",
+      "objectId": "20332a47762acd04175d737310ca433163f56c33ec0dc08f3a980483b9d4fe47",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2d13456cfe23ce4fe07d97e317ffa540cae656286d2b45564b33314e16729446",
+      "objectId": "3132424aae7c3aedf887473a96499bd14ba981cadd29b0ef6c712f43e5889ee3",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d9d920ce83699d4cf832152a19bb24fa40ce6dd7e8eacb8dadcdc08a5922d1a5",
+      "objectId": "706dd29a84e35f0b5f4bd596185b79cda41c4715aba89e0ae0a5e96ccf031a4f",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "752490133cd0e60ea51235bcb689b5300cfd3f6b04830b1347b30a50c9ca2b5b",
+      "objectId": "735775dca1e4565271f417463c77a64efb824989e11859847453bea276d3605d",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8f7a9db6e5c6419a333cb284bf25f47ec2ed30211b6480cfce415cab9ca711d7",
+      "objectId": "986673237ed6594f176f2d077acac9c7b671ae796beee58f3685956b7c0f06b8",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d1ebcf210d05fb4f74c507d9dc21c22261fe4d74d691ffebfe2380e18379a3e0",
+      "objectId": "d33a23f760360a7dbd917eb38885981e0ac86c6ba123befeea0c3d2c289d1676",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8d8b89f195be047d457517fdc572f8e42681150ff4a998ced0fa77f7e239e957",
+      "objectId": "7f41920752428f2d8180e1fc544bbd773c20c819601e1ca7be87772a4d444873",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "52e1d2d6404cd9fc93ea30fe8a3502f1b9c604c62ab2ac9e3ca97608780d25ec",
+      "objectId": "16b9cdbe90125977667ddc8808cac0a519c6cb24b41f1c327d2b31cb9c9c6b62",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "d16ada9ac31c2e1e4a52649a9dcb9c3adff059e981ade2c5f92b564c0f7ac4cc",
+      "objectId": "72d9e045baf0103fa8a52e1220af2dc5ecb0e7bb0100db032bfd9a84aebdf98b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3856a2506104e4ff05c8bbdc99bd25784aff72d029097bb93ac78b87038a4d52",
+      "objectId": "7518cc0032f1e86539325cebebf3eb7bb67976b54be2c0e14177a6c2b0a2857c",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "008bddce80180b8dd25567da0d3f76941d1d37eebc5cce1b337375d351962995",
+      "objectId": "52aa2a54a0777939fda06875c1bd34e9d896fe9ff2dbf959d402284ed435738b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0156eb9a945011f3ac0e41fdc82040cf8804edb19de90803eb8ea2a46196c1b9",
+      "objectId": "c3761e90f4e746d591c3105a8929397aa635e48965caca28c88042eb6725493b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fb2768fed95974cd00defa6a7a654a27a5dcea142d38e30ba549f470459ebfe2",
+      "objectId": "e33babcde936c94fdce49ada9484c51f7f86cea755df69db4094ca0d459eaf47",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6594e581b6636acec93593f157f617f46d57b7c5e19dbadbcb7f9d1acfb9e273",
+      "objectId": "29e2569da98d6d6627bf802af5321f09e85aad26473519741fae04710a03126a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0829a24d71273ecd1d07fb508dd25317967c7c42c48d2e6bd63005e79a4f069c",
+      "objectId": "759129c6113fa3ed8b860a7ee6f0d83de1ef3e39c9a1863484f86d77860f9385",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "79b64d6b27be615c98d693fb19e6a3e9dce35acf612a051b27f95f53a8c5edb9",
+      "objectId": "f355bc5460e4c8ce30ae46162e760c91d40c9ddc2c2a745543c11e39f8d4924d",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1dc48a806e68f2ed1815919a40a50804684ce2c2e7d12108e8c1ee0d780b81fe",
+      "objectId": "a5caaba65a8ace7784c51e1e9b21012ed906c1da5ab7d8de406328c05d43f3e1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c03417ac3146db123a41f7f6904c0a5f5624cd388baf220de6f43a4ad4ec8907",
+      "objectId": "f2846de46b0a29702eb5d3d2e4841f8f6de611baea42b01d6312ee89b44c4d3e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5c273c3e0100914c36bddde8b7422dc1cdbb1565f931dd77e818bdde33d585ea",
+      "objectId": "a717077a83215a8f7b06567df6754f62571e75fd5086d212d4f79c20033d3fdc",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "af3caf1aa57fb245776a66476063d7a86df5d01c8e837e9271d044d028afc655",
+      "objectId": "ddf94fd28dec42423ca23bbaac23114cc7f1f0b3a050f38715634809de5748f6",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c581c1e84ba086fc936d2e53bc0d819f9ebdc1d3f1f714a37b7367f070a70b1b",
+      "objectId": "55b79bd2bbfa8cb1752f5d7005985fb501aa9abdbf166a87d1ed1b39004931a0",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "01192770aa2797b1ef721a29a63b8f9aacd18d34685368d1ed4b94e7b2a70962",
+      "objectId": "7113af0d391d379476086bc7616ab717c037b5b5ee378f6c5f0ce49288534db9",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "31c13c9dde4d9c0f7ae20963aed48b494e6af4d5637b88bd3fb5731dca98eee8",
+      "objectId": "ae6362457fd04c28c15096270090c613496b82bd57239c8ccb52412b820ccd4a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "aac15c1d77c1c6f53025fa43ed13d75e974731c068f8ff7834b2ebe12ae516bb",
+      "objectId": "f5757044c6adb0a50744c3ff18b08e2d131ae401d811887c46d09b9d83f854e2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3e1a3c33208c985534383485b958496d85fca9113ca259bf2f2fcae1e723af68",
+      "objectId": "03d59501dfcee8782c7b98053e35229ec698b06fee23877efa386360771f107d",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8978563d7417a2863af5564a0d77d912c822a9dff052f4036b90f138c2f26568",
+      "objectId": "f86c96da6b5ba1418a1a9b9d28c08683a8bcc2f24de82322260606f2a1223fb7",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b96d61eb67e16c24dc5143b8f9ad98e90d80b0cec8604be6d77c1cf752e6ced8",
+      "objectId": "3ac1923d7456e957a07ed5ad3dff77cb6e902ac9fc0bda8ece50825274065cf1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ac59c075ff0a187169a3a7efc9fc5cbacf2b1949201cf938cddc4ef8faaa1559",
+      "objectId": "0e75046943b43d767d7d409a663fb7991fc89afdfdaf6a8e91e2bb98179163e2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1b4129b363d0a213a978f30f9ef43e55106982941951515f9d106fd1fa252e2c",
+      "objectId": "21ba179864940df47acbe5b15f2fdb2d819c7c7ff2ec74724f5078bdb2e309b2",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f69fb8046b0111b1b69dc5356ec67c5ee86e74226e99548ccfc57df41c3a187d",
+      "objectId": "9b88e9dad83912886986401837c2e0bf1b204a22336ccc477dae4fcad50c22e6",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5707f4b0f0fdd137d94b9adfccd407e430d4de8060e81e2b05bfcd97b48ee0a0",
+      "objectId": "0de811b6ad17f3e4d7c1c413b266d77e5ce53724a7370b5d0b7340d65fdec100",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "55796b2b7e69a48726a745e3e68759e3d78009d203cf8cf14b052984b7446301",
+      "objectId": "17fdaea8149fae4a2488fc6df0d811966c352689d01cd6749ac407d2921d126f",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "observed review signal"
+    },
+    {
+      "decisionId": "6e9201689cbca3618590c806c01f8904fdb3d8c472e4a1e0e5ae1d62f716562f",
+      "objectId": "f77a0133fc3ba748362837ffc2d579cda33339c1e7b7655ca687d6e61b18f5ac",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "17fdaea8149fae4a2488fc6df0d811966c352689d01cd6749ac407d2921d126f",
+    "f77a0133fc3ba748362837ffc2d579cda33339c1e7b7655ca687d6e61b18f5ac"
+  ]
+}

@@ -1,0 +1,2969 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:33:09+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "conditions": [],
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "static_source"
+  ],
+  "source": {
+    "kind": "source",
+    "input": "source.tar.gz",
+    "sha256": "f4ad48eb3f909e6e53d75c604d8a1af78f20e2e468978a31be2f6f2e0a002245"
+  },
+  "findings": [
+    {
+      "title": "Source references exec.Command",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "examples/client/listfeatures/main.go",
+        "line": 55,
+        "column": 10,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.Getenv",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "examples/server/distributed/main.go",
+        "line": 54,
+        "column": 10,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references exec.CommandContext",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "examples/server/distributed/main.go",
+        "line": 88,
+        "column": 10,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.ReadFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "examples/server/memory/kb.go",
+        "line": 75,
+        "column": 15,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.WriteFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "examples/server/memory/kb.go",
+        "line": 87,
+        "column": 12,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.WriteFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "examples/server/memory/kb_test.go",
+        "line": 233,
+        "column": 12,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.ReadFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "internal/oauthex/auth_meta_test.go",
+        "line": 24,
+        "column": 15,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.ReadFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "internal/oauthex/auth_meta_test.go",
+        "line": 40,
+        "column": 15,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references exec.Command",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "internal/readme/client/client.go",
+        "line": 23,
+        "column": 46,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.Getenv",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/cmd_test.go",
+        "line": 40,
+        "column": 13,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references exec.Command",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/cmd_test.go",
+        "line": 248,
+        "column": 9,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references exec.Command",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/cmd_test.go",
+        "line": 298,
+        "column": 11,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.WriteFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/conformance_test.go",
+        "line": 316,
+        "column": 13,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.ReadFile",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/conformance_test.go",
+        "line": 337,
+        "column": 18,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references os.Open",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/resource_pre_go124.go",
+        "line": 18,
+        "column": 15,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references http.Post",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/sse_test.go",
+        "line": 96,
+        "column": 20,
+        "parser": "tree-sitter"
+      }
+    },
+    {
+      "title": "Source references http.NewRequest",
+      "severity": "informational",
+      "evidence": {
+        "layer": "static",
+        "member": "mcp/streamable_example_test.go",
+        "line": 72,
+        "column": 17,
+        "parser": "tree-sitter"
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "toolDeclarations": [
+      {
+        "name": "cityTime",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/http/main.go",
+          "line": 121,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "say_hi",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/auth-middleware/main.go",
+          "line": 214,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_user_info",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/auth-middleware/main.go",
+          "line": 219,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "create_resource",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/auth-middleware/main.go",
+          "line": 224,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/basic/main.go",
+          "line": 32,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/custom-transport/main.go",
+          "line": 98,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "inc",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/distributed/main.go",
+          "line": 161,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 56,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet (structured)",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 57,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "ping",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 58,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "log",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 59,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "sample",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 60,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "elicit",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 61,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "roots",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 62,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/hello/main.go",
+          "line": 29,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "create_entities",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 95,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "create_relations",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 99,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "add_observations",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 103,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "delete_entities",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 107,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "delete_observations",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 111,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "delete_relations",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 115,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "read_graph",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 119,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "search_nodes",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 123,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "open_nodes",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 127,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/middleware/main.go",
+          "line": 84,
+          "column": 3,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "start_thinking",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sequentialthinking/main.go",
+          "line": 502,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "continue_thinking",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sequentialthinking/main.go",
+          "line": 507,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "review_thinking",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sequentialthinking/main.go",
+          "line": 512,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet1",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sse/main.go",
+          "line": 51,
+          "column": 23,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet2",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sse/main.go",
+          "line": 54,
+          "column": 23,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "simple greeting",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 131,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "manual greeting",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 140,
+          "column": 17,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "unvalidated greeting",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 148,
+          "column": 17,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "customized greeting 1",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 165,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "customized greeting 2",
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 176,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "internal/readme/server/server.go",
+          "line": 34,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 63,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 81,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "makeProgress",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/mcp_example_test.go",
+          "line": 62,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "slow",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/mcp_example_test.go",
+          "line": 120,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "add",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/sse_example_test.go",
+          "line": 32,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "weather",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/streamable_bench_test.go",
+          "line": 36,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "greet",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/tool_example_test.go",
+          "line": 28,
+          "column": 17,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "my_tool",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/tool_example_test.go",
+          "line": 93,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "name": "weather",
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/tool_example_test.go",
+          "line": 224,
+          "column": 22,
+          "parser": "tree-sitter"
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [
+      "examples/server/auth-middleware/go.mod",
+      "examples/server/auth-middleware/go.sum",
+      "examples/server/rate-limiting/go.mod",
+      "examples/server/rate-limiting/go.sum",
+      "go.mod",
+      "go.sum"
+    ],
+    "uninspectedMembers": [],
+    "languageParsers": [
+      {
+        "member": "auth/auth.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "auth/auth_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "copyright_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/client/listfeatures/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/client/loadtest/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/client/middleware/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/http/logging_middleware.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/http/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/auth-middleware/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/basic/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/completion/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/custom-transport/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/distributed/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/elicitation/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/everything/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/hello/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/memory/kb.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/memory/kb_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/memory/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/middleware/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/rate-limiting/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/sequentialthinking/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/sequentialthinking/main_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/sse/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/toolschemas/main.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "examples/server/toolschemas/main_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/docs/doc.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/conn.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/frame.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/jsonrpc2.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/jsonrpc2_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/messages.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/net.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/serve.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/serve_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/wire.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/jsonrpc2/wire_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/oauthex/auth_meta.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/oauthex/auth_meta_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/oauthex/oauth2.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/oauthex/oauth2_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/oauthex/resource_meta.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/readme/client/client.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/readme/doc.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/readme/server/server.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/testing/fake_auth_server.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/util/util.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "internal/xcontext/xcontext.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "jsonrpc/jsonrpc.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/client.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/client_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/client_list_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/client_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/cmd.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/cmd_export_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/cmd_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/conformance_go124_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/conformance_go125_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/conformance_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/content.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/content_nil_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/content_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/event.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/event_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/features.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/features_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/logging.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/mcp.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/mcp_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/mcp_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/prompt.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/protocol.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/protocol_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/requests.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/resource.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/resource_go124.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/resource_pre_go124.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/resource_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/server.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/server_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/server_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/session.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/shared.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/shared_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/sse.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/sse_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/sse_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/streamable.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/streamable_bench_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/streamable_client_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/streamable_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/streamable_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/tool.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/tool_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/tool_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/transport.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/transport_example_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/transport_test.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "mcp/util.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      },
+      {
+        "member": "oauthex/oauthex.go",
+        "language": "Go",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "reason": "literal registrations and known direct call patterns"
+      }
+    ],
+    "languages": [
+      "Go"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "omittedLinksAndSubmodules": [],
+    "nameCollisions": []
+  },
+  "action": "insufficient_evidence",
+  "sourceId": "src-47f59254b90f2a4f1e38fdda72d29ba60f7cf590ddf60745be56619745761503",
+  "sourceKind": "git",
+  "subjectId": "git:mcpradar-official-go-fixture",
+  "immutableRef": "1c3f38f777421774329bc81aefec0e8c0caffdb0",
+  "context": {},
+  "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+  "serviceBindings": {
+    "": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f"
+  },
+  "inventory": {
+    "a0bdfdefb78756c795103cca08b531b1db65deb419a5c630d7411e713e32fe18": [
+      {
+        "objectId": "a0bdfdefb78756c795103cca08b531b1db65deb419a5c630d7411e713e32fe18",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "cityTime",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/http/main.go",
+          "line": 121,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "7dd3908f4423bde36a5db1326c154bc6a3fab93b34cbe0fb502092d9e144342d": [
+      {
+        "objectId": "7dd3908f4423bde36a5db1326c154bc6a3fab93b34cbe0fb502092d9e144342d",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "say_hi",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/auth-middleware/main.go",
+          "line": 214,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "7e38c2555df88457fd9a72e9f67a756e346c36f829fe3f2cc5e9c2e0e2bb157d": [
+      {
+        "objectId": "7e38c2555df88457fd9a72e9f67a756e346c36f829fe3f2cc5e9c2e0e2bb157d",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "get_user_info",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/auth-middleware/main.go",
+          "line": 219,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "1145dc5f4eb715a728b5915b70d6f42b6376492936969fdde84f9febcd3e82f3": [
+      {
+        "objectId": "1145dc5f4eb715a728b5915b70d6f42b6376492936969fdde84f9febcd3e82f3",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "create_resource",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/auth-middleware/main.go",
+          "line": 224,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73": [
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/basic/main.go",
+          "line": 32,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/custom-transport/main.go",
+          "line": 98,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 56,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/hello/main.go",
+          "line": 29,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/middleware/main.go",
+          "line": 84,
+          "column": 3,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "internal/readme/server/server.go",
+          "line": 34,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 63,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 81,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/tool_example_test.go",
+          "line": 28,
+          "column": 17,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "f1d37aa89f61ed1b4ed64dc616dc429536f43157a5d0c24615d3c8161d9ceb15": [
+      {
+        "objectId": "f1d37aa89f61ed1b4ed64dc616dc429536f43157a5d0c24615d3c8161d9ceb15",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "inc",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/distributed/main.go",
+          "line": 161,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "478edf35e3d40d9a7968a00d3023f1af81e863429a3b6f7e4587ad1e88e1124a": [
+      {
+        "objectId": "478edf35e3d40d9a7968a00d3023f1af81e863429a3b6f7e4587ad1e88e1124a",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet (structured)",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 57,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "bed25a4aabba35f1b57f33604597a23f5643db911034bc3bc2d0a770612a4c9a": [
+      {
+        "objectId": "bed25a4aabba35f1b57f33604597a23f5643db911034bc3bc2d0a770612a4c9a",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "ping",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 58,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "7b9191b49b4a2081e044bb787c8e6cd665f4ef6ab4f6330a6887f270052cc510": [
+      {
+        "objectId": "7b9191b49b4a2081e044bb787c8e6cd665f4ef6ab4f6330a6887f270052cc510",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "log",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 59,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "fe00a60f675cf772aef4ddbda13ef1bd2dd9ea598102c8df73e6a299d0456c42": [
+      {
+        "objectId": "fe00a60f675cf772aef4ddbda13ef1bd2dd9ea598102c8df73e6a299d0456c42",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "sample",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 60,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "4281a2ad607c00da7c5fc480299b83aac93e4660213ddd2a8d4d0a228adc5946": [
+      {
+        "objectId": "4281a2ad607c00da7c5fc480299b83aac93e4660213ddd2a8d4d0a228adc5946",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "elicit",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 61,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "846b97e1b24155fc4a3994bcdb9b6503c12d80e051ac3d6789c1b5564b7bbc60": [
+      {
+        "objectId": "846b97e1b24155fc4a3994bcdb9b6503c12d80e051ac3d6789c1b5564b7bbc60",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "roots",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/everything/main.go",
+          "line": 62,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "c4d6ad944530c1b355e105521d5341e01444bb7119f6272f2edde9e26d671fcb": [
+      {
+        "objectId": "c4d6ad944530c1b355e105521d5341e01444bb7119f6272f2edde9e26d671fcb",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "create_entities",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 95,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "3eba14550a6a3cce52c3aebd6952500505544af27b43e9b02db587c7852a348a": [
+      {
+        "objectId": "3eba14550a6a3cce52c3aebd6952500505544af27b43e9b02db587c7852a348a",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "create_relations",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 99,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "e1a51d04dfb4ca4d43b0fc8acbda79ca85e69e8644d3c4839e7215aab340312f": [
+      {
+        "objectId": "e1a51d04dfb4ca4d43b0fc8acbda79ca85e69e8644d3c4839e7215aab340312f",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "add_observations",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 103,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "32229b7b27755415b90056a0579c10c3976d3998e202652afb420c1a2f04e1f1": [
+      {
+        "objectId": "32229b7b27755415b90056a0579c10c3976d3998e202652afb420c1a2f04e1f1",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "delete_entities",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 107,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "c50f002cfd5f702e1ced7a7f18e2d8486ccac05e135809adeb61cc04427186b8": [
+      {
+        "objectId": "c50f002cfd5f702e1ced7a7f18e2d8486ccac05e135809adeb61cc04427186b8",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "delete_observations",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 111,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "90532a62a6945039ceb0e194f5cbe4a1b7f7b7a5a26228f6d4cef60a134d4315": [
+      {
+        "objectId": "90532a62a6945039ceb0e194f5cbe4a1b7f7b7a5a26228f6d4cef60a134d4315",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "delete_relations",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 115,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "2083556a56a3ebd4955169cfb23046b208bcf9bf54423869e902d5505be2d97e": [
+      {
+        "objectId": "2083556a56a3ebd4955169cfb23046b208bcf9bf54423869e902d5505be2d97e",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "read_graph",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 119,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "2dc04cbb2826fc5f135dde124ae87e2e86efb7d7a34afe1ccf245f209a282264": [
+      {
+        "objectId": "2dc04cbb2826fc5f135dde124ae87e2e86efb7d7a34afe1ccf245f209a282264",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "search_nodes",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 123,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "1a4a48d6b219354d00d3f414446730dbe4d9add5244d7c4b417ae741e32ea709": [
+      {
+        "objectId": "1a4a48d6b219354d00d3f414446730dbe4d9add5244d7c4b417ae741e32ea709",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "open_nodes",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/main.go",
+          "line": 127,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "cb42c3b805586588dc0155053ee99d6d025a7d484cd6bcf191b80939dd1aa2bb": [
+      {
+        "objectId": "cb42c3b805586588dc0155053ee99d6d025a7d484cd6bcf191b80939dd1aa2bb",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "start_thinking",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sequentialthinking/main.go",
+          "line": 502,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "dd21f7ce9bd0515a60b057882dab67a7261a388e283f5850b8673c6baad7b200": [
+      {
+        "objectId": "dd21f7ce9bd0515a60b057882dab67a7261a388e283f5850b8673c6baad7b200",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "continue_thinking",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sequentialthinking/main.go",
+          "line": 507,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "95f760fae5c2c481a7fd5690cebe8440570e253d6c67eedd1f06d1d1c53403fc": [
+      {
+        "objectId": "95f760fae5c2c481a7fd5690cebe8440570e253d6c67eedd1f06d1d1c53403fc",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "review_thinking",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sequentialthinking/main.go",
+          "line": 512,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "5f81be083ec03f3526d0f7f0f9b7f77b8c0d5bb140e2b858eaa80dfc6ad4012c": [
+      {
+        "objectId": "5f81be083ec03f3526d0f7f0f9b7f77b8c0d5bb140e2b858eaa80dfc6ad4012c",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet1",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sse/main.go",
+          "line": 51,
+          "column": 23,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "2a987e9732167d17d9ca03e4faffab2405ebe6d0381548dee2f5e8ff5375b954": [
+      {
+        "objectId": "2a987e9732167d17d9ca03e4faffab2405ebe6d0381548dee2f5e8ff5375b954",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "greet2",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/sse/main.go",
+          "line": 54,
+          "column": 23,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "f5b329af9c70247cd22be0fa2f0adf419281e720645bb3779c3515a8e8183509": [
+      {
+        "objectId": "f5b329af9c70247cd22be0fa2f0adf419281e720645bb3779c3515a8e8183509",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "simple greeting",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 131,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "5beed2513dd55be821a3f7ad64fcfdaae2d26c5a57b7fa50891190fab3c42cd8": [
+      {
+        "objectId": "5beed2513dd55be821a3f7ad64fcfdaae2d26c5a57b7fa50891190fab3c42cd8",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "manual greeting",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 140,
+          "column": 17,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "1de793cf30709740c269cf6cef5aec47f0161d2fbb9f4f1a9e8b04d1b9c81971": [
+      {
+        "objectId": "1de793cf30709740c269cf6cef5aec47f0161d2fbb9f4f1a9e8b04d1b9c81971",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "unvalidated greeting",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 148,
+          "column": 17,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "eae63c5ed582c026da9e4913153ed7fd78b853fa202512fdd51fa74764efad4e": [
+      {
+        "objectId": "eae63c5ed582c026da9e4913153ed7fd78b853fa202512fdd51fa74764efad4e",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "customized greeting 1",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 165,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "ef2662f6a22822e6914af85ea5268ce679bdeabe7fdf5fde2609855ae50d4cbb": [
+      {
+        "objectId": "ef2662f6a22822e6914af85ea5268ce679bdeabe7fdf5fde2609855ae50d4cbb",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "customized greeting 2",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/toolschemas/main.go",
+          "line": 176,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "ea2407a1ff35d05b120a1be9df25134afd0148601e49a64db8e4cfbd3f583a72": [
+      {
+        "objectId": "ea2407a1ff35d05b120a1be9df25134afd0148601e49a64db8e4cfbd3f583a72",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "makeProgress",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/mcp_example_test.go",
+          "line": 62,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "8f34419d061170ca587c77d279ba76ea6ab39f01475b2200c1d3f717be89ce88": [
+      {
+        "objectId": "8f34419d061170ca587c77d279ba76ea6ab39f01475b2200c1d3f717be89ce88",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "slow",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/mcp_example_test.go",
+          "line": 120,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "753bbe1d373dcef6c51cfbda26da396eb10065a69a48623ebe30d1d2866eee4c": [
+      {
+        "objectId": "753bbe1d373dcef6c51cfbda26da396eb10065a69a48623ebe30d1d2866eee4c",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "add",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/sse_example_test.go",
+          "line": 32,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "8428b216321703168e09fd828348336478fe59bebdfd5bd548b5de67fc751279": [
+      {
+        "objectId": "8428b216321703168e09fd828348336478fe59bebdfd5bd548b5de67fc751279",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "weather",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/streamable_bench_test.go",
+          "line": 36,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "8428b216321703168e09fd828348336478fe59bebdfd5bd548b5de67fc751279",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "weather",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/tool_example_test.go",
+          "line": 224,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "a4aac8153ca459f0c8ec52b303b6d9ce4f5f7a73165a197d8221f22c09280f79": [
+      {
+        "objectId": "a4aac8153ca459f0c8ec52b303b6d9ce4f5f7a73165a197d8221f22c09280f79",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "tools",
+        "key": "my_tool",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/tool_example_test.go",
+          "line": 93,
+          "column": 22,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "d467f88ef7873d408465bd0accd158dadc695e175847981822f23c4eed31f77b": [
+      {
+        "objectId": "d467f88ef7873d408465bd0accd158dadc695e175847981822f23c4eed31f77b",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references exec.Command\",\"examples/client/listfeatures/main.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/client/listfeatures/main.go",
+          "line": 55,
+          "column": 10,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "c2c28a1a4f1597d5a789b6704f99728fb09cb2ea602c77745a418be270bb6d25": [
+      {
+        "objectId": "c2c28a1a4f1597d5a789b6704f99728fb09cb2ea602c77745a418be270bb6d25",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.Getenv\",\"examples/server/distributed/main.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/distributed/main.go",
+          "line": 54,
+          "column": 10,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "63e2ac3608be7133fba39ba647ccc4f89f6bf7d03cdf620a605af86a32412118": [
+      {
+        "objectId": "63e2ac3608be7133fba39ba647ccc4f89f6bf7d03cdf620a605af86a32412118",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references exec.CommandContext\",\"examples/server/distributed/main.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/distributed/main.go",
+          "line": 88,
+          "column": 10,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "497ef4b000648b2703c3c24f281d7b5f3c9d852f766675de812d29c464ef0ca9": [
+      {
+        "objectId": "497ef4b000648b2703c3c24f281d7b5f3c9d852f766675de812d29c464ef0ca9",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.ReadFile\",\"examples/server/memory/kb.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/kb.go",
+          "line": 75,
+          "column": 15,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "dd3ed85e3f6f04545ddd99bd599d4aaec3361a36b0203c5656bc4f1216ac3193": [
+      {
+        "objectId": "dd3ed85e3f6f04545ddd99bd599d4aaec3361a36b0203c5656bc4f1216ac3193",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.WriteFile\",\"examples/server/memory/kb.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/kb.go",
+          "line": 87,
+          "column": 12,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "261c16370ccb46fcd819eeed5b5abb07b45215b41997a6290056e6be0ea7dfa0": [
+      {
+        "objectId": "261c16370ccb46fcd819eeed5b5abb07b45215b41997a6290056e6be0ea7dfa0",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.WriteFile\",\"examples/server/memory/kb_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "examples/server/memory/kb_test.go",
+          "line": 233,
+          "column": 12,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "63aed2c2097c563381d9364358004c58ce345843527bc103d20289132ed11469": [
+      {
+        "objectId": "63aed2c2097c563381d9364358004c58ce345843527bc103d20289132ed11469",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.ReadFile\",\"internal/oauthex/auth_meta_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "internal/oauthex/auth_meta_test.go",
+          "line": 24,
+          "column": 15,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "63aed2c2097c563381d9364358004c58ce345843527bc103d20289132ed11469",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.ReadFile\",\"internal/oauthex/auth_meta_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "internal/oauthex/auth_meta_test.go",
+          "line": 40,
+          "column": 15,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "f9ef4594afcce9ac2201d44006c8a0dddd0be62c135ed7ab50cd9878f850ffa9": [
+      {
+        "objectId": "f9ef4594afcce9ac2201d44006c8a0dddd0be62c135ed7ab50cd9878f850ffa9",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references exec.Command\",\"internal/readme/client/client.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "internal/readme/client/client.go",
+          "line": 23,
+          "column": 46,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "3de6050f2442096234cb738c4422f50b867b860598a53a4b8545834167a2f794": [
+      {
+        "objectId": "3de6050f2442096234cb738c4422f50b867b860598a53a4b8545834167a2f794",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.Getenv\",\"mcp/cmd_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 40,
+          "column": 13,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "330f7f671b8d78fe6e738d7f619282e9953b4f910f4bc5c202b443fc8bb6310a": [
+      {
+        "objectId": "330f7f671b8d78fe6e738d7f619282e9953b4f910f4bc5c202b443fc8bb6310a",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references exec.Command\",\"mcp/cmd_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 248,
+          "column": 9,
+          "parser": "tree-sitter"
+        }
+      },
+      {
+        "objectId": "330f7f671b8d78fe6e738d7f619282e9953b4f910f4bc5c202b443fc8bb6310a",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references exec.Command\",\"mcp/cmd_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/cmd_test.go",
+          "line": 298,
+          "column": 11,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "c68a9b2ac000687dc2cfb48377672733a31e7c619dd4283390153829890551a7": [
+      {
+        "objectId": "c68a9b2ac000687dc2cfb48377672733a31e7c619dd4283390153829890551a7",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.WriteFile\",\"mcp/conformance_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/conformance_test.go",
+          "line": 316,
+          "column": 13,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "dca8ffb4d61380ef8c3fd28e798f1c7db101674af1ec44ac493a0c3556306985": [
+      {
+        "objectId": "dca8ffb4d61380ef8c3fd28e798f1c7db101674af1ec44ac493a0c3556306985",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.ReadFile\",\"mcp/conformance_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/conformance_test.go",
+          "line": 337,
+          "column": 18,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "c400ede8d6f1aa2ea4821e0796bed78a382069cee2210bf6f8ec0808db82b465": [
+      {
+        "objectId": "c400ede8d6f1aa2ea4821e0796bed78a382069cee2210bf6f8ec0808db82b465",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references os.Open\",\"mcp/resource_pre_go124.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/resource_pre_go124.go",
+          "line": 18,
+          "column": 15,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "c2d8ce98e53f1335f59383d17bcfd2d86e4ab42aaa7ba18b208246568d59766f": [
+      {
+        "objectId": "c2d8ce98e53f1335f59383d17bcfd2d86e4ab42aaa7ba18b208246568d59766f",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references http.Post\",\"mcp/sse_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/sse_test.go",
+          "line": 96,
+          "column": 20,
+          "parser": "tree-sitter"
+        }
+      }
+    ],
+    "bbc155caac0fd9e10515c8df3c769119ab1da7ff31bdc802b60e72255f27ed83": [
+      {
+        "objectId": "bbc155caac0fd9e10515c8df3c769119ab1da7ff31bdc802b60e72255f27ed83",
+        "serviceKey": "efb6455c3b560c2dc147e1e37b95e40ffd8deb429206611f2dd5b8290303e13f",
+        "kind": "finding",
+        "key": "[\"Source references http.NewRequest\",\"mcp/streamable_example_test.go\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "layer": "static",
+          "member": "mcp/streamable_example_test.go",
+          "line": 72,
+          "column": 17,
+          "parser": "tree-sitter"
+        }
+      }
+    ]
+  },
+  "reportId": "r-b66365c2ddf7472aa8f341b7fdf090d7",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "92252b2b58d5d0778aa28515ff984021a89a69221b6fcb10fb62aa2b3a834536",
+      "objectId": "a0bdfdefb78756c795103cca08b531b1db65deb419a5c630d7411e713e32fe18",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "4111747f7077640104583688abfdf5126e67e916b036a9ea704c2feb68b7cc61",
+      "objectId": "7dd3908f4423bde36a5db1326c154bc6a3fab93b34cbe0fb502092d9e144342d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "decc3a331b3a54086a83da51372fba720744c744ac79070887e8be272a1194f2",
+      "objectId": "7e38c2555df88457fd9a72e9f67a756e346c36f829fe3f2cc5e9c2e0e2bb157d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "285a2b557212847bae7e566c9f1d677cc54c55aba0ae1e372f1e5dfb08a34daa",
+      "objectId": "1145dc5f4eb715a728b5915b70d6f42b6376492936969fdde84f9febcd3e82f3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "fa5ed536af3afc60e3bd4a98f471e1b9d0c2630ace0f962c41f3411dd3ea5a64",
+      "objectId": "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "4acbccb7eb4f829bc09658e0ecbd4438b896a6ea223974a77f8e2b9d412cb152",
+      "objectId": "f1d37aa89f61ed1b4ed64dc616dc429536f43157a5d0c24615d3c8161d9ceb15",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "6d8c3a372d7748960e91bb6b2d00815f5c9c042923a5294ba6ac2791b6aeb43e",
+      "objectId": "478edf35e3d40d9a7968a00d3023f1af81e863429a3b6f7e4587ad1e88e1124a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e00555c936c6128401de12bb783bae85b3b190d6c51b1e0d8127c6c9272f3a6f",
+      "objectId": "bed25a4aabba35f1b57f33604597a23f5643db911034bc3bc2d0a770612a4c9a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "2abbe755078804bc56a0bee01526b6bcb56f130c93b132dafdc4cd31c9f4e8d5",
+      "objectId": "7b9191b49b4a2081e044bb787c8e6cd665f4ef6ab4f6330a6887f270052cc510",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "f82ac68b87a97fd629986d787b9483e0139baa18d7343afbae5f0587008fad4c",
+      "objectId": "fe00a60f675cf772aef4ddbda13ef1bd2dd9ea598102c8df73e6a299d0456c42",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "42ba57d4d3ba1e1412924c2569c2af6d48407b1a67dd54c0eaa863c7cd1f2a70",
+      "objectId": "4281a2ad607c00da7c5fc480299b83aac93e4660213ddd2a8d4d0a228adc5946",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "f0cfa32abf1418a269b42a25e899b9bee67fe78cce069888de2b03b5cbc3630a",
+      "objectId": "846b97e1b24155fc4a3994bcdb9b6503c12d80e051ac3d6789c1b5564b7bbc60",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "b19cf9f2cbbf23bf386063142677e69fb9a38fc683de0636bc60873af058c6fa",
+      "objectId": "c4d6ad944530c1b355e105521d5341e01444bb7119f6272f2edde9e26d671fcb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "6fc9b69ae79eda3cf5d3b902248e264b105db48f2f037b4cd6cc412e255b755f",
+      "objectId": "3eba14550a6a3cce52c3aebd6952500505544af27b43e9b02db587c7852a348a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a9dcb08cebc7eee0e16ad7e91dc0b843b6f2d81b519197b104d3f7387992b17c",
+      "objectId": "e1a51d04dfb4ca4d43b0fc8acbda79ca85e69e8644d3c4839e7215aab340312f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a94ed01f7089ca7a81a0ce4b395c0dfb69b3485e8d60da233aa63e7b4f5f9373",
+      "objectId": "32229b7b27755415b90056a0579c10c3976d3998e202652afb420c1a2f04e1f1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "d4315d83c6e46eb13931f6c52cceb4d9f64b1e2b46abc170f2edd87f6a2b81eb",
+      "objectId": "c50f002cfd5f702e1ced7a7f18e2d8486ccac05e135809adeb61cc04427186b8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "52c7e7168bef84068496d7d10d067a58457341baa3ebea88051dfd9ff8b7b706",
+      "objectId": "90532a62a6945039ceb0e194f5cbe4a1b7f7b7a5a26228f6d4cef60a134d4315",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "75c243ee56f2076be6f72ab0999025b31210877bc31a925a6aa85187305f3e95",
+      "objectId": "2083556a56a3ebd4955169cfb23046b208bcf9bf54423869e902d5505be2d97e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "809a2b97ba8d077e00ea11d03b44ba1eaf162f494608f097a16002deb76caa5a",
+      "objectId": "2dc04cbb2826fc5f135dde124ae87e2e86efb7d7a34afe1ccf245f209a282264",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "6cb351a7269d94058090dbc8bb7429a828f7bebea4bc8b16e85937b0a2979b16",
+      "objectId": "1a4a48d6b219354d00d3f414446730dbe4d9add5244d7c4b417ae741e32ea709",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "7067b83cc3139f45d8fd977ab9c0f9c2f867bf9b00659c30605007fe49035094",
+      "objectId": "cb42c3b805586588dc0155053ee99d6d025a7d484cd6bcf191b80939dd1aa2bb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "367be1bc2f6ef890aad13bdeb77b9d503ce193bead2db4b33f1530a8c83aac94",
+      "objectId": "dd21f7ce9bd0515a60b057882dab67a7261a388e283f5850b8673c6baad7b200",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "4764f66b53786233f37a16ae052860759b5c3141bc1ce5c7314bc30511a868bb",
+      "objectId": "95f760fae5c2c481a7fd5690cebe8440570e253d6c67eedd1f06d1d1c53403fc",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "125ed88b13dbb3bfb2be8f3db68a070317c7b74964366609ff21ce93f4d45c24",
+      "objectId": "5f81be083ec03f3526d0f7f0f9b7f77b8c0d5bb140e2b858eaa80dfc6ad4012c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ccb974cdc81c10dc88864989db7fa859ffda2b71c3c4242c0b7052bc110e277c",
+      "objectId": "2a987e9732167d17d9ca03e4faffab2405ebe6d0381548dee2f5e8ff5375b954",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c99d685cc7d7144ca6503d97515bc03e215642c3ba9b109c6a34b5459baf17d5",
+      "objectId": "f5b329af9c70247cd22be0fa2f0adf419281e720645bb3779c3515a8e8183509",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "b1dfb4c4772e2f37f959ac21571d158c2f9333e0ba24ca9ed6f9976db53cc4b3",
+      "objectId": "5beed2513dd55be821a3f7ad64fcfdaae2d26c5a57b7fa50891190fab3c42cd8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "bf47e3020b3bd041324ff230cce4077618da21600102cbf2d3ea3e3c279a0d43",
+      "objectId": "1de793cf30709740c269cf6cef5aec47f0161d2fbb9f4f1a9e8b04d1b9c81971",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ab88f1414eeea7f104b97f7056fbaea668ddc378db913c29ed22edbe8099d64b",
+      "objectId": "eae63c5ed582c026da9e4913153ed7fd78b853fa202512fdd51fa74764efad4e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9c055241b6db0594c6a1272cae936584f6c878c0817c8d97e381d56787bf6f44",
+      "objectId": "ef2662f6a22822e6914af85ea5268ce679bdeabe7fdf5fde2609855ae50d4cbb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a6897a6bb19200d09f5c158e52e60835a7e309b812614dc8f352dc79c4923fb2",
+      "objectId": "ea2407a1ff35d05b120a1be9df25134afd0148601e49a64db8e4cfbd3f583a72",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9e432110da261dbc6add0f5bb0b45ef3a541d3569fb7a3f19311cf73b5f4d01c",
+      "objectId": "8f34419d061170ca587c77d279ba76ea6ab39f01475b2200c1d3f717be89ce88",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9e4a1c8b6cfbd08c20cd8c8085aae5611b17af1674620008f21d067b88d7475e",
+      "objectId": "753bbe1d373dcef6c51cfbda26da396eb10065a69a48623ebe30d1d2866eee4c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "1f0167c1f55e26953c5d535d6dafe16dff60d6806b5f17275c1e25bff6c15e5a",
+      "objectId": "8428b216321703168e09fd828348336478fe59bebdfd5bd548b5de67fc751279",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "591caa93bff3c6e671dc124af5db37050b679ff749f8150fabf05a68263ab934",
+      "objectId": "a4aac8153ca459f0c8ec52b303b6d9ce4f5f7a73165a197d8221f22c09280f79",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "f03912d25a4d658b431fdeef8e66d3a5c4d11d24d632f52e49d213d3baf509d3",
+      "objectId": "d467f88ef7873d408465bd0accd158dadc695e175847981822f23c4eed31f77b",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6c1c4c10baeb4a6656d4da8466005461af600b2cdcf4db5bc322aab689a76288",
+      "objectId": "c2c28a1a4f1597d5a789b6704f99728fb09cb2ea602c77745a418be270bb6d25",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "124fe3b8619bf4eac04425c2e54c942526860591e1234f804d12f2be70f4a553",
+      "objectId": "63e2ac3608be7133fba39ba647ccc4f89f6bf7d03cdf620a605af86a32412118",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e472c25a60cc1a374c6b7d1497cdbbcecddec3a8bde98bdc6f5458a12c768594",
+      "objectId": "497ef4b000648b2703c3c24f281d7b5f3c9d852f766675de812d29c464ef0ca9",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4b282554ab5f9f42093fc0707415e467e4522b0383dbaa391a9bf4327a7eba56",
+      "objectId": "dd3ed85e3f6f04545ddd99bd599d4aaec3361a36b0203c5656bc4f1216ac3193",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9c5051bfa4fab0892cb56db8d41e6d397f26941b17fd6cc383c6b9a11e6ee12c",
+      "objectId": "261c16370ccb46fcd819eeed5b5abb07b45215b41997a6290056e6be0ea7dfa0",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c1f9367df7dc07c0b19001f8786012a542b840a35328003409f9368bb2e3402e",
+      "objectId": "63aed2c2097c563381d9364358004c58ce345843527bc103d20289132ed11469",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "6fe4f0464cabe1fb1aa465ecc24af20be2d3778fb23642639884dde8490d96f0",
+      "objectId": "f9ef4594afcce9ac2201d44006c8a0dddd0be62c135ed7ab50cd9878f850ffa9",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "cf50b5c8a3f2aed59b778036497d45fcfef9ebeb0a2725f3c1b460dd6affc8a8",
+      "objectId": "3de6050f2442096234cb738c4422f50b867b860598a53a4b8545834167a2f794",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "7d0bb4786988cd1279b15d39c96775274ccba261e4f151849814cc657f9962cf",
+      "objectId": "330f7f671b8d78fe6e738d7f619282e9953b4f910f4bc5c202b443fc8bb6310a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "a1e73781aabad6761550fcc544fac5e7cc7fa1d333283c0de622680a43bac6fd",
+      "objectId": "c68a9b2ac000687dc2cfb48377672733a31e7c619dd4283390153829890551a7",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c2ebfca94919ee66464e027405f35c4d79689717ef7214188ea5a15be1b47c5c",
+      "objectId": "dca8ffb4d61380ef8c3fd28e798f1c7db101674af1ec44ac493a0c3556306985",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5e10bb2016f092c0f4fbc4bf4ec88812ebe7c7a4e83920c36347f5785a2cad48",
+      "objectId": "c400ede8d6f1aa2ea4821e0796bed78a382069cee2210bf6f8ec0808db82b465",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "68c147c4a369dcd6e30b0546fc485a78e08d91cf83716921f5d4197a6e6e6e59",
+      "objectId": "c2d8ce98e53f1335f59383d17bcfd2d86e4ab42aaa7ba18b208246568d59766f",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "346952cd168013ff8f1ca9510bfe3bd3e7f475a0d3e3e059d00d3daf7badc674",
+      "objectId": "bbc155caac0fd9e10515c8df3c769119ab1da7ff31bdc802b60e72255f27ed83",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "499ed5ec7ed8ae25b6939e03d0b0f8388903ee8a8b8afe6fc0c01d60d95e86af",
+      "objectId": "baa1b93d9bbf5ed0bf4c8c707b753decc0740eb4d7e390936ba6370526ab0398",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "a0bdfdefb78756c795103cca08b531b1db65deb419a5c630d7411e713e32fe18",
+    "7dd3908f4423bde36a5db1326c154bc6a3fab93b34cbe0fb502092d9e144342d",
+    "7e38c2555df88457fd9a72e9f67a756e346c36f829fe3f2cc5e9c2e0e2bb157d",
+    "1145dc5f4eb715a728b5915b70d6f42b6376492936969fdde84f9febcd3e82f3",
+    "dfa3dac95ad2ae6fbfc7114a366887686718ba7a0ba674991d7ac9020b733a73",
+    "f1d37aa89f61ed1b4ed64dc616dc429536f43157a5d0c24615d3c8161d9ceb15",
+    "478edf35e3d40d9a7968a00d3023f1af81e863429a3b6f7e4587ad1e88e1124a",
+    "bed25a4aabba35f1b57f33604597a23f5643db911034bc3bc2d0a770612a4c9a",
+    "7b9191b49b4a2081e044bb787c8e6cd665f4ef6ab4f6330a6887f270052cc510",
+    "fe00a60f675cf772aef4ddbda13ef1bd2dd9ea598102c8df73e6a299d0456c42",
+    "4281a2ad607c00da7c5fc480299b83aac93e4660213ddd2a8d4d0a228adc5946",
+    "846b97e1b24155fc4a3994bcdb9b6503c12d80e051ac3d6789c1b5564b7bbc60",
+    "c4d6ad944530c1b355e105521d5341e01444bb7119f6272f2edde9e26d671fcb",
+    "3eba14550a6a3cce52c3aebd6952500505544af27b43e9b02db587c7852a348a",
+    "e1a51d04dfb4ca4d43b0fc8acbda79ca85e69e8644d3c4839e7215aab340312f",
+    "32229b7b27755415b90056a0579c10c3976d3998e202652afb420c1a2f04e1f1",
+    "c50f002cfd5f702e1ced7a7f18e2d8486ccac05e135809adeb61cc04427186b8",
+    "90532a62a6945039ceb0e194f5cbe4a1b7f7b7a5a26228f6d4cef60a134d4315",
+    "2083556a56a3ebd4955169cfb23046b208bcf9bf54423869e902d5505be2d97e",
+    "2dc04cbb2826fc5f135dde124ae87e2e86efb7d7a34afe1ccf245f209a282264",
+    "1a4a48d6b219354d00d3f414446730dbe4d9add5244d7c4b417ae741e32ea709",
+    "cb42c3b805586588dc0155053ee99d6d025a7d484cd6bcf191b80939dd1aa2bb",
+    "dd21f7ce9bd0515a60b057882dab67a7261a388e283f5850b8673c6baad7b200",
+    "95f760fae5c2c481a7fd5690cebe8440570e253d6c67eedd1f06d1d1c53403fc",
+    "5f81be083ec03f3526d0f7f0f9b7f77b8c0d5bb140e2b858eaa80dfc6ad4012c",
+    "2a987e9732167d17d9ca03e4faffab2405ebe6d0381548dee2f5e8ff5375b954",
+    "f5b329af9c70247cd22be0fa2f0adf419281e720645bb3779c3515a8e8183509",
+    "5beed2513dd55be821a3f7ad64fcfdaae2d26c5a57b7fa50891190fab3c42cd8",
+    "1de793cf30709740c269cf6cef5aec47f0161d2fbb9f4f1a9e8b04d1b9c81971",
+    "eae63c5ed582c026da9e4913153ed7fd78b853fa202512fdd51fa74764efad4e",
+    "ef2662f6a22822e6914af85ea5268ce679bdeabe7fdf5fde2609855ae50d4cbb",
+    "ea2407a1ff35d05b120a1be9df25134afd0148601e49a64db8e4cfbd3f583a72",
+    "8f34419d061170ca587c77d279ba76ea6ab39f01475b2200c1d3f717be89ce88",
+    "753bbe1d373dcef6c51cfbda26da396eb10065a69a48623ebe30d1d2866eee4c",
+    "8428b216321703168e09fd828348336478fe59bebdfd5bd548b5de67fc751279",
+    "a4aac8153ca459f0c8ec52b303b6d9ce4f5f7a73165a197d8221f22c09280f79",
+    "63aed2c2097c563381d9364358004c58ce345843527bc103d20289132ed11469",
+    "330f7f671b8d78fe6e738d7f619282e9953b4f910f4bc5c202b443fc8bb6310a",
+    "baa1b93d9bbf5ed0bf4c8c707b753decc0740eb4d7e390936ba6370526ab0398"
+  ]
+}

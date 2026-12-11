@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-06T18:22:40+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "daa0358ae41bd1896045479f839425391e1b14c6c123bd59fb297712027bbcee",
+    "name": "@modelcontextprotocol/server-puppeteer",
+    "version": "2025.5.12",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 114,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk",
+      "puppeteer"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-puppeteer",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "installationConditions": [
+      {
+        "condition": "Set ALLOW_DANGEROUS=true only if you intend to override the default safety check.",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 124,
+            "column": 63,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 124,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "PUPPETEER_LAUNCH_OPTIONS",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 114,
+            "column": 32,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "ALLOW_DANGEROUS",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 124,
+            "column": 63,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "DOCKER_CONTAINER",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 143,
+            "column": 52,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 1,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Set ALLOW_DANGEROUS=true only if you intend to override the default safety check."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-fd29912a2e558a5945cc8868427920ecfe53cacb83eb4a70925233b486789aa4",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-puppeteer",
+  "immutableRef": "sha256:daa0358ae41bd1896045479f839425391e1b14c6c123bd59fb297712027bbcee",
+  "context": {},
+  "serviceKey": "cf4d359ad26ce714aaf9fd60cca701da134eb928290013c9e6194039c1d6a1ec",
+  "serviceBindings": {
+    "mcp-server-puppeteer": "cf4d359ad26ce714aaf9fd60cca701da134eb928290013c9e6194039c1d6a1ec"
+  },
+  "inventory": {
+    "386ea9d5effd08423150b02873884c72e7f4e08c7427e83a4871576cd494ae19": [
+      {
+        "objectId": "386ea9d5effd08423150b02873884c72e7f4e08c7427e83a4871576cd494ae19",
+        "serviceKey": "cf4d359ad26ce714aaf9fd60cca701da134eb928290013c9e6194039c1d6a1ec",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "169e6eeea0197fa1fcca105479ea577a0655117f9f61a9ec78d5d552a320fe27": [
+      {
+        "objectId": "169e6eeea0197fa1fcca105479ea577a0655117f9f61a9ec78d5d552a320fe27",
+        "serviceKey": "cf4d359ad26ce714aaf9fd60cca701da134eb928290013c9e6194039c1d6a1ec",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 114,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-8d037a8294bb438c913ca4ade61ec426",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "4a1f8a46df1603332d880daa55bb296d77f8de39785f633e98c3477bcc3115d8",
+      "objectId": "386ea9d5effd08423150b02873884c72e7f4e08c7427e83a4871576cd494ae19",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "050628b51d661e2a9f209d84babf08cbaa1e628e18949e28c44d5bc0f8bd1ca4",
+      "objectId": "169e6eeea0197fa1fcca105479ea577a0655117f9f61a9ec78d5d552a320fe27",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ac720f441fd262a515829dcef9007abe795f8d7f0dc2829f93057c7f648860a5",
+      "objectId": "d5d3c0bfe83650b42b5b26c569113f83f364ad5954a9303efab5d7d6adcaf159",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d5d3c0bfe83650b42b5b26c569113f83f364ad5954a9303efab5d7d6adcaf159"
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.1",
+  "observedAt": "2026-12-04T06:04:15+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "binary_capabilities",
+    "format_analysis",
+    "input"
+  ],
+  "source": {
+    "kind": "binary",
+    "input": "github-mcp-server",
+    "sha256": "4d7072dd50e048ce78d919d0d45f66237157d66a3ec67ec8cf2ab137b6f20fc8",
+    "format": "Mach-O",
+    "arch": "arm64"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "binary_capabilities": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "binary": {
+      "format": "Mach-O",
+      "arch": "arm64",
+      "bits": 64,
+      "cpuSubtype": 0,
+      "importedLibraries": [
+        "/usr/lib/libSystem.B.dylib",
+        "/usr/lib/libresolv.9.dylib",
+        "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+        "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+      ],
+      "signatureCommandPresent": true,
+      "codeSignature": {
+        "publisherTrust": "unavailable",
+        "notarization": "unavailable",
+        "basis": "embedded CodeDirectory executable page hashes only",
+        "pageIntegrity": "integrity_verified"
+      },
+      "localSectionSymbolCount": 0,
+      "nativeCodeRegions": [
+        {
+          "name": "__text",
+          "offset": 4096,
+          "size": 9649476
+        }
+      ],
+      "packerIndicators": [],
+      "offlineMetadata": {
+        "parser": "LIEF",
+        "version": "0.17.3-03aca30b",
+        "state": "partial",
+        "sections": [
+          {
+            "name": "__text",
+            "offset": 4096,
+            "size": 9649476
+          },
+          {
+            "name": "__symbol_stub1",
+            "offset": 9653600,
+            "size": 1560
+          },
+          {
+            "name": "__rodata",
+            "offset": 9655168,
+            "size": 5175865
+          },
+          {
+            "name": "__gopclntab",
+            "offset": 14831040,
+            "size": 8936894
+          },
+          {
+            "name": "__rodata",
+            "offset": 23773184,
+            "size": 209352
+          },
+          {
+            "name": "__go_type",
+            "offset": 23982544,
+            "size": 3648152
+          },
+          {
+            "name": "__go_func",
+            "offset": 27630696,
+            "size": 9872
+          },
+          {
+            "name": "__got",
+            "offset": 27640568,
+            "size": 1040
+          },
+          {
+            "name": "__go_buildinfo",
+            "offset": 27656192,
+            "size": 3664
+          },
+          {
+            "name": "__go_fipsinfo",
+            "offset": 27659872,
+            "size": 120
+          },
+          {
+            "name": "__go_module",
+            "offset": 27660000,
+            "size": 568
+          },
+          {
+            "name": "__noptrdata",
+            "offset": 27660576,
+            "size": 330881
+          },
+          {
+            "name": "__data",
+            "offset": 27991488,
+            "size": 124242
+          },
+          {
+            "name": "__bss",
+            "offset": 0,
+            "size": 176088
+          },
+          {
+            "name": "__noptrbss",
+            "offset": 0,
+            "size": 33615432
+          }
+        ],
+        "uuid": "bee3062541113c71a43211aa3834bba5",
+        "codeSignature": {
+          "commandPresent": true,
+          "notarization": "unavailable"
+        },
+        "importNames": [
+          "_CFArrayAppendValue",
+          "_CFArrayCreateMutable",
+          "_CFArrayGetCount",
+          "_CFArrayGetValueAtIndex",
+          "_CFDataCreate",
+          "_CFDataGetBytePtr",
+          "_CFDataGetLength",
+          "_CFDateCreate",
+          "_CFErrorCopyDescription",
+          "_CFErrorGetCode",
+          "_CFRelease",
+          "_CFStringCreateExternalRepresentation",
+          "_CFStringCreateWithBytes",
+          "_SecCertificateCopyData",
+          "_SecCertificateCreateWithData",
+          "_SecPolicyCreateSSL",
+          "_SecTrustCopyCertificateChain",
+          "_SecTrustCreateWithCertificates",
+          "_SecTrustEvaluateWithError",
+          "_SecTrustSetVerifyDate",
+          "___error",
+          "__exit",
+          "_accept",
+          "_arc4random_buf",
+          "_bind",
+          "_chdir",
+          "_chmod",
+          "_chown",
+          "_chroot",
+          "_clock_gettime",
+          "_close",
+          "_closedir",
+          "_connect",
+          "_dup",
+          "_dup2",
+          "_execve",
+          "_faccessat",
+          "_fchdir",
+          "_fchmod",
+          "_fchown",
+          "_fcntl",
+          "_fdopendir",
+          "_fork",
+          "_freeaddrinfo",
+          "_fstat",
+          "_fstatat",
+          "_fsync",
+          "_ftruncate",
+          "_gai_strerror",
+          "_getaddrinfo",
+          "_getcwd",
+          "_getpeername",
+          "_getpid",
+          "_getrlimit",
+          "_getsockname",
+          "_getsockopt",
+          "_ioctl",
+          "_issetugid",
+          "_kevent",
+          "_kill",
+          "_kqueue",
+          "_listen",
+          "_lseek",
+          "_lstat",
+          "_mach_absolute_time",
+          "_mach_timebase_info",
+          "_madvise",
+          "_mkdir",
+          "_mlock",
+          "_mmap",
+          "_munmap",
+          "_notify_is_valid_token",
+          "_open",
+          "_openat",
+          "_pipe",
+          "_pread",
+          "_pthread_attr_getstacksize",
+          "_pthread_attr_init",
+          "_pthread_attr_setdetachstate",
+          "_pthread_cond_init",
+          "_pthread_cond_signal",
+          "_pthread_cond_timedwait_relative_np",
+          "_pthread_cond_wait",
+          "_pthread_create",
+          "_pthread_key_create",
+          "_pthread_kill",
+          "_pthread_mutex_init",
+          "_pthread_mutex_lock",
+          "_pthread_mutex_unlock",
+          "_pthread_self",
+          "_pthread_setspecific",
+          "_pthread_sigmask",
+          "_ptrace",
+          "_pwrite",
+          "_raise",
+          "_read",
+          "_readdir_r",
+          "_readlink",
+          "_readlinkat",
+          "_recvfrom",
+          "_recvmsg",
+          "_rename",
+          "_rmdir",
+          "_sendfile",
+          "_sendmsg",
+          "_sendto",
+          "_setgid",
+          "_setgroups",
+          "_setpgid",
+          "_setrlimit",
+          "_setsid",
+          "_setsockopt",
+          "_setuid",
+          "_shutdown",
+          "_sigaction",
+          "_sigaltstack",
+          "_socket",
+          "_stat",
+          "_symlink",
+          "_sysctl",
+          "_sysctlbyname",
+          "_unlink",
+          "_unlinkat",
+          "_usleep",
+          "_utimensat",
+          "_utimes",
+          "_wait4",
+          "_write",
+          "_writev",
+          "_xpc_date_create_from_current"
+        ]
+      }
+    },
+    "architectures": [
+      "arm64:0"
+    ],
+    "limitations": [
+      "Structural, packer and optional offline signature evidence; publisher trust, notarization, revocation and decompilation unavailable."
+    ],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-d0ec3f96f935af0a43f12939a1fb633b6a05ec8ed155ae9e772998df36beba54",
+  "sourceKind": "binary",
+  "subjectId": "binary:github-mcp-server",
+  "immutableRef": "sha256:4d7072dd50e048ce78d919d0d45f66237157d66a3ec67ec8cf2ab137b6f20fc8",
+  "context": {
+    "format": "Mach-O",
+    "arch": "[\"arm64:0\"]"
+  },
+  "serviceKey": "97514f1645e3b5b3e977ccaa44e99ed0a66c895c9a81037c90b206101a1f9be0",
+  "serviceBindings": {
+    "": "97514f1645e3b5b3e977ccaa44e99ed0a66c895c9a81037c90b206101a1f9be0"
+  },
+  "inventory": {},
+  "reportId": "r-f1529437eac64cec80c6c32663b40cc5",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "8d328f95546b2ddbfac02ce8f23c385b1a62c42f3deda096f93ef6831a71233f",
+      "objectId": "a72ed990b04bbb369dfae750c96331874121450c5479de23955a03b3325e56d2",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "a72ed990b04bbb369dfae750c96331874121450c5479de23955a03b3325e56d2"
+  ]
+}

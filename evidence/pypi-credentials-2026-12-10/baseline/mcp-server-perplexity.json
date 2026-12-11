@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T12:42:14+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_perplexity-0.1.2-py3-none-any.whl",
+    "sha256": "037c2efb70ca46b6ae6b05eb167bc1856d7d60be6119dd8aa18a62b94564043f",
+    "name": "mcp-server-perplexity",
+    "version": "0.1.2",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp"
+    ],
+    "entrypoints": {
+      "mcp-server-perplexity": "mcp_server_perplexity:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "ask_perplexity",
+        "evidence": {
+          "member": "mcp_server_perplexity/server.py",
+          "layer": "static",
+          "line": 20
+        }
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-perplexity",
+  "sourceId": "src-91ec7471c28ca5d5176ca276514fa94658d733e956994d78aa1ea7502275604c",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-perplexity\",\"wheel\"]",
+  "immutableRef": "sha256:037c2efb70ca46b6ae6b05eb167bc1856d7d60be6119dd8aa18a62b94564043f",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "de5dc0685d3f4a31736748b5b81e547bfb2daea86292ba68a3823fcbcbf6e997",
+  "serviceBindings": {
+    "mcp-server-perplexity": "de5dc0685d3f4a31736748b5b81e547bfb2daea86292ba68a3823fcbcbf6e997"
+  },
+  "inventory": {
+    "2214898818a4c999b1e31f4523c37e22dfae806826965a1ea520b94dc174443c": [
+      {
+        "objectId": "2214898818a4c999b1e31f4523c37e22dfae806826965a1ea520b94dc174443c",
+        "serviceKey": "de5dc0685d3f4a31736748b5b81e547bfb2daea86292ba68a3823fcbcbf6e997",
+        "kind": "tools",
+        "key": "ask_perplexity",
+        "check": "static_source",
+        "attributes": {},
+        "evidence": {
+          "member": "mcp_server_perplexity/server.py",
+          "layer": "static",
+          "line": 20
+        }
+      }
+    ]
+  },
+  "reportId": "r-ebeeda6e4c004a7f9456635b51f26624",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "96e073e7656cabcea10d23af7f7e9a2901b7be5b1540028aa01e6e79f422715a",
+      "objectId": "2214898818a4c999b1e31f4523c37e22dfae806826965a1ea520b94dc174443c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "43a75ee89cafbc60c9a054e2fcf64b757a45b0961936b58a037fe1c3a69c5b14",
+      "objectId": "ecb1a534a92ee1a8325e25e0e9354f3bd1825580327577a438a832b8f657243c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "2214898818a4c999b1e31f4523c37e22dfae806826965a1ea520b94dc174443c",
+    "ecb1a534a92ee1a8325e25e0e9354f3bd1825580327577a438a832b8f657243c"
+  ]
+}

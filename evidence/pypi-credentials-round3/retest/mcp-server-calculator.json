@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:44:21+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_calculator-0.2.1-py3-none-any.whl",
+    "sha256": "eda19514247f3445dc4d6c60365251543d6e65837ba4a132cb447e8e686e9c52",
+    "name": "mcp-server-calculator",
+    "version": "0.2.1",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp"
+    ],
+    "entrypoints": {
+      "mcp-server-calculator": "mcp_server_calculator:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "calculate",
+        "evidence": {
+          "member": "mcp_server_calculator/calculator.py",
+          "layer": "static",
+          "line": 55
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "09453341faf516eef1c86bdc600b0129a205e55f884124bc8137e761c8c0dd15",
+  "scannerDigest": "09453341faf516eef1c86bdc600b0129a205e55f884124bc8137e761c8c0dd15",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-calculator",
+  "sourceId": "src-baf956667cc5c1c6b82ed80f536fab67a12a00136717f719d8749eb7b171e1f2",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-calculator\",\"wheel\"]",
+  "immutableRef": "sha256:eda19514247f3445dc4d6c60365251543d6e65837ba4a132cb447e8e686e9c52",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "5493da3abbe1bd3bb73b8b9591e7a7c16216bdbaf364c1df5bfe167b0a124669",
+  "serviceBindings": {
+    "mcp-server-calculator": "5493da3abbe1bd3bb73b8b9591e7a7c16216bdbaf364c1df5bfe167b0a124669"
+  },
+  "inventory": {
+    "7837e9223a78ced0cdf22e83e8b3e47368a3d9a78901942d00ea1ec224985540": [
+      {
+        "objectId": "7837e9223a78ced0cdf22e83e8b3e47368a3d9a78901942d00ea1ec224985540",
+        "serviceKey": "5493da3abbe1bd3bb73b8b9591e7a7c16216bdbaf364c1df5bfe167b0a124669",
+        "kind": "tools",
+        "key": "calculate",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_calculator/calculator.py",
+          "layer": "static",
+          "line": 55
+        }
+      }
+    ]
+  },
+  "reportId": "r-948a5f884794433081211c5ff47a8076",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "e92fe11ed57b4724846f85c4e33e587dd4bfae1df8fdab3cf477467e24337304",
+      "objectId": "7837e9223a78ced0cdf22e83e8b3e47368a3d9a78901942d00ea1ec224985540",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "92525fb6d83bf33356075c1cb0a8125ef9f9fc6a20eb213505c57f86f99ab4f3",
+      "objectId": "8011b3dfdfe33236d86845fcefd6c42c89b72b7fb48e3ef00af184b5b56db70f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "7837e9223a78ced0cdf22e83e8b3e47368a3d9a78901942d00ea1ec224985540",
+    "8011b3dfdfe33236d86845fcefd6c42c89b72b7fb48e3ef00af184b5b56db70f"
+  ]
+}

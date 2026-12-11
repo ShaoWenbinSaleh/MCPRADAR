@@ -1,0 +1,2 @@
+Registered mcp-server-milvus, mcp-server-duckdb and mcp-server-chroma before looking at the samples. Fetch each PyPI wheel, keep failures, and check environment reads, configuration defaults and authentication paths. The initial run uses the previous round's fixed version; the post-fix retest is listed separately.
+On first collection the Chroma name returned 404 and the Milvus TLS connection was interrupted. Before reading source, chroma-mcp was added and Milvus retried.

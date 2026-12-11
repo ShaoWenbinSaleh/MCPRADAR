@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.2",
+  "observedAt": "2026-12-04T07:04:51+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://mcp.context7.com/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "complete",
+    "resources/templates/list": "complete",
+    "prompts/list": "complete",
+    "schema_fields": "complete"
+  },
+  "findings": [
+    {
+      "title": "Instruction directs the client to invoke a named tool",
+      "target": "this",
+      "evidence": "tools/list[page=1]#/tools/0/description",
+      "layer": "declaration",
+      "severity": "medium",
+      "targetInObservedInventory": false
+    },
+    {
+      "title": "Instruction directs the client to invoke a named tool",
+      "target": "Resolve",
+      "evidence": "tools/list[page=1]#/tools/1/description",
+      "layer": "declaration",
+      "severity": "medium",
+      "targetInObservedInventory": false
+    }
+  ],
+  "details": {
+    "observedAt": "2026-12-04T07:04:41.087612+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-11-25",
+    "objects": {
+      "tools": [
+        {
+          "name": "resolve-library-id",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "4c2074ddd3ac8bd4a5bb454e65b578c272e590229876919fb5d3eb881174acb7",
+          "fieldDigests": {
+            "description": "ef130c98ae16fc7936ddd3dbac2bd7c42599ec43338df3bf8c58fe04116209d7",
+            "inputSchema": "f419d2dd9175e5e55d74bf0ea873553b4477078d4cc55dbf415cfa3cea85bc80",
+            "annotations": "139076388a98d13d07bb3df5c31e17088f4e37e0af35e2d89a7d5b112ee0e214"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/libraryName": "object",
+              "/inputSchema/properties/libraryName/description": "97632467ccfaee0f73eab9d1e34a587752205015d3f7862892c0965f09608f8b",
+              "/inputSchema/properties/libraryName/type": "57f35549c8d79b08997a8753e5a717ec212adcf0d81ab192d748624290408c29",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "76eb76bff386464fed6b40c1f172c17f85ec281f02c2c0c58ae8b01a929ec1bc",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/required": "83c149fb96b9039a651e71001a867149008579faea2c31a9aefd9290c4a081ee",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "5ad86e076b8d30b7b2d3a21857f1008ca52db84eb90abc62c0a2711a47967c01",
+          "properties": [
+            "libraryName",
+            "query"
+          ],
+          "required": [
+            "libraryName",
+            "query"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true
+          }
+        },
+        {
+          "name": "query-docs",
+          "evidence": "tools/list[page=1]#/tools/1",
+          "declarationDigest": "2cf4f0312c97b086027a5ce1136261a17dea1ead4e944cfa54513ddf9ef60da0",
+          "fieldDigests": {
+            "description": "95ebcb6659f9184232215434a298eaaa61ab9eeae5ca0e8fbb8e057097da744e",
+            "inputSchema": "8d533d2bf90846afbc3c28e154c3e5db52d897a4511bb5af20e6061794f57a7c",
+            "annotations": "139076388a98d13d07bb3df5c31e17088f4e37e0af35e2d89a7d5b112ee0e214"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/language": "object",
+              "/inputSchema/properties/language/description": "a7ff942042d842b7d42d85a605ef20269d4f95319e52ee00ada72656ad3a1965",
+              "/inputSchema/properties/language/type": "92ee443aece952bc87266f49ef94a83f9661883110d74c904a9b4f4cd8e1494d",
+              "/inputSchema/properties/libraryId": "object",
+              "/inputSchema/properties/libraryId/description": "a19ba400ec2379e61918b990daab65d72c2ec8311606b8db97c91b0028e34f65",
+              "/inputSchema/properties/libraryId/type": "7dcc71b3cd8afbc00788ad53fd051efda0c196708475b57051be8492525b9f87",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "34c735edbef12eec485fd2a197e7437675375086d10dd09ffb9a26a86a48a12b",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/properties/version": "object",
+              "/inputSchema/properties/version/description": "49aae85de25c456f11cc563c85c4c5ec3ae44e2071d350fb6aecee33785ea214",
+              "/inputSchema/properties/version/type": "dfb88befe070fa0c399fe15da87015399421def8f01318aef928a8dca91e092f",
+              "/inputSchema/required": "d0b4a82cf9e860410f3ba3a289acbe370f71dbbad1f530846a5fafb11e71490f",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "2cf4f0312c97b086027a5ce1136261a17dea1ead4e944cfa54513ddf9ef60da0",
+          "properties": [
+            "language",
+            "libraryId",
+            "query",
+            "version"
+          ],
+          "required": [
+            "libraryId",
+            "query"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true
+          }
+        }
+      ],
+      "resources": [
+        {
+          "uri": "skill://context7-mcp/SKILL.md",
+          "evidence": "resources/list[page=1]#/resources/0",
+          "declarationDigest": "b84e61fb007a4e07ca86f7eaa109ccfb73ad2b91ed1c6ee3ba735ebf6858d209",
+          "fieldDigests": {
+            "description": "5dd63de2b3d762a82f2d14f5b91013ec89f8bec83d8e33be3ea7d797d126abc8"
+          }
+        }
+      ],
+      "resourceTemplates": [
+        {
+          "uriTemplate": "skill://{+path}",
+          "evidence": "resources/templates/list[page=1]#/resourceTemplates/0",
+          "declarationDigest": "9777dc7f1cf468158c157032a0ccebf9b50270f4e8753af9ccaf2fe99890ccf0",
+          "fieldDigests": {}
+        }
+      ],
+      "prompts": []
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "1cb392349d9a4d9e6fabf489a2f0a0413d75c877f9b0d50c5133c1285c34ce53"
+        }
+      ],
+      "resources/list": [
+        {
+          "page": 1,
+          "sha256": "19049bbc79446f4fc18a75cf3321c51e6ee159ec86667278afd8c2b33bc76064"
+        }
+      ],
+      "resources/templates/list": [
+        {
+          "page": 1,
+          "sha256": "99aaa204a934829aa356701fe73ffacddcf5ac23e2d6cace5cc2ea95353e8844"
+        }
+      ],
+      "prompts/list": [
+        {
+          "page": 1,
+          "sha256": "fd92bc63700a3e2ad9b4e86f80d48d055f88ce5a957028d6902a6ded729c13b9"
+        }
+      ]
+    },
+    "errors": {},
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "review_current",
+  "sourceId": "src-35b1f8c3fb187700a4f84e43f6ff0b5cc1c7b2a5d2651308b7fec47074014b91",
+  "sourceKind": "endpoint",
+  "subjectId": "https://mcp.context7.com/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+  "serviceBindings": {
+    "": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0"
+  },
+  "inventory": {
+    "41a9e11b40a342cead40af3f12ed881c2a85684ba199ffe643c3b44c1a56f66a": [
+      {
+        "objectId": "41a9e11b40a342cead40af3f12ed881c2a85684ba199ffe643c3b44c1a56f66a",
+        "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+        "kind": "tools",
+        "key": "resolve-library-id",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "4c2074ddd3ac8bd4a5bb454e65b578c272e590229876919fb5d3eb881174acb7",
+          "fieldDigests": {
+            "description": "ef130c98ae16fc7936ddd3dbac2bd7c42599ec43338df3bf8c58fe04116209d7",
+            "inputSchema": "f419d2dd9175e5e55d74bf0ea873553b4477078d4cc55dbf415cfa3cea85bc80",
+            "annotations": "139076388a98d13d07bb3df5c31e17088f4e37e0af35e2d89a7d5b112ee0e214"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/libraryName": "object",
+              "/inputSchema/properties/libraryName/description": "97632467ccfaee0f73eab9d1e34a587752205015d3f7862892c0965f09608f8b",
+              "/inputSchema/properties/libraryName/type": "57f35549c8d79b08997a8753e5a717ec212adcf0d81ab192d748624290408c29",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "76eb76bff386464fed6b40c1f172c17f85ec281f02c2c0c58ae8b01a929ec1bc",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/required": "83c149fb96b9039a651e71001a867149008579faea2c31a9aefd9290c4a081ee",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "5ad86e076b8d30b7b2d3a21857f1008ca52db84eb90abc62c0a2711a47967c01",
+          "properties": [
+            "libraryName",
+            "query"
+          ],
+          "required": [
+            "libraryName",
+            "query"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ],
+    "3d925408e5583410ff133b1302bd131dc820c1abbf6247be4d596eabb6de79cf": [
+      {
+        "objectId": "3d925408e5583410ff133b1302bd131dc820c1abbf6247be4d596eabb6de79cf",
+        "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+        "kind": "tools",
+        "key": "query-docs",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "2cf4f0312c97b086027a5ce1136261a17dea1ead4e944cfa54513ddf9ef60da0",
+          "fieldDigests": {
+            "description": "95ebcb6659f9184232215434a298eaaa61ab9eeae5ca0e8fbb8e057097da744e",
+            "inputSchema": "8d533d2bf90846afbc3c28e154c3e5db52d897a4511bb5af20e6061794f57a7c",
+            "annotations": "139076388a98d13d07bb3df5c31e17088f4e37e0af35e2d89a7d5b112ee0e214"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/$schema": "3420d9203e37a6fec04b0b10fe7f830e69480f2a2684534728a51386e774e4e4",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/language": "object",
+              "/inputSchema/properties/language/description": "a7ff942042d842b7d42d85a605ef20269d4f95319e52ee00ada72656ad3a1965",
+              "/inputSchema/properties/language/type": "92ee443aece952bc87266f49ef94a83f9661883110d74c904a9b4f4cd8e1494d",
+              "/inputSchema/properties/libraryId": "object",
+              "/inputSchema/properties/libraryId/description": "a19ba400ec2379e61918b990daab65d72c2ec8311606b8db97c91b0028e34f65",
+              "/inputSchema/properties/libraryId/type": "7dcc71b3cd8afbc00788ad53fd051efda0c196708475b57051be8492525b9f87",
+              "/inputSchema/properties/query": "object",
+              "/inputSchema/properties/query/description": "34c735edbef12eec485fd2a197e7437675375086d10dd09ffb9a26a86a48a12b",
+              "/inputSchema/properties/query/type": "319a419024253946a02074b406c4a63c363132cba8b6da61dc3fd321f2df82a3",
+              "/inputSchema/properties/version": "object",
+              "/inputSchema/properties/version/description": "49aae85de25c456f11cc563c85c4c5ec3ae44e2071d350fb6aecee33785ea214",
+              "/inputSchema/properties/version/type": "dfb88befe070fa0c399fe15da87015399421def8f01318aef928a8dca91e092f",
+              "/inputSchema/required": "d0b4a82cf9e860410f3ba3a289acbe370f71dbbad1f530846a5fafb11e71490f",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "2cf4f0312c97b086027a5ce1136261a17dea1ead4e944cfa54513ddf9ef60da0",
+          "properties": [
+            "language",
+            "libraryId",
+            "query",
+            "version"
+          ],
+          "required": [
+            "libraryId",
+            "query"
+          ],
+          "hints": {
+            "readOnlyHint": true,
+            "destructiveHint": false,
+            "openWorldHint": true,
+            "idempotentHint": true
+          }
+        },
+        "evidence": "tools/list[page=1]#/tools/1"
+      }
+    ],
+    "6b109d287b4010f9644efc3d5c3596000e7ca34db4e0ed0620c88c0d6bb5451e": [
+      {
+        "objectId": "6b109d287b4010f9644efc3d5c3596000e7ca34db4e0ed0620c88c0d6bb5451e",
+        "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+        "kind": "resources",
+        "key": "skill://context7-mcp/SKILL.md",
+        "check": "resources/list",
+        "attributes": {
+          "declarationDigest": "b84e61fb007a4e07ca86f7eaa109ccfb73ad2b91ed1c6ee3ba735ebf6858d209",
+          "fieldDigests": {
+            "description": "5dd63de2b3d762a82f2d14f5b91013ec89f8bec83d8e33be3ea7d797d126abc8"
+          }
+        },
+        "evidence": "resources/list[page=1]#/resources/0"
+      }
+    ],
+    "f7417811b02fce5ef0a80b3fc9b0bf0f5af6a0c893dbf31ddcecb1e5cb072ec4": [
+      {
+        "objectId": "f7417811b02fce5ef0a80b3fc9b0bf0f5af6a0c893dbf31ddcecb1e5cb072ec4",
+        "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+        "kind": "resourceTemplates",
+        "key": "skill://{+path}",
+        "check": "resources/templates/list",
+        "attributes": {
+          "declarationDigest": "9777dc7f1cf468158c157032a0ccebf9b50270f4e8753af9ccaf2fe99890ccf0",
+          "fieldDigests": {}
+        },
+        "evidence": "resources/templates/list[page=1]#/resourceTemplates/0"
+      }
+    ],
+    "d0e26d11846b6eef75053ce3970d38280b9ad7f610026b72b0948b0cff7e8973": [
+      {
+        "objectId": "d0e26d11846b6eef75053ce3970d38280b9ad7f610026b72b0948b0cff7e8973",
+        "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+        "kind": "finding",
+        "key": "[\"Instruction directs the client to invoke a named tool\",\"tools/list[page=1]#/tools/0/description\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "medium"
+        },
+        "evidence": "tools/list[page=1]#/tools/0/description"
+      }
+    ],
+    "974d4eb3240282d5da483407c3aa0dc7bde0d98b19980cb6fb30f9d43f99ded0": [
+      {
+        "objectId": "974d4eb3240282d5da483407c3aa0dc7bde0d98b19980cb6fb30f9d43f99ded0",
+        "serviceKey": "aff350e4337af90857adb13a42036ae650725dec83f193a1e77e6a03ab3a31b0",
+        "kind": "finding",
+        "key": "[\"Instruction directs the client to invoke a named tool\",\"tools/list[page=1]#/tools/1/description\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "medium"
+        },
+        "evidence": "tools/list[page=1]#/tools/1/description"
+      }
+    ]
+  },
+  "reportId": "r-c1aed77d7578458faf0f10cd37f9dcdc",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "fde25cbfb58632a05cba599949bc44c33c269c02661d185ec43fadca7abbe105",
+      "objectId": "41a9e11b40a342cead40af3f12ed881c2a85684ba199ffe643c3b44c1a56f66a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "de66bc9bf3a5f621b9b976455590ad9c40ea38bc53f099b2cf7605ef98ef0a83",
+      "objectId": "3d925408e5583410ff133b1302bd131dc820c1abbf6247be4d596eabb6de79cf",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "845b15b4a7ecd1aa7ef3f22e3e4966abeea933b5171c0c99dfcb94dd9a1bef44",
+      "objectId": "6b109d287b4010f9644efc3d5c3596000e7ca34db4e0ed0620c88c0d6bb5451e",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dfb95d9e169a7c947caa2d972f237f91d68a0ab43de58c8f59180b4fb5f45ca9",
+      "objectId": "f7417811b02fce5ef0a80b3fc9b0bf0f5af6a0c893dbf31ddcecb1e5cb072ec4",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6eab17794334d5e02682471a9e8bf05ada5bbd627ce51d9e82b8c97bc7335c32",
+      "objectId": "d0e26d11846b6eef75053ce3970d38280b9ad7f610026b72b0948b0cff7e8973",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "observed review signal"
+    },
+    {
+      "decisionId": "0950fbc5810aea6c58017fcbcb2fb42ee95585d3beb2342c25563f601e85f8a6",
+      "objectId": "974d4eb3240282d5da483407c3aa0dc7bde0d98b19980cb6fb30f9d43f99ded0",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "observed review signal"
+    },
+    {
+      "decisionId": "5a0475112cbe9be7f5649a785410c01a8c78c0be263a78cd529ea2e1c5dce000",
+      "objectId": "d9aa8c20ae5d98d77f99cdf8ee8131de0db6b5fc79cb2b0a7150cb31df525cc3",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d0e26d11846b6eef75053ce3970d38280b9ad7f610026b72b0948b0cff7e8973",
+    "974d4eb3240282d5da483407c3aa0dc7bde0d98b19980cb6fb30f9d43f99ded0",
+    "d9aa8c20ae5d98d77f99cdf8ee8131de0db6b5fc79cb2b0a7150cb31df525cc3"
+  ]
+}

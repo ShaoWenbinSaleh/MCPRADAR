@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.0",
+  "observedAt": "2026-12-03T20:57:47+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Requested operation unavailable; no positive coverage can be claimed.",
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "stdio",
+    "profile": "macos-stdio",
+    "sha256": "f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+    "requestedGuestOS": "macos"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "not_run"
+  },
+  "details": {
+    "status": "cleanup_pending",
+    "reason": "cleanup_pending: missing destruction receipt for run b6cf8f2c5269962770cb7f3c2b1e5ade",
+    "runId": "b6cf8f2c5269962770cb7f3c2b1e5ade",
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-e30533047a049725d93d4dff6fe5aaaa27f4536f7363aac8f68d89b64a600bbc",
+  "sourceKind": "binary",
+  "subjectId": "owned-notes",
+  "immutableRef": "sha256:f5077ca55c62702eb073ab059d63a7631c781ad32df0dec17b923a150463945b",
+  "context": {
+    "transport": "stdio"
+  },
+  "serviceKey": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051",
+  "serviceBindings": {
+    "": "de78b5bf52c96677169432a7018d69b6b6e169b070c944f06d6b4c4b3cada051"
+  },
+  "inventory": {},
+  "reportId": "r-9b5de263bd374fe584829a6ca6d617ab",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "b2851f402e89243106ecfea3d87555b75756368dcdd0cbf9e4427dcc8c0d83f1",
+      "objectId": "ca323f4d2b5829c5ae61115eb69a938107e98416bc7ea76cf5b8814c8229c78c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ca323f4d2b5829c5ae61115eb69a938107e98416bc7ea76cf5b8814c8229c78c"
+  ]
+}

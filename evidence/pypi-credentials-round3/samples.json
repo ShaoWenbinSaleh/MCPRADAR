@@ -1,0 +1,32 @@
+[
+  {
+    "name": "mcp-server-calculator",
+    "version": "0.2.1",
+    "immutableRef": "sha256:eda19514247f3445dc4d6c60365251543d6e65837ba4a132cb447e8e686e9c52",
+    "filename": "mcp_server_calculator-0.2.1-py3-none-any.whl"
+  },
+  {
+    "name": "mcp-server-reddit",
+    "version": "0.2.1",
+    "immutableRef": "sha256:a10d49cdbc46a2e7aa593706fb2a7b4d2d6ba816d1b8f03fa27a1728f741b119",
+    "filename": "mcp_server_reddit-0.2.1-py3-none-any.whl"
+  },
+  {
+    "name": "todoist-mcp",
+    "version": "0.4.0",
+    "immutableRef": "sha256:51e5e3af23afa30506a5b688aa2cb28033ee7410b7d96c9784cd4fbf21ccea1d",
+    "filename": "todoist_mcp-0.4.0-py3-none-any.whl"
+  },
+  {
+    "name": "arxiv-mcp-server",
+    "version": "0.8.2",
+    "immutableRef": "sha256:11cb0f60064242028c823ffc78825774340cec644bfb26eaa2917d8d45eb32f7",
+    "filename": "arxiv_mcp_server-0.8.2-py3-none-any.whl"
+  },
+  {
+    "name": "mcp-nixos",
+    "version": "3.1.1",
+    "immutableRef": "sha256:44582288ebed9a6632f81650d34ad52732c2e086b20f112386b9aa5c8cece958",
+    "filename": "mcp_nixos-3.1.1-py3-none-any.whl"
+  }
+]

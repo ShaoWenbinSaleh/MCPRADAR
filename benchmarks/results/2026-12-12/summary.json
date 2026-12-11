@@ -1,0 +1,595 @@
+{
+  "scanner": "mcp-radar 0.3.5",
+  "date": "2026-12-12",
+  "kinds": {
+    "endpoint": {
+      "entries": 7,
+      "acquired": 4,
+      "withTools": 4,
+      "withConditions": 0,
+      "withCredentials": 0,
+      "withReviewFindings": 1
+    },
+    "npm": {
+      "entries": 12,
+      "acquired": 12,
+      "withTools": 4,
+      "withConditions": 8,
+      "withCredentials": 8,
+      "withReviewFindings": 0
+    },
+    "oci": {
+      "entries": 4,
+      "acquired": 4,
+      "withTools": 3,
+      "withConditions": 0,
+      "withCredentials": 0,
+      "withReviewFindings": 0
+    },
+    "pypi": {
+      "entries": 7,
+      "acquired": 7,
+      "withTools": 4,
+      "withConditions": 4,
+      "withCredentials": 6,
+      "withReviewFindings": 0
+    }
+  },
+  "entries": [
+    {
+      "id": "npm-filesystem",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-filesystem",
+      "exitCode": 3,
+      "seconds": 13.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 16,
+      "conditions": 2,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-memory",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-memory",
+      "exitCode": 3,
+      "seconds": 13.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 9,
+      "conditions": 1,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-everything",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-everything",
+      "exitCode": 3,
+      "seconds": 13.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 24,
+      "conditions": 1,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-sequential-thinking",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-sequential-thinking",
+      "exitCode": 3,
+      "seconds": 13.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "conditions": 1,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-playwright",
+      "kind": "npm",
+      "input": "@playwright/mcp",
+      "exitCode": 3,
+      "seconds": 13.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-notion",
+      "kind": "npm",
+      "input": "@notionhq/notion-mcp-server",
+      "exitCode": 3,
+      "seconds": 15.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 11,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-context7",
+      "kind": "npm",
+      "input": "@upstash/context7-mcp",
+      "exitCode": 3,
+      "seconds": 2.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 4,
+      "credentials": 23,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mcp-remote",
+      "kind": "npm",
+      "input": "mcp-remote",
+      "exitCode": 3,
+      "seconds": 15.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 5,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-firecrawl",
+      "kind": "npm",
+      "input": "firecrawl-mcp",
+      "exitCode": 3,
+      "seconds": 13.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-tavily",
+      "kind": "npm",
+      "input": "tavily-mcp",
+      "exitCode": 3,
+      "seconds": 2.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-supabase",
+      "kind": "npm",
+      "input": "@supabase/mcp-server-supabase",
+      "exitCode": 3,
+      "seconds": 14.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-chrome-devtools",
+      "kind": "npm",
+      "input": "chrome-devtools-mcp",
+      "exitCode": 3,
+      "seconds": 15.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 5,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-fetch",
+      "kind": "pypi",
+      "input": "mcp-server-fetch",
+      "exitCode": 3,
+      "seconds": 2.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "conditions": 4,
+      "credentials": 4,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-git",
+      "kind": "pypi",
+      "input": "mcp-server-git",
+      "exitCode": 3,
+      "seconds": 2.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 14,
+      "conditions": 2,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-time",
+      "kind": "pypi",
+      "input": "mcp-server-time",
+      "exitCode": 3,
+      "seconds": 2.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 3,
+      "conditions": 1,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-qdrant",
+      "kind": "pypi",
+      "input": "mcp-server-qdrant",
+      "exitCode": 3,
+      "seconds": 2.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-arxiv",
+      "kind": "pypi",
+      "input": "arxiv-mcp-server",
+      "exitCode": 3,
+      "seconds": 3.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-markitdown",
+      "kind": "pypi",
+      "input": "markitdown-mcp",
+      "exitCode": 3,
+      "seconds": 2.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "conditions": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "pypi-mcp-proxy",
+      "kind": "pypi",
+      "input": "mcp-proxy",
+      "exitCode": 3,
+      "seconds": 2.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "oci-fetch",
+      "kind": "oci",
+      "input": "mcp/fetch:latest#platform=linux/amd64",
+      "exitCode": 3,
+      "seconds": 59.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "component_analysis",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "oci-time",
+      "kind": "oci",
+      "input": "mcp/time:latest#platform=linux/amd64",
+      "exitCode": 3,
+      "seconds": 66.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 2,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "component_analysis",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "oci-git",
+      "kind": "oci",
+      "input": "mcp/git:latest#platform=linux/amd64",
+      "exitCode": 3,
+      "seconds": 76.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 12,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "component_analysis",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "oci-github",
+      "kind": "oci",
+      "input": "ghcr.io/github/github-mcp-server:latest#platform=linux/amd64",
+      "exitCode": 3,
+      "seconds": 62.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "component_analysis",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "url-deepwiki",
+      "kind": "endpoint",
+      "input": "https://mcp.deepwiki.com/mcp",
+      "exitCode": 0,
+      "seconds": 10.5,
+      "acquired": true,
+      "action": "use_with_conditions",
+      "tools": 3,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [],
+      "error": null
+    },
+    {
+      "id": "url-context7",
+      "kind": "endpoint",
+      "input": "https://mcp.context7.com/mcp",
+      "exitCode": 0,
+      "seconds": 7.4,
+      "acquired": true,
+      "action": "review_current",
+      "tools": 2,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 3,
+      "incomplete": [],
+      "error": null
+    },
+    {
+      "id": "url-microsoft-learn",
+      "kind": "endpoint",
+      "input": "https://learn.microsoft.com/api/mcp",
+      "exitCode": 0,
+      "seconds": 9.5,
+      "acquired": true,
+      "action": "use_with_conditions",
+      "tools": 3,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [],
+      "error": null
+    },
+    {
+      "id": "url-huggingface",
+      "kind": "endpoint",
+      "input": "https://huggingface.co/mcp",
+      "exitCode": 0,
+      "seconds": 6.4,
+      "acquired": true,
+      "action": "use_with_conditions",
+      "tools": 3,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [],
+      "error": null
+    },
+    {
+      "id": "url-gitmcp",
+      "kind": "endpoint",
+      "input": "https://gitmcp.io/modelcontextprotocol/servers",
+      "exitCode": 3,
+      "seconds": 1.3,
+      "acquired": false,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "initialize",
+        "prompts/list",
+        "resources/list",
+        "resources/templates/list",
+        "schema_fields",
+        "tools/list"
+      ],
+      "error": {
+        "initialize": {
+          "reason": "insufficient_scope",
+          "httpStatus": 403
+        }
+      }
+    },
+    {
+      "id": "url-notion",
+      "kind": "endpoint",
+      "input": "https://mcp.notion.com/mcp",
+      "exitCode": 3,
+      "seconds": 1.3,
+      "acquired": false,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "initialize",
+        "prompts/list",
+        "resources/list",
+        "resources/templates/list",
+        "schema_fields",
+        "tools/list"
+      ],
+      "error": {
+        "initialize": {
+          "reason": "authentication_required",
+          "httpStatus": 401
+        }
+      }
+    },
+    {
+      "id": "url-linear",
+      "kind": "endpoint",
+      "input": "https://mcp.linear.app/mcp",
+      "exitCode": 3,
+      "seconds": 1.3,
+      "acquired": false,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "initialize",
+        "prompts/list",
+        "resources/list",
+        "resources/templates/list",
+        "schema_fields",
+        "tools/list"
+      ],
+      "error": {
+        "initialize": {
+          "reason": "authentication_required",
+          "httpStatus": 401
+        }
+      }
+    }
+  ]
+}

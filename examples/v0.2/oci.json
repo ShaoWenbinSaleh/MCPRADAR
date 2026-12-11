@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:31:36+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "conditions": [],
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "oci_layers",
+    "static_source"
+  ],
+  "source": {
+    "kind": "oci",
+    "input": "image.oci.tar",
+    "sha256": "341d3ea6cb0f2c82a8b738bbf4866d690957c97a0f714581eecdeb14d3433ae2",
+    "platforms": [
+      {
+        "os": "linux",
+        "arch": "arm64",
+        "variant": "v8",
+        "digest": "sha256:5099b89d7666cc2186cad769ddc262ddc7c335b33f5fe79f9ffe50a01282b23e"
+      }
+    ],
+    "name": "registry-1.docker.io/library/hello-world"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "static_source": "partial",
+    "oci_layers": "complete",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "platforms": [
+      {
+        "digest": "sha256:5099b89d7666cc2186cad769ddc262ddc7c335b33f5fe79f9ffe50a01282b23e",
+        "os": "linux",
+        "arch": "arm64",
+        "variant": "v8",
+        "entrypoint": "/hello",
+        "argumentCount": 0,
+        "user": "(image default)",
+        "envNames": [
+          "PATH"
+        ],
+        "layerCount": 1,
+        "effectiveFileCount": 1,
+        "entrypointState": "present"
+      }
+    ],
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [
+      {
+        "member": "sha256:5099b89d7666cc2186cad769ddc262ddc7c335b33f5fe79f9ffe50a01282b23e/hello",
+        "sha256": "aadcf773dad62f26c8fc7f2e4a0298aaca63ec90ec0e2e467191479baa20baec",
+        "format": "ELF",
+        "arch": "arm64",
+        "bits": 64,
+        "sectionNames": [
+          "",
+          ".init",
+          ".text",
+          ".fini",
+          ".rodata",
+          ".eh_frame",
+          ".init_array",
+          ".fini_array",
+          ".got",
+          ".got.plt",
+          ".data",
+          ".bss",
+          ".shstrtab"
+        ],
+        "staticSymbolTablePresent": false,
+        "packerIndicators": [],
+        "offlineMetadata": {
+          "parser": "LIEF",
+          "version": "0.17.3-03aca30b",
+          "state": "partial",
+          "sections": [
+            {
+              "name": "",
+              "offset": 0,
+              "size": 0
+            },
+            {
+              "name": ".init",
+              "offset": 232,
+              "size": 16
+            },
+            {
+              "name": ".text",
+              "offset": 256,
+              "size": 2776
+            },
+            {
+              "name": ".fini",
+              "offset": 3032,
+              "size": 16
+            },
+            {
+              "name": ".rodata",
+              "offset": 3048,
+              "size": 820
+            },
+            {
+              "name": ".eh_frame",
+              "offset": 3872,
+              "size": 156
+            },
+            {
+              "name": ".init_array",
+              "offset": 4096,
+              "size": 8
+            },
+            {
+              "name": ".fini_array",
+              "offset": 4104,
+              "size": 8
+            },
+            {
+              "name": ".got",
+              "offset": 4112,
+              "size": 120
+            },
+            {
+              "name": ".got.plt",
+              "offset": 4232,
+              "size": 24
+            },
+            {
+              "name": ".data",
+              "offset": 4256,
+              "size": 12
+            },
+            {
+              "name": ".bss",
+              "offset": 4268,
+              "size": 544
+            },
+            {
+              "name": ".shstrtab",
+              "offset": 4268,
+              "size": 96
+            }
+          ],
+          "libraries": [],
+          "importNames": []
+        }
+      }
+    ],
+    "architectures": [
+      "linux/arm64/v8"
+    ],
+    "selectedManifests": [
+      "sha256:5099b89d7666cc2186cad769ddc262ddc7c335b33f5fe79f9ffe50a01282b23e"
+    ],
+    "platformFilter": [
+      "linux/arm64"
+    ],
+    "excludedDescriptors": 19,
+    "nameCollisions": []
+  },
+  "action": "insufficient_evidence",
+  "sourceId": "src-9c8be3367804b104585156bf9157e017350f7c556b2fbe6225f0c298bca6adb1",
+  "sourceKind": "oci",
+  "subjectId": "oci:registry-1.docker.io/library/hello-world",
+  "immutableRef": "sha256:1e4c05b897a751332ce85c7e9449da2d93514ea2dea6dbb0e2753c9e949b2bfa",
+  "context": {
+    "platform": [
+      [
+        "linux",
+        "arm64",
+        "v8"
+      ]
+    ]
+  },
+  "serviceKey": "436ee43df56d392ae040a3f63cca7bf05205c569b91b05d2a1332caf6e787954",
+  "serviceBindings": {
+    "": "436ee43df56d392ae040a3f63cca7bf05205c569b91b05d2a1332caf6e787954"
+  },
+  "inventory": {
+    "f3c8d1ad6a903051cb0f11191840a3f0e9ff88bff21905f08319359e0ae15e98": [
+      {
+        "objectId": "f3c8d1ad6a903051cb0f11191840a3f0e9ff88bff21905f08319359e0ae15e98",
+        "serviceKey": "436ee43df56d392ae040a3f63cca7bf05205c569b91b05d2a1332caf6e787954",
+        "kind": "component",
+        "key": "linux/arm64/v8/hello",
+        "check": "format_analysis",
+        "attributes": {
+          "sha256": "aadcf773dad62f26c8fc7f2e4a0298aaca63ec90ec0e2e467191479baa20baec",
+          "format": "ELF",
+          "arch": "arm64"
+        },
+        "evidence": {
+          "member": "sha256:5099b89d7666cc2186cad769ddc262ddc7c335b33f5fe79f9ffe50a01282b23e/hello"
+        }
+      }
+    ]
+  },
+  "reportId": "r-0664ea6a32614b2b91c8201ffbf46492",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "68cd64ebc16dd77c033e3c0e3fb94d6fb8ca0eaaec935179bb3de5576a482295",
+      "objectId": "f3c8d1ad6a903051cb0f11191840a3f0e9ff88bff21905f08319359e0ae15e98",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "3a18abfb703d22f26e20a38223114429e5a151dc562487ff2f2fd70731664000",
+      "objectId": "36da6c8fc4adfe5b6375bd7848b056cba631da9c4ae68d000ba10814af885b3f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "36da6c8fc4adfe5b6375bd7848b056cba631da9c4ae68d000ba10814af885b3f"
+  ]
+}

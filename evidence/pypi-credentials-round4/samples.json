@@ -1,0 +1,32 @@
+[
+  {
+    "name": "mcp-hn",
+    "version": "0.1.0",
+    "filename": "mcp_hn-0.1.0-py3-none-any.whl",
+    "immutableRef": "sha256:6785943821104481d2b2ab5b22eb4b48fcb3eb236b4e0422690078e09c08de57"
+  },
+  {
+    "name": "mcp-pandoc",
+    "version": "0.11.1",
+    "filename": "mcp_pandoc-0.11.1-py3-none-any.whl",
+    "immutableRef": "sha256:bb8b7a681755c2a776fa61ae8d79a6fed2be6000871d866693a97671c01d0444"
+  },
+  {
+    "name": "mcp-wolfram-alpha",
+    "version": "0.2.1",
+    "filename": "mcp_wolfram_alpha-0.2.1-py3-none-any.whl",
+    "immutableRef": "sha256:bce41d44b888a2566c07c33f26497403da4976adb35838f3c84dde4bad06fa57"
+  },
+  {
+    "name": "mcp-youtube",
+    "version": "0.2.0",
+    "filename": "mcp_youtube-0.2.0-py3-none-any.whl",
+    "immutableRef": "sha256:1a65dbe0cc5e6ed0a1b52f0c41ecbe650b85d745ca450658f4b6e20325004cdf"
+  },
+  {
+    "name": "pubmed_mcp_server",
+    "version": "0.1.2",
+    "filename": "pubmed_mcp_server-0.1.2-py3-none-any.whl",
+    "immutableRef": "sha256:c93541ed46b7ef69bbe2b940711d54c1f41a5017d88624b7343c936007cc88ca"
+  }
+]

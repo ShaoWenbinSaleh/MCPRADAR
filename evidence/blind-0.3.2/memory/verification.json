@@ -1,0 +1,61 @@
+{
+  "registry": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-memory/2.2.2",
+  "tarball": "https://registry.npmjs.org/@modelcontextprotocol/server-memory/-/server-memory-2.2.2.tgz",
+  "sha256": "5cb71952f73f86d58477dd5fbc78f2168a20b158221d8be201032d2015a182cf",
+  "integrity": "sha512-7t7Gwt7LTbYSaT1jtNXKnKEPAieo63qHKoHlfLcTmQroNZnOFpd/IpGN0milAmDdLOUBpesVmMzJhIwAipu8Ug==",
+  "bin": {
+    "mcp-server-memory": "dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.1",
+    "@modelcontextprotocol/server": "^2.3.1",
+    "zod": "^4.2.0"
+  },
+  "findingLocations": [
+    {
+      "index": 0,
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      },
+      "title": "Declared npm lifecycle script: prepare"
+    },
+    {
+      "index": 1,
+      "member": "package/dist/http.js",
+      "line": 30,
+      "lineSha256": "0eb7b092804d347ac1f7e91e27c4209224b24eb16cc0585a9e2a2e51db98247e",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 2,
+      "member": "package/dist/index.js",
+      "line": 42,
+      "lineSha256": "79ba9670795350ba52c1adc0503cd65a02439cc11fad9e929339dc1067002cd6",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 3,
+      "member": "package/dist/index.js",
+      "line": 192,
+      "lineSha256": "28e4ee9d95214532cfe1e0d2c5a5f7b3da3d7ab24b1ded623b717a3780e39b20",
+      "title": "Source indicator: filesystem_read (readFile)"
+    },
+    {
+      "index": 4,
+      "member": "package/dist/index.js",
+      "line": 456,
+      "lineSha256": "adfb1a49b39b395aadfab93359aca6b354c9c2b8ed7b47e463339fc6f13f77b8",
+      "title": "Source indicator: filesystem_read (readFileSync)"
+    },
+    {
+      "index": 5,
+      "member": "package/dist/index.js",
+      "line": 615,
+      "lineSha256": "94df21840ad81adc418d340a39ff62a73a7bcd4c61c46b034bf11ec722702f10",
+      "title": "Source indicator: filesystem_write (writeFile)"
+    }
+  ]
+}

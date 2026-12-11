@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T07:08:03+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "c471e54ccadf776bc633ea68c0bb7ead30623acff49b07c1e4f282069b119c16",
+    "name": "mcp-remote",
+    "version": "0.17.4",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/chunk-FPOBO342.js",
+        "line": 37717,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/chunk-FPOBO342.js",
+        "line": 37756,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/chunk-FPOBO342.js",
+        "line": 37835,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/chunk-FPOBO342.js",
+        "line": 41908,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "express",
+      "open",
+      "strict-url-sanitise",
+      "undici"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-remote",
+        "member": "package/dist/proxy.js",
+        "present": true
+      },
+      {
+        "label": "mcp-remote-client",
+        "member": "package/dist/client.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/chunk-FPOBO342.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/chunk-MLKGABMK.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/client.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/proxy.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/webapi-WW3GGD26.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/client.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/dist/proxy.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "attributionGaps": [
+      {
+        "member": "package/dist/chunk-FPOBO342.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 7,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/punkpeye/mcp-remote",
+      "signer": "https://github.com/punkpeye/mcp-remote/.github/workflows/main.yaml@refs/heads/main",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "match",
+      "subject": "pkg:npm/mcp-remote@0.17.4",
+      "sha512": "e5baad7f49ee727bf9fd31b431d925ab0241315abe22398e395fac5f400d10b3e27a0fcf8c2cb01facf28405390a407fffd0b6b6ba3286a27d5545c122bd7b5c",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-8026f09d21eb9fc9a77761d431d350355f0667d7ab88d4c7afda7d86e561f8b0",
+  "sourceKind": "npm",
+  "subjectId": "npm:mcp-remote",
+  "immutableRef": "sha256:c471e54ccadf776bc633ea68c0bb7ead30623acff49b07c1e4f282069b119c16",
+  "context": {},
+  "serviceKey": "b6930aecf6cea1d0aa4764f2a464ef36825554f7d34300128344dda853ff39a9",
+  "serviceBindings": {
+    "mcp-remote": "a55ecd57a4949c35b0e64cd57da3b6b91971f2aa5fdaa803a1b87e35b3dc5316",
+    "mcp-remote-client": "ccda541b5e698ababec6c4b051f71eb76b7e172c68bd3366f171f46caf1d466b"
+  },
+  "inventory": {
+    "4d21bf2c6d6e1c66f92c5ed11bef18ceaf9f2390a5e3b423dc6d94e4d1a2d889": [
+      {
+        "objectId": "4d21bf2c6d6e1c66f92c5ed11bef18ceaf9f2390a5e3b423dc6d94e4d1a2d889",
+        "serviceKey": "b6930aecf6cea1d0aa4764f2a464ef36825554f7d34300128344dda853ff39a9",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "f38487f16a0ec5e067b226a530ae7bb3ee1696e298575507500b59d8a9bd176f": [
+      {
+        "objectId": "f38487f16a0ec5e067b226a530ae7bb3ee1696e298575507500b59d8a9bd176f",
+        "serviceKey": "b6930aecf6cea1d0aa4764f2a464ef36825554f7d34300128344dda853ff39a9",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/chunk-FPOBO342.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/chunk-FPOBO342.js",
+          "line": 37717,
+          "layer": "static"
+        }
+      }
+    ],
+    "695082fac82845ca7b5100f7b56b6d4d11f4f9e3e24d6c029928523c2e68faf7": [
+      {
+        "objectId": "695082fac82845ca7b5100f7b56b6d4d11f4f9e3e24d6c029928523c2e68faf7",
+        "serviceKey": "b6930aecf6cea1d0aa4764f2a464ef36825554f7d34300128344dda853ff39a9",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/dist/chunk-FPOBO342.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/chunk-FPOBO342.js",
+          "line": 37756,
+          "layer": "static"
+        }
+      }
+    ],
+    "9e9439471bbc43ed4ac423af0b1ebdd5c7bf3075a0dfaa600edfb6c6b39d2f6d": [
+      {
+        "objectId": "9e9439471bbc43ed4ac423af0b1ebdd5c7bf3075a0dfaa600edfb6c6b39d2f6d",
+        "serviceKey": "b6930aecf6cea1d0aa4764f2a464ef36825554f7d34300128344dda853ff39a9",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/dist/chunk-FPOBO342.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/chunk-FPOBO342.js",
+          "line": 37835,
+          "layer": "static"
+        }
+      }
+    ],
+    "3f890900e48a2ec1932f73d27efd14c4b269d9035bff080e4f8fb9cb337dddd4": [
+      {
+        "objectId": "3f890900e48a2ec1932f73d27efd14c4b269d9035bff080e4f8fb9cb337dddd4",
+        "serviceKey": "b6930aecf6cea1d0aa4764f2a464ef36825554f7d34300128344dda853ff39a9",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/chunk-FPOBO342.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/chunk-FPOBO342.js",
+          "line": 41908,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-83307643b1984fe9ad0a6b332f8afa4b",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "83c74bb3cf84c421b60551faab2838cdca514a51372e6fc0a0f167a700233c58",
+      "objectId": "4d21bf2c6d6e1c66f92c5ed11bef18ceaf9f2390a5e3b423dc6d94e4d1a2d889",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "519afefe7a3f9ded81677ee08096c407f77fbf7dcf1038a24d5b11ee8c50dc95",
+      "objectId": "f38487f16a0ec5e067b226a530ae7bb3ee1696e298575507500b59d8a9bd176f",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "91c1fc174a689c499120fd7d35f71a5dd8231f5c2dbe2c10d15ca1fdeacc4c02",
+      "objectId": "695082fac82845ca7b5100f7b56b6d4d11f4f9e3e24d6c029928523c2e68faf7",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c38e1cfc3b4517d1f5076b41c0c2ed274591292deaf92339757ab795dee81f27",
+      "objectId": "9e9439471bbc43ed4ac423af0b1ebdd5c7bf3075a0dfaa600edfb6c6b39d2f6d",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f888341bc2022e33e064129390cad709267883119ae3cec64c23ed861983dc2a",
+      "objectId": "3f890900e48a2ec1932f73d27efd14c4b269d9035bff080e4f8fb9cb337dddd4",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bf71cc4b220d3fd00281e4bd883f4a36cdff1bf6472af925081eeadc4b4e6bc4",
+      "objectId": "2e3a5d7805201e530212fe1ee1e03885330d2ca568bd5d1472fc2d85eeea192d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "2e3a5d7805201e530212fe1ee1e03885330d2ca568bd5d1472fc2d85eeea192d"
+  ]
+}

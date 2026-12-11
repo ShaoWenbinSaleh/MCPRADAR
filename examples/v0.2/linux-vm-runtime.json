@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:33:32+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "conditions": [],
+  "requiredChecks": [
+    "runtime"
+  ],
+  "source": {
+    "kind": "runtime",
+    "transport": "runtime",
+    "profile": "linux-runtime",
+    "sha256": "269fb953a357da6d79d323c41848bdd9ce84947991094b2c9d37c13ab1bf5222",
+    "guestOS": "linux"
+  },
+  "findings": [],
+  "coverage": {
+    "runtime": "complete"
+  },
+  "details": {
+    "runId": "3377998708f0299664aff2e012fdbac7",
+    "profile": "linux-runtime",
+    "identityScope": "synthetic",
+    "destroyed": true,
+    "events": [
+      {
+        "operationId": "owned-file-write",
+        "kind": "process_exit",
+        "exitCode": 0
+      },
+      {
+        "operationId": "owned-file-write",
+        "kind": "file_change",
+        "file": "observed.txt",
+        "beforeSha256": null,
+        "afterSha256": "b396f42d0c3ea10eb1e631512097b9860126954eba721d0a7f0f79895383ab64"
+      }
+    ],
+    "guestOS": "linux",
+    "nameCollisions": []
+  },
+  "action": "no_issue_found",
+  "sourceId": "src-9e8b78fa7b21b7ec5a1986427619c25c49993c2daa654da233c35e65b8d30354",
+  "sourceKind": "binary",
+  "subjectId": "owned-VM-fixture",
+  "immutableRef": "sha256:269fb953a357da6d79d323c41848bdd9ce84947991094b2c9d37c13ab1bf5222",
+  "context": {
+    "transport": "runtime",
+    "identityScope": "synthetic",
+    "profile": "linux-runtime",
+    "arch": "null"
+  },
+  "serviceKey": "9dc99e2c35edf3a681ae601cdc1cf1f80c42c1a0ac70f9ffac35198ae7fd6c6d",
+  "serviceBindings": {
+    "": "9dc99e2c35edf3a681ae601cdc1cf1f80c42c1a0ac70f9ffac35198ae7fd6c6d"
+  },
+  "inventory": {},
+  "reportId": "r-e3338f38a12f40f88d7595b5806d69ff",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "7de7a27ef5b7523567eb1493aaf163a06c91aa173010ae2d12a04f453904122a",
+      "objectId": "123c55892c6fb3119b85d40d1d377c5f227b4f2e058ef4a0b7962e01b3d14145",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "123c55892c6fb3119b85d40d1d377c5f227b4f2e058ef4a0b7962e01b3d14145"
+  ]
+}

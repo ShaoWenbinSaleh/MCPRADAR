@@ -1,0 +1,32 @@
+{
+  "revoked": {
+    "receipt": {
+      "runId": "e0e056c050d7b32b4087141787e4ae5c",
+      "status": "destroyed",
+      "destroyed": true
+    },
+    "observedQemuPid": 17813,
+    "qemuProcessGone": true,
+    "observerExitCode": 4,
+    "retainedRuntimeObservation": false
+  },
+  "client_killed": {
+    "receipt": {
+      "runId": "07f511e0571aec191754a6f1f35924b8",
+      "status": "destroyed",
+      "destroyed": true
+    },
+    "observedQemuPid": 17834,
+    "qemuProcessGone": true,
+    "observerExitCode": -9,
+    "retainedRuntimeObservation": false
+  },
+  "prepare_disconnected": {
+    "receipt": {
+      "runId": "b4a2cc3c6be545e47fc2f69fb9aedcad",
+      "status": "destroyed",
+      "destroyed": true
+    },
+    "startSent": false
+  }
+}

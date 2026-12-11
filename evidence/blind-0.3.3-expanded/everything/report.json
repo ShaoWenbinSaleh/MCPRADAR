@@ -1,0 +1,815 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:10+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "bfe9672a396567d3f646e103f03669741205e74362677477238dd13c31d1350c",
+    "name": "@modelcontextprotocol/server-everything",
+    "version": "2.4.0",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/resources/files.js",
+        "line": 92,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/tools/get-env.js",
+        "line": 85,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/tools/gzip-file-as-resource.js",
+        "line": 29,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/tools/gzip-file-as-resource.js",
+        "line": 319,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/transports/idle-sessions.js",
+        "line": 36,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/resources/index.js",
+        "line": 34,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/transports/listen.js",
+        "line": 21,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/transports/sse.js",
+        "line": 121,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/transports/streamableHttp.js",
+        "line": 362,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/node",
+      "@modelcontextprotocol/server",
+      "@modelcontextprotocol/server-legacy",
+      "cors",
+      "express",
+      "zod"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-everything",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/prompts/args.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/collections.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/prompts/completions.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/context.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/echo.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/events.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/files.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-annotated-message.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-env.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-header-params.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-resource-links.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-resource-reference.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-roots-list.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-structured-content.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-sum.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/get-tiny-image.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/gzip-file-as-resource.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/icons.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/transports/idle-sessions.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/transports/in-memory-event-store.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/prompts/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/transports/listen.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/logging.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/minted.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/prompts/resource.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/roots.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/session.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/prompts/simple.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/simulate-research-query.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/transports/sse.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/transports/stdio.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/transports/streamableHttp.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/subscriptions.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/server/tasks.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/resources/templates.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/toggle-simulated-logging.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/toggle-subscriber-updates.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-elicitation-request-async.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-elicitation-request.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-event.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-list-changed.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-log-messages.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-long-running-operation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-multi-step-elicitation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-resource-update.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-sampling-request-async.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-sampling-request.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/tools/trigger-url-elicitation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/version.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "attributionGaps": [
+      {
+        "member": "package/dist/tools/simulate-research-query.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 53,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "signer": "https://github.com/modelcontextprotocol/servers/.github/workflows/release.yml@refs/tags/v2.6.0",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "match",
+      "subject": "pkg:npm/%40modelcontextprotocol/server-everything@2.4.0",
+      "sha512": "5260e58061ed1130d15c396738666d0422e47d8f068eae3946cc89d22dea31b7dcba5b28fa72b7de7e5b25a840ccbebc1a2f34059a9d87313f9428941b71c204",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-318051e81230fc781cbdf9fbc94c583b90a5390a2b9621bd59c10062bb9e6dcd",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-everything",
+  "immutableRef": "sha256:bfe9672a396567d3f646e103f03669741205e74362677477238dd13c31d1350c",
+  "context": {},
+  "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+  "serviceBindings": {
+    "mcp-server-everything": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c"
+  },
+  "inventory": {
+    "2b52076c81d460473e33794009ae6ff97534abfcab65bcbd8ee6f3ee9eb95b16": [
+      {
+        "objectId": "2b52076c81d460473e33794009ae6ff97534abfcab65bcbd8ee6f3ee9eb95b16",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "56ddb02a0b1a7a6c09eebe4e239ceb0026147ccadb356c25399ad4f20cbcf8ae": [
+      {
+        "objectId": "56ddb02a0b1a7a6c09eebe4e239ceb0026147ccadb356c25399ad4f20cbcf8ae",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/dist/resources/files.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/resources/files.js",
+          "line": 92,
+          "layer": "static"
+        }
+      }
+    ],
+    "57103b2544fd7f76b645ea401358a4d94cac6298a52033d98bc44fdbb45d0a50": [
+      {
+        "objectId": "57103b2544fd7f76b645ea401358a4d94cac6298a52033d98bc44fdbb45d0a50",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/tools/get-env.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/tools/get-env.js",
+          "line": 85,
+          "layer": "static"
+        }
+      }
+    ],
+    "43101c7abc83bb4bb8f357c03bdd4c82a6d0aad8995d3fa5a7eb36602c3c3d66": [
+      {
+        "objectId": "43101c7abc83bb4bb8f357c03bdd4c82a6d0aad8995d3fa5a7eb36602c3c3d66",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/tools/gzip-file-as-resource.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/tools/gzip-file-as-resource.js",
+          "line": 29,
+          "layer": "static"
+        }
+      }
+    ],
+    "93549d711d1cbb622ee95726039a4171f666caafb4f9c1633c81cd5cbbb250ac": [
+      {
+        "objectId": "93549d711d1cbb622ee95726039a4171f666caafb4f9c1633c81cd5cbbb250ac",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/tools/gzip-file-as-resource.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/tools/gzip-file-as-resource.js",
+          "line": 319,
+          "layer": "static"
+        }
+      }
+    ],
+    "c83e2d478f0bcb321c64a6d2125f318b7b06ef480e443a4c533893f844492ff4": [
+      {
+        "objectId": "c83e2d478f0bcb321c64a6d2125f318b7b06ef480e443a4c533893f844492ff4",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/transports/idle-sessions.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/transports/idle-sessions.js",
+          "line": 36,
+          "layer": "static"
+        }
+      }
+    ],
+    "2f6148ac0ac95cccb9fc109284352447ed40524309b899207929afe264597013": [
+      {
+        "objectId": "2f6148ac0ac95cccb9fc109284352447ed40524309b899207929afe264597013",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/dist/resources/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/resources/index.js",
+          "line": 34,
+          "layer": "static"
+        }
+      }
+    ],
+    "8dc0ba57b4cb4ef3709ba218efc7542b907d09533192a5507058065026ec662b": [
+      {
+        "objectId": "8dc0ba57b4cb4ef3709ba218efc7542b907d09533192a5507058065026ec662b",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/transports/listen.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/transports/listen.js",
+          "line": 21,
+          "layer": "static"
+        }
+      }
+    ],
+    "5b58d27d302c15f8058ebf8a32ac0b2201e995087d5dd0baa68ad93072de0702": [
+      {
+        "objectId": "5b58d27d302c15f8058ebf8a32ac0b2201e995087d5dd0baa68ad93072de0702",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/transports/sse.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/transports/sse.js",
+          "line": 121,
+          "layer": "static"
+        }
+      }
+    ],
+    "284251d99b2e6ef5322c4ce7bd5c8e43c26d66ab9b5da233e338b6227ce6db5d": [
+      {
+        "objectId": "284251d99b2e6ef5322c4ce7bd5c8e43c26d66ab9b5da233e338b6227ce6db5d",
+        "serviceKey": "9519957e5a58d225bd053290b5f6fc99aab31ecbe1aa68127e97bc0938f7bd9c",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/transports/streamableHttp.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/transports/streamableHttp.js",
+          "line": 362,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-74091f43582947c78b8ac3b93022fc36",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "0e5faf73cd7a5505b046abd7753b06c600d5c6bd9d99beda2c005c928785857e",
+      "objectId": "2b52076c81d460473e33794009ae6ff97534abfcab65bcbd8ee6f3ee9eb95b16",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f6683a3abff5ca8cfee710c1280f4abf4437cda31bc9bc8f11a6701f9f9b76a1",
+      "objectId": "56ddb02a0b1a7a6c09eebe4e239ceb0026147ccadb356c25399ad4f20cbcf8ae",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "7d53def22b0df7b9f50f156ea83248a1d77b0a434ca0f54ac9c73cb648746235",
+      "objectId": "57103b2544fd7f76b645ea401358a4d94cac6298a52033d98bc44fdbb45d0a50",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b6197fbd24a0d5f9ff51e71f32f863e21590d896c70906b22a78684c32b8ca63",
+      "objectId": "43101c7abc83bb4bb8f357c03bdd4c82a6d0aad8995d3fa5a7eb36602c3c3d66",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dc3b3c839c1496a13c6a14b279b774d3293a831de7b18853fff781d1420c511c",
+      "objectId": "93549d711d1cbb622ee95726039a4171f666caafb4f9c1633c81cd5cbbb250ac",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bf62e5cd093fa4a3094d2109ca7b878753362591408602d7d0b886d3eacc76a0",
+      "objectId": "c83e2d478f0bcb321c64a6d2125f318b7b06ef480e443a4c533893f844492ff4",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "b4dc7dc8298a8b8c480102660152bc28308a90f071f17adc24a742028b9d8984",
+      "objectId": "2f6148ac0ac95cccb9fc109284352447ed40524309b899207929afe264597013",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "96c37bbb4114624c16052d299505ff2b8a1e192222a6ffba935fff0b11e5ba66",
+      "objectId": "8dc0ba57b4cb4ef3709ba218efc7542b907d09533192a5507058065026ec662b",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "774899531e28b989ed5ddc203900f7f4f189a34f48afc78160c7f0d4e094b9d9",
+      "objectId": "5b58d27d302c15f8058ebf8a32ac0b2201e995087d5dd0baa68ad93072de0702",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dc11d5a975a7317d38f3947e97952188bd14fd918d80850f1b6a0b0b6bfa6283",
+      "objectId": "284251d99b2e6ef5322c4ce7bd5c8e43c26d66ab9b5da233e338b6227ce6db5d",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "659c59ee3338fcd1a4218ff150af543920a6cff35e55b717f4fd396699996871",
+      "objectId": "2e44afa228982a9e60c2566cd03a19c6053cb36c2439b7689b45fc70fb98faf5",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "2e44afa228982a9e60c2566cd03a19c6053cb36c2439b7689b45fc70fb98faf5"
+  ]
+}

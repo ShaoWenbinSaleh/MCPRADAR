@@ -1,0 +1,134 @@
+{
+  "release": {
+    "tag": "1.0.13",
+    "publishedAt": "2025-11-30T10:44:22Z",
+    "releaseUrl": "https://github.com/trondhindenes/code-index-mcp/releases/tag/1.0.13",
+    "releaseApiUrl": "https://api.github.com/repos/trondhindenes/code-index-mcp/releases/266197292",
+    "releaseMarkedImmutable": false,
+    "tagCommit": "23f59544782af810d69885433d26051abbdfd604",
+    "assetId": 322497093,
+    "downloadUrl": "https://github.com/trondhindenes/code-index-mcp/releases/download/1.0.13/code-index-mcp-darwin-arm64.mcpb",
+    "releaseAssetDigest": "sha256:d92cab6a1d2d6bd5a8af2f3fc4a5fe759d8de93cce7812e92438971c4836dfa2",
+    "downloadSha256": "d92cab6a1d2d6bd5a8af2f3fc4a5fe759d8de93cce7812e92438971c4836dfa2",
+    "bytes": 7355548
+  },
+  "zipMembers": [
+    {
+      "member": "manifest.json",
+      "zipLocalHeaderOffset": 0,
+      "uncompressedBytes": 1695,
+      "memberSha256": "55525fc82ab41e7c500328d063ce4ae1980ebb18769ff064b17cd6f8f919adfa"
+    },
+    {
+      "member": "code-index-mcp",
+      "zipLocalHeaderOffset": 710,
+      "uncompressedBytes": 22943650,
+      "memberSha256": "f006379bb48ca619da7afccf0d6caabb944da19bd09b786c40264b648a404372"
+    }
+  ],
+  "manifestSha256": "55525fc82ab41e7c500328d063ce4ae1980ebb18769ff064b17cd6f8f919adfa",
+  "embeddedMachO": {
+    "member": "code-index-mcp",
+    "sha256": "f006379bb48ca619da7afccf0d6caabb944da19bd09b786c40264b648a404372",
+    "bytes": 22943650,
+    "first32BytesHex": "cffaedfe0c000001000000000200000011000000600800000400200000000000",
+    "littleEndianHeader": {
+      "magic": 4277009103,
+      "cpuType": 16777228,
+      "cpuSubType": 0,
+      "fileType": 2,
+      "ncmds": 17,
+      "sizeofcmds": 2144,
+      "flags": 2097156,
+      "reserved": 0
+    },
+    "loadCommands": [
+      {
+        "commandOffset": 1824,
+        "commandSize": 56,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "commandOffset": 1880,
+        "commandSize": 56,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/usr/lib/libresolv.9.dylib"
+      },
+      {
+        "commandOffset": 1936,
+        "commandSize": 104,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "commandOffset": 2040,
+        "commandSize": 96,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+      },
+      {
+        "commandOffset": 2136,
+        "commandSize": 24,
+        "command": "LC_UUID",
+        "value": "87d4131ca6063241fa166a9141e988f9"
+      },
+      {
+        "commandOffset": 2160,
+        "commandSize": 16,
+        "command": "LC_CODE_SIGNATURE",
+        "dataOffset": 22765648,
+        "dataSize": 178002
+      }
+    ],
+    "systemCodesign": {
+      "displayExit": 0,
+      "fields": [
+        "Identifier=a.out",
+        "Format=Mach-O thin (arm64)",
+        "CodeDirectory v=20400 size=177982 flags=0x20002(adhoc,linker-signed) hashes=5559+0 location=embedded",
+        "CDHash=ae4f2bfd887f3cdd22cdda137e3f3a72718ee34d",
+        "Signature=adhoc",
+        "TeamIdentifier=not set"
+      ],
+      "strictVerifyExit": 0,
+      "strictVerifyMessage": ""
+    }
+  },
+  "testRun": {
+    "scannerVersion": "0.3.0",
+    "scannerWheel": "mcp_radar-0.3.0-py3-none-any.whl",
+    "scannerWheelSha256": "eca03883eb30232b12164fb6db5964106c5414f8ebf5cfb6e14dd45a99ee7dd2",
+    "exitCode": 3,
+    "inputOnly": "code-index-mcp-darwin-arm64.mcpb",
+    "observedAt": "2026-12-04T05:54:43+00:00",
+    "mode": "offline static inspector on macOS",
+    "originalReportSha256": "b35ea03afd591fe4870fed07550eb74184bb84e4b221268f024668a9f7a7b25d"
+  },
+  "manifestPointers": {
+    "/manifest_version": "0.3",
+    "/name": "code-index-mcp",
+    "/version": "1.0.13",
+    "/server/type": "binary",
+    "/server/entry_point": "code-index-mcp",
+    "/server/mcp_config": {
+      "command": "${__dirname}/code-index-mcp",
+      "args": []
+    },
+    "/tools/0/name": "index_directory",
+    "/tools/1/name": "search_code",
+    "/tools/2/name": "list_indexes",
+    "/tools/3/name": "delete_index",
+    "/tools/4/name": "index_info"
+  },
+  "independentSourceChecks": {
+    "readme": "https://github.com/trondhindenes/code-index-mcp/blob/23f59544782af810d69885433d26051abbdfd604/README.md#L65-L96",
+    "allManifestFieldsExceptVersionMatchTaggedRepoManifest": true,
+    "versionInTaggedRepoManifest": "1.0.0",
+    "versionInjectionInReleaseWorkflow": "https://github.com/trondhindenes/code-index-mcp/blob/23f59544782af810d69885433d26051abbdfd604/.github/workflows/publish-mcp.yml#L69-L72",
+    "registerToolsSource": "https://github.com/trondhindenes/code-index-mcp/blob/23f59544782af810d69885433d26051abbdfd604/handlers/tools.go#L63-L115",
+    "deleteIndexHandler": "https://github.com/trondhindenes/code-index-mcp/blob/23f59544782af810d69885433d26051abbdfd604/handlers/tools.go#L178-L185",
+    "effectiveDirectoryScope": "unobserved",
+    "changelogOrBinaryReproducibleBuildVerified": false
+  }
+}

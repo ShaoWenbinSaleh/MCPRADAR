@@ -1,0 +1,526 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.1",
+  "observedAt": "2026-12-04T06:04:14+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "entrypoint",
+    "format_analysis",
+    "input",
+    "launch_configuration",
+    "manifest_tools",
+    "static_source"
+  ],
+  "source": {
+    "kind": "extension",
+    "input": "code-index-mcp-darwin-arm64.mcpb",
+    "sha256": "d92cab6a1d2d6bd5a8af2f3fc4a5fe759d8de93cce7812e92438971c4836dfa2",
+    "format": "MCPB",
+    "name": "code-index-mcp",
+    "version": "1.0.13"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "launch_configuration": "complete",
+    "entrypoint": "complete",
+    "static_source": "partial",
+    "manifest_tools": "complete",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "configNames": [],
+    "serverType": "binary",
+    "launchConfigurations": [
+      {
+        "platform": "default",
+        "entryMember": "code-index-mcp",
+        "entryState": "present",
+        "envNames": []
+      }
+    ],
+    "entrypoints": [
+      {
+        "member": "code-index-mcp",
+        "present": true,
+        "evidence": {
+          "member": "manifest.json",
+          "layer": "static",
+          "pointer": "/server/entry_point"
+        }
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "index_directory",
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/0/name",
+          "layer": "declaration"
+        }
+      },
+      {
+        "name": "search_code",
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/1/name",
+          "layer": "declaration"
+        }
+      },
+      {
+        "name": "list_indexes",
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/2/name",
+          "layer": "declaration"
+        }
+      },
+      {
+        "name": "delete_index",
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/3/name",
+          "layer": "declaration"
+        }
+      },
+      {
+        "name": "index_info",
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/4/name",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [
+      {
+        "member": "code-index-mcp",
+        "sha256": "f006379bb48ca619da7afccf0d6caabb944da19bd09b786c40264b648a404372",
+        "format": "Mach-O",
+        "arch": "arm64",
+        "bits": 64,
+        "cpuSubtype": 0,
+        "importedLibraries": [
+          "/usr/lib/libSystem.B.dylib",
+          "/usr/lib/libresolv.9.dylib",
+          "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation",
+          "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+        ],
+        "signatureCommandPresent": true,
+        "codeSignature": {
+          "publisherTrust": "unavailable",
+          "notarization": "unavailable",
+          "basis": "embedded CodeDirectory executable page hashes only",
+          "pageIntegrity": "integrity_verified"
+        },
+        "localSectionSymbolCount": 0,
+        "nativeCodeRegions": [
+          {
+            "name": "__text",
+            "offset": 4096,
+            "size": 6327636
+          }
+        ],
+        "packerIndicators": [],
+        "offlineMetadata": {
+          "parser": "LIEF",
+          "version": "0.17.3-03aca30b",
+          "state": "partial",
+          "sections": [
+            {
+              "name": "__text",
+              "offset": 4096,
+              "size": 6327636
+            },
+            {
+              "name": "__symbol_stub1",
+              "offset": 6331744,
+              "size": 1572
+            },
+            {
+              "name": "__rodata",
+              "offset": 6333344,
+              "size": 4266873
+            },
+            {
+              "name": "__rodata",
+              "offset": 10600448,
+              "size": 5528528
+            },
+            {
+              "name": "__got",
+              "offset": 16128976,
+              "size": 1056
+            },
+            {
+              "name": "__typelink",
+              "offset": 16130048,
+              "size": 21276
+            },
+            {
+              "name": "__itablink",
+              "offset": 16151328,
+              "size": 6120
+            },
+            {
+              "name": "__gosymtab",
+              "offset": 16157448,
+              "size": 0
+            },
+            {
+              "name": "__gopclntab",
+              "offset": 16157472,
+              "size": 4233448
+            },
+            {
+              "name": "__go_buildinfo",
+              "offset": 20398080,
+              "size": 3888
+            },
+            {
+              "name": "__go_fipsinfo",
+              "offset": 20401984,
+              "size": 120
+            },
+            {
+              "name": "__noptrdata",
+              "offset": 20402112,
+              "size": 498209
+            },
+            {
+              "name": "__data",
+              "offset": 20900352,
+              "size": 124818
+            },
+            {
+              "name": "__bss",
+              "offset": 0,
+              "size": 179816
+            },
+            {
+              "name": "__noptrbss",
+              "offset": 0,
+              "size": 57456
+            }
+          ],
+          "uuid": "87d4131ca6063241fa166a9141e988f9",
+          "codeSignature": {
+            "commandPresent": true,
+            "notarization": "unavailable"
+          },
+          "importNames": [
+            "_CFArrayAppendValue",
+            "_CFArrayCreateMutable",
+            "_CFArrayGetCount",
+            "_CFArrayGetValueAtIndex",
+            "_CFDataCreate",
+            "_CFDataGetBytePtr",
+            "_CFDataGetLength",
+            "_CFDateCreate",
+            "_CFErrorCopyDescription",
+            "_CFErrorGetCode",
+            "_CFRelease",
+            "_CFStringCreateExternalRepresentation",
+            "_CFStringCreateWithBytes",
+            "_SecCertificateCopyData",
+            "_SecCertificateCreateWithData",
+            "_SecPolicyCreateSSL",
+            "_SecTrustCopyCertificateChain",
+            "_SecTrustCreateWithCertificates",
+            "_SecTrustEvaluateWithError",
+            "_SecTrustSetVerifyDate",
+            "___error",
+            "__exit",
+            "_accept",
+            "_arc4random_buf",
+            "_bind",
+            "_chdir",
+            "_chmod",
+            "_chroot",
+            "_clock_gettime",
+            "_close",
+            "_closedir",
+            "_connect",
+            "_dup",
+            "_dup2",
+            "_execve",
+            "_faccessat",
+            "_fchdir",
+            "_fchmod",
+            "_fchown",
+            "_fcntl",
+            "_fdopendir",
+            "_fork",
+            "_freeaddrinfo",
+            "_fstat",
+            "_fsync",
+            "_ftruncate",
+            "_gai_strerror",
+            "_getaddrinfo",
+            "_getcwd",
+            "_getnameinfo",
+            "_getpeername",
+            "_getpid",
+            "_getrlimit",
+            "_getrusage",
+            "_getsockname",
+            "_getsockopt",
+            "_ioctl",
+            "_issetugid",
+            "_kevent",
+            "_kill",
+            "_kqueue",
+            "_listen",
+            "_lseek",
+            "_lstat",
+            "_mach_absolute_time",
+            "_mach_task_self_",
+            "_mach_timebase_info",
+            "_mach_vm_region",
+            "_madvise",
+            "_mkdir",
+            "_mlock",
+            "_mmap",
+            "_munmap",
+            "_notify_is_valid_token",
+            "_open",
+            "_openat",
+            "_pipe",
+            "_pread",
+            "_proc_regionfilename",
+            "_pthread_attr_getstacksize",
+            "_pthread_attr_init",
+            "_pthread_attr_setdetachstate",
+            "_pthread_cond_init",
+            "_pthread_cond_signal",
+            "_pthread_cond_timedwait_relative_np",
+            "_pthread_cond_wait",
+            "_pthread_create",
+            "_pthread_key_create",
+            "_pthread_kill",
+            "_pthread_mutex_init",
+            "_pthread_mutex_lock",
+            "_pthread_mutex_unlock",
+            "_pthread_self",
+            "_pthread_setspecific",
+            "_pthread_sigmask",
+            "_ptrace",
+            "_pwrite",
+            "_raise",
+            "_read",
+            "_readdir_r",
+            "_readlink",
+            "_recvfrom",
+            "_recvmsg",
+            "_rename",
+            "_res_9_nclose",
+            "_res_9_ninit",
+            "_res_9_nsearch",
+            "_rmdir",
+            "_sendfile",
+            "_sendmsg",
+            "_sendto",
+            "_setgid",
+            "_setgroups",
+            "_setpgid",
+            "_setrlimit",
+            "_setsid",
+            "_setsockopt",
+            "_setuid",
+            "_shutdown",
+            "_sigaction",
+            "_sigaltstack",
+            "_socket",
+            "_stat",
+            "_sysctl",
+            "_sysctlbyname",
+            "_umask",
+            "_unlink",
+            "_usleep",
+            "_wait4",
+            "_write",
+            "_writev",
+            "_xpc_date_create_from_current"
+          ]
+        }
+      }
+    ],
+    "extensionBudget": {
+      "limitBytes": 268435456,
+      "expandedMemberBytes": 22945345,
+      "depthLimit": 4,
+      "nestedContainers": 0
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-93bcc42d186bc3be3363b87165c417d9a80e0efba462583d33c64b4657eb673d",
+  "sourceKind": "extension",
+  "subjectId": "extension:code-index-mcp",
+  "immutableRef": "sha256:d92cab6a1d2d6bd5a8af2f3fc4a5fe759d8de93cce7812e92438971c4836dfa2",
+  "context": {
+    "format": "MCPB"
+  },
+  "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+  "serviceBindings": {
+    "": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4"
+  },
+  "inventory": {
+    "72d37253a7afbbec725b93f5abb82882ec46cac3dcaea59f5e86ff425011f2c1": [
+      {
+        "objectId": "72d37253a7afbbec725b93f5abb82882ec46cac3dcaea59f5e86ff425011f2c1",
+        "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+        "kind": "tools",
+        "key": "index_directory",
+        "check": "manifest_tools",
+        "attributes": {},
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/0/name",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "0d6079a086628807c19112ebeed2d539fe0ab0f7284f7cff4a255e9424521aff": [
+      {
+        "objectId": "0d6079a086628807c19112ebeed2d539fe0ab0f7284f7cff4a255e9424521aff",
+        "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+        "kind": "tools",
+        "key": "search_code",
+        "check": "manifest_tools",
+        "attributes": {},
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/1/name",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "560a0cfcb10cd5674c8925f31faa00cb4f6564572c93da7a4d443da584fba7b6": [
+      {
+        "objectId": "560a0cfcb10cd5674c8925f31faa00cb4f6564572c93da7a4d443da584fba7b6",
+        "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+        "kind": "tools",
+        "key": "list_indexes",
+        "check": "manifest_tools",
+        "attributes": {},
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/2/name",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "e5b701a290069fbe8544d76d9efc9cba55e969a431f90a7bb26ce905d6fe8942": [
+      {
+        "objectId": "e5b701a290069fbe8544d76d9efc9cba55e969a431f90a7bb26ce905d6fe8942",
+        "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+        "kind": "tools",
+        "key": "delete_index",
+        "check": "manifest_tools",
+        "attributes": {},
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/3/name",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "89df9b28ac71084ad38412f8fef161b900f31c8de147b202fe1d4f111fc1b40c": [
+      {
+        "objectId": "89df9b28ac71084ad38412f8fef161b900f31c8de147b202fe1d4f111fc1b40c",
+        "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+        "kind": "tools",
+        "key": "index_info",
+        "check": "manifest_tools",
+        "attributes": {},
+        "evidence": {
+          "member": "manifest.json",
+          "pointer": "/tools/4/name",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "93d17fe3362e25610a77da32c88a36276766c794ea7c07d939c899964a8390c0": [
+      {
+        "objectId": "93d17fe3362e25610a77da32c88a36276766c794ea7c07d939c899964a8390c0",
+        "serviceKey": "22e49ee250e88285ffce93981ee9153bbc28c13a7f7ad7d201f434c29401ebe4",
+        "kind": "component",
+        "key": "code-index-mcp",
+        "check": "format_analysis",
+        "attributes": {
+          "sha256": "f006379bb48ca619da7afccf0d6caabb944da19bd09b786c40264b648a404372",
+          "format": "Mach-O",
+          "arch": "arm64"
+        },
+        "evidence": {
+          "member": "code-index-mcp"
+        }
+      }
+    ]
+  },
+  "reportId": "r-2b65983a336d489e93f088f783220965",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "bf34626c8c4784ffed7c5dbff3461daa3c32c780c53bfc13e4a3272a90938862",
+      "objectId": "72d37253a7afbbec725b93f5abb82882ec46cac3dcaea59f5e86ff425011f2c1",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "7fa3b6165dec7e538e307fefe359de5c001832672e5fad9b52e51b55ba3afd25",
+      "objectId": "0d6079a086628807c19112ebeed2d539fe0ab0f7284f7cff4a255e9424521aff",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e032b526d2e76d3272cbfb9532ade79e47817c17982c90ad68bb88347104ab0a",
+      "objectId": "560a0cfcb10cd5674c8925f31faa00cb4f6564572c93da7a4d443da584fba7b6",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "360beed1641e67f2e0d3fdd189c66717bd0fa076634c96c382b7a4429e2b9455",
+      "objectId": "e5b701a290069fbe8544d76d9efc9cba55e969a431f90a7bb26ce905d6fe8942",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f6c19fe9ef3f5effaab9e6077c096d5e0e223a4f1cd3cfb7957a3160b57d01f6",
+      "objectId": "89df9b28ac71084ad38412f8fef161b900f31c8de147b202fe1d4f111fc1b40c",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1c569945f628f0339fff7856bcacea6b3674539c5b0d2420fb5a6cde0f6bcb04",
+      "objectId": "93d17fe3362e25610a77da32c88a36276766c794ea7c07d939c899964a8390c0",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ea6253b5151165a9e660dbe076bba7e13a692c7659c06fc1a77a73033b4d64ed",
+      "objectId": "9f783e961a4ccf8e51a11c697d1a46ea64efed4bdd79e0d44cb3bf7e7d62d76c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "9f783e961a4ccf8e51a11c697d1a46ea64efed4bdd79e0d44cb3bf7e7d62d76c"
+  ]
+}

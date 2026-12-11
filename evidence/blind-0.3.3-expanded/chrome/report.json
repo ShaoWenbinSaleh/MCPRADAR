@@ -1,0 +1,2204 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:15:21+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "c1f7d20fce72c1624deb0381c3ac1a8009bfbf4a48007cfb1f1a2b002209d6e9",
+    "name": "chrome-devtools-mcp",
+    "version": "1.15.0",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/BrowserManager.js",
+        "line": 163,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/BrowserManager.js",
+        "line": 446,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+        "line": 23,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+        "line": 32,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+        "line": 60,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: process_launch (spawn)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+        "line": 70,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/bin/check-latest-version.js",
+        "line": 37,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/bin/check-latest-version.js",
+        "line": 44,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/chrome-devtools-cli.js",
+        "line": 26,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/telemetry/watchdog/ClearcutSender.js",
+        "line": 36,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/cli.js",
+        "line": 4,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/cli.js",
+        "line": 15,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/cli.js",
+        "line": 15,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: process_launch (spawn)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/client.js",
+        "line": 102,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/client.js",
+        "line": 105,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/client.js",
+        "line": 296,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/config/ConfigLocator.js",
+        "line": 38,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/config/ConfigParser.js",
+        "line": 50,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/config/ConfigParser.js",
+        "line": 95,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/config/ConfigWatcher.js",
+        "line": 18,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/daemon.js",
+        "line": 25,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/devtools-formatter-worker.js",
+        "line": 1,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/devtools-formatter-worker.js",
+        "line": 1,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js",
+        "line": 1,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js",
+        "line": 1,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/utils/errorHandling.js",
+        "line": 58,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/devtools/issueDescriptions.js",
+        "line": 22,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/McpContext.js",
+        "line": 896,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/McpContext.js",
+        "line": 1029,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/tools/network.js",
+        "line": 288,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/utils/network.js",
+        "line": 57,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/telemetry/persistence.js",
+        "line": 55,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFile)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/telemetry/persistence.js",
+        "line": 71,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/config/ServerConfig.js",
+        "line": 74,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/utils.js",
+        "line": 54,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/utils.js",
+        "line": 123,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: process_launch (execFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/out/Default/gen/src/daemon/utils.js",
+        "line": 230,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [],
+    "entrypoints": [
+      {
+        "label": "chrome-devtools-mcp",
+        "member": "package/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "present": true
+      },
+      {
+        "label": "chrome-devtools",
+        "member": "package/out/Default/gen/src/bin/chrome-devtools.js",
+        "present": true
+      },
+      {
+        "label": "(main)",
+        "member": "package/out/Default/gen/src/index.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/browser-options.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/BrowserManager.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/bytes.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/categories.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/category-options.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/bin/check-latest-version.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/daemon/chrome-devtools-cli.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/bin/chrome-devtools-mcp-main.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/bin/chrome-devtools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/processors/ChunkedTraceParser.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/ClearcutLogger.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/watchdog/ClearcutSender.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/cli-commands.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/cli-options.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/third_party/cli.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/daemon/client.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/CommentFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/comments.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/ConfigLocator.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/ConfigParser.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/ConfigWatcher.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/console.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/ConsoleFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/collectors/constants.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/constants.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/css.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/CssFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/daemon/daemon.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/third_party/devtools-formatter-worker.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/devtools/DevToolsCommentBridge.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/devtools/DevtoolsUtils.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/disclaimers.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/duration.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/emulation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/errorHandling.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/errors.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/extensions.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/files.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/flagUtils.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/HeapSnapshotFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/processors/HeapSnapshotManager.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/id.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/IdleTimer.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/third_party/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/input.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/devtools/issueDescriptions.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/IssueFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/keyboard.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/lighthouse.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/logger.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/logpoint.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/LogpointFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/LogpointManager.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/logpoints.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/watchdog/main.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/mcp-options.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/McpContext.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/devtools/McpHostBindingAdapter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/McpPage.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/McpResponse.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/McpWorker.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/memory.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/metricsRegistry.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/network.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/network.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/NetworkFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/NetworkOverrideManager.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/NetworkOverridesFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/collectors/PageCollector.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/pages.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/pagination.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/performance.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/processors/PerformanceTrace.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/persistence.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/polyfill.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/puppeteer-options.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/pwa.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/raceWithSignal.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/RemoteObjectFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/resourceType.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/screencast.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/screenshot.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/script.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/ServerConfig.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/collectors/ServiceWorkerCollector.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/SlimMcpResponse.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/snapshot.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/SnapshotFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/TaskRunner.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/text.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/TextSnapshot.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/thirdPartyDeveloper.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/timeout.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/config/tool-options.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/ToolDefinition.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/ToolHandler.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/toolNames.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/slim/tools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/tools.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/transformation.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/daemon/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/url.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/daemon/utils.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/version.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/utils/WaitForHelper.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/telemetry/WatchdogClient.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/webauthn.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/formatters/WebAuthnFormatter.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/out/Default/gen/src/tools/webmcp.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "attributionGaps": [
+      {
+        "member": "package/out/Default/gen/src/BrowserManager.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      },
+      {
+        "member": "package/out/Default/gen/src/bin/check-latest-version.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      },
+      {
+        "member": "package/out/Default/gen/src/third_party/devtools-formatter-worker.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      },
+      {
+        "member": "package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      },
+      {
+        "member": "package/out/Default/gen/src/third_party/index.js",
+        "reasons": [
+          "unbalanced_syntax"
+        ]
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [
+      "package/out/Default/gen/src/third_party/browser.js",
+      "package/out/Default/gen/src/third_party/lighthouse-devtools-mcp-bundle.js"
+    ],
+    "sourceFilesInspected": 115,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "signer": "https://github.com/ChromeDevTools/chrome-devtools-mcp/.github/workflows/publish-to-npm-on-tag.yml@refs/tags/chrome-devtools-mcp-v1.15.0",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "match",
+      "subject": "pkg:npm/chrome-devtools-mcp@1.15.0",
+      "sha512": "693ce7f75a2aab87bfb8713c349bd7176d72192e2cbe2b082dd062b0a2758f1d41644bb145bb994e89020187b6703eca8a6077318fcf4c91f882420f32eebb3f",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-3f816f0729781290c19428b156bc39b0c2071af0e82edf7e4cabbcaed4303dc7",
+  "sourceKind": "npm",
+  "subjectId": "npm:chrome-devtools-mcp",
+  "immutableRef": "sha256:c1f7d20fce72c1624deb0381c3ac1a8009bfbf4a48007cfb1f1a2b002209d6e9",
+  "context": {},
+  "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+  "serviceBindings": {
+    "chrome-devtools-mcp": "4f4ff34e54f0a97ed37183471b9c9ccca5275e02171692d4baf1ee87651cbbcd",
+    "chrome-devtools": "4d52924da6ce3a9c8e2c2a7c64083059136ef84228050c4ac02d0b4826f383a6"
+  },
+  "inventory": {
+    "c78718c71d7be0b5d02b5f3dee126f5b1cde9280226108d737b799bec4f14c3a": [
+      {
+        "objectId": "c78718c71d7be0b5d02b5f3dee126f5b1cde9280226108d737b799bec4f14c3a",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "352be1f2ca5650465790b480619b1fd75c190dd0925da1650a8fa0712908b5a5": [
+      {
+        "objectId": "352be1f2ca5650465790b480619b1fd75c190dd0925da1650a8fa0712908b5a5",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/BrowserManager.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/BrowserManager.js",
+          "line": 163,
+          "layer": "static"
+        }
+      }
+    ],
+    "f8217763823cf89ca599e6b71706ee6da0f2aad0c037d318d4ef685a5ee3c166": [
+      {
+        "objectId": "f8217763823cf89ca599e6b71706ee6da0f2aad0c037d318d4ef685a5ee3c166",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/BrowserManager.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/BrowserManager.js",
+          "line": 446,
+          "layer": "static"
+        }
+      }
+    ],
+    "d0ad86de910bbd908822232e4ca3c234b9c8db9ec31ff6c946a77d43036de0b3": [
+      {
+        "objectId": "d0ad86de910bbd908822232e4ca3c234b9c8db9ec31ff6c946a77d43036de0b3",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/utils/check-for-updates.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+          "line": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "f490089c6f822101f8c1852f32bf2076555de0ab59105f349f38494ecc4aa95f": [
+      {
+        "objectId": "f490089c6f822101f8c1852f32bf2076555de0ab59105f349f38494ecc4aa95f",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/utils/check-for-updates.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+          "line": 32,
+          "layer": "static"
+        }
+      }
+    ],
+    "25faa5c467f73e4f466a3feefb2a732af0118549f13bb0b659d69e6f7242ecbb": [
+      {
+        "objectId": "25faa5c467f73e4f466a3feefb2a732af0118549f13bb0b659d69e6f7242ecbb",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/out/Default/gen/src/utils/check-for-updates.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+          "line": 60,
+          "layer": "static"
+        }
+      }
+    ],
+    "c39312830fb45dbca4b097afece7cd00f5f1930a3c3fa99f97baf9adf0a1f405": [
+      {
+        "objectId": "c39312830fb45dbca4b097afece7cd00f5f1930a3c3fa99f97baf9adf0a1f405",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: process_launch (spawn)\",\"package/out/Default/gen/src/utils/check-for-updates.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/utils/check-for-updates.js",
+          "line": 70,
+          "layer": "static"
+        }
+      }
+    ],
+    "45775c6e9d2d9d64fb0c554e70180bbbd8ac136406db2dc063f3bd243158ee3f": [
+      {
+        "objectId": "45775c6e9d2d9d64fb0c554e70180bbbd8ac136406db2dc063f3bd243158ee3f",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/out/Default/gen/src/bin/check-latest-version.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/bin/check-latest-version.js",
+          "line": 37,
+          "layer": "static"
+        }
+      }
+    ],
+    "e9bc4b6284b8df7d4ed761dd778f630199f2116af2e11ab71fb567836ba3f013": [
+      {
+        "objectId": "e9bc4b6284b8df7d4ed761dd778f630199f2116af2e11ab71fb567836ba3f013",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/out/Default/gen/src/bin/check-latest-version.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/bin/check-latest-version.js",
+          "line": 44,
+          "layer": "static"
+        }
+      }
+    ],
+    "fedc72017c9acd0e7b1a0b1439f528a11bf9e7f22b9fbcae97f5aaad0552ca2d": [
+      {
+        "objectId": "fedc72017c9acd0e7b1a0b1439f528a11bf9e7f22b9fbcae97f5aaad0552ca2d",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/daemon/chrome-devtools-cli.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/chrome-devtools-cli.js",
+          "line": 26,
+          "layer": "static"
+        }
+      }
+    ],
+    "e6a59be69be90e22a505d946cc9daf7d22534db547730178d49625f1f3acc575": [
+      {
+        "objectId": "e6a59be69be90e22a505d946cc9daf7d22534db547730178d49625f1f3acc575",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/out/Default/gen/src/telemetry/watchdog/ClearcutSender.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/telemetry/watchdog/ClearcutSender.js",
+          "line": 36,
+          "layer": "static"
+        }
+      }
+    ],
+    "65d6a7069182d31cbf77fa0dfca387a7fed6a37502b8b6d912f20bb8578d38df": [
+      {
+        "objectId": "65d6a7069182d31cbf77fa0dfca387a7fed6a37502b8b6d912f20bb8578d38df",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/third_party/cli.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/cli.js",
+          "line": 4,
+          "layer": "static"
+        }
+      }
+    ],
+    "8f3b1a8fa02bdd0a83b8a27a88528cc642192f395e889a93a39846752182ec9c": [
+      {
+        "objectId": "8f3b1a8fa02bdd0a83b8a27a88528cc642192f395e889a93a39846752182ec9c",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/out/Default/gen/src/third_party/cli.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/cli.js",
+          "line": 15,
+          "layer": "static"
+        }
+      }
+    ],
+    "32207d16e77eb7be6ed215c8bc24b1863324e0d803f369c81cf16f1392c96456": [
+      {
+        "objectId": "32207d16e77eb7be6ed215c8bc24b1863324e0d803f369c81cf16f1392c96456",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/out/Default/gen/src/third_party/cli.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/cli.js",
+          "line": 15,
+          "layer": "static"
+        }
+      }
+    ],
+    "50e34a2d27d270a250b363a2d821857177d79b30853e0b868e4ff0952e990537": [
+      {
+        "objectId": "50e34a2d27d270a250b363a2d821857177d79b30853e0b868e4ff0952e990537",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: process_launch (spawn)\",\"package/out/Default/gen/src/daemon/client.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/client.js",
+          "line": 102,
+          "layer": "static"
+        }
+      }
+    ],
+    "73b8dc0144647bc316da9171ca3fb80d0db5ba29a5e08a51c6f958e94828e407": [
+      {
+        "objectId": "73b8dc0144647bc316da9171ca3fb80d0db5ba29a5e08a51c6f958e94828e407",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/daemon/client.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/client.js",
+          "line": 105,
+          "layer": "static"
+        }
+      }
+    ],
+    "03f00f9158ed19604838f7b7f369896079fc75117c1411d06b54af4df0fd5f50": [
+      {
+        "objectId": "03f00f9158ed19604838f7b7f369896079fc75117c1411d06b54af4df0fd5f50",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFileSync)\",\"package/out/Default/gen/src/daemon/client.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/client.js",
+          "line": 296,
+          "layer": "static"
+        }
+      }
+    ],
+    "d242c91c6e5d965ef48c8a894fb1b506d09bdec162dc4ef75bd805109864a087": [
+      {
+        "objectId": "d242c91c6e5d965ef48c8a894fb1b506d09bdec162dc4ef75bd805109864a087",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/config/ConfigLocator.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/config/ConfigLocator.js",
+          "line": 38,
+          "layer": "static"
+        }
+      }
+    ],
+    "e7dceb9b3f1f165fb62e9c357cacb67a0b78df4976b76cadbcca7d9ec262419b": [
+      {
+        "objectId": "e7dceb9b3f1f165fb62e9c357cacb67a0b78df4976b76cadbcca7d9ec262419b",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/config/ConfigParser.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/config/ConfigParser.js",
+          "line": 50,
+          "layer": "static"
+        }
+      }
+    ],
+    "df0668311c174772f14931471d5cfcaab8ff2969fcf12101d1b5220f5764e38e": [
+      {
+        "objectId": "df0668311c174772f14931471d5cfcaab8ff2969fcf12101d1b5220f5764e38e",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/out/Default/gen/src/config/ConfigParser.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/config/ConfigParser.js",
+          "line": 95,
+          "layer": "static"
+        }
+      }
+    ],
+    "5ad4b16a2fa16e3a30b4b6b9dff65100346c0e82cd45c135dc5d78e0b8f5128d": [
+      {
+        "objectId": "5ad4b16a2fa16e3a30b4b6b9dff65100346c0e82cd45c135dc5d78e0b8f5128d",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/out/Default/gen/src/config/ConfigWatcher.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/config/ConfigWatcher.js",
+          "line": 18,
+          "layer": "static"
+        }
+      }
+    ],
+    "c3c418b34bde7f76dc1113e47dddda7b59d8c779ee9b764917e9fb81e88c3621": [
+      {
+        "objectId": "c3c418b34bde7f76dc1113e47dddda7b59d8c779ee9b764917e9fb81e88c3621",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/daemon/daemon.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/daemon.js",
+          "line": 25,
+          "layer": "static"
+        }
+      }
+    ],
+    "614304341245121eceb134ce3c0fcb05c7b38c46e6c79bce0574e698dd76bd12": [
+      {
+        "objectId": "614304341245121eceb134ce3c0fcb05c7b38c46e6c79bce0574e698dd76bd12",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/out/Default/gen/src/third_party/devtools-formatter-worker.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/devtools-formatter-worker.js",
+          "line": 1,
+          "layer": "static"
+        }
+      }
+    ],
+    "c180550c9df4de07bd7b7b8fec9eca0caaf52af222f7c903eeb58ad8e992e7ab": [
+      {
+        "objectId": "c180550c9df4de07bd7b7b8fec9eca0caaf52af222f7c903eeb58ad8e992e7ab",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/third_party/devtools-formatter-worker.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/devtools-formatter-worker.js",
+          "line": 1,
+          "layer": "static"
+        }
+      }
+    ],
+    "c5985f4f43022ac132e4246ace739533d64bf6e3024b398154a83dea337fe9de": [
+      {
+        "objectId": "c5985f4f43022ac132e4246ace739533d64bf6e3024b398154a83dea337fe9de",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js",
+          "line": 1,
+          "layer": "static"
+        }
+      }
+    ],
+    "83df88c624abb54d37c8cd90cdd9d7062dc1d21917e8242abbe287eacc53edc3": [
+      {
+        "objectId": "83df88c624abb54d37c8cd90cdd9d7062dc1d21917e8242abbe287eacc53edc3",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/third_party/devtools-heap-snapshot-worker.js",
+          "line": 1,
+          "layer": "static"
+        }
+      }
+    ],
+    "498bf85d3dd65249c35c4f9a2aa0c7c679f2e0ab17f11fe68338acb031bdbbef": [
+      {
+        "objectId": "498bf85d3dd65249c35c4f9a2aa0c7c679f2e0ab17f11fe68338acb031bdbbef",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/utils/errorHandling.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/utils/errorHandling.js",
+          "line": 58,
+          "layer": "static"
+        }
+      }
+    ],
+    "00d54e3a2a58b8f19a3d9f4dd52202e9ba416a7537358f1ee9b67a43c450a884": [
+      {
+        "objectId": "00d54e3a2a58b8f19a3d9f4dd52202e9ba416a7537358f1ee9b67a43c450a884",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/devtools/issueDescriptions.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/devtools/issueDescriptions.js",
+          "line": 22,
+          "layer": "static"
+        }
+      }
+    ],
+    "f395044ea0e9732d9be6fb557440834413b67cb23f92a3b5a2225e9d071bbc35": [
+      {
+        "objectId": "f395044ea0e9732d9be6fb557440834413b67cb23f92a3b5a2225e9d071bbc35",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/out/Default/gen/src/McpContext.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/McpContext.js",
+          "line": 896,
+          "layer": "static"
+        }
+      }
+    ],
+    "7a30147c27d81de180db165f722fb6220e8f966895fe8392789fd0446cc39fd2": [
+      {
+        "objectId": "7a30147c27d81de180db165f722fb6220e8f966895fe8392789fd0446cc39fd2",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/McpContext.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/McpContext.js",
+          "line": 1029,
+          "layer": "static"
+        }
+      }
+    ],
+    "c365dc5d4def7f536030693c66de3eaf2503382bd2a350c7f105cf879b848252": [
+      {
+        "objectId": "c365dc5d4def7f536030693c66de3eaf2503382bd2a350c7f105cf879b848252",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/tools/network.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/tools/network.js",
+          "line": 288,
+          "layer": "static"
+        }
+      }
+    ],
+    "000c04e19a12db4913481576a93c7acbbd20c95ea5dadc148993332aa263b957": [
+      {
+        "objectId": "000c04e19a12db4913481576a93c7acbbd20c95ea5dadc148993332aa263b957",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/out/Default/gen/src/utils/network.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/utils/network.js",
+          "line": 57,
+          "layer": "static"
+        }
+      }
+    ],
+    "917328ddbedb19a9b2434a97ee4d82f93ecc18f865e3f97f3d884d7530054258": [
+      {
+        "objectId": "917328ddbedb19a9b2434a97ee4d82f93ecc18f865e3f97f3d884d7530054258",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFile)\",\"package/out/Default/gen/src/telemetry/persistence.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/telemetry/persistence.js",
+          "line": 55,
+          "layer": "static"
+        }
+      }
+    ],
+    "a7571f282fc6ff26de6b5c17f599c600b90c6395c15eb118136333b88456780a": [
+      {
+        "objectId": "a7571f282fc6ff26de6b5c17f599c600b90c6395c15eb118136333b88456780a",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFile)\",\"package/out/Default/gen/src/telemetry/persistence.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/telemetry/persistence.js",
+          "line": 71,
+          "layer": "static"
+        }
+      }
+    ],
+    "faaab54a226392bb992bf9d662f47e239d4faa2d5aa4c71dc9df305256845a8b": [
+      {
+        "objectId": "faaab54a226392bb992bf9d662f47e239d4faa2d5aa4c71dc9df305256845a8b",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/config/ServerConfig.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/config/ServerConfig.js",
+          "line": 74,
+          "layer": "static"
+        }
+      }
+    ],
+    "34beb081784b05eb92c3c94e2fe5177ba8b294c272453c9c6655d2a30f660e29": [
+      {
+        "objectId": "34beb081784b05eb92c3c94e2fe5177ba8b294c272453c9c6655d2a30f660e29",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/out/Default/gen/src/daemon/utils.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/utils.js",
+          "line": 54,
+          "layer": "static"
+        }
+      }
+    ],
+    "a348ffd16d2175d28f4d6b7350cf8a76b4fb011ad8e6d9502bc61fa408cc2e2b": [
+      {
+        "objectId": "a348ffd16d2175d28f4d6b7350cf8a76b4fb011ad8e6d9502bc61fa408cc2e2b",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/out/Default/gen/src/daemon/utils.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/utils.js",
+          "line": 123,
+          "layer": "static"
+        }
+      }
+    ],
+    "108965c5ba12d0736e8674a1cc84ed72c13c3b7a7b2985a4c7374b71376cc636": [
+      {
+        "objectId": "108965c5ba12d0736e8674a1cc84ed72c13c3b7a7b2985a4c7374b71376cc636",
+        "serviceKey": "acf1b92015569d5a6e498cd0d9674e7183925483e40ad48a1afb5b96cd7dc530",
+        "kind": "finding",
+        "key": "[\"Source indicator: process_launch (execFileSync)\",\"package/out/Default/gen/src/daemon/utils.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/out/Default/gen/src/daemon/utils.js",
+          "line": 230,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-f1c49a71f9f944d3ab6fb3106ab884d7",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "d7a0384e973bb969caacad6b1d35243766be2ce9710877d5f5561e0f832ef602",
+      "objectId": "c78718c71d7be0b5d02b5f3dee126f5b1cde9280226108d737b799bec4f14c3a",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e1636ba937321ff646f1d34ae58af77beefcdc84fa63a64807e641d38a03e3bf",
+      "objectId": "352be1f2ca5650465790b480619b1fd75c190dd0925da1650a8fa0712908b5a5",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f97d3f12c02a2d4d1b369ad2dfc6a3d2305d6ace846d924480f7b4889949bd69",
+      "objectId": "f8217763823cf89ca599e6b71706ee6da0f2aad0c037d318d4ef685a5ee3c166",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8fc0d50e0531e0f420f6bb1069e9e68b98962b967ae84fe843c1d6cd8c2917f2",
+      "objectId": "d0ad86de910bbd908822232e4ca3c234b9c8db9ec31ff6c946a77d43036de0b3",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "2535082d6b80a020b7f34cf5da89bac6a0b409be7b0013bbb9300d4d7979b2a6",
+      "objectId": "f490089c6f822101f8c1852f32bf2076555de0ab59105f349f38494ecc4aa95f",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "763e53958c57c00729fcdac8daea81afebde44559b35f0290194203ca1f9ae88",
+      "objectId": "25faa5c467f73e4f466a3feefb2a732af0118549f13bb0b659d69e6f7242ecbb",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "acbce7949218bd0cf10a676eb5bfdb54ef7c419dfc29baa1c501ec64ca4d74d0",
+      "objectId": "c39312830fb45dbca4b097afece7cd00f5f1930a3c3fa99f97baf9adf0a1f405",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4dd7b3d06ae23ca7de512f4cb4e636b46e41b1ca4a8ae3a86239e55676312298",
+      "objectId": "45775c6e9d2d9d64fb0c554e70180bbbd8ac136406db2dc063f3bd243158ee3f",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dbf9cdec17dc812633ed2dd40848bdc75b13356d7242e77bf94192579d199bb6",
+      "objectId": "e9bc4b6284b8df7d4ed761dd778f630199f2116af2e11ab71fb567836ba3f013",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4136f5419ed97e7a1ac514ff4be41a13dc1c8f50a57edaebe297be95ed81a74c",
+      "objectId": "fedc72017c9acd0e7b1a0b1439f528a11bf9e7f22b9fbcae97f5aaad0552ca2d",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "60b5230a309ce126ffcf2e2409313326851a7922511e01c11df002bb15abe8dd",
+      "objectId": "e6a59be69be90e22a505d946cc9daf7d22534db547730178d49625f1f3acc575",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a5a5d97347f5833813dc387f4f09b49db6318c530b8096cd9545ba797aa58538",
+      "objectId": "65d6a7069182d31cbf77fa0dfca387a7fed6a37502b8b6d912f20bb8578d38df",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "abc82e9aee537ded8229d111c6f940e324c06539e4ede7984cf6386b57b7f4e4",
+      "objectId": "8f3b1a8fa02bdd0a83b8a27a88528cc642192f395e889a93a39846752182ec9c",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "4f2fd43806a7b6c8aab8a73021a5b5cbbb9426c15eb744dedfd014b1c9c6a5a1",
+      "objectId": "32207d16e77eb7be6ed215c8bc24b1863324e0d803f369c81cf16f1392c96456",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8ca45e449956415816a960cf24f9ac98e32a482d1f5e58e6e02286d35635852c",
+      "objectId": "50e34a2d27d270a250b363a2d821857177d79b30853e0b868e4ff0952e990537",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c8301a2e37e5d3cbaf4fdceb68238e965ba5d84b777fa836646d0c9cb7786bbc",
+      "objectId": "73b8dc0144647bc316da9171ca3fb80d0db5ba29a5e08a51c6f958e94828e407",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "fe446ce0a7ab4d84321f6652d15e031f845fab411bbea4cbedc2c9fa6c1b87a9",
+      "objectId": "03f00f9158ed19604838f7b7f369896079fc75117c1411d06b54af4df0fd5f50",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "85ddeeab9d5ce3dd53cc63e273039d803a1ca32509c9311ff4563b73cbe8b196",
+      "objectId": "d242c91c6e5d965ef48c8a894fb1b506d09bdec162dc4ef75bd805109864a087",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e90f296332f9069b94698aa539353a5ea2db3d120bf12957aac71b073b52bdfb",
+      "objectId": "e7dceb9b3f1f165fb62e9c357cacb67a0b78df4976b76cadbcca7d9ec262419b",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6a41493ab9761c05e89e284c784b65f1c494a105f6ab237e5d9b00e9ac9fd5fd",
+      "objectId": "df0668311c174772f14931471d5cfcaab8ff2969fcf12101d1b5220f5764e38e",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "116e0a5164e3e85c60b9e9aad8724c74f147b712d51622504f6067564ca1ef9f",
+      "objectId": "5ad4b16a2fa16e3a30b4b6b9dff65100346c0e82cd45c135dc5d78e0b8f5128d",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "dded7d7136401413dcb6291208a9ec9ab4695cebb95ce64344583b8c2e4f81ee",
+      "objectId": "c3c418b34bde7f76dc1113e47dddda7b59d8c779ee9b764917e9fb81e88c3621",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "077651a61f3ccbca969caca3626089f26b08091e67a00d0414cce74f879752f0",
+      "objectId": "614304341245121eceb134ce3c0fcb05c7b38c46e6c79bce0574e698dd76bd12",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ad7532c1c233396b8c156095bf5cbf7796a16d93762db7ec0126db3826106b9d",
+      "objectId": "c180550c9df4de07bd7b7b8fec9eca0caaf52af222f7c903eeb58ad8e992e7ab",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c0d2772f4f0d90c0a4e460d766d27dcaa19d42cf414d156d22f5026642c70731",
+      "objectId": "c5985f4f43022ac132e4246ace739533d64bf6e3024b398154a83dea337fe9de",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "88fb7024dcb635151ee4fc8e6eac7998c0429876033cd325e69596078e244f6a",
+      "objectId": "83df88c624abb54d37c8cd90cdd9d7062dc1d21917e8242abbe287eacc53edc3",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "029faeb1044903641c03b48addc825af63f32a8d98e6996f6cfb833b1daced13",
+      "objectId": "498bf85d3dd65249c35c4f9a2aa0c7c679f2e0ab17f11fe68338acb031bdbbef",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "37949390490960e12449bd2df0c693f133591b8e337dac3bdd99f8b035c6767a",
+      "objectId": "00d54e3a2a58b8f19a3d9f4dd52202e9ba416a7537358f1ee9b67a43c450a884",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "944cf9a55f087e4fedf54b41b7e4ab226b3b7f60cbcbb8b00daf6fbea2064406",
+      "objectId": "f395044ea0e9732d9be6fb557440834413b67cb23f92a3b5a2225e9d071bbc35",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "860db587e2155222e6369fe123de9b17e7362d615891178f65f721e96f5ce58a",
+      "objectId": "7a30147c27d81de180db165f722fb6220e8f966895fe8392789fd0446cc39fd2",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5329afd13e923811ce4b273e568eea26e212059f2adb3bdfaef67cb296e89e98",
+      "objectId": "c365dc5d4def7f536030693c66de3eaf2503382bd2a350c7f105cf879b848252",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "e310a45a518226e049a8e8f5026f1c4e9494ee5c151ed75902cbd989f9d3c214",
+      "objectId": "000c04e19a12db4913481576a93c7acbbd20c95ea5dadc148993332aa263b957",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "6a17631c0025cc9271d28aebf99ee3c3f44c491bf550aa1ad345ce2a9246275e",
+      "objectId": "917328ddbedb19a9b2434a97ee4d82f93ecc18f865e3f97f3d884d7530054258",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "026b066b9e5958d457d5743ec24246dba9f89b383ee536b9deb334aa71bf93f2",
+      "objectId": "a7571f282fc6ff26de6b5c17f599c600b90c6395c15eb118136333b88456780a",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8ac7154b33f035a0f3dcf733832f76ee5c4ecb47333eaf0b101b8e26f431f844",
+      "objectId": "faaab54a226392bb992bf9d662f47e239d4faa2d5aa4c71dc9df305256845a8b",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9e4266316e3be34483d51bbe23fae7632cff5af57fbbbf76331c0df38005cf36",
+      "objectId": "34beb081784b05eb92c3c94e2fe5177ba8b294c272453c9c6655d2a30f660e29",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "a4166267c5b3308bbbe481fc6e8c9bfae15a8182fee6e5b8bb4f0539e7a4ffff",
+      "objectId": "a348ffd16d2175d28f4d6b7350cf8a76b4fb011ad8e6d9502bc61fa408cc2e2b",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5334d863a632d63a557b23e4b10c72e7225b5c2ffd7249de8a358a10b9803207",
+      "objectId": "108965c5ba12d0736e8674a1cc84ed72c13c3b7a7b2985a4c7374b71376cc636",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "736a7139860d4c20bcaccd7754d93080d4f22ae36439a32af5e92592d1c0ac35",
+      "objectId": "582e16c8452a8ca0f2a2b4d4775f84afd62058d4321e402fc31948e3b2cf119e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "582e16c8452a8ca0f2a2b4d4775f84afd62058d4321e402fc31948e3b2cf119e"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 2,
+  "cases": [
+    {
+      "case": "private_route",
+      "sameProjection": true,
+      "originalReport": "r-bd7892d761c4402c9ae18f53547aabe5",
+      "verifiedAuthorization": "scoped",
+      "binding": {
+        "kind": "signed_full_config_v2",
+        "signatureSha256": "e0d6e03d831eb42a3b47e913e90d0130787343d2a2aac6a7195b43f15835057b",
+        "trustedKeySha256": "f5cc538fc34b46fd7fb1d6956cdf1111bdaf83b241ded299bcf114de5061fc72"
+      },
+      "changedDeploymentExit": 2
+    },
+    {
+      "case": "authenticated_endpoint",
+      "sameProjection": true,
+      "originalReport": "r-c03232ebbadc40e393c41047c73a09c8",
+      "verifiedAuthorization": "scoped",
+      "binding": {
+        "kind": "signed_full_config_v2",
+        "signatureSha256": "d79c5c44292aa405633ccb74bbff9e101d8b3c68900264778cadb54fba3d5653",
+        "trustedKeySha256": "f5cc538fc34b46fd7fb1d6956cdf1111bdaf83b241ded299bcf114de5061fc72"
+      },
+      "changedDeploymentExit": 2
+    },
+    {
+      "case": "fixed_npm",
+      "sameProjection": true,
+      "originalReport": "r-070d7d6d0dcd4d8999b2eb5286d0ce6b",
+      "verifiedAuthorization": "scoped",
+      "binding": {
+        "kind": "signed_full_config_v2",
+        "signatureSha256": "2fbb94c93253ea89b9417617f4c6354a3875583e48d6f448d0207cf271e87f9d",
+        "trustedKeySha256": "f5cc538fc34b46fd7fb1d6956cdf1111bdaf83b241ded299bcf114de5061fc72"
+      },
+      "changedDeploymentExit": 2
+    }
+  ],
+  "secretAndSignatureScan": "passed"
+}

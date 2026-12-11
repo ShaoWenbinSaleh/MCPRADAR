@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.4",
+  "observedAt": "2026-12-04T17:22:03+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_fetch-2026.11.27-py3-none-any.whl",
+    "sha256": "5e7aafb9077b5d3528a82d45292ef7d7453b65eb0995286ab5f2cb01582ba4ad",
+    "name": "mcp-server-fetch",
+    "version": "2026.11.27",
+    "format": "wheel",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Source references subprocess.Popen",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/readability_js.py",
+        "layer": "static",
+        "line": 118
+      }
+    },
+    {
+      "title": "Source references subprocess.run",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/readability_js.py",
+        "layer": "static",
+        "line": 90
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/server.py",
+        "layer": "static",
+        "line": 425
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_server_fetch/timeout.py",
+        "layer": "static",
+        "line": 51
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "beautifulsoup4",
+      "httpx",
+      "markdownify",
+      "mcp",
+      "protego",
+      "pydantic",
+      "readabilipy",
+      "requests"
+    ],
+    "entrypoints": {
+      "mcp-server-fetch": "mcp_server_fetch:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "fetch",
+        "evidence": {
+          "member": "mcp_server_fetch/server.py",
+          "layer": "static",
+          "line": 1055
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-fetch",
+  "sourceId": "src-0f8a978fb035f5d0ad5c83ceb87dca16306b8147c81bb796c7df59c91ec91bee",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-fetch\",\"wheel\"]",
+  "immutableRef": "sha256:5e7aafb9077b5d3528a82d45292ef7d7453b65eb0995286ab5f2cb01582ba4ad",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+  "serviceBindings": {
+    "mcp-server-fetch": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9"
+  },
+  "inventory": {
+    "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc": [
+      {
+        "objectId": "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "tools",
+        "key": "fetch",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/server.py",
+          "layer": "static",
+          "line": 1055
+        }
+      }
+    ],
+    "070f0387a4873b96f604e13273fd22828f996128bf1d3c1c79937e5a7c7d3f89": [
+      {
+        "objectId": "070f0387a4873b96f604e13273fd22828f996128bf1d3c1c79937e5a7c7d3f89",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.Popen\",\"mcp_server_fetch/readability_js.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/readability_js.py",
+          "layer": "static",
+          "line": 118
+        }
+      }
+    ],
+    "448ae5c983e6c0b0964bdaca5af73bfd07da4dc1d1f2f78ab32e4eb99870db9e": [
+      {
+        "objectId": "448ae5c983e6c0b0964bdaca5af73bfd07da4dc1d1f2f78ab32e4eb99870db9e",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references subprocess.run\",\"mcp_server_fetch/readability_js.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/readability_js.py",
+          "layer": "static",
+          "line": 90
+        }
+      }
+    ],
+    "26ed056398c498d4597a741f410043092ac7fb763ad428b75c1c075a208c762e": [
+      {
+        "objectId": "26ed056398c498d4597a741f410043092ac7fb763ad428b75c1c075a208c762e",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_fetch/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/server.py",
+          "layer": "static",
+          "line": 425
+        }
+      }
+    ],
+    "6450780d0b19ba505557cd77cb73fd9a46d501073d45d24ed98f460ba13eb489": [
+      {
+        "objectId": "6450780d0b19ba505557cd77cb73fd9a46d501073d45d24ed98f460ba13eb489",
+        "serviceKey": "7ac6904506057c2bfece040ca22837fcd4959df85cea3a3d5d33839b803a14c9",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_server_fetch/timeout.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_server_fetch/timeout.py",
+          "layer": "static",
+          "line": 51
+        }
+      }
+    ]
+  },
+  "reportId": "r-db8fc24a10fc4e70b3eb7cb2a3d6e1bc",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "80f9b2c19c6299e4215a97f1534204a3195b3fe92e925214afad0857e5fa86c7",
+      "objectId": "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ab2acd1ced72ebfeabd5fe14e0a8f7f58d130ef33b110e0e227432842c5ddd72",
+      "objectId": "070f0387a4873b96f604e13273fd22828f996128bf1d3c1c79937e5a7c7d3f89",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "94f3d1e4f65dbe29f673f0954164e2ca73d69a240fd25cafdd4375a35d243a8d",
+      "objectId": "448ae5c983e6c0b0964bdaca5af73bfd07da4dc1d1f2f78ab32e4eb99870db9e",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "32cbfc09c6c75bdd51299a6ccf3e0a80d67729d92af521f18877afc835bcf824",
+      "objectId": "26ed056398c498d4597a741f410043092ac7fb763ad428b75c1c075a208c762e",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "bd9617217eaddcb33b1396216d7286553da9e45ec063c1ec71dd11f0d86ee02a",
+      "objectId": "6450780d0b19ba505557cd77cb73fd9a46d501073d45d24ed98f460ba13eb489",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "84cb9dadd95dc962da2091be3537b3dc5d77a7e6939b9d7f7768c60d3ec6e213",
+      "objectId": "472a82a6a206bb528c0e4d74b8e9ae5b0fcecb1725c1df2a345ca4052a1baa42",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d115a6e5717a999c56307884c371b7117f26c4400bca2ae62e2ce9ea065e76fc",
+    "472a82a6a206bb528c0e4d74b8e9ae5b0fcecb1725c1df2a345ca4052a1baa42"
+  ]
+}

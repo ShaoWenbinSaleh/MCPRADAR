@@ -1,0 +1,292 @@
+{
+  "cliVersion": "0.3.0",
+  "source": "self-authored build fixtures in tests/acceptance/formats",
+  "runtime": "not_run",
+  "packers": [
+    {
+      "packer": "PyInstaller",
+      "buildToolVersion": "6.17.0",
+      "sha256": "7398776dc96cc91d493a12886f583854421195f3618bdfcde0af69203d74f742",
+      "bytes": 7184336,
+      "format": "Mach-O",
+      "packerMarkers": [
+        {
+          "name": "PyInstaller",
+          "offset": 7169933
+        }
+      ],
+      "scriptEntries": [
+        {
+          "member": "pyiboot01_bootstrap",
+          "offset": 107041,
+          "storedBytes": 1013
+        },
+        {
+          "member": "pyi_rth_inspect",
+          "offset": 108054,
+          "storedBytes": 1432
+        },
+        {
+          "member": "first",
+          "offset": 109486,
+          "storedBytes": 234
+        }
+      ],
+      "truncatedCopies": [
+        {
+          "bytes": 3592168,
+          "sha256": "b5d15467a77a874c56a7a13447964e663a462d9e46266e25a675b0f8aac03500",
+          "reason": "truncated Mach-O segment",
+          "formatAnalysis": "failed"
+        },
+        {
+          "bytes": 7184335,
+          "sha256": "ea8b75f5ab802645aa9fa6a7a19146604e5ba24365ed29f6236b0ae28f620f9d",
+          "reason": "truncated Mach-O segment",
+          "formatAnalysis": "failed"
+        }
+      ]
+    },
+    {
+      "packer": "Nuitka",
+      "buildToolVersion": "2.8.9",
+      "sha256": "cb3eb68098ba5f079514481575d634b7e5f7e969192e1f6e251da4a200067eeb",
+      "bytes": 3552208,
+      "format": "Mach-O",
+      "packerMarkers": [
+        {
+          "name": "Nuitka",
+          "offset": 48748
+        }
+      ],
+      "nativeCodeRegion": {
+        "name": "__text",
+        "offset": 1504,
+        "size": 43472
+      },
+      "truncatedCopies": [
+        {
+          "bytes": 1776104,
+          "sha256": "f01072555be238c8c9030e7c15ee1e86fb9966e8218af2229d044dc1fdbd4584",
+          "reason": "truncated Mach-O segment",
+          "formatAnalysis": "failed"
+        },
+        {
+          "bytes": 3552207,
+          "sha256": "77ac5e102e215d1ce1ab978168b7e604fff21eb13d0c8d41183cf232125a1ec1",
+          "reason": "truncated Mach-O segment",
+          "formatAnalysis": "failed"
+        }
+      ]
+    },
+    {
+      "packer": "Bun",
+      "buildToolVersion": "1.2.0",
+      "sha256": "d04076d999e610f1ee23ddb13836cdbbfb0895137029c2b44fd74bf9a4f817fb",
+      "bytes": 56718327,
+      "format": "Mach-O",
+      "packerMarkers": [
+        {
+          "name": "Bun",
+          "offset": 50701320
+        }
+      ],
+      "entry": {
+        "member": "Bun!/$bunfs/root/bun-first",
+        "analysisMember": "Bun!/$bunfs/root/bun-first.js",
+        "offset": 56718183,
+        "size": 59,
+        "entrypoint": true
+      },
+      "truncatedCopies": [
+        {
+          "bytes": 28359163,
+          "sha256": "3505e7edb523d7740a319163b08092d2194cef4ad9ce99bcc270b36c2942dbea",
+          "reason": "truncated Mach-O segment",
+          "formatAnalysis": "failed"
+        },
+        {
+          "bytes": 56718326,
+          "sha256": "e5bb342b78ca88b0d4d78399374c7c62a8f9d65befc6b56c8a216ed51ce84acc",
+          "reason": "unrecognized_or_invalid_layout",
+          "formatAnalysis": "complete"
+        }
+      ]
+    },
+    {
+      "packer": "pkg",
+      "buildToolVersion": "5.8.1",
+      "sha256": "abfb468d3becd5d437d02062c28a79098339ab193b64991bce6b59bd682dccbf",
+      "bytes": 46279992,
+      "format": "ELF",
+      "packerMarkers": [
+        {
+          "name": "pkg",
+          "offset": 36444215
+        }
+      ],
+      "entry": {
+        "member": "pkg!/snapshot/mcpradar-format-audit/first.js",
+        "analysisMember": "pkg!/snapshot/mcpradar-format-audit/first.js",
+        "offset": 46205192,
+        "size": 39,
+        "entrypoint": true
+      },
+      "truncatedCopies": [
+        {
+          "bytes": 23139996,
+          "sha256": "f7b0ec14ed067730357e2d201783aeed2168730f7375789edbbed43ca9763e74",
+          "reason": "invalid ELF section table",
+          "formatAnalysis": "failed"
+        },
+        {
+          "bytes": 46279991,
+          "sha256": "8d0b8d803fc5351fcfa1da85e4acb7bfa7b77e0f913586f2bf8838d5d56a341c",
+          "reason": "unrecognized_or_invalid_layout",
+          "formatAnalysis": "complete"
+        }
+      ]
+    },
+    {
+      "packer": "nexe",
+      "buildToolVersion": "4.0.0-rc.6",
+      "sha256": "e4f31dc98984f1a0a3452307e62cf01e494454ad7eb81b727f726798b43475a2",
+      "bytes": 74115403,
+      "format": "ELF",
+      "packerMarkers": [
+        {
+          "name": "nexe",
+          "offset": 30665542
+        }
+      ],
+      "entry": {
+        "member": "nexe!/launch.js",
+        "analysisMember": "nexe!/launch.js",
+        "offset": 74099408,
+        "size": 15924,
+        "entrypoint": true
+      },
+      "truncatedCopies": [
+        {
+          "bytes": 37057701,
+          "sha256": "2b1c8148f8d81ca05b97403f173779fc7c2b8474205cc5d464ae8ef6e0fb62d2",
+          "reason": "invalid ELF section table",
+          "formatAnalysis": "failed"
+        },
+        {
+          "bytes": 74115402,
+          "sha256": "abc5c3e875f6c5db7b0e8af440345ca81b58356cbf0563e9664e2e64d749cda1",
+          "reason": "unrecognized_or_invalid_layout",
+          "formatAnalysis": "complete"
+        }
+      ]
+    }
+  ],
+  "nativePairs": {
+    "elf": [
+      {
+        "sha256": "16defbeb8b3e052cf89e6d8bea21944cb112a9a6bf6c501f76f96c6d888e8fac",
+        "format": "ELF",
+        "staticSymbolTablePresent": true,
+        "text": {
+          "name": ".text",
+          "offset": 78192,
+          "size": 322186
+        }
+      },
+      {
+        "sha256": "dac2ed5f151c3e0064fd8969f500322521249193d4fce905c8ddc473977ede4e",
+        "format": "ELF",
+        "staticSymbolTablePresent": false,
+        "text": {
+          "name": ".text",
+          "offset": 604,
+          "size": 1549
+        }
+      }
+    ],
+    "mach": [
+      {
+        "sha256": "35ce319f118b973fbf2ef9f5588733b041f499caa81b16084da864c2a6e1f50d",
+        "format": "Mach-O",
+        "localSectionSymbolCount": 2,
+        "text": {
+          "name": "__text",
+          "offset": 960,
+          "size": 72
+        }
+      },
+      {
+        "sha256": "2d7ded9a0538580d4868a6259b64bc0182ad3596801c2e00cd02f75344987194",
+        "format": "Mach-O",
+        "localSectionSymbolCount": 0,
+        "text": {
+          "name": "__text",
+          "offset": 960,
+          "size": 72
+        }
+      }
+    ],
+    "pe": [
+      {
+        "sha256": "0604e68ab83ea511db1e4a83d9fe6d6c72abfbfc1d27a31a0ab099f2735ea947",
+        "format": "PE",
+        "debugRecordTypes": [
+          "CODEVIEW"
+        ],
+        "text": {
+          "name": ".text",
+          "size": 297472,
+          "offset": 1024
+        }
+      },
+      {
+        "sha256": "9b5aef1aa057ac43c7834e70c042c366479242154a578a2707a3f4ef4a8a75e3",
+        "format": "PE",
+        "debugRecordTypes": [
+          "REPRO"
+        ],
+        "text": {
+          "name": ".text",
+          "size": 5632,
+          "offset": 1024
+        }
+      }
+    ],
+    "universal": [
+      {
+        "arch": "x86_64",
+        "sha256": "50cf47440fda02d1cee79b1de2e6d252ef862b40c0b8a42bdf09d280d34d5e2a",
+        "offset": 4096
+      },
+      {
+        "arch": "arm64",
+        "sha256": "eacbc97f44213cefc51dd7dc3f69e71659e0b3c459e12f27ea3890616e3cad1f",
+        "offset": 16384
+      }
+    ],
+    "machoCodePageVerification": [
+      "integrity_verified",
+      "invalid",
+      "absent"
+    ],
+    "importOnly": {
+      "sha256": "b5cf8ae8dd0253983e5171b44d5ef3ec3e6f576e33f3e9163f17db354ef9033c",
+      "symbol": "_socket",
+      "runtime": "not_run"
+    },
+    "importCallSite": {
+      "sha256": "0590ec1478049f3457b368226d3f7c9b912025eae636efdf70497fad2dd5be92",
+      "evidence": {
+        "callee": "GetFileAttributesW",
+        "library": "KERNEL32.dll",
+        "capability": "file_metadata",
+        "functionRva": 4096,
+        "instructionRva": 4125,
+        "memberOffset": 1053,
+        "importSlotRva": 162728,
+        "layer": "static"
+      }
+    }
+  }
+}

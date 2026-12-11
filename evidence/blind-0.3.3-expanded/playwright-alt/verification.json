@@ -1,0 +1,47 @@
+{
+  "input": "@executeautomation/playwright-mcp-server",
+  "action": "insufficient_evidence",
+  "findings": 6,
+  "conditions": [],
+  "registry": "https://registry.npmjs.org/%40executeautomation%2Fplaywright-mcp-server/1.0.12",
+  "tarball": "https://registry.npmjs.org/@executeautomation/playwright-mcp-server/-/playwright-mcp-server-1.0.12.tgz",
+  "sha256": "dcf4bc8eac0cdcd64b7329f56269248d76d21722c95c17e83352d4e12566c44a",
+  "integrity": "sha512-/E9Be+8CP0U6HvzjLNRLiQUQ82IGBiLaUkaW0WeVDXOP1MJSbO4CQ3Swy9YzvGIVUj+xbQn2AM1spOeZttXqkg==",
+  "version": "1.0.12",
+  "bin": {
+    "playwright-mcp-server": "dist/index.js"
+  },
+  "findingLocatorsChecked": 6,
+  "manualReview": {
+    "member": "package/dist/index.js",
+    "memberSha256": "5adcae09059db62c3941a054a06a375790e4983cdad909d857dc875fc2f4c705",
+    "locations": [
+      {
+        "line": 14,
+        "column": 13,
+        "token": "args[i] === '--port'"
+      },
+      {
+        "line": 15,
+        "column": 28,
+        "token": "parseInt"
+      },
+      {
+        "line": 16,
+        "column": 60,
+        "token": "options.port > 65535"
+      },
+      {
+        "line": 18,
+        "column": 17,
+        "token": "process.exit(1)"
+      },
+      {
+        "line": 62,
+        "column": 15,
+        "token": "startHttpServer(options.port)"
+      }
+    ],
+    "meaning": "When a port is given, the parseInt result is checked against 1–65535 and the HTTP branch is taken; the input is not strictly validated as a fully numeric string."
+  }
+}

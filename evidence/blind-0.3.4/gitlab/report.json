@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.4",
+  "observedAt": "2026-12-04T17:22:17+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "3d4436611ee2f7aa77ca878fb18f382534267e92ad1687c34567cd2ffa8342f9",
+    "name": "@modelcontextprotocol/server-gitlab",
+    "version": "2025.4.25",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 17,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 26,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk",
+      "@types/node-fetch",
+      "node-fetch",
+      "zod-to-json-schema"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-gitlab",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "installationConditions": [
+      {
+        "condition": "Set GITLAB_PERSONAL_ACCESS_TOKEN in the environment to pass the startup check.",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 17,
+            "column": 38,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 19,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 21,
+            "column": 5,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "GITLAB_PERSONAL_ACCESS_TOKEN",
+        "requirement": "required",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 17,
+            "column": 38,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 19,
+            "column": 1,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 21,
+            "column": 5,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "GITLAB_API_URL",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 18,
+            "column": 24,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/schemas.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "create_or_update_file",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 234,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "search_repositories",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 239,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_repository",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 244,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_file_contents",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 249,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "push_files",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 254,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_issue",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 259,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_merge_request",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 264,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "fork_repository",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 269,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_branch",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 274,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      }
+    ],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 2,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Set GITLAB_PERSONAL_ACCESS_TOKEN in the environment to pass the startup check."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-5142e9ce1932e7e62df4f8065b9f56e8ad8392b80d8dc004ba2af12bfdcacec1",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-gitlab",
+  "immutableRef": "sha256:3d4436611ee2f7aa77ca878fb18f382534267e92ad1687c34567cd2ffa8342f9",
+  "context": {},
+  "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+  "serviceBindings": {
+    "mcp-server-gitlab": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a"
+  },
+  "inventory": {
+    "7ad0d39d9856f5b6fc6e4dd4fe35c276ef62ba3bad158c15904ab5bce193945b": [
+      {
+        "objectId": "7ad0d39d9856f5b6fc6e4dd4fe35c276ef62ba3bad158c15904ab5bce193945b",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "create_or_update_file",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 234,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "6f5bcea694396d1e1761b4a05bd3f035f8d2904a865283641701306b69a49d74": [
+      {
+        "objectId": "6f5bcea694396d1e1761b4a05bd3f035f8d2904a865283641701306b69a49d74",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "search_repositories",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 239,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "3a753f0603ff837a29cc2f742f99e01f748d54f4c995e0767cb6fc394ac58eb8": [
+      {
+        "objectId": "3a753f0603ff837a29cc2f742f99e01f748d54f4c995e0767cb6fc394ac58eb8",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "create_repository",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 244,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "df3f73cffcfc4b2b3bef4313e5e19b6b62c004b915bde684391c6988ed5c5c7f": [
+      {
+        "objectId": "df3f73cffcfc4b2b3bef4313e5e19b6b62c004b915bde684391c6988ed5c5c7f",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "get_file_contents",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 249,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "202b3b09eb5af337af2c250bb2a21c8afce28f04f701e0b3f71ec54c67e2e92f": [
+      {
+        "objectId": "202b3b09eb5af337af2c250bb2a21c8afce28f04f701e0b3f71ec54c67e2e92f",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "push_files",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 254,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "f3051a9409e89bb4b2d531ccf5a18211acb59e587658ccfbaf21a9536809842c": [
+      {
+        "objectId": "f3051a9409e89bb4b2d531ccf5a18211acb59e587658ccfbaf21a9536809842c",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "create_issue",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 259,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "9768ac591c1ff58ddc022bb386ec3befe0b0304a1f0fea112a2868d30938a95e": [
+      {
+        "objectId": "9768ac591c1ff58ddc022bb386ec3befe0b0304a1f0fea112a2868d30938a95e",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "create_merge_request",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 264,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "39f3f752a207d302f0b829dd6b1c7bf0b67af15c75ffde05f1b8f1a24324fa3e": [
+      {
+        "objectId": "39f3f752a207d302f0b829dd6b1c7bf0b67af15c75ffde05f1b8f1a24324fa3e",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "fork_repository",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 269,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "35fe5a1046900259579aa4f5948e9d2e4bdc335c9fdca1d5a9c81a2ab249e49e": [
+      {
+        "objectId": "35fe5a1046900259579aa4f5948e9d2e4bdc335c9fdca1d5a9c81a2ab249e49e",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "tools",
+        "key": "create_branch",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 274,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "d1e87340ced73cbbfe7e65874093fba57f468d94368ff82ba7bdcbe33ba7bcd1": [
+      {
+        "objectId": "d1e87340ced73cbbfe7e65874093fba57f468d94368ff82ba7bdcbe33ba7bcd1",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "f60090cbcc0dc4725e887fc3c0b2ef5b9a102e7e379b0ddeb87ffb2a92d38ba5": [
+      {
+        "objectId": "f60090cbcc0dc4725e887fc3c0b2ef5b9a102e7e379b0ddeb87ffb2a92d38ba5",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 17,
+          "layer": "static"
+        }
+      }
+    ],
+    "4b16edd6ab12ae8135da01a2098aa8fa4efeabaa272f59c861b57f320bc54804": [
+      {
+        "objectId": "4b16edd6ab12ae8135da01a2098aa8fa4efeabaa272f59c861b57f320bc54804",
+        "serviceKey": "9597581a334c7f75b05f2b23222a174223c4ca9564a9fe880d5bcd3db7bfb74a",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 26,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-b7340f4cceed4fa9a36a3944dcb9ab89",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "9599c84b90fb55eeae0d2c8f5b0824bf16c4d9deda20c8ef1357ef53af363b8d",
+      "objectId": "7ad0d39d9856f5b6fc6e4dd4fe35c276ef62ba3bad158c15904ab5bce193945b",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "390ad2a5e413005fc869473f62952faa0ebb6f959663db35e5a6c26fe2ac8b41",
+      "objectId": "6f5bcea694396d1e1761b4a05bd3f035f8d2904a865283641701306b69a49d74",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "86c378213b7569812013555df548a18eb7ada632b3efa73378a375e6e9b35cad",
+      "objectId": "3a753f0603ff837a29cc2f742f99e01f748d54f4c995e0767cb6fc394ac58eb8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "08e555f61ef51791c453fb5e6c4cb5846842de7f4032ca3d62ec1d486d2b4429",
+      "objectId": "df3f73cffcfc4b2b3bef4313e5e19b6b62c004b915bde684391c6988ed5c5c7f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "23a1c64083e2a3087fb9428c67fb7e608184bfe7d47975ca845dc96986f9b268",
+      "objectId": "202b3b09eb5af337af2c250bb2a21c8afce28f04f701e0b3f71ec54c67e2e92f",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "348e6134eea2340eb0034079e4878ebdef5b80aca9e88254da5edbbcd63d0aff",
+      "objectId": "f3051a9409e89bb4b2d531ccf5a18211acb59e587658ccfbaf21a9536809842c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "359235ad6900a23258f9da56ce80213f8111e7ef8058a94595fbadeeafc4be1a",
+      "objectId": "9768ac591c1ff58ddc022bb386ec3befe0b0304a1f0fea112a2868d30938a95e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "46451008ff5861b7ef2a9808178f75f1fed725e90ec9f156f6d995244e4e2da8",
+      "objectId": "39f3f752a207d302f0b829dd6b1c7bf0b67af15c75ffde05f1b8f1a24324fa3e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "0451ede97c5e51fdc0de4aa7e2b20cc45d6fea0f72b4e207496939d9a14fc456",
+      "objectId": "35fe5a1046900259579aa4f5948e9d2e4bdc335c9fdca1d5a9c81a2ab249e49e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a14b1579c06a6e7f203506dffe08f7b9db604cb8e2f07d70b95b83f0484abf5e",
+      "objectId": "d1e87340ced73cbbfe7e65874093fba57f468d94368ff82ba7bdcbe33ba7bcd1",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0deada1d542801fcf1fe697d2dd9c6f079595f7e6b4bdc2b0cb263018ebdca30",
+      "objectId": "f60090cbcc0dc4725e887fc3c0b2ef5b9a102e7e379b0ddeb87ffb2a92d38ba5",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "9a5655faedc56f5d4b652859267a7e4d8a2abbc51cfad3ee25df951a155677fa",
+      "objectId": "4b16edd6ab12ae8135da01a2098aa8fa4efeabaa272f59c861b57f320bc54804",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "0d58c17d32d8f2d4febeafc2ff0e6a159f75cc1e3d9776118dbe4f07ba1396b4",
+      "objectId": "6e293ed8fc48a8b562ece77ebe4d1419ce979183c0a778e66001aa58a6e3c0bf",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "7ad0d39d9856f5b6fc6e4dd4fe35c276ef62ba3bad158c15904ab5bce193945b",
+    "6f5bcea694396d1e1761b4a05bd3f035f8d2904a865283641701306b69a49d74",
+    "3a753f0603ff837a29cc2f742f99e01f748d54f4c995e0767cb6fc394ac58eb8",
+    "df3f73cffcfc4b2b3bef4313e5e19b6b62c004b915bde684391c6988ed5c5c7f",
+    "202b3b09eb5af337af2c250bb2a21c8afce28f04f701e0b3f71ec54c67e2e92f",
+    "f3051a9409e89bb4b2d531ccf5a18211acb59e587658ccfbaf21a9536809842c",
+    "9768ac591c1ff58ddc022bb386ec3befe0b0304a1f0fea112a2868d30938a95e",
+    "39f3f752a207d302f0b829dd6b1c7bf0b67af15c75ffde05f1b8f1a24324fa3e",
+    "35fe5a1046900259579aa4f5948e9d2e4bdc335c9fdca1d5a9c81a2ab249e49e",
+    "6e293ed8fc48a8b562ece77ebe4d1419ce979183c0a778e66001aa58a6e3c0bf"
+  ]
+}

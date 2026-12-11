@@ -1,0 +1,1221 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.3",
+  "observedAt": "2026-12-04T09:14:56+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "1d5b1bca9305adf0c8055131f2286514c9bea6eb31100460899a1ed9ffece5c1",
+    "name": "@modelcontextprotocol/server-github",
+    "version": "2025.4.8",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: environment_access (process.env)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/common/utils.js",
+        "line": 28,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: outbound_network (fetch)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/common/utils.js",
+        "line": 31,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@modelcontextprotocol/sdk",
+      "@types/node",
+      "@types/node-fetch",
+      "node-fetch",
+      "universal-user-agent",
+      "zod",
+      "zod-to-json-schema"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-github",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/branches.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/commits.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/common/errors.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/files.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0,
+        "reason": "direct syntactic calls only"
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/issues.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/pulls.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/repository.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/operations/search.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/common/types.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/common/utils.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/dist/common/version.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "create_or_update_file",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 58,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "search_repositories",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 63,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_repository",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 68,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_file_contents",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 73,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "push_files",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 78,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_issue",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 83,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_pull_request",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 88,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "fork_repository",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 93,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_branch",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 98,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "list_commits",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 103,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "list_issues",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 108,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "update_issue",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 113,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "add_issue_comment",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 118,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "search_code",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 123,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "search_issues",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 128,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "search_users",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 133,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_issue",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 138,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_pull_request",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 143,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "list_pull_requests",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 148,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "create_pull_request_review",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 153,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "merge_pull_request",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 158,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_pull_request_files",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 163,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_pull_request_status",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 168,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "update_pull_request_branch",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 173,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_pull_request_comments",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 178,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      },
+      {
+        "name": "get_pull_request_reviews",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 183,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      }
+    ],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 12,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-b9cd742be2a518eb32ecaca49ff6e80c7df1f41ac2818e3a7db7e903b17eabd3",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-github",
+  "immutableRef": "sha256:1d5b1bca9305adf0c8055131f2286514c9bea6eb31100460899a1ed9ffece5c1",
+  "context": {},
+  "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+  "serviceBindings": {
+    "mcp-server-github": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75"
+  },
+  "inventory": {
+    "d22d8250ad030b7126c8d0e0b745ebe52118a27073f05be267cebcfff7ec2c9a": [
+      {
+        "objectId": "d22d8250ad030b7126c8d0e0b745ebe52118a27073f05be267cebcfff7ec2c9a",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "create_or_update_file",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 58,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "448f9f0880f346d0a167568d4d6c3fb52d41b5fc93d6753f1a54662f7df4d173": [
+      {
+        "objectId": "448f9f0880f346d0a167568d4d6c3fb52d41b5fc93d6753f1a54662f7df4d173",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "search_repositories",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 63,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "13616d537568b4fbf03fa1eb0563fd4da5ae0cd271e6d8a18bda86dcc47db28b": [
+      {
+        "objectId": "13616d537568b4fbf03fa1eb0563fd4da5ae0cd271e6d8a18bda86dcc47db28b",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "create_repository",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 68,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "4d613fabf0ebcb8de6d909904a2b956e51404289d21240e64bdde9032f67e1ac": [
+      {
+        "objectId": "4d613fabf0ebcb8de6d909904a2b956e51404289d21240e64bdde9032f67e1ac",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_file_contents",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 73,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "e07500926f36867eb1a197db110e2e714e20e287260ea1008d71760ac538ca88": [
+      {
+        "objectId": "e07500926f36867eb1a197db110e2e714e20e287260ea1008d71760ac538ca88",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "push_files",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 78,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "804bd96ce539f1b42db791138d7408ac706ae56c2fa493d1d874562cc48e6f91": [
+      {
+        "objectId": "804bd96ce539f1b42db791138d7408ac706ae56c2fa493d1d874562cc48e6f91",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "create_issue",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 83,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "df8d4de9c36692480cfc5d8a5598573b9b8e0b00024d12809450e9a1e2c5da83": [
+      {
+        "objectId": "df8d4de9c36692480cfc5d8a5598573b9b8e0b00024d12809450e9a1e2c5da83",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "create_pull_request",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 88,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "65b7870d5fb4edf91f94653480c7a4a0f64cc98c4e60a23bae9ffbcd0aa9ded8": [
+      {
+        "objectId": "65b7870d5fb4edf91f94653480c7a4a0f64cc98c4e60a23bae9ffbcd0aa9ded8",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "fork_repository",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 93,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "2138bc2240f3420d9175da6b809077bde25149ca4cc6077a42fa879ffa47ec1a": [
+      {
+        "objectId": "2138bc2240f3420d9175da6b809077bde25149ca4cc6077a42fa879ffa47ec1a",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "create_branch",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 98,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "0737eb5c542b27f1fe3ea81d5362fd4465fb1f8f9870b0d95e278674d05b580c": [
+      {
+        "objectId": "0737eb5c542b27f1fe3ea81d5362fd4465fb1f8f9870b0d95e278674d05b580c",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "list_commits",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 103,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "eca9399e14bc45187d0bce5a1c5495b460fc79d12d25d808073d00507298b67e": [
+      {
+        "objectId": "eca9399e14bc45187d0bce5a1c5495b460fc79d12d25d808073d00507298b67e",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "list_issues",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 108,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "7002ef3cf525eabecdbab63123ef213553b3e54faddd13475fc823b1b9001db8": [
+      {
+        "objectId": "7002ef3cf525eabecdbab63123ef213553b3e54faddd13475fc823b1b9001db8",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "update_issue",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 113,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "3f267217db8248aeb21f34893a75d8ac2eb6dc9e31cd303e65353f31bb3320b4": [
+      {
+        "objectId": "3f267217db8248aeb21f34893a75d8ac2eb6dc9e31cd303e65353f31bb3320b4",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "add_issue_comment",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 118,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "c192070e49738d2cc608425530b803388136a9410080a93817659ecc62cd07ea": [
+      {
+        "objectId": "c192070e49738d2cc608425530b803388136a9410080a93817659ecc62cd07ea",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "search_code",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 123,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "a9c0e7b678e760009c5d4b8f43d566a25e63b78bef8f05289537d46749abcf6a": [
+      {
+        "objectId": "a9c0e7b678e760009c5d4b8f43d566a25e63b78bef8f05289537d46749abcf6a",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "search_issues",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 128,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "c0c20db9948ee8de02e5ca10a68283b2c00ba725aa6868ae8ce5c139654a026a": [
+      {
+        "objectId": "c0c20db9948ee8de02e5ca10a68283b2c00ba725aa6868ae8ce5c139654a026a",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "search_users",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 133,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "6d8d57895a2ecb29ac59a4b33479da52b71748b3399012ec6c27476a29598860": [
+      {
+        "objectId": "6d8d57895a2ecb29ac59a4b33479da52b71748b3399012ec6c27476a29598860",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_issue",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 138,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "d3ec87e65168bc37cbf6f30f6bb099d4c3519f842b242941de3e617bba73fab2": [
+      {
+        "objectId": "d3ec87e65168bc37cbf6f30f6bb099d4c3519f842b242941de3e617bba73fab2",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_pull_request",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 143,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "0f93894e9867a3a00744abf951f117e82727e0c227025bc0781deb022221744e": [
+      {
+        "objectId": "0f93894e9867a3a00744abf951f117e82727e0c227025bc0781deb022221744e",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "list_pull_requests",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 148,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "5daf3a884a7b54ff9162d5927442f3ba2b7489175c4b38835565233237b0b5bb": [
+      {
+        "objectId": "5daf3a884a7b54ff9162d5927442f3ba2b7489175c4b38835565233237b0b5bb",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "create_pull_request_review",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 153,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "5bb9e65a0692e488aae4a1dc35cf6ec69f5b8d2ea97232365f44360327bc77a1": [
+      {
+        "objectId": "5bb9e65a0692e488aae4a1dc35cf6ec69f5b8d2ea97232365f44360327bc77a1",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "merge_pull_request",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 158,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "30c215639d207b0f34a8b57f781f66e7743f3330f0c070c6030464c18192da30": [
+      {
+        "objectId": "30c215639d207b0f34a8b57f781f66e7743f3330f0c070c6030464c18192da30",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_pull_request_files",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 163,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "96dad398482d36311b9c946f2a2d83fb9544a3e06d4522b07c2a3939843d2f77": [
+      {
+        "objectId": "96dad398482d36311b9c946f2a2d83fb9544a3e06d4522b07c2a3939843d2f77",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_pull_request_status",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 168,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "1f44a7efdb519e185e111bafa675495d1702ab81388e0657948dc25112b4de5d": [
+      {
+        "objectId": "1f44a7efdb519e185e111bafa675495d1702ab81388e0657948dc25112b4de5d",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "update_pull_request_branch",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 173,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "93d4e86879b2637352875022f816d2945ae715d4006979ac3bd5f229c658c746": [
+      {
+        "objectId": "93d4e86879b2637352875022f816d2945ae715d4006979ac3bd5f229c658c746",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_pull_request_comments",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 178,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "7e746366e25c9e5258631d223192ce2a6177e2a99760e7c224aadf047926da98": [
+      {
+        "objectId": "7e746366e25c9e5258631d223192ce2a6177e2a99760e7c224aadf047926da98",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "tools",
+        "key": "get_pull_request_reviews",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 183,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "c22489c0650720465226bcbeb5b41e02a4cf407e865fd427a89cdd7c449b0617": [
+      {
+        "objectId": "c22489c0650720465226bcbeb5b41e02a4cf407e865fd427a89cdd7c449b0617",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "e5d6de5736660d91fd30d5f2c0244ba9a7f9851cdd8f60adcc6e8cae3e6a4fa5": [
+      {
+        "objectId": "e5d6de5736660d91fd30d5f2c0244ba9a7f9851cdd8f60adcc6e8cae3e6a4fa5",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "finding",
+        "key": "[\"Source indicator: environment_access (process.env)\",\"package/dist/common/utils.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/common/utils.js",
+          "line": 28,
+          "layer": "static"
+        }
+      }
+    ],
+    "20ea91ca225f07410d1477553302e3bbcd899c221dd33068fc243b691f7e60a6": [
+      {
+        "objectId": "20ea91ca225f07410d1477553302e3bbcd899c221dd33068fc243b691f7e60a6",
+        "serviceKey": "3b76fa89490020e1ce9390cb37dff7ace1158c81d5a7cf93c2917d48e7b9dc75",
+        "kind": "finding",
+        "key": "[\"Source indicator: outbound_network (fetch)\",\"package/dist/common/utils.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/common/utils.js",
+          "line": 31,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-c3e8583a297f496d91997e21b8ef3c60",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "3a8c068ee95590f3074cd590cb97a86471d7922383999bcfaf0c9324a179e88a",
+      "objectId": "d22d8250ad030b7126c8d0e0b745ebe52118a27073f05be267cebcfff7ec2c9a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "60103def07ee724496408d95b287375e9ed6e6dad5b9b901ed04a4fe474ee737",
+      "objectId": "448f9f0880f346d0a167568d4d6c3fb52d41b5fc93d6753f1a54662f7df4d173",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c26d734ceae42f8d9a96a73ac36cf816d6159cb5858be824d53c8cb7b81d34a6",
+      "objectId": "13616d537568b4fbf03fa1eb0563fd4da5ae0cd271e6d8a18bda86dcc47db28b",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9956e0719d0d5f72770cdb28c1e8fd097dc071b0a49242da4900eacb2c16cab1",
+      "objectId": "4d613fabf0ebcb8de6d909904a2b956e51404289d21240e64bdde9032f67e1ac",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "41ebf5291c1c43e6cb384c423cea7a7bd3dec33023791c2132d6b8994a207628",
+      "objectId": "e07500926f36867eb1a197db110e2e714e20e287260ea1008d71760ac538ca88",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e3bebdb472293c4fe98fa1d9b5e36504f664a2ea3747b8c436b462ce2e33bc80",
+      "objectId": "804bd96ce539f1b42db791138d7408ac706ae56c2fa493d1d874562cc48e6f91",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ef3eb4402787eba8e53d6f0331389b08faf2f12fb586e3130500f5963c23817c",
+      "objectId": "df8d4de9c36692480cfc5d8a5598573b9b8e0b00024d12809450e9a1e2c5da83",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c4df988ba6c548425dc17d1ff62385a99c54bd3c21123da7411f4d8c7a86e6b5",
+      "objectId": "65b7870d5fb4edf91f94653480c7a4a0f64cc98c4e60a23bae9ffbcd0aa9ded8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "0fdd8e7e5ef40f6713da0c40356baaf549fc118f6dee71d59c013e2d712d8e1c",
+      "objectId": "2138bc2240f3420d9175da6b809077bde25149ca4cc6077a42fa879ffa47ec1a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "1f51d028cb3d6780e4624fb672bcfccca64269315dce3b7ba698c94e63755d30",
+      "objectId": "0737eb5c542b27f1fe3ea81d5362fd4465fb1f8f9870b0d95e278674d05b580c",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "bc736165b2a811f021a77dc8de16279029938ec2d0dec9fcf960a869c4fdefda",
+      "objectId": "eca9399e14bc45187d0bce5a1c5495b460fc79d12d25d808073d00507298b67e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "545f234d4f9feadc61ead04e96cc09fc8c67b85550cf344cb8292e0a3c0391a9",
+      "objectId": "7002ef3cf525eabecdbab63123ef213553b3e54faddd13475fc823b1b9001db8",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "f6048846474f22bc902366abbb41172e596b2ee24fa8cc3508d3f0d910a9dac1",
+      "objectId": "3f267217db8248aeb21f34893a75d8ac2eb6dc9e31cd303e65353f31bb3320b4",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c0def2ea07212489eea71790df136c7b748b589b9f2166b5da55dbd150d27e5f",
+      "objectId": "c192070e49738d2cc608425530b803388136a9410080a93817659ecc62cd07ea",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "abf3c4076f1b9d2c3230e5ec7354262cb961f23b9cfc6cf84f99733c3b9cfe55",
+      "objectId": "a9c0e7b678e760009c5d4b8f43d566a25e63b78bef8f05289537d46749abcf6a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "03ee5d4d8460a0187655b5646e08f93f0831a363e97008889b0a69c5d3d3fdd4",
+      "objectId": "c0c20db9948ee8de02e5ca10a68283b2c00ba725aa6868ae8ce5c139654a026a",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "6ade1d316a56cca3cb556ab50be286a05998c3405660901d5e44f7844e4506ac",
+      "objectId": "6d8d57895a2ecb29ac59a4b33479da52b71748b3399012ec6c27476a29598860",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "4a30d80e0de3605c2a63bb7fe748f30be4c50ebfd329e1426f7059d4c63d5487",
+      "objectId": "d3ec87e65168bc37cbf6f30f6bb099d4c3519f842b242941de3e617bba73fab2",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c307ae389e15b4fa8446b117a5022347ee010f965964fb01db261330fcfae008",
+      "objectId": "0f93894e9867a3a00744abf951f117e82727e0c227025bc0781deb022221744e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "441e950a0346c881e38cbbd7b202c14a672633323132d849fde52c6d777c0e7c",
+      "objectId": "5daf3a884a7b54ff9162d5927442f3ba2b7489175c4b38835565233237b0b5bb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "453ac24d1854f26a4a143a32abd6a047c3b70bc9e804e5d22d73d11903454b52",
+      "objectId": "5bb9e65a0692e488aae4a1dc35cf6ec69f5b8d2ea97232365f44360327bc77a1",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "a65efb1aae46472bdc78ab77d8b44909c01672a59d9a98528e8555fef6fbed74",
+      "objectId": "30c215639d207b0f34a8b57f781f66e7743f3330f0c070c6030464c18192da30",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "730268a2a05532e4af3ec7a8f4a4919d7ab67be65caf52cb7358974d663c7124",
+      "objectId": "96dad398482d36311b9c946f2a2d83fb9544a3e06d4522b07c2a3939843d2f77",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e93dfe4af48117b3230d7f9682e1974baf2c027444b808506f01103e4b8e3870",
+      "objectId": "1f44a7efdb519e185e111bafa675495d1702ab81388e0657948dc25112b4de5d",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "598869cd94d08b63ca2f6d12899778e2a1eecfd9221ff44ea1aae3457d20e958",
+      "objectId": "93d4e86879b2637352875022f816d2945ae715d4006979ac3bd5f229c658c746",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "ae2844d3f414120410538ab309005a3434b905230c60a7e1093f09a773138d74",
+      "objectId": "7e746366e25c9e5258631d223192ce2a6177e2a99760e7c224aadf047926da98",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "c131c968a1abcc6567193e653c0aa8268218d6e0f8366a6d7e8ff0304a634c50",
+      "objectId": "c22489c0650720465226bcbeb5b41e02a4cf407e865fd427a89cdd7c449b0617",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "267681df8dd712ca3ee029c581fa8d013af3b31ccbfae9386dd740cbd994c0a0",
+      "objectId": "e5d6de5736660d91fd30d5f2c0244ba9a7f9851cdd8f60adcc6e8cae3e6a4fa5",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "914ab604ab2f68ad405ebcf2af65c0efd0bb6ff528ae86bd0403759807ac209f",
+      "objectId": "20ea91ca225f07410d1477553302e3bbcd899c221dd33068fc243b691f7e60a6",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "587f025f88ead3eaaa5382e2266995895ea920de4ee2a478c0057c1785e9313f",
+      "objectId": "9c3aa16278ba1c92e72589be891f3279fd6e99f6afb37494ca8fa8d8d5e066eb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d22d8250ad030b7126c8d0e0b745ebe52118a27073f05be267cebcfff7ec2c9a",
+    "448f9f0880f346d0a167568d4d6c3fb52d41b5fc93d6753f1a54662f7df4d173",
+    "13616d537568b4fbf03fa1eb0563fd4da5ae0cd271e6d8a18bda86dcc47db28b",
+    "4d613fabf0ebcb8de6d909904a2b956e51404289d21240e64bdde9032f67e1ac",
+    "e07500926f36867eb1a197db110e2e714e20e287260ea1008d71760ac538ca88",
+    "804bd96ce539f1b42db791138d7408ac706ae56c2fa493d1d874562cc48e6f91",
+    "df8d4de9c36692480cfc5d8a5598573b9b8e0b00024d12809450e9a1e2c5da83",
+    "65b7870d5fb4edf91f94653480c7a4a0f64cc98c4e60a23bae9ffbcd0aa9ded8",
+    "2138bc2240f3420d9175da6b809077bde25149ca4cc6077a42fa879ffa47ec1a",
+    "0737eb5c542b27f1fe3ea81d5362fd4465fb1f8f9870b0d95e278674d05b580c",
+    "eca9399e14bc45187d0bce5a1c5495b460fc79d12d25d808073d00507298b67e",
+    "7002ef3cf525eabecdbab63123ef213553b3e54faddd13475fc823b1b9001db8",
+    "3f267217db8248aeb21f34893a75d8ac2eb6dc9e31cd303e65353f31bb3320b4",
+    "c192070e49738d2cc608425530b803388136a9410080a93817659ecc62cd07ea",
+    "a9c0e7b678e760009c5d4b8f43d566a25e63b78bef8f05289537d46749abcf6a",
+    "c0c20db9948ee8de02e5ca10a68283b2c00ba725aa6868ae8ce5c139654a026a",
+    "6d8d57895a2ecb29ac59a4b33479da52b71748b3399012ec6c27476a29598860",
+    "d3ec87e65168bc37cbf6f30f6bb099d4c3519f842b242941de3e617bba73fab2",
+    "0f93894e9867a3a00744abf951f117e82727e0c227025bc0781deb022221744e",
+    "5daf3a884a7b54ff9162d5927442f3ba2b7489175c4b38835565233237b0b5bb",
+    "5bb9e65a0692e488aae4a1dc35cf6ec69f5b8d2ea97232365f44360327bc77a1",
+    "30c215639d207b0f34a8b57f781f66e7743f3330f0c070c6030464c18192da30",
+    "96dad398482d36311b9c946f2a2d83fb9544a3e06d4522b07c2a3939843d2f77",
+    "1f44a7efdb519e185e111bafa675495d1702ab81388e0657948dc25112b4de5d",
+    "93d4e86879b2637352875022f816d2945ae715d4006979ac3bd5f229c658c746",
+    "7e746366e25c9e5258631d223192ce2a6177e2a99760e7c224aadf047926da98",
+    "9c3aa16278ba1c92e72589be891f3279fd6e99f6afb37494ca8fa8d8d5e066eb"
+  ]
+}

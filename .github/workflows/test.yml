@@ -1,0 +1,56 @@
+name: Python CLI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install '.[grammars,native]'
+      - name: Fetch pinned signed PE for manual acceptance
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --retry 2 --max-time 240 -o plink.exe https://the.earth.li/~sgtatham/putty/0.83/w64/plink.exe
+          echo '50479953865b30775056441b10fdcb984126ba4f98af4f64756902a807b453e7  plink.exe' | shasum -a 256 -c -
+          echo "MCPRADAR_TEST_SIGNED_PE=$RUNNER_TEMP/plink.exe" >> "$GITHUB_ENV"
+      - run: python -m unittest discover -s tests -v
+        env:
+          MCP_RADAR_REQUIRE_GRAMMARS: "1"
+      - run: mcp-radar --version
+  linux-guest:
+    if: github.event_name == 'workflow_dispatch' && vars.MCP_RADAR_VM_CI == 'enabled'
+    runs-on: [self-hosted, mcp-radar-vm]
+    env:
+      MCP_RADAR_VM_TEST_SOCKET: ${{ vars.MCP_RADAR_VM_TEST_SOCKET }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -S "$MCP_RADAR_VM_TEST_SOCKET"
+      - run: PYTHONPATH=src python3.12 -m unittest discover -s tests -p test_vm_real.py -v
+  macos-guest:
+    if: github.event_name == 'workflow_dispatch' && vars.MCP_RADAR_MAC_VM_CI == 'enabled'
+    runs-on: [self-hosted, macOS, ARM64, mcp-radar-macos-vm]
+    env:
+      MCP_RADAR_MAC_TEST_SOCKET: ${{ vars.MCP_RADAR_MAC_TEST_SOCKET }}
+      MCP_RADAR_MAC_TEST_NATIVE: ${{ vars.MCP_RADAR_MAC_TEST_NATIVE }}
+      MCP_RADAR_MAC_TEST_NPM: ${{ vars.MCP_RADAR_MAC_TEST_NPM }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -S "$MCP_RADAR_MAC_TEST_SOCKET" && test -f "$MCP_RADAR_MAC_TEST_NATIVE" && test -f "$MCP_RADAR_MAC_TEST_NPM"
+      - run: PYTHONPATH=src python3.12 -m unittest discover -s tests -p 'test_macos*.py' -v
+  linux-notes-guest:
+    if: github.event_name == 'workflow_dispatch' && vars.MCP_RADAR_LINUX_NOTES_CI == 'enabled'
+    runs-on: [self-hosted, mcp-radar-vm]
+    env:
+      MCP_RADAR_LINUX_ACCEPT_SOCKET: ${{ vars.MCP_RADAR_LINUX_ACCEPT_SOCKET }}
+      MCP_RADAR_LINUX_ACCEPT_ELF: ${{ vars.MCP_RADAR_LINUX_ACCEPT_ELF }}
+      MCP_RADAR_LINUX_CANCEL_SOCKET: ${{ vars.MCP_RADAR_LINUX_ACCEPT_SOCKET }}
+      MCP_RADAR_LINUX_ACCEPT_IMAGE: ${{ vars.MCP_RADAR_LINUX_ACCEPT_IMAGE }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: test -S "$MCP_RADAR_LINUX_ACCEPT_SOCKET" && test -f "$MCP_RADAR_LINUX_ACCEPT_ELF" && test -f "$MCP_RADAR_LINUX_ACCEPT_IMAGE"
+      - run: PYTHONPATH=src python3.12 -m unittest discover -s tests -p 'test_linux_guest*.py' -v

@@ -1,0 +1,14 @@
+# Fifth-batch PyPI Credential Classification Blind Test
+
+First the current workspace build was frozen and four distribution names not previously found in the repository's rules, tests or historical samples were registered; then the current wheels were downloaded. Two names, mcp-server-ical and mcp-server-sqlalchemy, returned 404 (the latter after a retry following an interrupted first TLS connection). The other two packages both had their PyPI SHA-256 and RECORD verified and were scanned statically from local archives; both rounds return 3. [List](packages.txt) · [Freeze digests](frozen.sha256) · [Sample versions and digests](samples.json) · [Initial](baseline/) · [Retest](retest/)
+
+| Release and input | Source in the wheel and basis | Initial → same-byte retest |
+|---|---|---|
+| mcp-server-tree-sitter 0.7.0 / MCP_TS_LOG_LEVEL | bootstrap/logging_bootstrap.py:16–22 define the log level mapping, 32–33 upper-case the environment value and fall back to logging.INFO when it does not match, and 41–44 use it to configure logging. | unconfirmed credential → log_level configuration |
+| Same package / MCP_TS_CONFIG_PATH | config.py:217–231 convert the value to a Path, use a default path when not provided, and read the configuration when the file exists; 513–518 have a second path selection. | unconfirmed credential → config_path configuration |
+| Same package / HOME, USERPROFILE | config.py:425–427 build the platform default directory. config.py:120 also iterates the environment by prefix; the keys passed in a specific deployment are not enumerated. | Neither round lists these two home-directory variables as credentials |
+| mcp-server-make 0.4.0 / --make-path, --working-dir | __init__.py:25–34 pass ordinary CLI configuration to serve. server.py:47–55 change the working directory and check whether a Makefile exists. No explicit authentication environment reads were found in the package's three Python members. | No credential entries in either round |
+
+This round's new rule checks the read and use locations in adjacent statements; negative examples cover other variables being passed to Path or a log mapping. The two new samples only test false positives on ordinary configuration and provide no positive example of a required or optional credential. The archive keeps both scanners and per-package reports; retest results do not count as new blind samples.
+
+A follow-up regression for log levels verified three counterexamples: a dictionary containing values for other purposes, a same-named parameter shadowing the dictionary, and a dictionary entry being rewritten. After the fix all three stay unconfirmed. In a retest with the two original wheels, Tree-sitter's log-level entry points to the mapping definition (16), the environment read (32) and the lookup (33) in logging_bootstrap.py. [Retest reports and build digests](log-map-retest/)

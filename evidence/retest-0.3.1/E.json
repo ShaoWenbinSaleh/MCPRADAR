@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.1",
+  "observedAt": "2026-12-04T06:04:26+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "schema_fields",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "https://mcp.deepwiki.com/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "complete",
+    "resources/templates/list": "complete",
+    "prompts/list": "complete",
+    "schema_fields": "complete"
+  },
+  "findings": [],
+  "details": {
+    "observedAt": "2026-12-04T06:04:15.595164+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-11-25",
+    "objects": {
+      "tools": [
+        {
+          "name": "ask_wiki_question",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "401f93e2b0d72243cb0b777218f23a7c06201356d2e3f94cee54551a1d1a44c6",
+          "fieldDigests": {
+            "description": "96abed03143e97098c8fb1f17357a190b48bf62c9d015666618780ec7da0ec57",
+            "inputSchema": "8cd570d3f10b70a9e17346d7e67fedec8dd4f2c192eb6f89739fead230cf53a8"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/question": "object",
+              "/inputSchema/properties/question/description": "2ee1b21165dbfc9c62c90e31a40531c6cd00854accf7f63a5d0b68998c7afe17",
+              "/inputSchema/properties/question/type": "2ad2e8258d56ddcb84e05e354df8f8a53c709ff067f4d3346745d15d23998c42",
+              "/inputSchema/properties/repoName": "object",
+              "/inputSchema/properties/repoName/anyOf": "array",
+              "/inputSchema/properties/repoName/anyOf/0": "object",
+              "/inputSchema/properties/repoName/anyOf/0/type": "a18e7082642c60405ed31738e783125b7485c039de98fee4782e55fa8cefcd2d",
+              "/inputSchema/properties/repoName/anyOf/1": "object",
+              "/inputSchema/properties/repoName/anyOf/1/items": "object",
+              "/inputSchema/properties/repoName/anyOf/1/items/type": "e0be3136d7663fe1a74e240e8ccd80f1a17afc286a1558730370ac2d9f90ca0a",
+              "/inputSchema/properties/repoName/anyOf/1/type": "6381be328f959c189665d4938e9fdf598ffcf75d132c4fdcc8da130105eb58ef",
+              "/inputSchema/properties/repoName/description": "fd599de6778240b4ed883bd44abdccb1fda387131b54d510f005939e2335ac2d",
+              "/inputSchema/required": "014e04640965bf9887079776a6f947ddabd893496b2466d4aad2fdc8d934dd99",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "a65a9f049afb4159997de0cf2e024dedd2b808110291831997c3c4ff5f733476",
+          "properties": [
+            "question",
+            "repoName"
+          ],
+          "required": [
+            "question",
+            "repoName"
+          ]
+        },
+        {
+          "name": "read_wiki_contents",
+          "evidence": "tools/list[page=1]#/tools/1",
+          "declarationDigest": "cfa6ed9d33db1b8980fb1ab12b50e94203da0da822f3fe8e3407d8ebac25058e",
+          "fieldDigests": {
+            "description": "7bfcb9ac7618c84e5003646bcece6cab16e1cfd00a52282ba4b6cd4dd94f1c06",
+            "inputSchema": "b846ec4c42d9874426d6ac96821fdf85d8c835ed0f0423d5257405711decb24e"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/repoName": "object",
+              "/inputSchema/properties/repoName/description": "50ae04cbf11661084dcf45221e02d4671690ac5f9fd251ef47a0e372b390dee2",
+              "/inputSchema/properties/repoName/type": "092f37490f0f17114a75e1ec452f14986db721e39cfd5d7b722e973ec5ec1890",
+              "/inputSchema/required": "41dd10941a41764b685a2dfbb41fa26046cff92b394e7de6e9b664325bed7e01",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "cfa6ed9d33db1b8980fb1ab12b50e94203da0da822f3fe8e3407d8ebac25058e",
+          "properties": [
+            "repoName"
+          ],
+          "required": [
+            "repoName"
+          ]
+        },
+        {
+          "name": "read_wiki_structure",
+          "evidence": "tools/list[page=1]#/tools/2",
+          "declarationDigest": "e2bb879a05bc6647dcfac608499c58a65812c839e1731c84a49277f7c2311719",
+          "fieldDigests": {
+            "description": "43db0d8427db5230a52fcf487f66603473f624ae170293fa23059552d3e9a21a",
+            "inputSchema": "b846ec4c42d9874426d6ac96821fdf85d8c835ed0f0423d5257405711decb24e"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/repoName": "object",
+              "/inputSchema/properties/repoName/description": "50ae04cbf11661084dcf45221e02d4671690ac5f9fd251ef47a0e372b390dee2",
+              "/inputSchema/properties/repoName/type": "092f37490f0f17114a75e1ec452f14986db721e39cfd5d7b722e973ec5ec1890",
+              "/inputSchema/required": "41dd10941a41764b685a2dfbb41fa26046cff92b394e7de6e9b664325bed7e01",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "e2bb879a05bc6647dcfac608499c58a65812c839e1731c84a49277f7c2311719",
+          "properties": [
+            "repoName"
+          ],
+          "required": [
+            "repoName"
+          ]
+        }
+      ],
+      "resources": [],
+      "resourceTemplates": [],
+      "prompts": []
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "e3837a874f0419748224f04073e5448ddb4ab505f941503f84eb5346fc605a15"
+        }
+      ],
+      "resources/list": [
+        {
+          "page": 1,
+          "sha256": "8503f26a4b4fdccf191f0fa6909cc47c2ec137fd81d6821af47bd0e122992b12"
+        }
+      ],
+      "resources/templates/list": [
+        {
+          "page": 1,
+          "sha256": "87854a2460a872ff5a0a898621e75c3133f9673bb5a98357a2a80681437e693d"
+        }
+      ],
+      "prompts/list": [
+        {
+          "page": 1,
+          "sha256": "fd92bc63700a3e2ad9b4e86f80d48d055f88ce5a957028d6902a6ded729c13b9"
+        }
+      ]
+    },
+    "errors": {},
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "action": "use_with_conditions",
+  "sourceId": "src-c76d01e6127fdd69a4957ac23a703cf1d6d4e9ddac28156b22ce396a4bb54bba",
+  "sourceKind": "endpoint",
+  "subjectId": "https://mcp.deepwiki.com/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "cd71cd1f792918ee8ab51e5b04625740cbb62edc3c8ac1acefc0e779c24129d1",
+  "serviceBindings": {
+    "": "cd71cd1f792918ee8ab51e5b04625740cbb62edc3c8ac1acefc0e779c24129d1"
+  },
+  "inventory": {
+    "78e32fd17df4638cd6536d4d224d9ee4703c413beaecc8e5acea3eae98db87cd": [
+      {
+        "objectId": "78e32fd17df4638cd6536d4d224d9ee4703c413beaecc8e5acea3eae98db87cd",
+        "serviceKey": "cd71cd1f792918ee8ab51e5b04625740cbb62edc3c8ac1acefc0e779c24129d1",
+        "kind": "tools",
+        "key": "ask_wiki_question",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "401f93e2b0d72243cb0b777218f23a7c06201356d2e3f94cee54551a1d1a44c6",
+          "fieldDigests": {
+            "description": "96abed03143e97098c8fb1f17357a190b48bf62c9d015666618780ec7da0ec57",
+            "inputSchema": "8cd570d3f10b70a9e17346d7e67fedec8dd4f2c192eb6f89739fead230cf53a8"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/question": "object",
+              "/inputSchema/properties/question/description": "2ee1b21165dbfc9c62c90e31a40531c6cd00854accf7f63a5d0b68998c7afe17",
+              "/inputSchema/properties/question/type": "2ad2e8258d56ddcb84e05e354df8f8a53c709ff067f4d3346745d15d23998c42",
+              "/inputSchema/properties/repoName": "object",
+              "/inputSchema/properties/repoName/anyOf": "array",
+              "/inputSchema/properties/repoName/anyOf/0": "object",
+              "/inputSchema/properties/repoName/anyOf/0/type": "a18e7082642c60405ed31738e783125b7485c039de98fee4782e55fa8cefcd2d",
+              "/inputSchema/properties/repoName/anyOf/1": "object",
+              "/inputSchema/properties/repoName/anyOf/1/items": "object",
+              "/inputSchema/properties/repoName/anyOf/1/items/type": "e0be3136d7663fe1a74e240e8ccd80f1a17afc286a1558730370ac2d9f90ca0a",
+              "/inputSchema/properties/repoName/anyOf/1/type": "6381be328f959c189665d4938e9fdf598ffcf75d132c4fdcc8da130105eb58ef",
+              "/inputSchema/properties/repoName/description": "fd599de6778240b4ed883bd44abdccb1fda387131b54d510f005939e2335ac2d",
+              "/inputSchema/required": "014e04640965bf9887079776a6f947ddabd893496b2466d4aad2fdc8d934dd99",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "a65a9f049afb4159997de0cf2e024dedd2b808110291831997c3c4ff5f733476",
+          "properties": [
+            "question",
+            "repoName"
+          ],
+          "required": [
+            "question",
+            "repoName"
+          ]
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ],
+    "1c6c2cf5d22ddc78a4320416bf4ff2decbb37cfa2141122d4812f5a6203d6441": [
+      {
+        "objectId": "1c6c2cf5d22ddc78a4320416bf4ff2decbb37cfa2141122d4812f5a6203d6441",
+        "serviceKey": "cd71cd1f792918ee8ab51e5b04625740cbb62edc3c8ac1acefc0e779c24129d1",
+        "kind": "tools",
+        "key": "read_wiki_contents",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "cfa6ed9d33db1b8980fb1ab12b50e94203da0da822f3fe8e3407d8ebac25058e",
+          "fieldDigests": {
+            "description": "7bfcb9ac7618c84e5003646bcece6cab16e1cfd00a52282ba4b6cd4dd94f1c06",
+            "inputSchema": "b846ec4c42d9874426d6ac96821fdf85d8c835ed0f0423d5257405711decb24e"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/repoName": "object",
+              "/inputSchema/properties/repoName/description": "50ae04cbf11661084dcf45221e02d4671690ac5f9fd251ef47a0e372b390dee2",
+              "/inputSchema/properties/repoName/type": "092f37490f0f17114a75e1ec452f14986db721e39cfd5d7b722e973ec5ec1890",
+              "/inputSchema/required": "41dd10941a41764b685a2dfbb41fa26046cff92b394e7de6e9b664325bed7e01",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "cfa6ed9d33db1b8980fb1ab12b50e94203da0da822f3fe8e3407d8ebac25058e",
+          "properties": [
+            "repoName"
+          ],
+          "required": [
+            "repoName"
+          ]
+        },
+        "evidence": "tools/list[page=1]#/tools/1"
+      }
+    ],
+    "7a8441fa332f6216656468909dc91431f73508ef5a5098b224c3d3f878a14a7a": [
+      {
+        "objectId": "7a8441fa332f6216656468909dc91431f73508ef5a5098b224c3d3f878a14a7a",
+        "serviceKey": "cd71cd1f792918ee8ab51e5b04625740cbb62edc3c8ac1acefc0e779c24129d1",
+        "kind": "tools",
+        "key": "read_wiki_structure",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "e2bb879a05bc6647dcfac608499c58a65812c839e1731c84a49277f7c2311719",
+          "fieldDigests": {
+            "description": "43db0d8427db5230a52fcf487f66603473f624ae170293fa23059552d3e9a21a",
+            "inputSchema": "b846ec4c42d9874426d6ac96821fdf85d8c835ed0f0423d5257405711decb24e"
+          },
+          "schemaFieldIndex": {
+            "version": 1,
+            "status": "complete",
+            "fields": {
+              "/inputSchema": "object",
+              "/inputSchema/additionalProperties": "0dd3b5eda11e1889397579089b90d5bc97db5719a8d6f76af1b76e0ef54e4c21",
+              "/inputSchema/properties": "object",
+              "/inputSchema/properties/repoName": "object",
+              "/inputSchema/properties/repoName/description": "50ae04cbf11661084dcf45221e02d4671690ac5f9fd251ef47a0e372b390dee2",
+              "/inputSchema/properties/repoName/type": "092f37490f0f17114a75e1ec452f14986db721e39cfd5d7b722e973ec5ec1890",
+              "/inputSchema/required": "41dd10941a41764b685a2dfbb41fa26046cff92b394e7de6e9b664325bed7e01",
+              "/inputSchema/type": "2051ba72154ca0418abc95770112d6045a32f390905de0fac412e76542da1fb1"
+            }
+          },
+          "comparisonDigest": "e2bb879a05bc6647dcfac608499c58a65812c839e1731c84a49277f7c2311719",
+          "properties": [
+            "repoName"
+          ],
+          "required": [
+            "repoName"
+          ]
+        },
+        "evidence": "tools/list[page=1]#/tools/2"
+      }
+    ]
+  },
+  "reportId": "r-8c92d12a8e1846a7bf714f7960325db8",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "6d365281c91a9da995b4ec848c1fffb6813a7145ab07837f9bed8ba826a6e4a0",
+      "objectId": "78e32fd17df4638cd6536d4d224d9ee4703c413beaecc8e5acea3eae98db87cd",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "305f1bb32e92f915abe9affbcd9676e0c14e9b33da6e7e6f81637413b9da38dd",
+      "objectId": "1c6c2cf5d22ddc78a4320416bf4ff2decbb37cfa2141122d4812f5a6203d6441",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "20df08c535e518906a05d223db6b137dccdae24e18fef8a858c56e2b7721d848",
+      "objectId": "7a8441fa332f6216656468909dc91431f73508ef5a5098b224c3d3f878a14a7a",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ce6b96ff7289f626d3271ec6af442eac6f7db85810ee96e3343e970aa43676dd",
+      "objectId": "c5cd1bd81cac1673fd393d78bab05a6ea05a27424e2c2b2c9e99ddc8de065d9b",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "78e32fd17df4638cd6536d4d224d9ee4703c413beaecc8e5acea3eae98db87cd",
+    "1c6c2cf5d22ddc78a4320416bf4ff2decbb37cfa2141122d4812f5a6203d6441",
+    "7a8441fa332f6216656468909dc91431f73508ef5a5098b224c3d3f878a14a7a",
+    "c5cd1bd81cac1673fd393d78bab05a6ea05a27424e2c2b2c9e99ddc8de065d9b"
+  ]
+}

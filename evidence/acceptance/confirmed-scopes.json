@@ -1,0 +1,257 @@
+{
+  "confirm": {
+    "action": "use_with_conditions",
+    "conditions": [
+      "The recorded policy requires confirmation for notes/vm_echo in /data."
+    ],
+    "server": {
+      "claims": [],
+      "effectiveAuthorization": "scoped",
+      "effectiveGrants": [
+        {
+          "access": "confirm",
+          "deploymentBinding": {
+            "kind": "anonymous_endpoint_v1",
+            "transport": "unspecified"
+          },
+          "expiresAt": "2026-12-03T22:56:24.275572+00:00",
+          "issuedAt": "2026-12-03T20:55:24.275572+00:00",
+          "layer": "deployment_authorization",
+          "principal": "fixture",
+          "receiptSha256": "7565d8ccb5f59e528eff65ec656d7496b5c6b3055e08470ed099da87d4721b23",
+          "scope": "/data",
+          "server": "notes",
+          "tool": "vm_echo"
+        }
+      ],
+      "enabledClaim": null,
+      "matches": [
+        {
+          "digest": null,
+          "relationship": "endpoint_address_match",
+          "scan": "r-e64e2483b4ba4639a4687824ce12b384",
+          "sourceId": "src-0100b4bf2020f783e6bc7080ccaf90ac611cebbd6d0ea97c8152407646cb591e"
+        }
+      ],
+      "server": "notes",
+      "state": "matched",
+      "surfaces": [],
+      "toolGrantBindings": [
+        {
+          "access": "confirm",
+          "confirmationRequired": null,
+          "observations": [
+            {
+              "identityScope": "anonymous",
+              "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+              "reportId": "r-e64e2483b4ba4639a4687824ce12b384"
+            }
+          ],
+          "observerPrincipalBinding": "unknown",
+          "principal": "fixture",
+          "receiptSha256": "7565d8ccb5f59e528eff65ec656d7496b5c6b3055e08470ed099da87d4721b23",
+          "scope": "/data",
+          "state": "observed_requires_confirmation",
+          "tool": "vm_echo"
+        }
+      ]
+    }
+  },
+  "confirmed-write": {
+    "action": "use_with_conditions",
+    "conditions": [
+      "Obtain confirmation before notes/vm_echo uses its write grant in /data."
+    ],
+    "server": {
+      "claims": [],
+      "effectiveAuthorization": "scoped",
+      "effectiveGrants": [
+        {
+          "access": "write",
+          "confirmationRequired": true,
+          "deploymentBinding": {
+            "kind": "anonymous_endpoint_v1",
+            "transport": "unspecified"
+          },
+          "expiresAt": "2026-12-03T22:56:24.946627+00:00",
+          "issuedAt": "2026-12-03T20:55:24.946627+00:00",
+          "layer": "deployment_authorization",
+          "principal": "fixture",
+          "receiptSha256": "3efa6371e32842824c06535d99f52c8bc961428dd645e8dc7f94b05bd669f325",
+          "scope": "/data",
+          "server": "notes",
+          "tool": "vm_echo"
+        }
+      ],
+      "enabledClaim": null,
+      "matches": [
+        {
+          "digest": null,
+          "relationship": "endpoint_address_match",
+          "scan": "r-e64e2483b4ba4639a4687824ce12b384",
+          "sourceId": "src-0100b4bf2020f783e6bc7080ccaf90ac611cebbd6d0ea97c8152407646cb591e"
+        }
+      ],
+      "server": "notes",
+      "state": "matched",
+      "surfaces": [],
+      "toolGrantBindings": [
+        {
+          "access": "write",
+          "confirmationRequired": true,
+          "observations": [
+            {
+              "identityScope": "anonymous",
+              "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+              "reportId": "r-e64e2483b4ba4639a4687824ce12b384"
+            }
+          ],
+          "observerPrincipalBinding": "unknown",
+          "principal": "fixture",
+          "receiptSha256": "3efa6371e32842824c06535d99f52c8bc961428dd645e8dc7f94b05bd669f325",
+          "scope": "/data",
+          "state": "observed_and_granted",
+          "tool": "vm_echo"
+        }
+      ]
+    }
+  },
+  "deny": {
+    "action": "use_with_conditions",
+    "conditions": [
+      "The recorded policy prohibits notes/vm_echo in /data."
+    ],
+    "server": {
+      "claims": [],
+      "effectiveAuthorization": "scoped",
+      "effectiveGrants": [
+        {
+          "access": "deny",
+          "deploymentBinding": {
+            "kind": "anonymous_endpoint_v1",
+            "transport": "unspecified"
+          },
+          "expiresAt": "2026-12-03T22:56:23.640220+00:00",
+          "issuedAt": "2026-12-03T20:55:23.640220+00:00",
+          "layer": "deployment_authorization",
+          "principal": "fixture",
+          "receiptSha256": "37ddd62614e7e2337cbbede06aedf5e3f7b398f127109b100bdae59f23717445",
+          "scope": "/data",
+          "server": "notes",
+          "tool": "vm_echo"
+        }
+      ],
+      "enabledClaim": null,
+      "matches": [
+        {
+          "digest": null,
+          "relationship": "endpoint_address_match",
+          "scan": "r-e64e2483b4ba4639a4687824ce12b384",
+          "sourceId": "src-0100b4bf2020f783e6bc7080ccaf90ac611cebbd6d0ea97c8152407646cb591e"
+        }
+      ],
+      "server": "notes",
+      "state": "matched",
+      "surfaces": [],
+      "toolGrantBindings": [
+        {
+          "access": "deny",
+          "confirmationRequired": null,
+          "observations": [
+            {
+              "identityScope": "anonymous",
+              "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+              "reportId": "r-e64e2483b4ba4639a4687824ce12b384"
+            }
+          ],
+          "observerPrincipalBinding": "unknown",
+          "principal": "fixture",
+          "receiptSha256": "37ddd62614e7e2337cbbede06aedf5e3f7b398f127109b100bdae59f23717445",
+          "scope": "/data",
+          "state": "observed_and_denied",
+          "tool": "vm_echo"
+        }
+      ]
+    }
+  },
+  "read": {
+    "action": "use_with_conditions",
+    "conditions": [
+      "notes/vm_echo has a recorded read grant within /data."
+    ],
+    "server": {
+      "claims": [],
+      "effectiveAuthorization": "scoped",
+      "effectiveGrants": [
+        {
+          "access": "read",
+          "deploymentBinding": {
+            "kind": "anonymous_endpoint_v1",
+            "transport": "unspecified"
+          },
+          "expiresAt": "2026-12-03T22:56:22.991888+00:00",
+          "issuedAt": "2026-12-03T20:55:22.991888+00:00",
+          "layer": "deployment_authorization",
+          "principal": "fixture",
+          "receiptSha256": "4d4592a6c70e0d6435cae0cbd42c3417aba1684e29fe6ddb7257bba85b935be9",
+          "scope": "/data",
+          "server": "notes",
+          "tool": "vm_echo"
+        }
+      ],
+      "enabledClaim": null,
+      "matches": [
+        {
+          "digest": null,
+          "relationship": "endpoint_address_match",
+          "scan": "r-e64e2483b4ba4639a4687824ce12b384",
+          "sourceId": "src-0100b4bf2020f783e6bc7080ccaf90ac611cebbd6d0ea97c8152407646cb591e"
+        }
+      ],
+      "server": "notes",
+      "state": "matched",
+      "surfaces": [],
+      "toolGrantBindings": [
+        {
+          "access": "read",
+          "confirmationRequired": null,
+          "observations": [
+            {
+              "identityScope": "anonymous",
+              "objectId": "7fb0692fc81be470f9834d8f012b2417b829d796c93fe5a3d915c05ac576b61e",
+              "reportId": "r-e64e2483b4ba4639a4687824ce12b384"
+            }
+          ],
+          "observerPrincipalBinding": "unknown",
+          "principal": "fixture",
+          "receiptSha256": "4d4592a6c70e0d6435cae0cbd42c3417aba1684e29fe6ddb7257bba85b935be9",
+          "scope": "/data",
+          "state": "observed_and_granted",
+          "tool": "vm_echo"
+        }
+      ]
+    }
+  },
+  "unknown": {
+    "action": "no_issue_found",
+    "conditions": [],
+    "server": {
+      "claims": [],
+      "effectiveAuthorization": "unknown",
+      "effectiveGrants": [],
+      "enabledClaim": null,
+      "matches": [
+        {
+          "digest": null,
+          "relationship": "endpoint_address_match",
+          "scan": "r-e64e2483b4ba4639a4687824ce12b384",
+          "sourceId": "src-0100b4bf2020f783e6bc7080ccaf90ac611cebbd6d0ea97c8152407646cb591e"
+        }
+      ],
+      "server": "notes",
+      "state": "matched",
+      "surfaces": [],
+      "toolGrantBindings": []
+    }
+  }
+}

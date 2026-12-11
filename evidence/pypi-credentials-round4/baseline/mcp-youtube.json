@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:51:00+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_youtube-0.2.0-py3-none-any.whl",
+    "sha256": "1a65dbe0cc5e6ed0a1b52f0c41ecbe650b85d745ca450658f4b6e20325004cdf",
+    "name": "mcp-youtube",
+    "version": "0.2.0",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "fastmcp",
+      "yt-dlp"
+    ],
+    "entrypoints": {
+      "mcp-youtube": "mcp_youtube:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "download_playlist",
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 84
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "download_audio",
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 115
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "get_metadata",
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 139
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "download_subtitles",
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 162
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "download_video",
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 193
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "download_thumbnail",
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 221
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "scannerDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-youtube",
+  "sourceId": "src-6dd9a48e350121c4fbd0ff20b014d8bb1f5c8f7ac34a8c883fdd6e0c6e94a611",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-youtube\",\"wheel\"]",
+  "immutableRef": "sha256:1a65dbe0cc5e6ed0a1b52f0c41ecbe650b85d745ca450658f4b6e20325004cdf",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+  "serviceBindings": {
+    "mcp-youtube": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1"
+  },
+  "inventory": {
+    "ce9ec5e6820d10929e858db49c20022c0f2bb1b9bba614696437066a088183cf": [
+      {
+        "objectId": "ce9ec5e6820d10929e858db49c20022c0f2bb1b9bba614696437066a088183cf",
+        "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+        "kind": "tools",
+        "key": "download_playlist",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 84
+        }
+      }
+    ],
+    "33b16d322177515f2ff782631c705fd99b78ea945cc635715a6eed77172d3ff3": [
+      {
+        "objectId": "33b16d322177515f2ff782631c705fd99b78ea945cc635715a6eed77172d3ff3",
+        "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+        "kind": "tools",
+        "key": "download_audio",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 115
+        }
+      }
+    ],
+    "2823efa9b77d2aa37539889ce89913bb4aef168324fa3247c0ba6aeba25058f4": [
+      {
+        "objectId": "2823efa9b77d2aa37539889ce89913bb4aef168324fa3247c0ba6aeba25058f4",
+        "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+        "kind": "tools",
+        "key": "get_metadata",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 139
+        }
+      }
+    ],
+    "5c54b7e5d4488c1ae74500c971eb17809a40ff977e6c7a90d8d053b0e70603cb": [
+      {
+        "objectId": "5c54b7e5d4488c1ae74500c971eb17809a40ff977e6c7a90d8d053b0e70603cb",
+        "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+        "kind": "tools",
+        "key": "download_subtitles",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 162
+        }
+      }
+    ],
+    "4b7284ca7f4027fa44a812fc807bf6c6e833194ed093cf7949c705f21ba114a9": [
+      {
+        "objectId": "4b7284ca7f4027fa44a812fc807bf6c6e833194ed093cf7949c705f21ba114a9",
+        "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+        "kind": "tools",
+        "key": "download_video",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 193
+        }
+      }
+    ],
+    "6f593c0b8270178def325b268ef360bcc67eace7f846fab4e469c413b4f64050": [
+      {
+        "objectId": "6f593c0b8270178def325b268ef360bcc67eace7f846fab4e469c413b4f64050",
+        "serviceKey": "aba2656c893596e8504d704ada228e0b51948cc8085f881bc292e3132e2ee8c1",
+        "kind": "tools",
+        "key": "download_thumbnail",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_youtube.py",
+          "layer": "static",
+          "line": 221
+        }
+      }
+    ]
+  },
+  "reportId": "r-beaf1d7323384f9e9c0fcc03e1b3f4b7",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "327cb9892ee58310f2bcc929af25037d3fa4ef3ec22f7380d09f5333153b384e",
+      "objectId": "ce9ec5e6820d10929e858db49c20022c0f2bb1b9bba614696437066a088183cf",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9b933fbaf1684c641b252ff37417728ea52076af1d3e3b08628f07926584d797",
+      "objectId": "33b16d322177515f2ff782631c705fd99b78ea945cc635715a6eed77172d3ff3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "9c1be5e18f40e5c519a18f5e6e7ab761b678a6e452ce4aa9722ce2285e1cb6f8",
+      "objectId": "2823efa9b77d2aa37539889ce89913bb4aef168324fa3247c0ba6aeba25058f4",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e08c58194e891c72d11e166b725561cc021bbe3bfdfb09afb37266dfdafd1862",
+      "objectId": "5c54b7e5d4488c1ae74500c971eb17809a40ff977e6c7a90d8d053b0e70603cb",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "27942392c2d0e48fc71be9035fcb4e7c0c289ab61a10e29618341feb0594b8ae",
+      "objectId": "4b7284ca7f4027fa44a812fc807bf6c6e833194ed093cf7949c705f21ba114a9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "674aa9a1869e6ebd5d03e4eef6625ad109afad7b5a25d10765ef3739aaa8ac8a",
+      "objectId": "6f593c0b8270178def325b268ef360bcc67eace7f846fab4e469c413b4f64050",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e7d4596a8001eb32a181e7e028ad20a35e3540f05b26c03f096969c1ba746fab",
+      "objectId": "10bd9e2dc029b233034c1345fabe6272b9a95a253c180004040caf8166055992",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ce9ec5e6820d10929e858db49c20022c0f2bb1b9bba614696437066a088183cf",
+    "33b16d322177515f2ff782631c705fd99b78ea945cc635715a6eed77172d3ff3",
+    "2823efa9b77d2aa37539889ce89913bb4aef168324fa3247c0ba6aeba25058f4",
+    "5c54b7e5d4488c1ae74500c971eb17809a40ff977e6c7a90d8d053b0e70603cb",
+    "4b7284ca7f4027fa44a812fc807bf6c6e833194ed093cf7949c705f21ba114a9",
+    "6f593c0b8270178def325b268ef360bcc67eace7f846fab4e469c413b4f64050",
+    "10bd9e2dc029b233034c1345fabe6272b9a95a253c180004040caf8166055992"
+  ]
+}

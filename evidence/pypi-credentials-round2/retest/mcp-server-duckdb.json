@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:07:56+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_server_duckdb-1.1.0-py3-none-any.whl",
+    "sha256": "8adaf1a991ee74b6fe6548c19b6b6aea1589bc93aea2c2f69984af9e23595902",
+    "name": "mcp-server-duckdb",
+    "version": "1.1.0",
+    "format": "wheel"
+  },
+  "findings": [],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "duckdb",
+      "mcp"
+    ],
+    "entrypoints": {
+      "mcp-server-duckdb": "mcp_server_duckdb:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "installationConditions": [
+      {
+        "condition": "Provide a value for --db-path when starting this CLI.",
+        "evidence": [
+          {
+            "member": "mcp_server_duckdb/config.py",
+            "line": 35,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_duckdb/config.py",
+            "line": 58,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_duckdb/config.py",
+            "line": 60,
+            "column": 21,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      },
+      {
+        "condition": "Pass --readonly when starting this CLI to apply its restriction.",
+        "evidence": [
+          {
+            "member": "mcp_server_duckdb/config.py",
+            "line": 42,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_duckdb/config.py",
+            "line": 58,
+            "column": 9,
+            "layer": "static"
+          },
+          {
+            "member": "mcp_server_duckdb/config.py",
+            "line": 61,
+            "column": 22,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Provide a value for --db-path when starting this CLI.",
+    "Pass --readonly when starting this CLI to apply its restriction."
+  ],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-server-duckdb",
+  "sourceId": "src-0785d6ff28b534cbf0b9378cf9dcdc3a9607857d17e9ef75b5a8ab0623e4d064",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-server-duckdb\",\"wheel\"]",
+  "immutableRef": "sha256:8adaf1a991ee74b6fe6548c19b6b6aea1589bc93aea2c2f69984af9e23595902",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "b124e38db6e99dcfe7f50ed811b8d5d0b84053efdf3c2e926dad914f677f57b3",
+  "serviceBindings": {
+    "mcp-server-duckdb": "b124e38db6e99dcfe7f50ed811b8d5d0b84053efdf3c2e926dad914f677f57b3"
+  },
+  "inventory": {},
+  "reportId": "r-a2e2e1d93b4e4bcab7bd352c233a9fdc",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "a7ec5ca3160630a6164bdaf262c56ab4bd56a5c0eb6aee5db9225620f01a2667",
+      "objectId": "8d66c26dd13cc18a23078573f39b035fa029de9ed2609c3f11d241ec2289aa82",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "8d66c26dd13cc18a23078573f39b035fa029de9ed2609c3f11d241ec2289aa82"
+  ]
+}

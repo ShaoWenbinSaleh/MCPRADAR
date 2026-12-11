@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.2",
+  "observedAt": "2026-12-04T07:05:00+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "a72b824664ebf803f3ae57ad9500a50ede12af44203482e74bcc64f9149d6ea1",
+    "name": "@playwright/mcp",
+    "version": "0.0.86",
+    "registryReleaseVerified": true
+  },
+  "findings": [],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "complete",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Runtime behavior was not observed."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "playwright",
+      "playwright-core"
+    ],
+    "entrypoints": [
+      {
+        "label": "playwright-mcp",
+        "member": "package/cli.js",
+        "present": true
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/cli.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "JavaScript",
+        "member": "package/index.js",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/config.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      },
+      {
+        "language": "TypeScript",
+        "member": "package/index.d.ts",
+        "parser": "tree-sitter",
+        "state": "partial",
+        "handlersResolved": 0
+      }
+    ],
+    "toolDeclarations": [],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 4,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "verified",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "repository": "https://github.com/microsoft/playwright-mcp",
+      "signer": "https://github.com/microsoft/playwright-mcp/.github/workflows/publish.yml@refs/tags/v0.0.86",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "repositoryMatch": "match",
+      "subject": "pkg:npm/%40playwright/mcp@0.0.86",
+      "sha512": "e122fd39220d9a2937f8439b098248c47f0192172aa8653a08cf17220ced5b4d79881551f5647a434c45d7cd04af2fb1b84572c8ae6bea70b66ce837ce3802a0",
+      "trustedRootSha256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "sourceId": "src-bd18a7416491dba0115815daed290af58782986c7baeeddbf3720a25770212b2",
+  "sourceKind": "npm",
+  "subjectId": "npm:@playwright/mcp",
+  "immutableRef": "sha256:a72b824664ebf803f3ae57ad9500a50ede12af44203482e74bcc64f9149d6ea1",
+  "context": {},
+  "serviceKey": "c55f1bf427c04fc15994e255a89b0ceec71cdb651cfda5c4f44425a059c46363",
+  "serviceBindings": {
+    "playwright-mcp": "c55f1bf427c04fc15994e255a89b0ceec71cdb651cfda5c4f44425a059c46363"
+  },
+  "inventory": {},
+  "reportId": "r-b557f3fee5fc4f51a7e74243be00b701",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "9c7b5dee435e8a4cdcbc5b0a3202c8c32149945a8472aeea9396ca78a8b046b8",
+      "objectId": "9d19b9315b41bd27f0c15499010e719e03403b89b393a9fed6c8230c51fe4621",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "9d19b9315b41bd27f0c15499010e719e03403b89b393a9fed6c8230c51fe4621"
+  ]
+}

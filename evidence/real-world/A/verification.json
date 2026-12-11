@@ -1,0 +1,850 @@
+{
+  "repository": "https://github.com/redis/mcp-redis",
+  "commit": "cbeccb1e58e853bf8ccf36a8053631bd5c578c35",
+  "tree": "ddab791e8db5d4cbefd6cede789d520b49cbf6f7",
+  "gitBlobs": {
+    "src/common/config.py": "d66317f46bc4853f4ffd5f8fabd94e98a920e413",
+    "src/common/logging_utils.py": "37e337a578ad6dfa04756700b570726fad35df91",
+    "src/common/server.py": "f8a35be40b75dd459a923b40be8126b36c640d4e",
+    "src/tools/hash.py": "78cba6cfd14d6b5d1f24cf44c211d32de0e7dfb3",
+    "src/tools/json.py": "67aaf72fe4149517e58bd12f2963dd11f40b82c2",
+    "src/tools/list.py": "86b70f00a716c867cc17ee197f1e0dc12b5b55b7",
+    "src/tools/misc.py": "da709f02399f3e41348fcb561ee735ef55ae6723",
+    "src/tools/pub_sub.py": "f4be2df8c207832d43417e82ac1d5c2617cd7cdd",
+    "src/tools/redis_query_engine.py": "20a7233650b7364f19e72b2e271b66c7c3cb7cb4",
+    "src/tools/server_management.py": "f5f9822cc8a110e97e2603771e635e053749ffab",
+    "src/tools/set.py": "7f927586345b957d6876c336ebb4f33525356326",
+    "src/tools/sorted_set.py": "ded7fee28a25b29f80eb63249bedd5a5a531b929",
+    "src/tools/stream.py": "e8f667bc474b4255e875b04426f1aaf2872dfb2f",
+    "src/tools/string.py": "d66c855b695dd6beb6747110bfd5e22fdb5e5f9b",
+    "tests/test_integration.py": "333ed25b4bda360d60f67ba65ca22f8eead96e66",
+    "tests/test_server.py": "088c2d30a12d6da5aa8ce3233c25879f70587934"
+  },
+  "findings": [
+    {
+      "reportPointer": "/findings/0",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "MCP_DOCS_SEARCH_URL",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 80,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L80"
+    },
+    {
+      "reportPointer": "/findings/1",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_HOST",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 16,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L16"
+    },
+    {
+      "reportPointer": "/findings/2",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_USERNAME",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 18,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L18"
+    },
+    {
+      "reportPointer": "/findings/3",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_PWD",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 19,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L19"
+    },
+    {
+      "reportPointer": "/findings/4",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_SSL_CA_PATH",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 21,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L21"
+    },
+    {
+      "reportPointer": "/findings/5",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_SSL_KEYFILE",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 22,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L22"
+    },
+    {
+      "reportPointer": "/findings/6",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_SSL_CERTFILE",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 23,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L23"
+    },
+    {
+      "reportPointer": "/findings/7",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_SSL_CERT_REQS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 24,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L24"
+    },
+    {
+      "reportPointer": "/findings/8",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_SSL_CA_CERTS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 25,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L25"
+    },
+    {
+      "reportPointer": "/findings/9",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_AUTH_FLOW",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 33,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L33"
+    },
+    {
+      "reportPointer": "/findings/10",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_CLIENT_ID",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 37,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L37"
+    },
+    {
+      "reportPointer": "/findings/11",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_CLIENT_SECRET",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 38,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L38"
+    },
+    {
+      "reportPointer": "/findings/12",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_TENANT_ID",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 39,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L39"
+    },
+    {
+      "reportPointer": "/findings/13",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_IDENTITY_TYPE",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 41,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L41"
+    },
+    {
+      "reportPointer": "/findings/14",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_USER_ASSIGNED_CLIENT_ID",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 44,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L44"
+    },
+    {
+      "reportPointer": "/findings/15",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_SCOPES",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 48,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L48"
+    },
+    {
+      "reportPointer": "/findings/16",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_RESOURCE",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 76,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L76"
+    },
+    {
+      "reportPointer": "/findings/17",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_PORT",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 17,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L17"
+    },
+    {
+      "reportPointer": "/findings/18",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_SSL",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 20,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L20"
+    },
+    {
+      "reportPointer": "/findings/19",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_CLUSTER_MODE",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 26,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L26"
+    },
+    {
+      "reportPointer": "/findings/20",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_DB",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 27,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L27"
+    },
+    {
+      "reportPointer": "/findings/21",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_TOKEN_EXPIRATION_REFRESH_RATIO",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 51,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L51"
+    },
+    {
+      "reportPointer": "/findings/22",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_LOWER_REFRESH_BOUND_MILLIS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 57,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L57"
+    },
+    {
+      "reportPointer": "/findings/23",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_TOKEN_REQUEST_EXECUTION_TIMEOUT_MS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 63,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L63"
+    },
+    {
+      "reportPointer": "/findings/24",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_RETRY_MAX_ATTEMPTS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 70,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L70"
+    },
+    {
+      "reportPointer": "/findings/25",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "REDIS_ENTRAID_RETRY_DELAY_MS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/config.py",
+      "line": 73,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/config.py#L73"
+    },
+    {
+      "reportPointer": "/findings/26",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "MCP_REDIS_LOG_LEVEL",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/logging_utils.py",
+      "line": 12,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/logging_utils.py#L12"
+    },
+    {
+      "reportPointer": "/findings/27",
+      "severity": "informational",
+      "call": "os.getenv",
+      "firstArgument": "MCP_REDIS_ALLOWED_TOOLS",
+      "sourceContext": "production_module",
+      "factMatch": true,
+      "member": "src/common/server.py",
+      "line": 93,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/common/server.py#L93"
+    },
+    {
+      "reportPointer": "/findings/28",
+      "severity": "informational",
+      "call": "subprocess.Popen",
+      "firstArgument": "[sys.executable, '-m', 'src.main']",
+      "sourceContext": "test_helper",
+      "factMatch": true,
+      "member": "tests/test_integration.py",
+      "line": 31,
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/tests/test_integration.py#L31"
+    }
+  ],
+  "declarations": [
+    {
+      "reportPointer": "/details/toolDeclarations/0",
+      "name": "hset",
+      "member": "src/tools/hash.py",
+      "line": 13,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L13"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/1",
+      "name": "hget",
+      "member": "src/tools/hash.py",
+      "line": 44,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L44"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/2",
+      "name": "hdel",
+      "member": "src/tools/hash.py",
+      "line": 65,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L65"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/3",
+      "name": "hgetall",
+      "member": "src/tools/hash.py",
+      "line": 88,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L88"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/4",
+      "name": "hexists",
+      "member": "src/tools/hash.py",
+      "line": 110,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L110"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/5",
+      "name": "set_vector_in_hash",
+      "member": "src/tools/hash.py",
+      "line": 128,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L128"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/6",
+      "name": "get_vector_from_hash",
+      "member": "src/tools/hash.py",
+      "line": 155,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/hash.py#L155"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/7",
+      "name": "json_set",
+      "member": "src/tools/json.py",
+      "line": 11,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/json.py#L11"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/8",
+      "name": "json_get",
+      "member": "src/tools/json.py",
+      "line": 51,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/json.py#L51"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/9",
+      "name": "json_del",
+      "member": "src/tools/json.py",
+      "line": 74,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/json.py#L74"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/10",
+      "name": "lpush",
+      "member": "src/tools/list.py",
+      "line": 18,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L18"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/11",
+      "name": "rpush",
+      "member": "src/tools/list.py",
+      "line": 51,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L51"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/12",
+      "name": "lpop",
+      "member": "src/tools/list.py",
+      "line": 80,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L80"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/13",
+      "name": "rpop",
+      "member": "src/tools/list.py",
+      "line": 93,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L93"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/14",
+      "name": "lrange",
+      "member": "src/tools/list.py",
+      "line": 106,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L106"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/15",
+      "name": "llen",
+      "member": "src/tools/list.py",
+      "line": 124,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L124"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/16",
+      "name": "lrem",
+      "member": "src/tools/list.py",
+      "line": 134,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/list.py#L134"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/17",
+      "name": "delete",
+      "member": "src/tools/misc.py",
+      "line": 22,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L22"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/18",
+      "name": "type",
+      "member": "src/tools/misc.py",
+      "line": 40,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L40"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/19",
+      "name": "expire",
+      "member": "src/tools/misc.py",
+      "line": 63,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L63"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/20",
+      "name": "rename",
+      "member": "src/tools/misc.py",
+      "line": 88,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L88"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/21",
+      "name": "scan_keys",
+      "member": "src/tools/misc.py",
+      "line": 120,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L120"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/22",
+      "name": "scan_all_keys",
+      "member": "src/tools/misc.py",
+      "line": 174,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L174"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/23",
+      "name": "search_redis_documents",
+      "member": "src/tools/misc.py",
+      "line": 212,
+      "upstreamAnnotation": "READ_ONLY_OPEN_WORLD",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/misc.py#L212"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/24",
+      "name": "publish",
+      "member": "src/tools/pub_sub.py",
+      "line": 16,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/pub_sub.py#L16"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/25",
+      "name": "subscribe",
+      "member": "src/tools/pub_sub.py",
+      "line": 35,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/pub_sub.py#L35"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/26",
+      "name": "psubscribe",
+      "member": "src/tools/pub_sub.py",
+      "line": 59,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/pub_sub.py#L59"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/27",
+      "name": "read_messages",
+      "member": "src/tools/pub_sub.py",
+      "line": 87,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/pub_sub.py#L87"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/28",
+      "name": "unsubscribe",
+      "member": "src/tools/pub_sub.py",
+      "line": 129,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/pub_sub.py#L129"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/29",
+      "name": "get_indexes",
+      "member": "src/tools/redis_query_engine.py",
+      "line": 16,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/redis_query_engine.py#L16"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/30",
+      "name": "get_index_info",
+      "member": "src/tools/redis_query_engine.py",
+      "line": 30,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/redis_query_engine.py#L30"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/31",
+      "name": "get_indexed_keys_number",
+      "member": "src/tools/redis_query_engine.py",
+      "line": 48,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/redis_query_engine.py#L48"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/32",
+      "name": "create_vector_index_hash",
+      "member": "src/tools/redis_query_engine.py",
+      "line": 66,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/redis_query_engine.py#L66"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/33",
+      "name": "vector_search_hash",
+      "member": "src/tools/redis_query_engine.py",
+      "line": 106,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/redis_query_engine.py#L106"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/34",
+      "name": "hybrid_search",
+      "member": "src/tools/redis_query_engine.py",
+      "line": 154,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/redis_query_engine.py#L154"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/35",
+      "name": "dbsize",
+      "member": "src/tools/server_management.py",
+      "line": 11,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/server_management.py#L11"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/36",
+      "name": "info",
+      "member": "src/tools/server_management.py",
+      "line": 21,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/server_management.py#L21"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/37",
+      "name": "client_list",
+      "member": "src/tools/server_management.py",
+      "line": 39,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/server_management.py#L39"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/38",
+      "name": "sadd",
+      "member": "src/tools/set.py",
+      "line": 16,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/set.py#L16"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/39",
+      "name": "srem",
+      "member": "src/tools/set.py",
+      "line": 44,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/set.py#L44"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/40",
+      "name": "smembers",
+      "member": "src/tools/set.py",
+      "line": 67,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/set.py#L67"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/41",
+      "name": "zadd",
+      "member": "src/tools/sorted_set.py",
+      "line": 16,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/sorted_set.py#L16"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/42",
+      "name": "zrange",
+      "member": "src/tools/sorted_set.py",
+      "line": 43,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/sorted_set.py#L43"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/43",
+      "name": "zrem",
+      "member": "src/tools/sorted_set.py",
+      "line": 66,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/sorted_set.py#L66"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/44",
+      "name": "xadd",
+      "member": "src/tools/stream.py",
+      "line": 19,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE_NOT_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L19"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/45",
+      "name": "xrange",
+      "member": "src/tools/stream.py",
+      "line": 45,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L45"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/46",
+      "name": "xdel",
+      "member": "src/tools/stream.py",
+      "line": 64,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L64"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/47",
+      "name": "xgroup_create",
+      "member": "src/tools/stream.py",
+      "line": 87,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L87"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/48",
+      "name": "xgroup_destroy",
+      "member": "src/tools/stream.py",
+      "line": 115,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L115"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/49",
+      "name": "xinfo_groups",
+      "member": "src/tools/stream.py",
+      "line": 138,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L138"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/50",
+      "name": "xreadgroup",
+      "member": "src/tools/stream.py",
+      "line": 169,
+      "upstreamAnnotation": "WRITE_ADDITIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L169"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/51",
+      "name": "xack",
+      "member": "src/tools/stream.py",
+      "line": 226,
+      "upstreamAnnotation": "WRITE_ADDITIVE_IDEMPOTENT",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/stream.py#L226"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/52",
+      "name": "set",
+      "member": "src/tools/string.py",
+      "line": 14,
+      "upstreamAnnotation": "WRITE_DESTRUCTIVE",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/string.py#L14"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/53",
+      "name": "get",
+      "member": "src/tools/string.py",
+      "line": 54,
+      "upstreamAnnotation": "READ_ONLY",
+      "sourceContext": "production_tool_module",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/src/tools/string.py#L54"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/54",
+      "name": "test_tool",
+      "member": "tests/test_server.py",
+      "line": 70,
+      "upstreamAnnotation": null,
+      "sourceContext": "test_only",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/tests/test_server.py#L70"
+    },
+    {
+      "reportPointer": "/details/toolDeclarations/55",
+      "name": "test_tool_with_params",
+      "member": "tests/test_server.py",
+      "line": 83,
+      "upstreamAnnotation": null,
+      "sourceContext": "test_only",
+      "permalink": "https://github.com/redis/mcp-redis/blob/cbeccb1e58e853bf8ccf36a8053631bd5c578c35/tests/test_server.py#L83"
+    }
+  ]
+}

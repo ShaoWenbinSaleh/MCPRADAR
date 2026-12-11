@@ -1,0 +1,20 @@
+[
+  {
+    "name": "mcp-server-duckdb",
+    "version": "1.1.0",
+    "immutableRef": "sha256:8adaf1a991ee74b6fe6548c19b6b6aea1589bc93aea2c2f69984af9e23595902",
+    "filename": "mcp_server_duckdb-1.1.0-py3-none-any.whl"
+  },
+  {
+    "name": "chroma-mcp",
+    "version": "0.2.6",
+    "immutableRef": "sha256:2c371fba9b0da1acbfd8e65db95916f63b1a680b420b98be1c055d31109979de",
+    "filename": "chroma_mcp-0.2.6-py3-none-any.whl"
+  },
+  {
+    "name": "mcp-server-milvus",
+    "filename": "mcp_server_milvus-0.1.1.dev9-py3-none-any.whl",
+    "version": "0.1.1.dev9",
+    "immutableRef": "sha256:c285e3af405269de28da3671ae56afa445eff0928d6a3c073a9f9324f608b044"
+  }
+]

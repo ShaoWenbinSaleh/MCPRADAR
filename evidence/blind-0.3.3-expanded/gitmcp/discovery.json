@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://gitmcp.io/modelcontextprotocol/servers",
+  "release": "0.3.3",
+  "startUtc": "2026-12-04T09:15:48.230767+00:00",
+  "endUtc": "2026-12-04T09:15:50.020809+00:00",
+  "exitCode": 3,
+  "requests": [
+    {
+      "http": "POST",
+      "method": "initialize",
+      "id": 1,
+      "authorizationHeaderPresent": false,
+      "transportError": "ObservationError"
+    }
+  ]
+}

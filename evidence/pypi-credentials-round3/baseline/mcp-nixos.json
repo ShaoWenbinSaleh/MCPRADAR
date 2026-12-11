@@ -1,0 +1,1145 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:42:44+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_nixos-3.1.1-py3-none-any.whl",
+    "sha256": "44582288ebed9a6632f81650d34ad52732c2e086b20f112386b9aa5c8cece958",
+    "name": "mcp-nixos",
+    "version": "3.1.1",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/__init__.py",
+        "layer": "static",
+        "line": 29
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/caches.py",
+        "layer": "static",
+        "line": 455
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/caches.py",
+        "layer": "static",
+        "line": 179
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/caches.py",
+        "layer": "static",
+        "line": 609
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/caches.py",
+        "layer": "static",
+        "line": 651
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/caches.py",
+        "layer": "static",
+        "line": 217
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/caches.py",
+        "layer": "static",
+        "line": 340
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/server.py",
+        "layer": "static",
+        "line": 195
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/server.py",
+        "layer": "static",
+        "line": 605
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/server.py",
+        "layer": "static",
+        "line": 590
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/server.py",
+        "layer": "static",
+        "line": 595
+      }
+    },
+    {
+      "title": "Source references os.environ.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/server.py",
+        "layer": "static",
+        "line": 596
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/base.py",
+        "layer": "static",
+        "line": 85
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/base.py",
+        "layer": "static",
+        "line": 148
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/base.py",
+        "layer": "static",
+        "line": 46
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/flakehub.py",
+        "layer": "static",
+        "line": 15
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/flakehub.py",
+        "layer": "static",
+        "line": 64
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/flakehub.py",
+        "layer": "static",
+        "line": 127
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/flakes.py",
+        "layer": "static",
+        "line": 36
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/flakes.py",
+        "layer": "static",
+        "line": 137
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixdev.py",
+        "layer": "static",
+        "line": 155
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixhub.py",
+        "layer": "static",
+        "line": 93
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixhub.py",
+        "layer": "static",
+        "line": 184
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixhub.py",
+        "layer": "static",
+        "line": 249
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixhub.py",
+        "layer": "static",
+        "line": 274
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixhub.py",
+        "layer": "static",
+        "line": 56
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixos.py",
+        "layer": "static",
+        "line": 439
+      }
+    },
+    {
+      "title": "Source references requests.post",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/nixos.py",
+        "layer": "static",
+        "line": 444
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/wiki.py",
+        "layer": "static",
+        "line": 27
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/sources/wiki.py",
+        "layer": "static",
+        "line": 113
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/utils.py",
+        "layer": "static",
+        "line": 119
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/utils.py",
+        "layer": "static",
+        "line": 378
+      }
+    },
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_nixos/utils.py",
+        "layer": "static",
+        "line": 366
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "beautifulsoup4",
+      "fastmcp",
+      "requests",
+      "build",
+      "mypy",
+      "pytest-asyncio",
+      "pytest-cov",
+      "pytest-rerunfailures",
+      "pytest-xdist",
+      "pytest",
+      "ruff",
+      "twine",
+      "types-beautifulsoup4",
+      "types-requests",
+      "pywin32"
+    ],
+    "entrypoints": {
+      "mcp-nixos": "mcp_nixos.server:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "nix",
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 212
+        },
+        "handlerCallIndicators": []
+      },
+      {
+        "name": "nix_versions",
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 505
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "credentialRequirements": [
+      {
+        "variable": "MCP_NIXOS_PATH",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_nixos/server.py",
+            "line": 605,
+            "column": 24,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "MCP_NIXOS_TRANSPORT",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_nixos/server.py",
+            "line": 590,
+            "column": 21,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "MCP_NIXOS_HOST",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_nixos/server.py",
+            "line": 595,
+            "column": 20,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "MCP_NIXOS_PORT",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "mcp_nixos/server.py",
+            "line": 596,
+            "column": 24,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-nixos",
+  "sourceId": "src-c320761e06e5dd1611b2e12a5feccdf727d6fc3e967b234e7fd9c3b0be344a4e",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-nixos\",\"wheel\"]",
+  "immutableRef": "sha256:44582288ebed9a6632f81650d34ad52732c2e086b20f112386b9aa5c8cece958",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+  "serviceBindings": {
+    "mcp-nixos": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4"
+  },
+  "inventory": {
+    "408e27ff94584f46ca0d67f34ca617009e1d329dbaf8b6c42a775073077a452e": [
+      {
+        "objectId": "408e27ff94584f46ca0d67f34ca617009e1d329dbaf8b6c42a775073077a452e",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "tools",
+        "key": "nix",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 212
+        }
+      }
+    ],
+    "32aa4bc9457d6aa2166d79c954b77105a8ef4928aa3a3b7de88caf544559f3c9": [
+      {
+        "objectId": "32aa4bc9457d6aa2166d79c954b77105a8ef4928aa3a3b7de88caf544559f3c9",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "tools",
+        "key": "nix_versions",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 505
+        }
+      }
+    ],
+    "5e0cae0354b2ff620e5c4c53cc74af92ce9706f1df65859a0a809672012ed99f": [
+      {
+        "objectId": "5e0cae0354b2ff620e5c4c53cc74af92ce9706f1df65859a0a809672012ed99f",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_nixos/__init__.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/__init__.py",
+          "layer": "static",
+          "line": 29
+        }
+      }
+    ],
+    "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de": [
+      {
+        "objectId": "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/caches.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/caches.py",
+          "layer": "static",
+          "line": 455
+        }
+      },
+      {
+        "objectId": "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/caches.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/caches.py",
+          "layer": "static",
+          "line": 179
+        }
+      },
+      {
+        "objectId": "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/caches.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/caches.py",
+          "layer": "static",
+          "line": 609
+        }
+      },
+      {
+        "objectId": "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/caches.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/caches.py",
+          "layer": "static",
+          "line": 651
+        }
+      },
+      {
+        "objectId": "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/caches.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/caches.py",
+          "layer": "static",
+          "line": 340
+        }
+      }
+    ],
+    "e7ddd6c0717a9fd735aca877909edd9cd55b17bae00474be4f0a590cc77d4316": [
+      {
+        "objectId": "e7ddd6c0717a9fd735aca877909edd9cd55b17bae00474be4f0a590cc77d4316",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/caches.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/caches.py",
+          "layer": "static",
+          "line": 217
+        }
+      }
+    ],
+    "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6": [
+      {
+        "objectId": "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_nixos/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 195
+        }
+      },
+      {
+        "objectId": "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_nixos/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 605
+        }
+      },
+      {
+        "objectId": "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_nixos/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 590
+        }
+      },
+      {
+        "objectId": "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_nixos/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 595
+        }
+      },
+      {
+        "objectId": "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references os.environ.get\",\"mcp_nixos/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/server.py",
+          "layer": "static",
+          "line": 596
+        }
+      }
+    ],
+    "860b556408a5c6e644047772337c6d97f249f20f354ab237a3cb140f7148ea55": [
+      {
+        "objectId": "860b556408a5c6e644047772337c6d97f249f20f354ab237a3cb140f7148ea55",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/sources/base.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/base.py",
+          "layer": "static",
+          "line": 85
+        }
+      },
+      {
+        "objectId": "860b556408a5c6e644047772337c6d97f249f20f354ab237a3cb140f7148ea55",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/sources/base.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/base.py",
+          "layer": "static",
+          "line": 46
+        }
+      }
+    ],
+    "fbd4ef2f765bef391161952657ca360ebc2f3ee39f9493c6a52c8c59def3f8a9": [
+      {
+        "objectId": "fbd4ef2f765bef391161952657ca360ebc2f3ee39f9493c6a52c8c59def3f8a9",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/base.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/base.py",
+          "layer": "static",
+          "line": 148
+        }
+      }
+    ],
+    "3941ee12fa8b4955b0ecd59552bf9373a7d51db16bb9f9fc515d056743c6229e": [
+      {
+        "objectId": "3941ee12fa8b4955b0ecd59552bf9373a7d51db16bb9f9fc515d056743c6229e",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/flakehub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/flakehub.py",
+          "layer": "static",
+          "line": 15
+        }
+      },
+      {
+        "objectId": "3941ee12fa8b4955b0ecd59552bf9373a7d51db16bb9f9fc515d056743c6229e",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/flakehub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/flakehub.py",
+          "layer": "static",
+          "line": 64
+        }
+      },
+      {
+        "objectId": "3941ee12fa8b4955b0ecd59552bf9373a7d51db16bb9f9fc515d056743c6229e",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/flakehub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/flakehub.py",
+          "layer": "static",
+          "line": 127
+        }
+      }
+    ],
+    "9db310e1a7ca06a6100312ec45b615fb034a140af37ab62a0fb5bbd433bead16": [
+      {
+        "objectId": "9db310e1a7ca06a6100312ec45b615fb034a140af37ab62a0fb5bbd433bead16",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/sources/flakes.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/flakes.py",
+          "layer": "static",
+          "line": 36
+        }
+      },
+      {
+        "objectId": "9db310e1a7ca06a6100312ec45b615fb034a140af37ab62a0fb5bbd433bead16",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/sources/flakes.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/flakes.py",
+          "layer": "static",
+          "line": 137
+        }
+      }
+    ],
+    "d9d147952cbdfeb2a32d5a6dde26b120ab91272904dc03bc60a8d0b528359f30": [
+      {
+        "objectId": "d9d147952cbdfeb2a32d5a6dde26b120ab91272904dc03bc60a8d0b528359f30",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/nixdev.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixdev.py",
+          "layer": "static",
+          "line": 155
+        }
+      }
+    ],
+    "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063": [
+      {
+        "objectId": "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/nixhub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixhub.py",
+          "layer": "static",
+          "line": 93
+        }
+      },
+      {
+        "objectId": "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/nixhub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixhub.py",
+          "layer": "static",
+          "line": 184
+        }
+      },
+      {
+        "objectId": "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/nixhub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixhub.py",
+          "layer": "static",
+          "line": 249
+        }
+      },
+      {
+        "objectId": "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/nixhub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixhub.py",
+          "layer": "static",
+          "line": 274
+        }
+      },
+      {
+        "objectId": "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/nixhub.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixhub.py",
+          "layer": "static",
+          "line": 56
+        }
+      }
+    ],
+    "379971e58f41b7cc7702ff9f8054acf929e3b360ab95d8ee2970177eaf88ce05": [
+      {
+        "objectId": "379971e58f41b7cc7702ff9f8054acf929e3b360ab95d8ee2970177eaf88ce05",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/sources/nixos.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixos.py",
+          "layer": "static",
+          "line": 439
+        }
+      },
+      {
+        "objectId": "379971e58f41b7cc7702ff9f8054acf929e3b360ab95d8ee2970177eaf88ce05",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.post\",\"mcp_nixos/sources/nixos.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/nixos.py",
+          "layer": "static",
+          "line": 444
+        }
+      }
+    ],
+    "69902132927180a5115ba2c428a9931f066656b3b51c00658cec9e1531dd16bf": [
+      {
+        "objectId": "69902132927180a5115ba2c428a9931f066656b3b51c00658cec9e1531dd16bf",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/wiki.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/wiki.py",
+          "layer": "static",
+          "line": 27
+        }
+      },
+      {
+        "objectId": "69902132927180a5115ba2c428a9931f066656b3b51c00658cec9e1531dd16bf",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/sources/wiki.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/sources/wiki.py",
+          "layer": "static",
+          "line": 113
+        }
+      }
+    ],
+    "41d157f95a0a5bb46fb8bd13ac8c7b5981344d3b19f3b65c9278cdee4ceff131": [
+      {
+        "objectId": "41d157f95a0a5bb46fb8bd13ac8c7b5981344d3b19f3b65c9278cdee4ceff131",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"mcp_nixos/utils.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/utils.py",
+          "layer": "static",
+          "line": 119
+        }
+      }
+    ],
+    "317bc8856bdb174dcd92df3059744f46e652cbe231f937bf82adf1c3f7e49025": [
+      {
+        "objectId": "317bc8856bdb174dcd92df3059744f46e652cbe231f937bf82adf1c3f7e49025",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_nixos/utils.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/utils.py",
+          "layer": "static",
+          "line": 378
+        }
+      },
+      {
+        "objectId": "317bc8856bdb174dcd92df3059744f46e652cbe231f937bf82adf1c3f7e49025",
+        "serviceKey": "c1773b2a8169eac984a3315fd2a8af7b4abfa04ecc7ffec08da1a5623889fca4",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_nixos/utils.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_nixos/utils.py",
+          "layer": "static",
+          "line": 366
+        }
+      }
+    ]
+  },
+  "reportId": "r-9a968945626a476690d3afce0aa083ce",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "4afa1dc4eff383792d0188545d2823fc7b7782f4ab31aaf0a06aa18222ea0b12",
+      "objectId": "408e27ff94584f46ca0d67f34ca617009e1d329dbaf8b6c42a775073077a452e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "48a5b0f1f644a1df28a96014f8fcd47bf206760739057a654a876232c12a760a",
+      "objectId": "32aa4bc9457d6aa2166d79c954b77105a8ef4928aa3a3b7de88caf544559f3c9",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "e1e0928ca80039ad4cc01e1c8565c9ce15df8146fd298071f529ccc1ee96a2aa",
+      "objectId": "5e0cae0354b2ff620e5c4c53cc74af92ce9706f1df65859a0a809672012ed99f",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "5a04508f3c54eff8ea2285d580e43b8da996e36bf7f5307fd798fd80df30145b",
+      "objectId": "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "468a412b25f5cf1b7f21cd6d9dee2d37bcc77cf6dedd0a60ae13c0653926ba7b",
+      "objectId": "e7ddd6c0717a9fd735aca877909edd9cd55b17bae00474be4f0a590cc77d4316",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "8327d1340cd057896599a03606ef350967865cdaf9083e2651a3dd8f582d49eb",
+      "objectId": "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "d4d2e1f8c3f967ebf41943041abe94931867b435cb5f6e6c57dd6b32ae1b3de6",
+      "objectId": "860b556408a5c6e644047772337c6d97f249f20f354ab237a3cb140f7148ea55",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "d9befd829c79adc4b1d9ac40338e13abd54527a4e63f13d0bdf67f5ea9846fea",
+      "objectId": "fbd4ef2f765bef391161952657ca360ebc2f3ee39f9493c6a52c8c59def3f8a9",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "ca37988e99b7ab8ed0d11e19ab400bc1e0526522140c5b2274ecd088b37e9efa",
+      "objectId": "3941ee12fa8b4955b0ecd59552bf9373a7d51db16bb9f9fc515d056743c6229e",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "a7f407c9328c46eb51b887ef07176c57bb68c0f491fc4858ed02adb7a48fe024",
+      "objectId": "9db310e1a7ca06a6100312ec45b615fb034a140af37ab62a0fb5bbd433bead16",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "816cc045c84f343ebaddef2ec499726103e01bb5e3c6573d52d03e29e7c3f94d",
+      "objectId": "d9d147952cbdfeb2a32d5a6dde26b120ab91272904dc03bc60a8d0b528359f30",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "c0a8f98782e5e1beb002f01193de6d47ec9e056481e5a2664839bf2020f2d844",
+      "objectId": "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "7edc5d9681b951dd4ddf32a14a657bf90a53a3f99a4509d6767d1227837d4cc7",
+      "objectId": "379971e58f41b7cc7702ff9f8054acf929e3b360ab95d8ee2970177eaf88ce05",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "98f7cbc5cfb81d30ab06a5fee6c053e1ba27bbc605ee7d5bf1a5f11c91345dc5",
+      "objectId": "69902132927180a5115ba2c428a9931f066656b3b51c00658cec9e1531dd16bf",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "7ebc994ed5de990d7677145505e09c6bed4766d58905af6014a6d2fbb0503e0e",
+      "objectId": "41d157f95a0a5bb46fb8bd13ac8c7b5981344d3b19f3b65c9278cdee4ceff131",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f959027ac287bb57f270f2b00cc0c771fad6fd89ea7b1284fd60a951ca227524",
+      "objectId": "317bc8856bdb174dcd92df3059744f46e652cbe231f937bf82adf1c3f7e49025",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "0823acdc1ca84ea1062e9ece57e245d3347e846705383c93bfb31151506d79ab",
+      "objectId": "86c1f8ba560f9f2bf0e0444fa2455029665fba103bfa1bc056df6fcbec6120f0",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "408e27ff94584f46ca0d67f34ca617009e1d329dbaf8b6c42a775073077a452e",
+    "32aa4bc9457d6aa2166d79c954b77105a8ef4928aa3a3b7de88caf544559f3c9",
+    "167bec0175056d34e2d12e36a52faa7b691de437a677b84ccb80beaed4e4d0de",
+    "44d4da6224d5d9efb8d9fdd47b666f5f12ba7d2eecf3118ac6fc21c77536dfd6",
+    "860b556408a5c6e644047772337c6d97f249f20f354ab237a3cb140f7148ea55",
+    "3941ee12fa8b4955b0ecd59552bf9373a7d51db16bb9f9fc515d056743c6229e",
+    "9db310e1a7ca06a6100312ec45b615fb034a140af37ab62a0fb5bbd433bead16",
+    "ef60847e3f20502d7b7ec4a381925848cc56f83ca8618e031084c0124c78c063",
+    "379971e58f41b7cc7702ff9f8054acf929e3b360ab95d8ee2970177eaf88ce05",
+    "69902132927180a5115ba2c428a9931f066656b3b51c00658cec9e1531dd16bf",
+    "317bc8856bdb174dcd92df3059744f46e652cbe231f937bf82adf1c3f7e49025",
+    "86c1f8ba560f9f2bf0e0444fa2455029665fba103bfa1bc056df6fcbec6120f0"
+  ]
+}

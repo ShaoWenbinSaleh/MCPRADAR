@@ -1,0 +1,8 @@
+{
+  "runId": "b6cf8f2c5269962770cb7f3c2b1e5ade",
+  "guestOS": "darwin",
+  "providerStateImmediatelyBeforeFault": "running",
+  "providerRunning": true,
+  "fault": "SIGKILL to this test broker only",
+  "disposableCloneAbsent": true
+}

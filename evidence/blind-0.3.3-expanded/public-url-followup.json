@@ -1,0 +1,1 @@
+{"reason":"Anonymous initialization was refused for all four addresses in the first batch; public read-only scenarios were tested separately on the same frozen wheel. The first batch remains in the denominator.","url":{"huggingface":"https://huggingface.co/mcp","gitmcp":"https://gitmcp.io/modelcontextprotocol/servers","nuxt":"https://nuxt.com/mcp","grep":"https://mcp.grep.app"}}

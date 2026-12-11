@@ -1,0 +1,56 @@
+{
+  "registry": "https://registry.npmjs.org/mcp-remote/0.17.4",
+  "tarball": "https://registry.npmjs.org/mcp-remote/-/mcp-remote-0.17.4.tgz",
+  "sha256": "c471e54ccadf776bc633ea68c0bb7ead30623acff49b07c1e4f282069b119c16",
+  "integrity": "sha512-5bqtf0nucnv5/TG0MdklqwJBMVq+IjmOOV+sX0ANELPieg/PjCywH6zyhAU5CkB//9C2troyhqJ9VUXBIr17XA==",
+  "bin": {
+    "mcp-remote": "dist/proxy.js",
+    "mcp-remote-client": "dist/client.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "open": "^10.1.0",
+    "strict-url-sanitise": "^0.0.1",
+    "undici": "^7.12.0"
+  },
+  "findingLocations": [
+    {
+      "index": 0,
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      },
+      "title": "Declared npm lifecycle script: prepare"
+    },
+    {
+      "index": 1,
+      "member": "package/dist/chunk-FPOBO342.js",
+      "line": 37717,
+      "lineSha256": "6649e7c03f26fd4b2a646ae8a032713784ecea17c5710ede559b27dcf9567311",
+      "title": "Source indicator: environment_access (process.env)"
+    },
+    {
+      "index": 2,
+      "member": "package/dist/chunk-FPOBO342.js",
+      "line": 37756,
+      "lineSha256": "fc2ebf0ff6ca3543670d0ddf1c498864765c4079d62a1b38052677104f8ce2cf",
+      "title": "Source indicator: filesystem_read (readFile)"
+    },
+    {
+      "index": 3,
+      "member": "package/dist/chunk-FPOBO342.js",
+      "line": 37835,
+      "lineSha256": "a5e1dd6218c991fce0e38c404089c47225e4c350dbdb0c74b0023eb7c4b0accf",
+      "title": "Source indicator: filesystem_write (writeFile)"
+    },
+    {
+      "index": 4,
+      "member": "package/dist/chunk-FPOBO342.js",
+      "line": 41908,
+      "lineSha256": "e155e58e6b2ecc84e0647eabe5c48be7dd319a1517d607b4b50b702d55d40b95",
+      "title": "Source indicator: outbound_network (fetch)"
+    }
+  ]
+}

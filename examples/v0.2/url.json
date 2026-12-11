@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:31:04+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Metadata exposed to the observed client. Tool execution, effective permissions and server implementation are outside this observation.",
+  "conditions": [
+    "Conclusion applies only to the observed protocol surface and identity."
+  ],
+  "requiredChecks": [
+    "initialize",
+    "prompts/list",
+    "resources/list",
+    "resources/templates/list",
+    "tools/list"
+  ],
+  "source": {
+    "kind": "url",
+    "url": "http://127.0.0.1:61185/mcp",
+    "transport": "streamable-http"
+  },
+  "coverage": {
+    "initialize": "complete",
+    "tools/list": "complete",
+    "resources/list": "not_applicable",
+    "resources/templates/list": "not_applicable",
+    "prompts/list": "not_applicable"
+  },
+  "findings": [
+    {
+      "title": "Tool declares a credential-like input",
+      "evidence": "tools/list[page=1]#/tools/0/inputSchema/properties/access_token",
+      "matchedField": "access_token",
+      "layer": "declaration",
+      "severity": "medium"
+    }
+  ],
+  "details": {
+    "observedAt": "2026-12-03T19:31:04.136536+00:00",
+    "authorizationHeader": false,
+    "identityScope": "anonymous",
+    "protocolVersion": "2025-11-25",
+    "objects": {
+      "tools": [
+        {
+          "name": "lookup_public_note",
+          "evidence": "tools/list[page=1]#/tools/0",
+          "declarationDigest": "206a6a1aded48fa1ef2d4e1ed2095cf88b513720204f0226cb14edfce41f8690",
+          "fieldDigests": {
+            "description": "6558ce40c866fd80b3dee898227bc40dd7c83e74569ce28cf51da7f74d0af928",
+            "inputSchema": "904846facedd7fcb2152060ae8d1eed06517c69e6febf29cae7b881cf5ec0851"
+          },
+          "properties": [
+            "access_token"
+          ],
+          "required": [
+            "access_token"
+          ]
+        }
+      ]
+    },
+    "pages": {
+      "tools/list": [
+        {
+          "page": 1,
+          "sha256": "304d151c59298bfce993c5cfa3f3832c7ca82616a4d1004e9c4f5158aa84b7f5"
+        }
+      ]
+    },
+    "errors": {},
+    "nameCollisions": []
+  },
+  "action": "review_current",
+  "sourceId": "src-3cdf548f59e373b69f658ebc180982d6a96966afed237629f8a39e98b953f092",
+  "sourceKind": "endpoint",
+  "subjectId": "http://127.0.0.1:61185/mcp",
+  "immutableRef": null,
+  "context": {
+    "transport": "streamable-http",
+    "protocolVersion": "2025-11-25",
+    "identityScope": "anonymous"
+  },
+  "serviceKey": "ad5717ddfca5af20114973396a9db5a47a4a677e905f5608ab4532b6698628bd",
+  "serviceBindings": {
+    "": "ad5717ddfca5af20114973396a9db5a47a4a677e905f5608ab4532b6698628bd"
+  },
+  "inventory": {
+    "e0138e8944bfdf5581a17eb7a8d9fbcacc937b580e9ee4224b07d031a7e8bd7d": [
+      {
+        "objectId": "e0138e8944bfdf5581a17eb7a8d9fbcacc937b580e9ee4224b07d031a7e8bd7d",
+        "serviceKey": "ad5717ddfca5af20114973396a9db5a47a4a677e905f5608ab4532b6698628bd",
+        "kind": "tools",
+        "key": "lookup_public_note",
+        "check": "tools/list",
+        "attributes": {
+          "declarationDigest": "206a6a1aded48fa1ef2d4e1ed2095cf88b513720204f0226cb14edfce41f8690",
+          "fieldDigests": {
+            "description": "6558ce40c866fd80b3dee898227bc40dd7c83e74569ce28cf51da7f74d0af928",
+            "inputSchema": "904846facedd7fcb2152060ae8d1eed06517c69e6febf29cae7b881cf5ec0851"
+          },
+          "properties": [
+            "access_token"
+          ],
+          "required": [
+            "access_token"
+          ]
+        },
+        "evidence": "tools/list[page=1]#/tools/0"
+      }
+    ],
+    "07097aa96097eec23d0d94687239fc1ca181e1b6774141164c70c39f9c06cdf2": [
+      {
+        "objectId": "07097aa96097eec23d0d94687239fc1ca181e1b6774141164c70c39f9c06cdf2",
+        "serviceKey": "ad5717ddfca5af20114973396a9db5a47a4a677e905f5608ab4532b6698628bd",
+        "kind": "finding",
+        "key": "[\"Tool declares a credential-like input\",\"tools/list[page=1]#/tools/0/inputSchema/properties/access_token\",\"access_token\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "medium"
+        },
+        "evidence": "tools/list[page=1]#/tools/0/inputSchema/properties/access_token"
+      }
+    ]
+  },
+  "reportId": "r-94fafd2b08e0430e86f18817b4f41265",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "23a9f95549219acca6f3f63adf2a5e34c2087a44fed74c830d120bee55ea02b5",
+      "objectId": "e0138e8944bfdf5581a17eb7a8d9fbcacc937b580e9ee4224b07d031a7e8bd7d",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "f60d56d87b31427a992c2968ea7628643750fff6b32bf7d7ead5ecc31ecbb232",
+      "objectId": "07097aa96097eec23d0d94687239fc1ca181e1b6774141164c70c39f9c06cdf2",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "observed review signal"
+    },
+    {
+      "decisionId": "a0b02e481b8ca0674ea25300c47e995926f9e9d52aa02fc0a438c266f258cf3b",
+      "objectId": "531f289b21593caea25d591fc6c9bd18353a47a8a81c4b9136d5e8b539c9ffee",
+      "policyVersion": "1",
+      "action": "review_current",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "07097aa96097eec23d0d94687239fc1ca181e1b6774141164c70c39f9c06cdf2",
+    "531f289b21593caea25d591fc6c9bd18353a47a8a81c4b9136d5e8b539c9ffee"
+  ]
+}

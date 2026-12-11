@@ -1,0 +1,140 @@
+{
+  "release": {
+    "tag": "v2.3.0",
+    "publishedAt": "2026-11-24T15:31:54Z",
+    "releaseUrl": "https://github.com/github/github-mcp-server/releases/tag/v2.3.0",
+    "releaseApiUrl": "https://api.github.com/repos/github/github-mcp-server/releases/456948961",
+    "releaseMarkedImmutable": true,
+    "tagCommit": "c6b62954c062b3ad779f4e208716e09cb4a723e0",
+    "assetId": 787713286,
+    "downloadUrl": "https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_Darwin_arm64.tar.gz",
+    "releaseAssetDigest": "sha256:dbe8322b27ab50af8e378e0ceebabb98512ac481e498bd5d239d95a8c2a8a93e",
+    "downloadSha256": "dbe8322b27ab50af8e378e0ceebabb98512ac481e498bd5d239d95a8c2a8a93e",
+    "bytes": 9229218
+  },
+  "checksumFile": {
+    "name": "github-mcp-server_2.3.0_checksums.txt",
+    "url": "https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_2.3.0_checksums.txt",
+    "line": 1,
+    "value": "dbe8322b27ab50af8e378e0ceebabb98512ac481e498bd5d239d95a8c2a8a93e  github-mcp-server_Darwin_arm64.tar.gz",
+    "sha256": "4fe27608425f45d788cfad9f80b922c713f29c6fa7544aa17df71b2188dee349"
+  },
+  "tarMembers": [
+    {
+      "name": "LICENSE",
+      "bytes": 1063
+    },
+    {
+      "name": "README.md",
+      "bytes": 130470
+    },
+    {
+      "name": "github-mcp-server",
+      "bytes": 29106482
+    }
+  ],
+  "auditedMember": {
+    "name": "github-mcp-server",
+    "uncompressedTarDataOffset": 133632,
+    "sha256": "4d7072dd50e048ce78d919d0d45f66237157d66a3ec67ec8cf2ab137b6f20fc8",
+    "bytes": 29106482,
+    "first32BytesHex": "cffaedfe0c000001000000000200000011000000600800000400200000000000",
+    "littleEndianHeader": {
+      "magic": 4277009103,
+      "cpuType": 16777228,
+      "cpuSubType": 0,
+      "fileType": 2,
+      "ncmds": 17,
+      "sizeofcmds": 2144,
+      "flags": 2097156,
+      "reserved": 0
+    },
+    "loadCommands": [
+      {
+        "commandOffset": 1824,
+        "commandSize": 56,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/usr/lib/libSystem.B.dylib"
+      },
+      {
+        "commandOffset": 1880,
+        "commandSize": 56,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/usr/lib/libresolv.9.dylib"
+      },
+      {
+        "commandOffset": 1936,
+        "commandSize": 104,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
+      },
+      {
+        "commandOffset": 2040,
+        "commandSize": 96,
+        "command": "LC_LOAD_DYLIB",
+        "name": "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+      },
+      {
+        "commandOffset": 2136,
+        "commandSize": 24,
+        "command": "LC_UUID",
+        "value": "bee3062541113c71a43211aa3834bba5"
+      },
+      {
+        "commandOffset": 2160,
+        "commandSize": 16,
+        "command": "LC_CODE_SIGNATURE",
+        "dataOffset": 28880736,
+        "dataSize": 225746
+      }
+    ],
+    "systemCodesign": {
+      "displayExit": 0,
+      "fields": [
+        "Identifier=a.out",
+        "Format=Mach-O thin (arm64)",
+        "CodeDirectory v=20400 size=225726 flags=0x20002(adhoc,linker-signed) hashes=7051+0 location=embedded",
+        "CDHash=1a60c2f317952a116e5840311cc9c9cf5ae451e7",
+        "Signature=adhoc",
+        "TeamIdentifier=not set"
+      ],
+      "strictVerifyExit": 0,
+      "strictVerifyMessage": ""
+    }
+  },
+  "testRun": {
+    "scannerVersion": "0.3.0",
+    "scannerWheel": "mcp_radar-0.3.0-py3-none-any.whl",
+    "scannerWheelSha256": "eca03883eb30232b12164fb6db5964106c5414f8ebf5cfb6e14dd45a99ee7dd2",
+    "exitCode": 3,
+    "inputOnly": "github-mcp-server",
+    "observedAt": "2026-12-04T05:55:05+00:00",
+    "mode": "offline static inspector on macOS",
+    "originalReportSha256": "02bc85260cfd3c901880cee1e312a755b37c4a3203f4cc97db33bb897195b31a"
+  },
+  "matchedRawStrings": [
+    {
+      "ascii": "read-only",
+      "firstByteOffsetInBinary": 9677123,
+      "byteLength": 9
+    },
+    {
+      "ascii": "GITHUB_PERSONAL_ACCESS_TOKEN",
+      "firstByteOffsetInBinary": 10004478,
+      "byteLength": 28
+    },
+    {
+      "ascii": "create_or_update_file",
+      "firstByteOffsetInBinary": 9730100,
+      "byteLength": 21
+    }
+  ],
+  "independentDocsCheck": {
+    "readmeTarMember": "README.md",
+    "readmeSha256": "a9f2c5e37d0e1c1ba7224e89b9d089940d151a87334fb36f1fa903aad7186c0d",
+    "identicalToPinnedSourceReadme": true,
+    "writeToolDeclaration": "https://github.com/github/github-mcp-server/blob/c6b62954c062b3ad779f4e208716e09cb4a723e0/README.md#L1443",
+    "readOnlyMode": "https://github.com/github/github-mcp-server/blob/c6b62954c062b3ad779f4e208716e09cb4a723e0/README.md#L1749-L1764",
+    "tagVerifiedAsBinaryBuildProvenance": false
+  }
+}

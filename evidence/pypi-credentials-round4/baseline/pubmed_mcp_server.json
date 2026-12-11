@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:52:12+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "pubmed_mcp_server-0.1.2-py3-none-any.whl",
+    "sha256": "c93541ed46b7ef69bbe2b940711d54c1f41a5017d88624b7343c936007cc88ca",
+    "name": "pubmed_mcp_server",
+    "version": "0.1.2",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "pubmed_mcp_server/pubmed.py",
+        "layer": "static",
+        "line": 33
+      }
+    },
+    {
+      "title": "Source references requests.get",
+      "severity": "informational",
+      "evidence": {
+        "member": "pubmed_mcp_server/pubmed.py",
+        "layer": "static",
+        "line": 58
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "mcp",
+      "python-dotenv",
+      "requests",
+      "uvicorn"
+    ],
+    "entrypoints": {
+      "pubmed_mcp_server": "pubmed_mcp_server.main:main"
+    },
+    "toolDeclarations": [
+      {
+        "name": "search_pubmed_articles",
+        "evidence": {
+          "member": "pubmed_mcp_server/main.py",
+          "layer": "static",
+          "line": 35
+        },
+        "handlerCallIndicators": []
+      }
+    ],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "scannerDigest": "57943b86d4b1421940019cc6a872584f518c77cfade38a945f0719ea74826d93",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:pubmed-mcp-server",
+  "sourceId": "src-2a314d79218c321808114dd92cf364c9fa419759c14bb5c2f63c09231cc45f9b",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:pubmed-mcp-server\",\"wheel\"]",
+  "immutableRef": "sha256:c93541ed46b7ef69bbe2b940711d54c1f41a5017d88624b7343c936007cc88ca",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "f079020ebb4eaee0e233514c7118981651a20a4a82641ec9face68ad35d19d2e",
+  "serviceBindings": {
+    "pubmed_mcp_server": "f079020ebb4eaee0e233514c7118981651a20a4a82641ec9face68ad35d19d2e"
+  },
+  "inventory": {
+    "d39b373c41da37d49cc5691eac8b36fdf34c64599d5408a4b5d4ba1632fe49a6": [
+      {
+        "objectId": "d39b373c41da37d49cc5691eac8b36fdf34c64599d5408a4b5d4ba1632fe49a6",
+        "serviceKey": "f079020ebb4eaee0e233514c7118981651a20a4a82641ec9face68ad35d19d2e",
+        "kind": "tools",
+        "key": "search_pubmed_articles",
+        "check": "static_source",
+        "attributes": {
+          "handlerCallIndicators": []
+        },
+        "evidence": {
+          "member": "pubmed_mcp_server/main.py",
+          "layer": "static",
+          "line": 35
+        }
+      }
+    ],
+    "5e4aea7d22008bbbcade080cbe01825a3dce80a9750c16752011c4b0b5cf3572": [
+      {
+        "objectId": "5e4aea7d22008bbbcade080cbe01825a3dce80a9750c16752011c4b0b5cf3572",
+        "serviceKey": "f079020ebb4eaee0e233514c7118981651a20a4a82641ec9face68ad35d19d2e",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"pubmed_mcp_server/pubmed.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "pubmed_mcp_server/pubmed.py",
+          "layer": "static",
+          "line": 33
+        }
+      },
+      {
+        "objectId": "5e4aea7d22008bbbcade080cbe01825a3dce80a9750c16752011c4b0b5cf3572",
+        "serviceKey": "f079020ebb4eaee0e233514c7118981651a20a4a82641ec9face68ad35d19d2e",
+        "kind": "finding",
+        "key": "[\"Source references requests.get\",\"pubmed_mcp_server/pubmed.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "pubmed_mcp_server/pubmed.py",
+          "layer": "static",
+          "line": 58
+        }
+      }
+    ]
+  },
+  "reportId": "r-5970da771e82453b87b6ff3b8f3fce4f",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "cfcd35bc8bfd4af32cdd419d35423e6c1b97ded9702356093b087cd304438c10",
+      "objectId": "d39b373c41da37d49cc5691eac8b36fdf34c64599d5408a4b5d4ba1632fe49a6",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "0d6add78a3df2daf4d410459994596d602ec04d30415f8f0e1e78e89faacf852",
+      "objectId": "5e4aea7d22008bbbcade080cbe01825a3dce80a9750c16752011c4b0b5cf3572",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "ambiguous identity"
+    },
+    {
+      "decisionId": "9fc022c1012e9c1fb84b519d76ca773759f224f2f419cc4c852c3ae65887c7af",
+      "objectId": "d8dfc385977ce7add75c79800f16477a46f774525633eff7718be97d60697485",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "d39b373c41da37d49cc5691eac8b36fdf34c64599d5408a4b5d4ba1632fe49a6",
+    "5e4aea7d22008bbbcade080cbe01825a3dce80a9750c16752011c4b0b5cf3572",
+    "d8dfc385977ce7add75c79800f16477a46f774525633eff7718be97d60697485"
+  ]
+}

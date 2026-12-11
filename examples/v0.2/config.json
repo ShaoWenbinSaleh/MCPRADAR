@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.2.0",
+  "observedAt": "2026-12-03T19:33:06+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Evidence for this input and the checks listed in coverage. Treat unobserved permissions and behavior as unknown.",
+  "conditions": [],
+  "requiredChecks": [
+    "config_projection"
+  ],
+  "coverage": {
+    "config_projection": "complete",
+    "effective_authorization": "not_run"
+  },
+  "details": {
+    "effectiveAuthorization": "unknown",
+    "limitations": [
+      "Configuration is a declaration; effective grants require separate verified evidence.",
+      "Unknown positional arguments and unrecognised option values are omitted."
+    ],
+    "projectionVersion": 1,
+    "servers": [
+      {
+        "effectiveAuthorization": "unknown",
+        "enabledClaim": null,
+        "environmentNames": [],
+        "launcher": "npx",
+        "name": "files",
+        "scopeClaims": [
+          {
+            "kind": "directory",
+            "layer": "deployment_claim",
+            "location": "args/1",
+            "path": "~/Documents",
+            "ruleVersion": 1
+          }
+        ],
+        "sourceHint": {
+          "kind": "npm",
+          "name": "@modelcontextprotocol/server-filesystem",
+          "version": "2.4.1"
+        },
+        "transport": "stdio"
+      }
+    ],
+    "unparsedEntries": 0,
+    "nameCollisions": []
+  },
+  "findings": [],
+  "source": {
+    "kind": "config",
+    "sha256": "2b747809b1981d397dcb765d99b10b0cea29ff27816153549abc86d7d36ad5f7"
+  },
+  "action": "no_issue_found",
+  "sourceId": "src-f02705f6c6bbebeccd17a7f68b4c1fda7f7a6f62508e63093898d58c923f289d",
+  "sourceKind": "config",
+  "subjectId": "config:claude_desktop_config.json",
+  "immutableRef": "sha256:e54c125e43ec6a27003e9f5da102ebcd3852e0340f2f2e9db6f24674f2b57db3",
+  "context": {},
+  "serviceKey": "a96fcd1ac873ba14f894e585d4e27b06bf1a9a81782ed7cc4161beb85dfa149c",
+  "serviceBindings": {
+    "": "a96fcd1ac873ba14f894e585d4e27b06bf1a9a81782ed7cc4161beb85dfa149c"
+  },
+  "inventory": {},
+  "reportId": "r-27eba1fa2c254725a28f9938ee174d67",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "f992553ad11231890ef39c32f1aa45a3e148acfef81c8dc2ebe61719da098b50",
+      "objectId": "fa10b014e73ec5c642d1a15d7fc00ec553d34c3a7c740bb6fb0d155445c5cdba",
+      "policyVersion": "1",
+      "action": "no_issue_found",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "fa10b014e73ec5c642d1a15d7fc00ec553d34c3a7c740bb6fb0d155445c5cdba"
+  ]
+}

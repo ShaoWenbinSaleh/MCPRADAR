@@ -1,0 +1,16 @@
+{
+  "endpoint": "https://mcp.linear.app/mcp",
+  "release": "0.3.3",
+  "startUtc": "2026-12-04T09:15:08.182930+00:00",
+  "endUtc": "2026-12-04T09:15:09.849851+00:00",
+  "exitCode": 3,
+  "requests": [
+    {
+      "http": "POST",
+      "method": "initialize",
+      "id": 1,
+      "authorizationHeaderPresent": false,
+      "transportError": "ObservationError"
+    }
+  ]
+}

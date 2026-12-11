@@ -1,0 +1,48 @@
+{
+  "input": "chrome-devtools-mcp",
+  "action": "insufficient_evidence",
+  "findings": 38,
+  "conditions": [],
+  "registry": "https://registry.npmjs.org/chrome-devtools-mcp/1.15.0",
+  "tarball": "https://registry.npmjs.org/chrome-devtools-mcp/-/chrome-devtools-mcp-1.15.0.tgz",
+  "sha256": "c1f7d20fce72c1624deb0381c3ac1a8009bfbf4a48007cfb1f1a2b002209d6e9",
+  "integrity": "sha512-aTzn91oqq4e/uHE8NJvXF21yGS4svisILdBisKJ1jx1BZEuxRbuZTokCAYe2cD7KimB3MY/PTJH4gkIPMu67Pw==",
+  "version": "1.15.0",
+  "bin": {
+    "chrome-devtools-mcp": "./out/Default/gen/src/bin/chrome-devtools-mcp.js",
+    "chrome-devtools": "./out/Default/gen/src/bin/chrome-devtools.js"
+  },
+  "findingLocatorsChecked": 38,
+  "manualReview": {
+    "member": "package/out/Default/gen/src/bin/chrome-devtools-mcp.js",
+    "memberSha256": "e8b0290a8fe9a1edc31d595ccc870df926bfaaafe19fb14cd4d8d47bf6194979",
+    "locations": [
+      {
+        "line": 9,
+        "column": 24,
+        "token": "version.substring"
+      },
+      {
+        "line": 10,
+        "column": 5,
+        "token": "major === 20 && minor < 19"
+      },
+      {
+        "line": 14,
+        "column": 5,
+        "token": "major === 22 && minor < 12"
+      },
+      {
+        "line": 18,
+        "column": 5,
+        "token": "major < 20"
+      },
+      {
+        "line": 20,
+        "column": 5,
+        "token": "process.exit(1)"
+      }
+    ],
+    "meaning": "The launcher rejects some runtimes based on the Node major/minor version."
+  }
+}

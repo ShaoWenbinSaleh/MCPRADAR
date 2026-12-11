@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-06T18:22:36+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Static evidence in this npm distribution. Installation, runtime behavior, effective permissions and transitive dependency behavior were not observed.",
+  "requiredChecks": [
+    "acquisition",
+    "archive",
+    "installation_conditions",
+    "manifest",
+    "package_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "npm",
+    "input": "package.tgz",
+    "sha256": "3bba7d39affc24561f7486979de6ff51a15a64d1cf1cb1ece672d579079017bb",
+    "name": "@modelcontextprotocol/server-gdrive",
+    "version": "2025.1.14",
+    "registryReleaseVerified": true
+  },
+  "findings": [
+    {
+      "title": "Declared npm lifecycle script: prepare",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/package.json",
+        "pointer": "/scripts/prepare",
+        "phase": "prepare",
+        "layer": "declaration"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_write (writeFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 154,
+        "layer": "static"
+      }
+    },
+    {
+      "title": "Source indicator: filesystem_read (readFileSync)",
+      "severity": "informational",
+      "evidence": {
+        "member": "package/dist/index.js",
+        "line": 162,
+        "layer": "static"
+      }
+    }
+  ],
+  "coverage": {
+    "acquisition": "complete",
+    "archive": "complete",
+    "manifest": "complete",
+    "static_source": "partial",
+    "package_integrity": "complete",
+    "provenance": "not_applicable",
+    "runtime": "not_run",
+    "installation_conditions": "partial"
+  },
+  "details": {
+    "limitations": [
+      "Static lexical indicators do not establish execution or reachability.",
+      "Dependencies are inventoried from the manifest; their code is not resolved.",
+      "Publisher provenance and runtime behavior were not verified."
+    ],
+    "integrity": "sha512",
+    "dependencies": [
+      "@google-cloud/local-auth",
+      "@modelcontextprotocol/sdk",
+      "googleapis"
+    ],
+    "entrypoints": [
+      {
+        "label": "mcp-server-gdrive",
+        "member": "package/dist/index.js",
+        "present": true
+      }
+    ],
+    "installationConditions": [
+      {
+        "condition": "Ensure the target file exists at the default path or set GDRIVE_CREDENTIALS_PATH to an existing file path to pass the startup check.",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 147,
+            "column": 25,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 158,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 160,
+            "column": 9,
+            "layer": "static"
+          }
+        ],
+        "effectiveAuthorization": "unknown"
+      }
+    ],
+    "credentialRequirements": [
+      {
+        "variable": "GDRIVE_CREDENTIALS_PATH",
+        "requirement": "optional",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 147,
+            "column": 25,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 158,
+            "column": 5,
+            "layer": "static"
+          },
+          {
+            "member": "package/dist/index.js",
+            "line": 160,
+            "column": 9,
+            "layer": "static"
+          }
+        ]
+      },
+      {
+        "variable": "GDRIVE_OAUTH_PATH",
+        "requirement": "unconfirmed",
+        "tokenScope": "unknown",
+        "evidence": [
+          {
+            "member": "package/dist/index.js",
+            "line": 151,
+            "column": 22,
+            "layer": "static"
+          }
+        ]
+      }
+    ],
+    "languageParsers": [
+      {
+        "language": "JavaScript",
+        "member": "package/dist/index.js",
+        "parser": "tree-sitter",
+        "state": "not_run",
+        "reason": "optional grammar unavailable"
+      }
+    ],
+    "attributionGaps": [
+      {
+        "member": "package/dist/index.js",
+        "reasons": [
+          "unresolved_handler"
+        ]
+      }
+    ],
+    "toolDeclarations": [
+      {
+        "name": "search",
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 106,
+          "column": 23,
+          "layer": "static"
+        },
+        "destinationIndicators": []
+      }
+    ],
+    "uninspectedMembers": [],
+    "sourceFilesInspected": 1,
+    "staticSourceCoverageReason": "Bounded lexical scan of packaged JS/TS; dynamic registrations, callee bindings and runtime reachability are unresolved.",
+    "provenance": {
+      "status": "absent",
+      "reason": "no_registry_attestation_reference"
+    },
+    "nameCollisions": []
+  },
+  "conditions": [
+    "Ensure the target file exists at the default path or set GDRIVE_CREDENTIALS_PATH to an existing file path to pass the startup check."
+  ],
+  "action": "insufficient_evidence",
+  "sourceId": "src-349351609a73720d618014738a4d9cd48a8d9502094c8a1071e1ccd4e75ff690",
+  "sourceKind": "npm",
+  "subjectId": "npm:@modelcontextprotocol/server-gdrive",
+  "immutableRef": "sha256:3bba7d39affc24561f7486979de6ff51a15a64d1cf1cb1ece672d579079017bb",
+  "context": {},
+  "serviceKey": "e12b2c5a03e49d61bece06b3dbe820dabe78bdb4cb613e4e56484ebde6fce91d",
+  "serviceBindings": {
+    "mcp-server-gdrive": "e12b2c5a03e49d61bece06b3dbe820dabe78bdb4cb613e4e56484ebde6fce91d"
+  },
+  "inventory": {
+    "ebb52220ee7a31e067dc2752680e81b689d47734b9630d9798d692c7bd624e36": [
+      {
+        "objectId": "ebb52220ee7a31e067dc2752680e81b689d47734b9630d9798d692c7bd624e36",
+        "serviceKey": "e12b2c5a03e49d61bece06b3dbe820dabe78bdb4cb613e4e56484ebde6fce91d",
+        "kind": "tools",
+        "key": "search",
+        "check": "static_source",
+        "attributes": {
+          "destinationIndicators": []
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 106,
+          "column": 23,
+          "layer": "static"
+        }
+      }
+    ],
+    "0008ce03c1bb49ddf2cc3f859273180f86424b1a844f4aad9732f7a0617da4ec": [
+      {
+        "objectId": "0008ce03c1bb49ddf2cc3f859273180f86424b1a844f4aad9732f7a0617da4ec",
+        "serviceKey": "e12b2c5a03e49d61bece06b3dbe820dabe78bdb4cb613e4e56484ebde6fce91d",
+        "kind": "finding",
+        "key": "[\"Declared npm lifecycle script: prepare\",\"package/package.json\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/package.json",
+          "pointer": "/scripts/prepare",
+          "phase": "prepare",
+          "layer": "declaration"
+        }
+      }
+    ],
+    "a770d8f36087795c3300231698bafba657b878e5d0100a72993fdc40d47341bc": [
+      {
+        "objectId": "a770d8f36087795c3300231698bafba657b878e5d0100a72993fdc40d47341bc",
+        "serviceKey": "e12b2c5a03e49d61bece06b3dbe820dabe78bdb4cb613e4e56484ebde6fce91d",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_write (writeFileSync)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 154,
+          "layer": "static"
+        }
+      }
+    ],
+    "90111f4a3b4c47e3af8a69de50830062d47ce257399b7146a3bb167591c85662": [
+      {
+        "objectId": "90111f4a3b4c47e3af8a69de50830062d47ce257399b7146a3bb167591c85662",
+        "serviceKey": "e12b2c5a03e49d61bece06b3dbe820dabe78bdb4cb613e4e56484ebde6fce91d",
+        "kind": "finding",
+        "key": "[\"Source indicator: filesystem_read (readFileSync)\",\"package/dist/index.js\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "package/dist/index.js",
+          "line": 162,
+          "layer": "static"
+        }
+      }
+    ]
+  },
+  "reportId": "r-bf81787b7eac4be89dcf9b0eb4665627",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "9f79897c735d810c3caebb285930f3362451c33f84905ee002d4a7bf084dd1d8",
+      "objectId": "ebb52220ee7a31e067dc2752680e81b689d47734b9630d9798d692c7bd624e36",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "2ba6a495462a23ad8f8b556e9647c886291a190ee67815789e1f545f35074c11",
+      "objectId": "0008ce03c1bb49ddf2cc3f859273180f86424b1a844f4aad9732f7a0617da4ec",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "40b6d3f801e0b1fe67a69f2181ca28fbbe5040b39ce49bebf3fb6b6a7cf68a04",
+      "objectId": "a770d8f36087795c3300231698bafba657b878e5d0100a72993fdc40d47341bc",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "21ec838f3fd29ecd3ba5e72e15ffbae007a088df7312bdf04288ad75fcba410c",
+      "objectId": "90111f4a3b4c47e3af8a69de50830062d47ce257399b7146a3bb167591c85662",
+      "policyVersion": "1",
+      "action": "use_with_conditions",
+      "reason": "limited to recorded checks and observation context"
+    },
+    {
+      "decisionId": "1f6146e86c8e492995e50ee5c070a04caa3d07d7357eff5bd5c5ef0a4cbb2e2d",
+      "objectId": "16db34f1319ca975b670cb66fb3cf7c0ffd88da1bc0fc1572a273943c7c6d2f3",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "ebb52220ee7a31e067dc2752680e81b689d47734b9630d9798d692c7bd624e36",
+    "16db34f1319ca975b670cb66fb3cf7c0ffd88da1bc0fc1572a273943c7c6d2f3"
+  ]
+}

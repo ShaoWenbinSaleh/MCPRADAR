@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "scannerVersion": "0.3.5",
+  "observedAt": "2026-12-10T13:57:26+00:00",
+  "observation": "first_seen",
+  "baseline": null,
+  "scope": "Local static inspection only; permissions and runtime behavior were not observed.",
+  "requiredChecks": [
+    "format_analysis",
+    "input",
+    "installation_conditions",
+    "record_integrity",
+    "static_source"
+  ],
+  "source": {
+    "kind": "pypi",
+    "input": "mcp_pandoc-0.11.1-py3-none-any.whl",
+    "sha256": "bb8b7a681755c2a776fa61ae8d79a6fed2be6000871d866693a97671c01d0444",
+    "name": "mcp-pandoc",
+    "version": "0.11.1",
+    "format": "wheel"
+  },
+  "findings": [
+    {
+      "title": "Source references open",
+      "severity": "informational",
+      "evidence": {
+        "member": "mcp_pandoc/server.py",
+        "layer": "static",
+        "line": 251
+      }
+    }
+  ],
+  "coverage": {
+    "input": "complete",
+    "runtime": "not_run",
+    "record_integrity": "complete",
+    "installation_conditions": "partial",
+    "static_source": "partial",
+    "format_analysis": "complete"
+  },
+  "details": {
+    "dependencies": [
+      "jsonschema",
+      "mcp",
+      "pandoc",
+      "pandocfilters",
+      "panflute",
+      "pypandoc",
+      "pyyaml"
+    ],
+    "entrypoints": {
+      "mcp-pandoc": "mcp_pandoc:main"
+    },
+    "toolDeclarations": [],
+    "buildFiles": [],
+    "uninspectedMembers": [],
+    "languages": [
+      "Python"
+    ],
+    "sourceCoverageReason": "Local syntax/lexical checks only; no general reachability or effective permission proof.",
+    "components": [],
+    "nameCollisions": []
+  },
+  "inspectorDigest": "cefae742d9e1a9b4c1dcf938d7a3c0fb27a0d97ec543a06c8d4460b2ade2cab5",
+  "scannerDigest": "cefae742d9e1a9b4c1dcf938d7a3c0fb27a0d97ec543a06c8d4460b2ade2cab5",
+  "conditions": [],
+  "action": "insufficient_evidence",
+  "projectId": "pypi:mcp-pandoc",
+  "sourceId": "src-6178c235e7986106abd380c43f0abb45d53d207506c5ce3686bb44e2e32c9373",
+  "sourceKind": "pypi",
+  "subjectId": "[\"pypi:mcp-pandoc\",\"wheel\"]",
+  "immutableRef": "sha256:bb8b7a681755c2a776fa61ae8d79a6fed2be6000871d866693a97671c01d0444",
+  "context": {
+    "format": "wheel",
+    "platform": "any"
+  },
+  "serviceKey": "7bcea4926c592f71f73a23a5c9d651aaff412e63fffaeffc78a2bfe3241145bd",
+  "serviceBindings": {
+    "mcp-pandoc": "7bcea4926c592f71f73a23a5c9d651aaff412e63fffaeffc78a2bfe3241145bd"
+  },
+  "inventory": {
+    "f9cfb6c370985d464095d22f96463de0f7e46437d8fa0daa3b261e8c5b173229": [
+      {
+        "objectId": "f9cfb6c370985d464095d22f96463de0f7e46437d8fa0daa3b261e8c5b173229",
+        "serviceKey": "7bcea4926c592f71f73a23a5c9d651aaff412e63fffaeffc78a2bfe3241145bd",
+        "kind": "finding",
+        "key": "[\"Source references open\",\"mcp_pandoc/server.py\",\"\"]",
+        "check": "findings",
+        "attributes": {
+          "severity": "informational"
+        },
+        "evidence": {
+          "member": "mcp_pandoc/server.py",
+          "layer": "static",
+          "line": 251
+        }
+      }
+    ]
+  },
+  "reportId": "r-d14318ff67b4433aa0ceaa85fdade600",
+  "revision": 1,
+  "decisions": [
+    {
+      "decisionId": "e11c7699cdd7bbadb7562949b29281dd8b9f616f5253f7b5338d74af8f4847ef",
+      "objectId": "f9cfb6c370985d464095d22f96463de0f7e46437d8fa0daa3b261e8c5b173229",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "incomplete object check"
+    },
+    {
+      "decisionId": "5f8d7f4c52471f5e597beebe648f740b8ce6ec227c72e847bc6e7f0254f3d3a8",
+      "objectId": "fa61597b8d6ed5195f6d00192611426091975ceebb53f113645dd1ea6109867b",
+      "policyVersion": "1",
+      "action": "insufficient_evidence",
+      "reason": "aggregate coverage, metadata and findings"
+    }
+  ],
+  "driverObjectIds": [
+    "f9cfb6c370985d464095d22f96463de0f7e46437d8fa0daa3b261e8c5b173229",
+    "fa61597b8d6ed5195f6d00192611426091975ceebb53f113645dd1ea6109867b"
+  ]
+}
