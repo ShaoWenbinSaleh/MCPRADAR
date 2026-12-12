@@ -269,10 +269,20 @@ python benchmarks/run.py --only npm-filesystem url-deepwiki
 
 Results are written to `benchmarks/results/<date>/` (`SUMMARY.md`, `summary.json` and one JSON report per entry). Yields measure whether evidence was produced, not whether it is correct; spot-check reports against the audited source before quoting them. Compare runs over time to see whether a change improved real-world coverage.
 
-Latest run ([2026-12-12](benchmarks/results/2026-12-12/SUMMARY.md), 30 entries). The [baseline from the same day](benchmarks/results/2026-12-12-baseline/SUMMARY.md) was taken before tool names bound to string constants (JS) and enum members (Python) were resolved, and before nested low-level handlers were scanned:
+Latest run ([2026-12-12-tool-names](benchmarks/results/2026-12-12-tool-names/SUMMARY.md), 30 entries). Earlier the same day, the [baseline](benchmarks/results/2026-12-12-baseline/SUMMARY.md) was taken before tool names bound to string constants (JS) and enum members (Python) were resolved, and the [intermediate run](benchmarks/results/2026-12-12/SUMMARY.md) before the changes below:
 
-| Kind | Acquired | Tools found (baseline → now) | Startup conditions | Credential variables |
+| Kind | Acquired | Tools found (baseline → intermediate → now) | Startup conditions | Credential variables |
 |---|---|---|---|---|
+| npm | 12/12 | 3/12 → 4/12 → 7/12 | 8/12 | 9/12 |
+| PyPI | 7/7 | 2/7 → 4/7 → 6/7 | 4/7 | 6/7 |
+| OCI image | 4/4 | 1/4 → 3/4 → 3/4 | 0/4 | 0/4 |
+| Remote URL | 4/7 (3 need sign-in) | 4/4 | — | — |
+
+The latest run adds names that are provably bound but not written inline: JS names imported from a sibling module's `export const` (Context7), a `return { tools }` array bound once by `const` (Tavily), FastMCP-TS `server.addTool({ name, execute })` (Firecrawl, whose bundle the lexer now reads through nested template literals), Python `Tool` objects imported across relative imports (`arxiv-mcp-server`), and `self.tool(fn, name=...)` inside a `FastMCP` subclass (`mcp-server-qdrant`). Firecrawl's credential variables (0 → 26) come from the same lexer fix: its environment reads were previously unparsed. Firecrawl ships the same server twice (`dist/index.js`, `dist/server.js`), so its 79 declarations hold 39 distinct names. The proxies `mcp-remote` and `mcp-proxy` still report no tools.
+
+Known gaps: `@playwright/mcp` (tools live in the `playwright` dependency, which is not scanned), `@notionhq/notion-mcp-server` (tools generated from an OpenAPI document at runtime), `@supabase/mcp-server-supabase` (minified tool maps built through helpers), `chrome-devtools-mcp` (tool objects registered in a loop through `tool.name`) and the Go binary in `ghcr.io/github/github-mcp-server` still yield no tool list, because their names are not provably bound in the inspected files.
+
+---|---|---|---|---|
 | npm | 12/12 | 3/12 → 4/12 | 8/12 | 8/12 |
 | PyPI | 7/7 | 2/7 → 4/7 | 4/7 | 6/7 |
 | OCI image | 4/4 | 1/4 → 3/4 | 0/4 | 0/4 |
@@ -295,7 +305,7 @@ uv build --offline
 mcp-radar evaluate ledger.json
 ```
 
-> The full regression suite currently has `197` tests (2026-12-12, macOS arm64, without the Swift parser installed). All pass; `7` are skipped because they need a dedicated VM, the Swift parser or the PuTTY sample. Results for the original PE and a one-byte-modified copy are in the [Authenticode acceptance record](evidence/acceptance/putty-0.83-pe.json). The packaged CLI located Swift tool declarations and read/write calls inside handlers through the offline inspector; see the [Swift CLI acceptance report](evidence/acceptance/swift-arm64-cli.json). Credential judgments, source locations and same-bytes retests for four real PyPI wheels are in the [PyPI credential blind-test record](evidence/pypi-credentials-2026-12-10/README.md). Existing VM acceptance records and the progress of independent double-review samples are in [ACCEPTANCE.md](ACCEPTANCE.md).
+> The full regression suite currently has `209` tests (2026-12-12, macOS arm64, without the Swift parser installed). All pass; `7` are skipped because they need a dedicated VM, the Swift parser or the PuTTY sample. Results for the original PE and a one-byte-modified copy are in the [Authenticode acceptance record](evidence/acceptance/putty-0.83-pe.json). The packaged CLI located Swift tool declarations and read/write calls inside handlers through the offline inspector; see the [Swift CLI acceptance report](evidence/acceptance/swift-arm64-cli.json). Credential judgments, source locations and same-bytes retests for four real PyPI wheels are in the [PyPI credential blind-test record](evidence/pypi-credentials-2026-12-10/README.md). Existing VM acceptance records and the progress of independent double-review samples are in [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ---
 

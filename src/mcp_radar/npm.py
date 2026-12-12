@@ -13,7 +13,7 @@ import tarfile
 import zlib
 from pathlib import Path, PurePosixPath
 
-from .js_analysis import analyze_js
+from .js_analysis import analyze_js, import_resolver
 from .install_conditions import collect as collect_install_conditions
 from urllib.error import URLError
 from urllib.parse import quote, urlsplit
@@ -318,6 +318,17 @@ def audit_npm(spec: str) -> dict:
         tools = []
         count = 0
         remaining = 8 << 20
+
+        def read_member(name):
+            body = members.get(PurePosixPath(name))
+            if body is None or len(body) > _SOURCE_LIMIT:
+                return None
+            try:
+                return bytes(body).decode("utf-8")
+            except UnicodeDecodeError:
+                return None
+
+        resolve_import = import_resolver(read_member)
         for path, body in members.items():
             if path.suffix == ".node":
                 omitted.append(str(path))
@@ -337,7 +348,7 @@ def audit_npm(spec: str) -> dict:
                 omitted.append(str(path))
                 continue
             count += 1
-            parsed = analyze_js(code, str(path))
+            parsed = analyze_js(code, str(path), resolve_import)
             details.setdefault("languageParsers", []).append(parsed["parser"])
             tools.extend(parsed["toolDeclarations"])
             findings.extend(parsed["findings"])

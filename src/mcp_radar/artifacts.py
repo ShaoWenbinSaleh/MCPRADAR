@@ -23,7 +23,7 @@ from email.parser import BytesParser
 from pathlib import Path, PurePosixPath
 
 from .install_conditions import _py_imports, _py_qualified
-from .js_analysis import analyze_js
+from .js_analysis import analyze_js, import_resolver
 from .mach_signature import verify_code_pages
 from .native_languages import LANGUAGES, analyze_language
 from .native_metadata import inspect_native
@@ -430,7 +430,182 @@ def _py_class_constant(node, constants):
     return None
 
 
-def _py_explicit_tools(tree, member, imports):
+def _py_binding_counts(tree):
+    """How many times each name is bound anywhere in a module, in any scope or form."""
+    counts = {}
+
+    def bind(name):
+        if name:
+            counts[name] = counts.get(name, 0) + 1
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and not isinstance(node.ctx, ast.Load):
+            bind(node.id)
+        elif isinstance(node, ast.alias):
+            bind(node.asname or node.name.split(".")[0])
+        elif isinstance(node, ast.arg):
+            bind(node.arg)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef,
+                               ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
+            bind(node.name)
+        elif isinstance(node, ast.MatchMapping):
+            bind(node.rest)
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            for name in node.names:
+                bind(name)
+    return counts
+
+
+def _py_tool_objects(tree, counts=None):
+    """Module-level ``NAME = Tool(name="literal", ...)`` bindings, as NAME -> (label, call).
+
+    NAME must be bound exactly once in the whole module, so the value cannot change.
+    """
+    counts = _py_binding_counts(tree) if counts is None else counts
+    found = {}
+    for stmt in tree.body:
+        if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1:
+            target = stmt.targets[0]
+        elif isinstance(stmt, ast.AnnAssign) and stmt.value is not None:
+            target = stmt.target
+        else:
+            continue
+        value = stmt.value
+        if (
+            not isinstance(target, ast.Name)
+            or counts.get(target.id) != 1
+            or not isinstance(value, ast.Call)
+            or _py_name(value.func).split(".")[-1] != "Tool"
+        ):
+            continue
+        label = next((k.value for k in value.keywords if k.arg == "name"), None)
+        if isinstance(label, ast.Constant) and isinstance(label.value, str):
+            found[target.id] = (label.value, value)
+    return found
+
+
+def _py_relative_imports(tree, counts=None):
+    """Module-level ``from .mod import a as b``: b -> (level, module, a), b bound once."""
+    counts = _py_binding_counts(tree) if counts is None else counts
+    found = {}
+    for stmt in tree.body:
+        if not isinstance(stmt, ast.ImportFrom) or not stmt.level or not stmt.module:
+            continue
+        for alias in stmt.names:
+            local = alias.asname or alias.name
+            if alias.name != "*" and counts.get(local) == 1:
+                found[local] = (stmt.level, stmt.module, alias.name)
+    return found
+
+
+def _py_resolve_tool_refs(pending, modules):
+    """Resolve list_tools entries that name Tool objects defined in sibling modules.
+
+    ``modules`` maps a member path to its parsed tree. Only relative imports that name
+    exactly one inspected module are followed, at most four hops deep.
+    """
+    facts = {}
+
+    def module_facts(path):
+        if path not in facts:
+            tree = modules[path]
+            counts = _py_binding_counts(tree)
+            facts[path] = (_py_tool_objects(tree, counts), _py_relative_imports(tree, counts))
+        return facts[path]
+
+    def resolve(path, name, depth):
+        objects, imports = module_facts(path)
+        if name in objects:
+            return path, *objects[name]
+        if name not in imports or depth >= 4:
+            return None
+        level, module, original = imports[name]
+        base = PurePosixPath(path).parent
+        for _ in range(level - 1):
+            base = base.parent
+        stem = base.joinpath(*module.split("."))
+        found = [p for p in (f"{stem}.py", f"{stem}/__init__.py") if p in modules]
+        return resolve(found[0], original, depth + 1) if len(found) == 1 else None
+
+    declarations = []
+    for ref in pending:
+        if ref["local"] not in modules:
+            continue
+        resolved = resolve(ref["local"], ref["name"], 0)
+        if resolved is None:
+            continue
+        path, label, call = resolved
+        item = {
+            "name": label,
+            "evidence": _evidence(ref["member"], line=ref["line"]),
+            "nameBinding": _evidence(ref["prefix"] + path, line=call.lineno),
+        }
+        schemas = _module_tool_schemas(modules[path], {None: [(label, call)]})
+        parameters = _py_schema_credential_parameters(call, schemas)
+        if parameters:
+            item["credentialLikeParameters"] = parameters
+        if label in ref["handlers"]:
+            item["handlerCallIndicators"] = ref["handlers"][label]
+        declarations.append(item)
+    return declarations
+
+
+def _py_server_calls(tree, member, imports, class_constants):
+    """Non-decorator ``server.tool(fn, name="x")`` / ``server.add_tool(fn, name="x")`` calls.
+
+    The receiver must provably be a FastMCP server: ``self`` inside a class that
+    subclasses ``FastMCP``, or a name bound once in the module to ``FastMCP(...)``.
+    """
+    counts = None
+    servers = set()
+    for stmt in tree.body:
+        if (
+            isinstance(stmt, ast.Assign)
+            and len(stmt.targets) == 1
+            and isinstance(stmt.targets[0], ast.Name)
+            and isinstance(stmt.value, ast.Call)
+            and _py_name(stmt.value.func).split(".")[-1] == "FastMCP"
+        ):
+            if counts is None:
+                counts = _py_binding_counts(tree)
+            if counts.get(stmt.targets[0].id) == 1:
+                servers.add(stmt.targets[0].id)
+    scopes = [(tree, servers)]
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ClassDef) and any(
+            _py_name(base).split(".")[-1] == "FastMCP" for base in node.bases
+        ):
+            scopes.append((node, {"self"}))
+    decorators = {
+        id(d) for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+        for d in node.decorator_list
+    }
+    declarations = []
+    for scope, receivers in scopes:
+        if not receivers:
+            continue
+        for node in ast.walk(scope):
+            func = node.func if isinstance(node, ast.Call) else None
+            if (
+                not isinstance(func, ast.Attribute)
+                or func.attr not in {"tool", "add_tool"}
+                or not isinstance(func.value, ast.Name)
+                or func.value.id not in receivers
+                or not node.args
+                or id(node) in decorators
+            ):
+                continue
+            label = next((k.value for k in node.keywords if k.arg == "name"), None)
+            if isinstance(label, ast.Constant) and isinstance(label.value, str):
+                name = label.value
+            elif not (name := _py_class_constant(label, class_constants)):
+                continue
+            declarations.append({"name": name, "evidence": _evidence(member, line=node.lineno)})
+    return declarations
+
+
+def _py_explicit_tools(tree, member, imports, pending=None):
     """Module-level explicit registration and low-level @list_tools/@call_tool pairs.
 
     Low-level SDK servers commonly define the handlers inside a module-level
@@ -447,6 +622,7 @@ def _py_explicit_tools(tree, member, imports):
     ]
     declarations = []
     lists, calls = {}, {}
+    refs, tool_objects = [], None
     class_constants = _py_class_constants(tree)
     for node in functions:
         for decorator in node.decorator_list:
@@ -463,6 +639,21 @@ def _py_explicit_tools(tree, member, imports):
                         statement.value, (ast.List, ast.Tuple)
                     ):
                         for item in statement.value.elts:
+                            if isinstance(item, ast.Name):
+                                # A Tool object bound elsewhere; never rebound locally.
+                                local = {
+                                    n.id for n in ast.walk(node)
+                                    if isinstance(n, ast.Name) and not isinstance(n.ctx, ast.Load)
+                                } | {a.arg for a in ast.walk(node.args) if isinstance(a, ast.arg)}
+                                if item.id in local:
+                                    continue
+                                if tool_objects is None:
+                                    tool_objects = _py_tool_objects(tree)
+                                if item.id in tool_objects:
+                                    declared.append(tool_objects[item.id])
+                                else:
+                                    refs.append((server, item))
+                                continue
                             if (
                                 not isinstance(item, ast.Call)
                                 or _py_name(item.func).split(".")[-1] != "Tool"
@@ -484,6 +675,9 @@ def _py_explicit_tools(tree, member, imports):
                 queue = list(node.body)
                 while queue:
                     statement = queue.pop()
+                    if isinstance(statement, ast.Try):
+                        queue.extend(statement.body)  # Dispatch wrapped in error handling.
+                        continue
                     if not isinstance(statement, ast.If):
                         continue
                     cond = statement.test
@@ -536,6 +730,17 @@ def _py_explicit_tools(tree, member, imports):
                 **_py_handler_details(module_functions[target.id], imports),
             }
         )
+    if pending is not None:
+        counts = _py_binding_counts(tree) if refs else {}
+        for server, item in refs:
+            if counts.get(item.id) == 1:  # Only the import binds it.
+                pending.append(
+                    {"name": item.id, "line": item.lineno, "handlers": calls.get(server, {})}
+                )
+    known = {(d["name"], d["evidence"].get("line")) for d in declarations}
+    for item in _py_server_calls(tree, member, imports, class_constants):
+        if (item["name"], item["evidence"]["line"]) not in known:
+            declarations.append(item)
     return declarations
 
 
@@ -616,7 +821,23 @@ def _source(report, members, prefix=""):
     metadata = details.setdefault("buildFiles", [])
     omitted = details.setdefault("uninspectedMembers", [])
     py_trees = []
+    py_modules, py_refs = {}, []
     remaining = 12 << 20
+
+    def read_member(name):
+        # Import paths are derived from prefixed member names; nested archives keep
+        # their own prefix, so a path outside it is never another archive's member.
+        if not name.startswith(prefix):
+            return None
+        body = members.get(name[len(prefix):])
+        if body is None or len(body) > TEXT_LIMIT:
+            return None
+        try:
+            return body.decode("utf8")
+        except UnicodeError:
+            return None
+
+    resolve_import = import_resolver(read_member)
     for local, body in sorted(members.items()):
         name = prefix + local
         filename = PurePosixPath(local)
@@ -659,7 +880,15 @@ def _source(report, members, prefix=""):
                     py_trees.append((name, tree))
                 imports = _py_imports(tree)
                 class_constants = _py_class_constants(tree)
-                tools.extend(_py_explicit_tools(tree, name, imports)[: max(0, 500 - len(tools))])
+                refs = []
+                tools.extend(
+                    _py_explicit_tools(tree, name, imports, refs)[: max(0, 500 - len(tools))]
+                )
+                if not test_path:
+                    py_modules[local] = tree
+                    py_refs.extend(
+                        {**ref, "local": local, "member": name, "prefix": prefix} for ref in refs
+                    )
                 for node in ast.walk(tree):
                     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                         for decorator in node.decorator_list:
@@ -718,7 +947,7 @@ def _source(report, members, prefix=""):
                 )
             else:
                 languages.add("JS/TS")
-                analysis = analyze_js(code, name)
+                analysis = analyze_js(code, name, resolve_import)
                 details.setdefault("languageParsers", []).append(analysis["parser"])
                 declarations = analysis["toolDeclarations"]
                 tools.extend(declarations[: max(0, 500 - len(tools))])
@@ -745,6 +974,9 @@ def _source(report, members, prefix=""):
         if test_path:
             for finding in report["findings"][first_finding:]:
                 finding["sourceContext"] = "test"
+    if py_refs:
+        tools = details["toolDeclarations"]
+        tools.extend(_py_resolve_tool_refs(py_refs, py_modules)[: max(0, 500 - len(tools))])
     if details.get("testToolDeclarations"):
         details["toolScopeBasis"] = "Test paths and filenames are separated; other declarations are production candidates, with runtime reachability unknown."
     if not prefix and report["source"].get("kind") in {"pypi", "source"}:
