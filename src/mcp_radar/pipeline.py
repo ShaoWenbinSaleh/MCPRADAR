@@ -170,9 +170,15 @@ def ingest(ws, kind, value, subject=None, **config_options):
             try:
                 data, name, version, release = fetch_release(value, with_metadata=True)
             except (OSError, ValueError) as exc:
+                # Only our own fixed size-budget message is specific enough to pass on.
+                oversized = type(exc) is ValueError and str(exc) == (
+                    "Registry response exceeds the configured size limit"
+                )
                 raise NpmAcquisitionError(
                     "acquisition",
-                    "Registry release could not be retrieved or validated",
+                    "Registry release exceeds the download size limit; audit a local tarball instead"
+                    if oversized
+                    else "Registry release could not be retrieved or validated",
                 ) from exc
             dist = release["dist"]
             try:

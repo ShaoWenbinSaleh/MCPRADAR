@@ -9,3 +9,5 @@ dist/
 benchmarks/results/*/*.json
 !benchmarks/results/*/summary.json
 .DS_Store
+benchmarks/npm-name/*/*.json
+!benchmarks/npm-name/*/summary.json

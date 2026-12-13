@@ -1,0 +1,600 @@
+{
+  "scanner": "mcp-radar 0.3.5",
+  "date": "2026-12-14",
+  "kinds": {
+    "npm": {
+      "entries": 29,
+      "acquired": 29,
+      "withTools": 14,
+      "withTracedTools": 9,
+      "withConditions": 6,
+      "withSwitches": 5,
+      "withConditionsOrSwitches": 8,
+      "withCredentials": 19,
+      "withReviewFindings": 1
+    }
+  },
+  "entries": [
+    {
+      "id": "npm-browsermcp-mcp",
+      "kind": "npm",
+      "input": "@browsermcp/mcp",
+      "exitCode": 3,
+      "seconds": 6.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mcp-server-sqlite-npx",
+      "kind": "npm",
+      "input": "mcp-server-sqlite-npx",
+      "exitCode": 3,
+      "seconds": 6.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 10,
+      "tracedTools": 10,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-kazuph-mcp-taskmanager",
+      "kind": "npm",
+      "input": "@kazuph/mcp-taskmanager",
+      "exitCode": 3,
+      "seconds": 9.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 10,
+      "tracedTools": 10,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-executeautomation-database-server",
+      "kind": "npm",
+      "input": "@executeautomation/database-server",
+      "exitCode": 3,
+      "seconds": 2.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 10,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 2,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-pinecone-database-mcp",
+      "kind": "npm",
+      "input": "@pinecone-database/mcp",
+      "exitCode": 3,
+      "seconds": 20.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "tracedTools": 1,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-zereight-mcp-gitlab",
+      "kind": "npm",
+      "input": "@zereight/mcp-gitlab",
+      "exitCode": 3,
+      "seconds": 20.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 256,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 21,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "serviceAttribution",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-raygun-io-mcp-server-raygun",
+      "kind": "npm",
+      "input": "@raygun.io/mcp-server-raygun",
+      "exitCode": 3,
+      "seconds": 5.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 1,
+      "switches": 1,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-paddle-paddle-mcp",
+      "kind": "npm",
+      "input": "@paddle/paddle-mcp",
+      "exitCode": 3,
+      "seconds": 25.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-contentful-mcp-server",
+      "kind": "npm",
+      "input": "@contentful/mcp-server",
+      "exitCode": 3,
+      "seconds": 4.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mondaydotcomorg-monday-api-mcp",
+      "kind": "npm",
+      "input": "@mondaydotcomorg/monday-api-mcp",
+      "exitCode": 3,
+      "seconds": 16.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-jetbrains-mcp-proxy",
+      "kind": "npm",
+      "input": "@jetbrains/mcp-proxy",
+      "exitCode": 3,
+      "seconds": 17.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-postman-postman-mcp-server",
+      "kind": "npm",
+      "input": "@postman/postman-mcp-server",
+      "exitCode": 3,
+      "seconds": 22.0,
+      "acquired": true,
+      "action": "review_current",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 1,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-launchdarkly-mcp-server",
+      "kind": "npm",
+      "input": "@launchdarkly/mcp-server",
+      "exitCode": 3,
+      "seconds": 22.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 4,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-dynatrace-oss-dynatrace-mcp-server",
+      "kind": "npm",
+      "input": "@dynatrace-oss/dynatrace-mcp-server",
+      "exitCode": 3,
+      "seconds": 22.3,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-gleanwork-local-mcp-server",
+      "kind": "npm",
+      "input": "@gleanwork/local-mcp-server",
+      "exitCode": 3,
+      "seconds": 3.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-tokenizin-mcp-npx-fetch",
+      "kind": "npm",
+      "input": "@tokenizin/mcp-npx-fetch",
+      "exitCode": 3,
+      "seconds": 3.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 4,
+      "tracedTools": 4,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-octopusdeploy-mcp-server",
+      "kind": "npm",
+      "input": "@octopusdeploy/mcp-server",
+      "exitCode": 3,
+      "seconds": 18.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 30,
+      "tracedTools": 30,
+      "conditions": 0,
+      "switches": 3,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-netlify-mcp",
+      "kind": "npm",
+      "input": "@netlify/mcp",
+      "exitCode": 3,
+      "seconds": 23.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 4,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-auth0-auth0-mcp-server",
+      "kind": "npm",
+      "input": "@auth0/auth0-mcp-server",
+      "exitCode": 3,
+      "seconds": 17.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 23,
+      "tracedTools": 0,
+      "conditions": 1,
+      "switches": 4,
+      "credentials": 6,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-agentql-mcp",
+      "kind": "npm",
+      "input": "agentql-mcp",
+      "exitCode": 3,
+      "seconds": 16.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "tracedTools": 1,
+      "conditions": 1,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-browserstack-mcp-server",
+      "kind": "npm",
+      "input": "@browserstack/mcp-server",
+      "exitCode": 3,
+      "seconds": 21.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 55,
+      "tracedTools": 55,
+      "conditions": 2,
+      "switches": 0,
+      "credentials": 18,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-wix-mcp",
+      "kind": "npm",
+      "input": "@wix/mcp",
+      "exitCode": 3,
+      "seconds": 34.3,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 86,
+      "tracedTools": 86,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-pulumi-mcp-server",
+      "kind": "npm",
+      "input": "@pulumi/mcp-server",
+      "exitCode": 3,
+      "seconds": 3.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 1,
+      "switches": 1,
+      "credentials": 7,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-chargebee-mcp",
+      "kind": "npm",
+      "input": "@chargebee/mcp",
+      "exitCode": 3,
+      "seconds": 5.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-obsidian-mcp-server",
+      "kind": "npm",
+      "input": "obsidian-mcp-server",
+      "exitCode": 3,
+      "seconds": 5.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-cyanheads-git-mcp-server",
+      "kind": "npm",
+      "input": "@cyanheads/git-mcp-server",
+      "exitCode": 3,
+      "seconds": 7.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-sanity-mcp-server",
+      "kind": "npm",
+      "input": "@sanity/mcp-server",
+      "exitCode": 3,
+      "seconds": 4.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mcp-server-giphy",
+      "kind": "npm",
+      "input": "mcp-server-giphy",
+      "exitCode": 3,
+      "seconds": 2.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 3,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-vectorize-io-vectorize-mcp-server",
+      "kind": "npm",
+      "input": "@vectorize-io/vectorize-mcp-server",
+      "exitCode": 3,
+      "seconds": 2.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 3,
+      "tracedTools": 3,
+      "conditions": 1,
+      "switches": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    }
+  ]
+}

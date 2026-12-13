@@ -1,0 +1,185 @@
+{
+ "description": "Tuning set: npm packages audited by bare name while improving startup-condition extraction. Results here may feed back into rules.",
+ "entries": [
+  {
+   "id": "npm-modelcontextprotocol-server-filesystem",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-filesystem"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-memory",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-memory"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-sequential-thinking",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-sequential-thinking"
+  },
+  {
+   "id": "npm-playwright-mcp",
+   "kind": "npm",
+   "input": "@playwright/mcp"
+  },
+  {
+   "id": "npm-notionhq-notion-mcp-server",
+   "kind": "npm",
+   "input": "@notionhq/notion-mcp-server"
+  },
+  {
+   "id": "npm-upstash-context7-mcp",
+   "kind": "npm",
+   "input": "@upstash/context7-mcp"
+  },
+  {
+   "id": "npm-mcp-remote",
+   "kind": "npm",
+   "input": "mcp-remote"
+  },
+  {
+   "id": "npm-firecrawl-mcp",
+   "kind": "npm",
+   "input": "firecrawl-mcp"
+  },
+  {
+   "id": "npm-tavily-mcp",
+   "kind": "npm",
+   "input": "tavily-mcp"
+  },
+  {
+   "id": "npm-supabase-mcp-server-supabase",
+   "kind": "npm",
+   "input": "@supabase/mcp-server-supabase"
+  },
+  {
+   "id": "npm-chrome-devtools-mcp",
+   "kind": "npm",
+   "input": "chrome-devtools-mcp"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-github",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-github"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-postgres",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-postgres"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-slack",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-slack"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-google-maps",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-google-maps"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-redis",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-redis"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-aws-kb-retrieval",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-aws-kb-retrieval"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-everart",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-everart"
+  },
+  {
+   "id": "npm-browserbasehq-mcp-server-browserbase",
+   "kind": "npm",
+   "input": "@browserbasehq/mcp-server-browserbase"
+  },
+  {
+   "id": "npm-executeautomation-playwright-mcp-server",
+   "kind": "npm",
+   "input": "@executeautomation/playwright-mcp-server"
+  },
+  {
+   "id": "npm-agentdeskai-browser-tools-mcp",
+   "kind": "npm",
+   "input": "@agentdeskai/browser-tools-mcp"
+  },
+  {
+   "id": "npm-21st-dev-magic",
+   "kind": "npm",
+   "input": "@21st-dev/magic"
+  },
+  {
+   "id": "npm-figma-developer-mcp",
+   "kind": "npm",
+   "input": "figma-developer-mcp"
+  },
+  {
+   "id": "npm-kimtaeyoon83-mcp-server-youtube-transcript",
+   "kind": "npm",
+   "input": "@kimtaeyoon83/mcp-server-youtube-transcript"
+  },
+  {
+   "id": "npm-benborla29-mcp-server-mysql",
+   "kind": "npm",
+   "input": "@benborla29/mcp-server-mysql"
+  },
+  {
+   "id": "npm-mcp-server-kubernetes",
+   "kind": "npm",
+   "input": "mcp-server-kubernetes"
+  },
+  {
+   "id": "npm-heroku-mcp-server",
+   "kind": "npm",
+   "input": "@heroku/mcp-server"
+  },
+  {
+   "id": "npm-sentry-mcp-server",
+   "kind": "npm",
+   "input": "@sentry/mcp-server"
+  },
+  {
+   "id": "npm-stripe-mcp",
+   "kind": "npm",
+   "input": "@stripe/mcp"
+  },
+  {
+   "id": "npm-circleci-mcp-server-circleci",
+   "kind": "npm",
+   "input": "@circleci/mcp-server-circleci"
+  },
+  {
+   "id": "npm-wonderwhy-er-desktop-commander",
+   "kind": "npm",
+   "input": "@wonderwhy-er/desktop-commander"
+  },
+  {
+   "id": "npm-mongodb-mcp-server",
+   "kind": "npm",
+   "input": "mongodb-mcp-server"
+  },
+  {
+   "id": "npm-exa-mcp-server",
+   "kind": "npm",
+   "input": "exa-mcp-server"
+  },
+  {
+   "id": "npm-neondatabase-mcp-server-neon",
+   "kind": "npm",
+   "input": "@neondatabase/mcp-server-neon"
+  },
+  {
+   "id": "npm-apify-actors-mcp-server",
+   "kind": "npm",
+   "input": "@apify/actors-mcp-server"
+  },
+  {
+   "id": "npm-airtable-mcp-server",
+   "kind": "npm",
+   "input": "airtable-mcp-server"
+  }
+ ]
+}

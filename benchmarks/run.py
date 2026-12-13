@@ -63,7 +63,9 @@ def audit(entry, out, timeout):
         "acquired": acquired,
         "action": report.get("action"),
         "tools": len(tools or []),
+        "tracedTools": sum(1 for t in tools or [] if t.get("attribution") != "definition_shape"),
         "conditions": len(details.get("installationConditions", [])),
+        "switches": len(details.get("declaredSwitches", [])),
         "credentials": len(details.get("credentialRequirements", [])),
         "reviewFindings": sum(
             1 for f in report.get("findings", [])
@@ -92,7 +94,10 @@ def summarise(rows):
             "entries": len(items),
             "acquired": len(acquired),
             "withTools": sum(1 for r in acquired if r.get("tools")),
+            "withTracedTools": sum(1 for r in acquired if r.get("tracedTools")),
             "withConditions": sum(1 for r in acquired if r.get("conditions")),
+            "withSwitches": sum(1 for r in acquired if r.get("switches")),
+            "withConditionsOrSwitches": sum(1 for r in acquired if r.get("conditions") or r.get("switches")),
             "withCredentials": sum(1 for r in acquired if r.get("credentials")),
             "withReviewFindings": sum(1 for r in acquired if r.get("reviewFindings")),
         }
@@ -103,19 +108,22 @@ def markdown(rows, kinds, scanner):
     lines = [f"# Benchmark results ({date.today().isoformat()}, {scanner})", "",
              ("Yield = share of entries where the audit produced that kind of evidence. "
               "It is not an accuracy or risk-detection rate."), "",
-             "| Kind | Acquired | Tools found | Startup conditions | Credential variables | Review findings |",
-             "|---|---|---|---|---|---|"]
+             "| Kind | Acquired | Tools found (traced) | Startup conditions | Declared switches | Either | Credential variables | Review findings |",
+             "|---|---|---|---|---|---|---|---|"]
     for kind, k in kinds.items():
         a = k["acquired"]
-        lines.append(f"| {kind} | {pct(a, k['entries'])} | {pct(k['withTools'], a)} | "
-                     f"{pct(k['withConditions'], a)} | {pct(k['withCredentials'], a)} | "
+        lines.append(f"| {kind} | {pct(a, k['entries'])} | {pct(k['withTools'], a)} "
+                     f"({pct(k['withTracedTools'], a)}) | "
+                     f"{pct(k['withConditions'], a)} | {pct(k['withSwitches'], a)} | "
+                     f"{pct(k['withConditionsOrSwitches'], a)} | {pct(k['withCredentials'], a)} | "
                      f"{pct(k['withReviewFindings'], a)} |")
-    lines += ["", "| ID | Exit | Action | Tools | Conditions | Credentials | Incomplete checks | Seconds |",
-              "|---|---|---|---|---|---|---|---|"]
+    lines += ["", "| ID | Exit | Action | Tools | Conditions | Switches | Credentials | Incomplete checks | Seconds |",
+              "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         incomplete = ", ".join(r.get("incomplete", [])) or ("-" if r["acquired"] else str(r.get("error"))[:80])
         lines.append(f"| {r['id']} | {r['exitCode']} | {r.get('action', '-')} | {r.get('tools', '-')} | "
-                     f"{r.get('conditions', '-')} | {r.get('credentials', '-')} | {incomplete} | {r['seconds']} |")
+                     f"{r.get('conditions', '-')} | {r.get('switches', '-')} | {r.get('credentials', '-')} | "
+                     f"{incomplete} | {r['seconds']} |")
     return "\n".join(lines) + "\n"
 
 

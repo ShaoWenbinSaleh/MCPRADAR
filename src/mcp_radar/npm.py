@@ -135,6 +135,32 @@ def _archive(data):
     return members
 
 
+_TEST_DIRS = {"test", "tests", "__tests__", "__mocks__", "test_kit", "fixtures", "examples", "e2e"}
+
+
+def _is_test_member(member):
+    path = PurePosixPath(member)
+    return bool(
+        set(path.parts[:-1]) & _TEST_DIRS
+        or path.name.startswith("test_")
+        or re.search(r"(?:_test|[.]test|[.]spec|[.]cases)[.][^.]+$", path.name)
+    )
+
+
+def _merge_tool_shapes(tools):
+    """Drop definition-shaped tools from test code or already traced by registration."""
+    traced = {t["name"] for t in tools if t.get("attribution") != "definition_shape"}
+    merged, shaped = [], set()
+    for tool in tools:
+        if tool.get("attribution") == "definition_shape":
+            name = tool["name"]
+            if name in traced or name in shaped or _is_test_member(tool["evidence"]["member"]):
+                continue
+            shaped.add(name)
+        merged.append(tool)
+    return merged
+
+
 def _indicators(source):
     """Yield bounded, line-located indicators; token spellings are never raw excerpts."""
     prev, prev2, line, prev_line = "", "", 1, 1
@@ -167,6 +193,62 @@ def _indicators(source):
         prev2, prev, prev_line = prev, token, token_line
         if len(seen) >= 100:
             break
+
+
+_BARE_IMPORT = re.compile(
+    r"""(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|^\s*import\s+)["']([^"'./][^"']*)["']""",
+    re.MULTILINE,
+)
+
+_RELATIVE_JS_IMPORT = re.compile(
+    r"""(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*)["']\.{1,2}/[^"']*?(?<!\.json)["']"""
+)
+_UTILITY_PACKAGES = {
+    "chalk", "colors", "commander", "debug", "dotenv", "express", "cors", "meow", "minimist",
+    "pino", "winston", "yargs", "zod", "source-map-support",
+}
+
+
+def _delegated_packages(members, entrypoints, dependencies):
+    """Declared dependencies a package defers its server to, when it traces no tool itself.
+
+    A dependency counts when a bin entry imports it directly, or when any packaged source
+    imports a dependency named as an MCP server package. The MCP SDK itself never counts.
+    """
+    deps = set(dependencies)
+    found = []
+
+    def package_of(specifier):
+        parts = specifier.split("/")
+        return "/".join(parts[:2]) if specifier.startswith("@") else parts[0]
+
+    def add(name):
+        if name in deps and not name.startswith("@modelcontextprotocol/") and name not in found:
+            found.append(name)
+
+    # A bin entry this small that imports no packaged JS of its own only hands off.
+    entry_members = {
+        e["member"]
+        for e in entrypoints
+        if e.get("present")
+        and len(body := members.get(PurePosixPath(e["member"]), b"")) <= 4096
+        and not _RELATIVE_JS_IMPORT.search(bytes(body).decode("utf-8", "replace"))
+    }
+    for path, body in members.items():
+        if path.suffix.lower() not in _JS_FILES or len(body) > _SOURCE_LIMIT:
+            continue
+        try:
+            code = bytes(body).decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        for specifier in _BARE_IMPORT.findall(code):
+            name = package_of(specifier)
+            if re.search(r"(?:^|[-/@])mcp(?:$|[-/])", name) or (
+                str(path) in entry_members and name not in _UTILITY_PACKAGES
+            ):
+                add(name)
+    return found[:8]
+
 
 
 def fetch_release(spec: str, *, with_metadata=False):
@@ -373,6 +455,13 @@ def audit_npm(spec: str) -> dict:
                             evidence=locator,
                         )
                     )
+        tools = _merge_tool_shapes(tools)
+        if not tools:
+            delegated = _delegated_packages(
+                members, details["entrypoints"], details["dependencies"]
+            )
+            if delegated:
+                details["delegatedImplementation"] = delegated
         details.update(
             toolDeclarations=tools,
             uninspectedMembers=omitted,

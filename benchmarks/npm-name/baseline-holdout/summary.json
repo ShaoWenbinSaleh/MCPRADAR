@@ -1,0 +1,384 @@
+{
+  "scanner": "mcp-radar 0.3.5",
+  "date": "2026-12-13",
+  "kinds": {
+    "npm": {
+      "entries": 20,
+      "acquired": 18,
+      "withTools": 4,
+      "withConditions": 6,
+      "withCredentials": 13,
+      "withReviewFindings": 1
+    }
+  },
+  "entries": [
+    {
+      "id": "npm-hubspot-mcp-server",
+      "kind": "npm",
+      "input": "@hubspot/mcp-server",
+      "exitCode": 3,
+      "seconds": 1.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-negokaz-excel-mcp-server",
+      "kind": "npm",
+      "input": "@negokaz/excel-mcp-server",
+      "exitCode": 3,
+      "seconds": 6.5,
+      "acquired": false,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "acquisition",
+        "archive",
+        "manifest",
+        "package_integrity",
+        "static_source"
+      ],
+      "error": "Registry release could not be retrieved or validated"
+    },
+    {
+      "id": "npm-gongrzhe-server-gmail-autoauth-mcp",
+      "kind": "npm",
+      "input": "@gongrzhe/server-gmail-autoauth-mcp",
+      "exitCode": 3,
+      "seconds": 2.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-perplexity-ai-mcp-server",
+      "kind": "npm",
+      "input": "@perplexity-ai/mcp-server",
+      "exitCode": 3,
+      "seconds": 11.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 5,
+      "conditions": 1,
+      "credentials": 6,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-elastic-mcp-server-elasticsearch",
+      "kind": "npm",
+      "input": "@elastic/mcp-server-elasticsearch",
+      "exitCode": 3,
+      "seconds": 2.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 4,
+      "conditions": 0,
+      "credentials": 9,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-upstash-mcp-server",
+      "kind": "npm",
+      "input": "@upstash/mcp-server",
+      "exitCode": 3,
+      "seconds": 11.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-brightdata-mcp",
+      "kind": "npm",
+      "input": "@brightdata/mcp",
+      "exitCode": 3,
+      "seconds": 10.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 12,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-shopify-dev-mcp",
+      "kind": "npm",
+      "input": "@shopify/dev-mcp",
+      "exitCode": 3,
+      "seconds": 8.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "archive",
+        "manifest",
+        "package_integrity",
+        "static_source"
+      ],
+      "error": "Package manifest and registry release identities differ"
+    },
+    {
+      "id": "npm-translated-lara-mcp",
+      "kind": "npm",
+      "input": "@translated/lara-mcp",
+      "exitCode": 3,
+      "seconds": 18.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-twilio-alpha-mcp",
+      "kind": "npm",
+      "input": "@twilio-alpha/mcp",
+      "exitCode": 3,
+      "seconds": 2.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-currents-mcp",
+      "kind": "npm",
+      "input": "@currents/mcp",
+      "exitCode": 3,
+      "seconds": 9.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 4,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mapbox-mcp-server",
+      "kind": "npm",
+      "input": "@mapbox/mcp-server",
+      "exitCode": 3,
+      "seconds": 3.3,
+      "acquired": true,
+      "action": "review_current",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 12,
+      "reviewFindings": 1,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-railway-mcp-server",
+      "kind": "npm",
+      "input": "@railway/mcp-server",
+      "exitCode": 3,
+      "seconds": 9.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-cloudflare-mcp-server-cloudflare",
+      "kind": "npm",
+      "input": "@cloudflare/mcp-server-cloudflare",
+      "exitCode": 3,
+      "seconds": 2.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-linear-mcp-server",
+      "kind": "npm",
+      "input": "linear-mcp-server",
+      "exitCode": 3,
+      "seconds": 1.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-hyperbrowser-mcp",
+      "kind": "npm",
+      "input": "@hyperbrowser/mcp",
+      "exitCode": 3,
+      "seconds": 0.8,
+      "acquired": false,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "acquisition",
+        "archive",
+        "manifest",
+        "package_integrity",
+        "static_source"
+      ],
+      "error": "Registry release could not be retrieved or validated"
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-gitlab",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-gitlab",
+      "exitCode": 3,
+      "seconds": 1.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 9,
+      "conditions": 1,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-supabase-mcp-server-postgrest",
+      "kind": "npm",
+      "input": "@supabase/mcp-server-postgrest",
+      "exitCode": 3,
+      "seconds": 8.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mcp-server-code-runner",
+      "kind": "npm",
+      "input": "mcp-server-code-runner",
+      "exitCode": 3,
+      "seconds": 1.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "conditions": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-brave-search",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-brave-search",
+      "exitCode": 3,
+      "seconds": 1.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "conditions": 1,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    }
+  ]
+}

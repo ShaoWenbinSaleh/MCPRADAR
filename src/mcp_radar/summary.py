@@ -71,6 +71,13 @@ def _tools(report):
     ]
 
 
+def _where(row):
+    evidence = row.get("evidence") or [{}]
+    first = evidence[0] if isinstance(evidence[0], dict) else {}
+    member = str(first.get("member", "?")).removeprefix("package/")
+    return f"{member}:{first.get('line', '?')}"
+
+
 def _signals(findings):
     """Group informational source indicators into short capability labels."""
     counts = Counter()
@@ -153,6 +160,19 @@ def summarize(report):
         "servers": servers,
         "credentials": creds,
         "conditions": list(report.get("conditions", [])),
+        "switches": [
+            f"{row['note']} ({_where(row)})"
+            for row in details.get("declaredSwitches", [])
+            if isinstance(row, dict) and row.get("note")
+        ],
+        "delegated": [
+            name for name in details.get("delegatedImplementation", []) if isinstance(name, str)
+        ],
+        "shapeTools": sum(
+            1
+            for t in details.get("toolDeclarations", [])
+            if isinstance(t, dict) and t.get("attribution") == "definition_shape"
+        ),
         "review": [
             {"title": f.get("title"), "severity": f.get("severity", "medium")}
             for f in findings
@@ -192,8 +212,19 @@ def text_summary(report):
             ": " + ", ".join(s["tools"][:LIMIT]) + (" ..." if len(s["tools"]) > LIMIT else "")
             if s["tools"] else ""
         ))
+    if s.get("delegated"):
+        lines.append(
+            "          (no tool registration traced here; this package imports "
+            + ", ".join(s["delegated"])
+            + ", which may hold the server implementation: audit it too)"
+        )
     _section(lines, "Needs review:", [f"[{r['severity']}] {r['title']}" for r in s["review"]])
+    if s["shapeTools"]:
+        lines.append(
+            f"          ({s['shapeTools']} found as tool definitions whose registration is not traced)"
+        )
     _section(lines, "How to run it safely (conditions):", s["conditions"])
+    _section(lines, "Declared switches (effect not traced; verify before relying on them):", s["switches"])
     creds = s["credentials"]
     cred_rows = [f"required:    {', '.join(creds['required'])}"] if creds["required"] else []
     if creds["optional"]:

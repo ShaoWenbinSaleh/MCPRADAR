@@ -1,0 +1,150 @@
+{
+ "description": "Second held-out set, fixed 2026-12-13 after round 1 and before round 2. Audited at the round-1 baseline and after the last round-2 change only; never inspected while tuning.",
+ "entries": [
+  {
+   "id": "npm-browsermcp-mcp",
+   "kind": "npm",
+   "input": "@browsermcp/mcp"
+  },
+  {
+   "id": "npm-mcp-server-sqlite-npx",
+   "kind": "npm",
+   "input": "mcp-server-sqlite-npx"
+  },
+  {
+   "id": "npm-kazuph-mcp-taskmanager",
+   "kind": "npm",
+   "input": "@kazuph/mcp-taskmanager"
+  },
+  {
+   "id": "npm-executeautomation-database-server",
+   "kind": "npm",
+   "input": "@executeautomation/database-server"
+  },
+  {
+   "id": "npm-pinecone-database-mcp",
+   "kind": "npm",
+   "input": "@pinecone-database/mcp"
+  },
+  {
+   "id": "npm-zereight-mcp-gitlab",
+   "kind": "npm",
+   "input": "@zereight/mcp-gitlab"
+  },
+  {
+   "id": "npm-raygun-io-mcp-server-raygun",
+   "kind": "npm",
+   "input": "@raygun.io/mcp-server-raygun"
+  },
+  {
+   "id": "npm-paddle-paddle-mcp",
+   "kind": "npm",
+   "input": "@paddle/paddle-mcp"
+  },
+  {
+   "id": "npm-contentful-mcp-server",
+   "kind": "npm",
+   "input": "@contentful/mcp-server"
+  },
+  {
+   "id": "npm-mondaydotcomorg-monday-api-mcp",
+   "kind": "npm",
+   "input": "@mondaydotcomorg/monday-api-mcp"
+  },
+  {
+   "id": "npm-jetbrains-mcp-proxy",
+   "kind": "npm",
+   "input": "@jetbrains/mcp-proxy"
+  },
+  {
+   "id": "npm-postman-postman-mcp-server",
+   "kind": "npm",
+   "input": "@postman/postman-mcp-server"
+  },
+  {
+   "id": "npm-launchdarkly-mcp-server",
+   "kind": "npm",
+   "input": "@launchdarkly/mcp-server"
+  },
+  {
+   "id": "npm-dynatrace-oss-dynatrace-mcp-server",
+   "kind": "npm",
+   "input": "@dynatrace-oss/dynatrace-mcp-server"
+  },
+  {
+   "id": "npm-gleanwork-local-mcp-server",
+   "kind": "npm",
+   "input": "@gleanwork/local-mcp-server"
+  },
+  {
+   "id": "npm-tokenizin-mcp-npx-fetch",
+   "kind": "npm",
+   "input": "@tokenizin/mcp-npx-fetch"
+  },
+  {
+   "id": "npm-octopusdeploy-mcp-server",
+   "kind": "npm",
+   "input": "@octopusdeploy/mcp-server"
+  },
+  {
+   "id": "npm-netlify-mcp",
+   "kind": "npm",
+   "input": "@netlify/mcp"
+  },
+  {
+   "id": "npm-auth0-auth0-mcp-server",
+   "kind": "npm",
+   "input": "@auth0/auth0-mcp-server"
+  },
+  {
+   "id": "npm-agentql-mcp",
+   "kind": "npm",
+   "input": "agentql-mcp"
+  },
+  {
+   "id": "npm-browserstack-mcp-server",
+   "kind": "npm",
+   "input": "@browserstack/mcp-server"
+  },
+  {
+   "id": "npm-wix-mcp",
+   "kind": "npm",
+   "input": "@wix/mcp"
+  },
+  {
+   "id": "npm-pulumi-mcp-server",
+   "kind": "npm",
+   "input": "@pulumi/mcp-server"
+  },
+  {
+   "id": "npm-chargebee-mcp",
+   "kind": "npm",
+   "input": "@chargebee/mcp"
+  },
+  {
+   "id": "npm-obsidian-mcp-server",
+   "kind": "npm",
+   "input": "obsidian-mcp-server"
+  },
+  {
+   "id": "npm-cyanheads-git-mcp-server",
+   "kind": "npm",
+   "input": "@cyanheads/git-mcp-server"
+  },
+  {
+   "id": "npm-sanity-mcp-server",
+   "kind": "npm",
+   "input": "@sanity/mcp-server"
+  },
+  {
+   "id": "npm-mcp-server-giphy",
+   "kind": "npm",
+   "input": "mcp-server-giphy"
+  },
+  {
+   "id": "npm-vectorize-io-vectorize-mcp-server",
+   "kind": "npm",
+   "input": "@vectorize-io/vectorize-mcp-server"
+  }
+ ]
+}

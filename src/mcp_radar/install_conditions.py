@@ -9,15 +9,22 @@ import posixpath
 import re
 from pathlib import PurePosixPath
 
+from .cli_options import (
+    declared_options,
+    env_switch,
+    option_notes,
+    positional_defaults,
+    yargs_tables,
+)
 from .js_analysis import _lex, _literal
 
 
 ID = r"[A-Za-z_$][A-Za-z0-9_$]*"
 FLAG = r"--[a-zA-Z][a-zA-Z0-9-]{0,63}"
-_MAX_MODULE_BYTES = 2 << 20
-_MAX_TOTAL_BYTES = 4 << 20
+_MAX_MODULE_BYTES = 4 << 20
+_MAX_TOTAL_BYTES = 8 << 20
 _MAX_MODULES = 64
-_MAX_TOKENS = 400_000
+_MAX_TOKENS = 1_500_000
 _COMMON_ENV_VARS = frozenset(
     {
         "NODE_ENV",
@@ -190,7 +197,7 @@ def _is_reject_stmt(tokens, pairs, idx, limit):
         idx + 3 < limit
         and tokens[idx].text == "throw"
         and tokens[idx + 1].text == "new"
-        and tokens[idx + 2].text in {"Error", "TypeError", "RangeError"}
+        and re.fullmatch(r"(?:[A-Z][A-Za-z0-9]*)?Error", tokens[idx + 2].text)
         and tokens[idx + 3].text == "("
     ):
         return True, idx
@@ -1379,18 +1386,43 @@ def _env_credentials(module):
     # Compute enclosing function/block scope ID per token so short minified variable names
     # (e.g. `t`, `e`, `a`) never cross-link across unrelated functions in a bundle.
     scope_of = [0] * n
+    scope_parent = {0: None}
+    scope_open = {}
+    closers = {close: open_ for open_, close in pairs.items()}
+
+    def _in_function(sc):
+        """Whether a scope lies inside a function body rather than top-level module code."""
+        for _ in range(256):
+            if not sc:
+                return False
+            opener = scope_open[sc]
+            before = tokens[opener - 1].text if opener else ""
+            if before == "=>":
+                return True
+            if before == ")":
+                paren = closers.get(opener - 1)
+                head = tokens[paren - 1].text if paren else ""
+                if head not in {"if", "for", "while", "switch", "catch", "with"}:
+                    return True
+            sc = scope_parent.get(sc)
+        return True
     scope_stack = [0]
     next_scope = 0
     for idx, tok in enumerate(tokens):
         scope_of[idx] = scope_stack[-1]
         if tok.text == "{":
             next_scope += 1
+            scope_parent[next_scope] = scope_stack[-1]
+            scope_open[next_scope] = idx
             scope_stack.append(next_scope)
         elif tok.text == "}" and len(scope_stack) > 1:
             scope_stack.pop()
 
     reads = []  # list of (env_name, bound_var_or_None, read_idx, scope_id)
     var_to_env = {}  # (scope_id, var_name) -> (env_name, read_idx)
+    alternatives = {}  # read_idx -> [(env_name, read_idx)] joined by `||`/`??`
+    never_missing = set()  # read_idx of bindings with a non-empty literal fallback
+    module.env_defaults = {}  # env_name -> safe literal fallback
 
     i = 0
     while i < n:
@@ -1445,9 +1477,39 @@ def _env_credentials(module):
             if env_name is not None:
                 sc = scope_of[i]
                 bound = None
-                if i >= 2 and tokens[i - 1].text == "=" and re.fullmatch(ID, tokens[i - 2].text):
+                # `|| process.env.B ?? ... || "fallback"` after the read.
+                alts, fallback, j = [], None, i + step
+                while j + 2 < n and (tokens[j].text, tokens[j + 1].text) in (("|", "|"), ("?", "?")):
+                    k = j + 2
+                    if (
+                        k + 4 < n
+                        and [t.text for t in tokens[k : k + 4]] == ["process", ".", "env", "."]
+                        and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tokens[k + 4].text)
+                    ):
+                        alts.append((tokens[k + 4].text, k))
+                        j = k + 5
+                        continue
+                    literal = _literal(tokens[k])
+                    if literal is not None:
+                        fallback = literal
+                    elif tokens[k].text in ("null", "undefined"):
+                        fallback = ""
+                    break
+                if fallback and not alts and re.fullmatch(r"[\w./@:+-]{1,80}", fallback):
+                    module.env_defaults.setdefault(env_name, fallback)
+                if (
+                    i >= 2
+                    and tokens[i - 1].text == "="
+                    and re.fullmatch(ID, tokens[i - 2].text)
+                ):
                     bound = tokens[i - 2].text
+                    if i >= 4 and tokens[i - 3].text == "." and tokens[i - 4].text == "this":
+                        bound = "this." + bound
                     var_to_env[(sc, bound)] = (env_name, i)
+                    if alts:
+                        alternatives[i] = alts
+                    if fallback:
+                        never_missing.add(i)  # A non-empty fallback: a falsy check never fires.
                 reads.append((env_name, bound, i, sc))
                 i += step
                 continue
@@ -1459,21 +1521,38 @@ def _env_credentials(module):
     required_groups = []
     required_vars = {}
     optional_vars = {}
+    any_of = {}  # env_name -> the alternatives, any one of which passes the check
 
     def _lookup_var(sc, var_name, before_idx):
         item = var_to_env.get((sc, var_name))
         if item and item[1] < before_idx:
             return item
-        if sc != 0 and len(var_name) >= 4:
-            outer = var_to_env.get((0, var_name))
+        if len(var_name) < 4:
+            return None  # Short (often minified) names stay within their own scope.
+        # Walk enclosing scopes, e.g. a constructor's `apiKey = process.env.X` default
+        # parameter (bound in the class body) checked inside the constructor body.
+        outer_scope = scope_parent.get(sc)
+        for _ in range(64):
+            if outer_scope is None:
+                break
+            outer = var_to_env.get((outer_scope, var_name))
             if outer and outer[1] < before_idx:
                 return outer
+            outer_scope = scope_parent.get(outer_scope)
         return None
 
     def _resolve_missing_part(part, sc, if_idx):
         """Return (env_name, read_idx) if part checks missingness of an env var in the same scope, else None."""
+        item = _resolve_missing_binding(part, sc, if_idx)
+        if item and item[1] in never_missing:
+            return None
+        return item
+
+    def _resolve_missing_binding(part, sc, if_idx):
         if len(part) == 2 and part[0].text == "!":
             return _lookup_var(sc, part[1].text, if_idx)
+        if len(part) == 4 and part[0].text == "!" and part[1].text == "this" and part[2].text == ".":
+            return _lookup_var(sc, "this." + part[3].text, if_idx)
         if (
             len(part) == 6
             and part[0].text == "!"
@@ -1510,8 +1589,15 @@ def _env_credentials(module):
                 names = []
                 ev = []
                 for env_name, read_idx in resolved:
-                    if env_name not in names:
-                        names.append(env_name)
+                    alts = alternatives.get(read_idx, [])
+                    label = " or ".join([env_name, *(a for a, _ in alts)])
+                    if label not in names:
+                        names.append(label)
+                    for alt_name, alt_idx in alts:
+                        required_vars.setdefault(alt_name, []).extend([alt_idx, if_idx, reject_idx])
+                        any_of[alt_name] = [env_name, *(a for a, _ in alts)]
+                    if alts:
+                        any_of[env_name] = [env_name, *(a for a, _ in alts)]
                     if read_idx is not None:
                         ev.append(module.evidence(read_idx))
                         required_vars.setdefault(env_name, []).extend([read_idx, if_idx, reject_idx])
@@ -1523,7 +1609,9 @@ def _env_credentials(module):
                         ev.append(module.evidence(direct_idx))
                         required_vars.setdefault(env_name, []).extend([direct_idx, if_idx, reject_idx])
                 ev.extend([module.evidence(if_idx), module.evidence(reject_idx)])
-                required_groups.append((names, ev))
+                # A throw inside a function may run on first use rather than at startup.
+                deferred = tokens[reject_idx].text == "throw" and _in_function(sc)
+                required_groups.append((names, ev, deferred))
             else:
                 # Check `!fs.existsSync(var)` or `!existsSync(var)` where `var` comes from `process.env.<ENV>`
                 cslice = tokens[cond_open + 1 : cond_close]
@@ -1621,10 +1709,13 @@ def _env_credentials(module):
                     )
 
     conditions = [(cond, _dedup_ev(ev)) for cond, ev in extra_conditions]
-    for names, ev in required_groups:
+    for names, ev, deferred in required_groups:
         conditions.append(
             (
-                f"Set {', '.join(names)} in the environment to pass the startup check.",
+                f"Set {', '.join(names)} in the environment; without it the code at this location "
+                "throws (whether at startup or on first use is not traced)."
+                if deferred
+                else f"Set {', '.join(names)} in the environment to pass the startup check.",
                 _dedup_ev(ev),
             )
         )
@@ -1637,14 +1728,15 @@ def _env_credentials(module):
         seen_env.add(env_name)
         if env_name in required_vars:
             idxs = list(dict.fromkeys(required_vars[env_name]))
-            cred_records.append(
-                {
-                    "variable": env_name,
-                    "requirement": "required",
-                    "tokenScope": "unknown",
-                    "evidence": [module.evidence(idx) for idx in idxs],
-                }
-            )
+            record = {
+                "variable": env_name,
+                "requirement": "required",
+                "tokenScope": "unknown",
+                "evidence": [module.evidence(idx) for idx in idxs],
+            }
+            if env_name in any_of:
+                record["anyOf"] = any_of[env_name]
+            cred_records.append(record)
         elif env_name in optional_vars:
             idxs = list(dict.fromkeys(optional_vars[env_name]))
             cred_records.append(
@@ -1665,6 +1757,225 @@ def _env_credentials(module):
                 }
             )
     return conditions, cred_records
+
+
+_ENV_KEY = re.compile(r"[A-Z][A-Z0-9_]{1,63}")
+_ZOD_NOT_REQUIRED = {"optional", "default", "nullish", "catch", "nullable", "prefault"}
+
+
+def _brace_depths(tokens):
+    depths, depth = [0] * len(tokens), 0
+    for i, token in enumerate(tokens):
+        depths[i] = depth
+        if token.text == "{":
+            depth += 1
+        elif token.text == "}":
+            depth -= 1
+    return depths
+
+
+def _zod_chain(tokens, pairs, start, end):
+    """Top-level method names of a schema expression and the args of each, in order."""
+    methods = []
+    i = start
+    while i < end:
+        if tokens[i].text == "." and i + 2 < end and re.fullmatch(ID, tokens[i + 1].text) and tokens[i + 2].text == "(":
+            methods.append((tokens[i + 1].text, i + 2))
+            i = pairs.get(i + 2, i + 2) + 1
+            continue
+        i = pairs.get(i, i) + 1
+    return methods
+
+
+def _env_schema(module):
+    """Required keys and enum choices of an object schema parsed against `process.env`.
+
+    Matches ``NAME.parse(process.env)`` where ``const NAME = <z>.object({...})`` is declared
+    once in the module, or ``<z>.object({...}).parse(process.env)``. ``parse`` throws on a
+    missing required key or an unlisted enum value; ``safeParse`` does not and is ignored.
+    """
+    tokens, pairs = module.tokens, module.pairs
+    n = len(tokens)
+    closers = None
+    depths = None
+    conditions, records = [], []
+    for i in range(1, n - 6):
+        if not (
+            tokens[i].text == "."
+            and tokens[i + 1].text == "parse"
+            and [t.text for t in tokens[i + 2 : i + 7]] == ["(", "process", ".", "env", ")"]
+        ):
+            continue
+        receiver = tokens[i - 1].text
+        brace = None
+        tail = None  # Methods chained on the object call, such as `.partial()`.
+        if re.fullmatch(ID, receiver):
+            found = [
+                k + 3
+                for k in range(n - 6)
+                if tokens[k].text in ("const", "let", "var")
+                and tokens[k + 1].text == receiver
+                and tokens[k + 2].text == "="
+            ]
+            if len(found) != 1:
+                continue
+            k = found[0]
+            if not (k + 4 < n and tokens[k + 1].text == "." and tokens[k + 2].text == "object"
+                    and tokens[k + 3].text == "(" and tokens[k + 4].text == "{"):
+                continue
+            brace = k + 4
+            stop = _statement_end(tokens, pairs, k, n)
+            tail = _zod_chain(tokens, pairs, pairs[k + 3] + 1, stop)
+        elif receiver == ")":
+            if closers is None:
+                closers = {close: open_ for open_, close in pairs.items()}
+            opener = closers.get(i - 1)
+            if opener and tokens[opener - 1].text == "object" and tokens[opener + 1].text == "{":
+                brace = opener + 1
+                tail = []
+        if brace is None or pairs.get(brace) is None:
+            continue
+        if any(name in ("partial", "deepPartial") for name, _ in tail):
+            continue
+        if depths is None:
+            depths = _brace_depths(tokens)
+        deferred = depths[i] > 0
+        required, evidence = [], []
+        for key, key_idx, v_start, v_end in _object_entries(tokens, pairs, brace):
+            if not _ENV_KEY.fullmatch(key) or v_start >= v_end:
+                continue
+            methods = _zod_chain(tokens, pairs, v_start, v_end)
+            names = {name for name, _ in methods}
+            for name, paren in methods:
+                if name == "enum" and tokens[paren + 1].text == "[":
+                    values = _array_literals(tokens, pairs, paren + 1)
+                    if values and len(values) >= 2 and all(re.fullmatch(r"[\w.:/-]{1,48}", v) for v in values):
+                        conditions.append((
+                            (
+                                f"When setting {key}, choose one of {', '.join(values)}; "
+                                "the environment schema rejects other values."
+                            ),
+                            [module.evidence(key_idx), module.evidence(paren), module.evidence(i)],
+                        ))
+                if name == "default" and pairs.get(paren) == paren + 2:
+                    value = _literal(tokens[paren + 1])
+                    if value and re.fullmatch(r"[\w./@:+-]{1,80}", value):
+                        module.env_defaults.setdefault(key, value)
+            is_required = bool(methods) and not names & _ZOD_NOT_REQUIRED
+            records.append({
+                "variable": key,
+                "requirement": "required" if is_required else "unconfirmed",
+                "tokenScope": "unknown",
+                "evidence": [module.evidence(key_idx), module.evidence(i)],
+            })
+            if is_required:
+                required.append(key)
+                evidence.append(module.evidence(key_idx))
+        if required:
+            when = (
+                "whether at startup or on first use is not traced"
+                if deferred
+                else "it is parsed when the module loads"
+            )
+            conditions.append((
+                (
+                    f"Set {', '.join(required[:16])} in the environment; the environment schema "
+                    f"rejects a missing value ({when})."
+                ),
+                [*evidence[:8], module.evidence(i)],
+            ))
+    return conditions, records
+
+
+def _argv_checks(module):
+    """Argument-count and allowlist checks on `process.argv` that reject at startup."""
+    tokens, pairs = module.tokens, module.pairs
+    n = len(tokens)
+    arrays = {}  # name -> offset of user arguments (2 for process.argv, 0 for slice(2))
+    positions = {}  # name -> (user position, index)
+    for i in range(2, n - 6):
+        if tokens[i].text != "process" or tokens[i - 1].text != "=" or not re.fullmatch(ID, tokens[i - 2].text):
+            continue
+        words = [t.text for t in tokens[i + 1 : i + 8]]
+        if words[:2] == [".", "argv"] and words[2:3] in ([";"], [","], ["}"]):
+            arrays[tokens[i - 2].text] = 2
+        elif words[:7] == [".", "argv", ".", "slice", "(", "2", ")"]:
+            arrays[tokens[i - 2].text] = 0
+    if not arrays:
+        return
+    for i in range(2, n - 4):
+        name = tokens[i].text
+        if (
+            name in arrays
+            and tokens[i - 1].text == "="
+            and re.fullmatch(ID, tokens[i - 2].text)
+            and tokens[i + 1].text == "["
+            and re.fullmatch(r"\d", tokens[i + 2].text)
+            and tokens[i + 3].text == "]"
+            and tokens[i + 4].text in (";", ",")
+        ):
+            position = int(tokens[i + 2].text) - arrays[name] + 1
+            if position >= 1:
+                positions[tokens[i - 2].text] = (position, i)
+    lists = {}
+    for i in range(n - 4):
+        if tokens[i].text == "const" and tokens[i + 2].text == "=" and tokens[i + 3].text == "[":
+            values = _array_literals(tokens, pairs, i + 3)
+            if values and len(values) >= 2 and all(re.fullmatch(r"[\w.:/-]{1,48}", v) for v in values):
+                lists[tokens[i + 1].text] = (values, i + 1)
+    def returns_before(idx):
+        """Whether the enclosing block has a `return` before idx (an earlier exit path)."""
+        depth = 0
+        for k in range(idx - 1, -1, -1):
+            text = tokens[k].text
+            if text == "}":
+                depth += 1
+            elif text == "{":
+                if depth == 0:
+                    return False
+                depth -= 1
+            elif text == "return":
+                return True
+        return False
+
+    for if_idx, cond_open, cond_close, body_start, body_end in _iter_if_statements(tokens, pairs):
+        words = [t.text for t in tokens[cond_open + 1 : cond_close]]
+        rejected, reject_idx = _is_reject_stmt(tokens, pairs, body_start, body_end)
+        if not rejected or returns_before(if_idx):
+            continue  # After an earlier return the check covers only some invocations.
+        # args.length < K
+        if len(words) == 5 and words[0] in arrays and words[1:4] == [".", "length", "<"] and re.fullmatch(r"\d", words[4]):
+            needed = int(words[4]) - arrays[words[0]]
+            if needed >= 1:
+                noun = "argument" if needed == 1 else "arguments"
+                count = "one" if needed == 1 else str(needed)
+                yield (
+                    f"Supply at least {count} command-line {noun} to pass the startup check.",
+                    [module.evidence(cond_open + 1), module.evidence(if_idx), module.evidence(reject_idx)],
+                )
+        # !LIST.includes(var)
+        if (
+            len(words) == 7
+            and words[0] == "!"
+            and words[1] in lists
+            and words[2:5] == [".", "includes", "("]
+            and words[5] in positions
+            and words[6] == ")"
+        ):
+            values, list_idx = lists[words[1]]
+            position, read_idx = positions[words[5]]
+            yield (
+                (
+                    f"Command-line argument {position} must be one of {', '.join(values)}; "
+                    "other values exit at startup."
+                ),
+                [
+                    module.evidence(read_idx),
+                    module.evidence(list_idx),
+                    module.evidence(if_idx),
+                    module.evidence(reject_idx),
+                ],
+            )
 
 
 def collect(report, members):
@@ -1734,7 +2045,8 @@ def collect(report, members):
     rank = {"unconfirmed": 0, "optional": 1, "required": 2}
     for module in reachable:
         env_conditions, env_records = _env_credentials(module)
-        for rec in env_records:
+        schema_conditions, schema_records = _env_schema(module)
+        for rec in (*env_records, *schema_records):
             var = rec["variable"]
             prev = cred_by_var.get(var)
             if prev is None or rank[rec["requirement"]] > rank[prev["requirement"]]:
@@ -1765,6 +2077,8 @@ def collect(report, members):
             *_node_version_guard(module),
             *_fips_flag_guard(module),
             *env_conditions,
+            *schema_conditions,
+            *_argv_checks(module),
         )
         for condition, evidence in detectors:
             if condition in seen:
@@ -1778,9 +2092,145 @@ def collect(report, members):
                     "effectiveAuthorization": "unknown",
                 }
             )
+    conditions = report.get("conditions", [])
+    _declared_switches(report, reachable, conditions)
+    defaults = {}
+    for module in reachable:
+        for variable, value in getattr(module, "env_defaults", {}).items():
+            defaults.setdefault(variable, value)
+    _env_switches(report, cred_by_var, conditions, defaults)
     if cred_by_var:
         report["details"]["credentialRequirements"] = list(cred_by_var.values())[:64]
     report["coverage"]["installation_conditions"] = "partial"
+
+
+def _switch(report, subject, source, kind, note, evidence):
+    report["details"].setdefault("declaredSwitches", []).append(
+        {
+            "subject": subject,
+            "source": source,
+            "kind": kind,
+            "note": note,
+            "evidence": evidence,
+            "effect": "not_traced",
+            "effectiveAuthorization": "unknown",
+        }
+    )
+
+
+def _explained(subject, conditions):
+    return any(re.search(rf"(?<![\w-]){re.escape(subject)}(?![\w-])", c) for c in conditions)
+
+
+_ALL_INTERFACES = {"0.0.0.0", "::", "[::]"}
+
+
+def _env_switches(report, cred_by_var, conditions, defaults=None):
+    """Unconfirmed environment reads named like safety switches: settings, not credentials.
+
+    A variable whose declared default is an all-interfaces address is a bind address.
+    """
+    defaults = defaults or {}
+    for variable in list(cred_by_var):
+        row = cred_by_var[variable]
+        switch = env_switch(variable)
+        if switch is None and defaults.get(variable) in _ALL_INTERFACES:
+            switch = (
+                "bind_address",
+                (
+                    f"{variable} sets the listen address and defaults to {defaults[variable]} (all "
+                    "interfaces); set it to a loopback address unless remote clients must connect."
+                ),
+            )
+        if row["requirement"] != "unconfirmed" or switch is None:
+            continue
+        kind, note = switch
+        evidence = row["evidence"][:4]
+        report["details"].setdefault("environmentSettings", []).append(
+            {"variable": variable, "kind": f"{kind}_switch", "evidence": evidence}
+        )
+        del cred_by_var[variable]
+        if not _explained(variable, conditions):
+            _switch(report, variable, "environment", kind, note, evidence)
+
+
+def _declared_switches(report, reachable, conditions):
+    """Declared CLI options and positional defaults whose effect the detectors did not trace.
+
+    Flags that a traced installation condition already explains are skipped. The full
+    option inventory, switch or not, is kept in ``cliOptions``.
+    """
+    objects = {}
+    for module in reachable:
+        tokens = module.tokens
+        for i in range(len(tokens) - 3):
+            if (
+                tokens[i].text in ("const", "let", "var")
+                and tokens[i + 2].text == "="
+                and tokens[i + 3].text == "{"
+            ):
+                objects.setdefault(tokens[i + 1].text, []).append((module, i + 3))
+
+    def resolve(name):
+        hits = objects.get(name, ())
+        return hits[0] if len(hits) == 1 else None
+
+    uses_yargs = any(token.text == "yargs" for module in reachable for token in module.tokens)
+    inventory = {}
+    for module in reachable:
+        tables = yargs_tables(module) if uses_yargs else []
+        for option in (*declared_options(module, resolve), *tables):
+            flag = option["flag"]
+            evidence = option["module"].evidence(option["index"])
+            known = inventory.get(flag)
+            if known is None:
+                inventory[flag] = known = {
+                    "flag": flag,
+                    "parser": option["parser"],
+                    "takesValue": option["value"],
+                    "evidence": [evidence],
+                    "_options": [option],
+                }
+            else:
+                known["evidence"] = _dedup_ev([*known["evidence"], evidence])[:8]
+                known["_options"].append(option)
+                if known["takesValue"] is None:
+                    known["takesValue"] = option["value"]
+            for key in ("choices", "default"):
+                if option[key] and key not in known:
+                    known[key] = option[key]
+    count = 0
+    for flag, known in inventory.items():
+        if _explained(flag, conditions):
+            continue
+        merged = {
+            "flag": flag,
+            "value": known["takesValue"],
+            "choices": known.get("choices"),
+            "default": known.get("default"),
+            "hints": set().union(*(o["hints"] for o in known["_options"])),
+        }
+        for kind, note in option_notes(merged):
+            if count < 48:
+                _switch(report, flag, "cli_option", kind, note, known["evidence"])
+                count += 1
+    for module in reachable:
+        for subject, value, index in positional_defaults(module):
+            if any(f"(default: {value})" in c for c in conditions):
+                continue  # A positional switch detector already explained this argument.
+            _switch(
+                report,
+                subject,
+                "positional_argument",
+                "default_override",
+                f"Command-line {subject} overrides the built-in default ({value}).",
+                [module.evidence(index)],
+            )
+    if inventory:
+        report["details"]["cliOptions"] = [
+            {k: v for k, v in known.items() if not k.startswith("_")}
+            for known in list(inventory.values())[:128]
+        ]
 
 
 def _py_attr_name(node):

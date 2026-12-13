@@ -536,26 +536,45 @@ def _low_level(tokens, pairs, definitions, scope):
             if start + 1 == end
             else _body(tokens, pairs, start, end)
         )
-        if block is None:
+        if block is not None:
+            lo, hi = block + 1, pairs[block]
+        elif start + 1 < end and any(t.text == "=>" for t in tokens[start:end]):
+            # A wrapped or expression-bodied handler, e.g. `async () => ({ tools })`
+            # or `wrap("ListTools", async () => ({ tools }))`: scan the argument itself.
+            lo, hi = start, end
+        else:
             continue
         schema = tokens[args[0][1] - 1].text
         if (
             schema not in {"ListToolsRequestSchema", "CallToolRequestSchema"}
-            or (schema, block) in scanned
+            or (schema, lo) in scanned
         ):
             continue
-        remaining -= pairs[block] - block
+        remaining -= hi - lo
         if remaining < 0:
             raise ValueError("low_level_handler_budget")
-        scanned.add((schema, block))
-        for k in range(block + 1, pairs[block] - 2):
-            if (
-                schema == "ListToolsRequestSchema"
-                and tokens[k].text == "return"
-                and tokens[k + 1].text == "{"
-            ):
+        scanned.add((schema, lo))
+        for k in range(lo, hi - 2):
+            returned = None
+            if schema == "ListToolsRequestSchema":
+                if tokens[k].text == "return" and tokens[k + 1].text == "{":
+                    returned = k + 1  # `return { tools: ... }`
+                elif (
+                    tokens[k].text == "=>"
+                    and tokens[k + 1].text == "("
+                    and tokens[k + 2].text == "{"
+                    and pairs[k + 2] + 1 == pairs[k + 1]
+                ):
+                    returned = k + 2  # `=> ({ tools: ... })`
+                elif (
+                    tokens[k].text == "return"
+                    and _IDENT.fullmatch(tokens[k + 1].text)
+                    and tokens[k + 2].text in (";", "}")
+                ):
+                    returned = scope.container(k + 1, "{")  # `const r = { tools }; return r;`
+            if returned is not None:
                 array = None
-                for prop, stop in _parts(tokens, pairs, k + 1):
+                for prop, stop in _parts(tokens, pairs, returned):
                     if tokens[prop].text in ("...", "["):
                         array = None
                     if tokens[prop].text not in ("tools", "'tools'", '"tools"'):
@@ -598,7 +617,7 @@ def _low_level(tokens, pairs, definitions, scope):
                     != [".", "params", ".", "name"]
                 ):
                     continue
-                if paren + 1 >= pairs[block] or tokens[paren + 1].text != "{":
+                if paren + 1 >= hi or tokens[paren + 1].text != "{":
                     continue
                 cursor, limit = paren + 2, pairs[paren + 1]
                 while cursor < limit:
@@ -623,6 +642,52 @@ def _low_level(tokens, pairs, definitions, scope):
                         cases[label] = None if label in cases else bounds
                     cursor = pairs.get(cursor, cursor) + 1
     return declarations, cases
+
+
+_SCHEMA_KEYS = {"inputSchema", "parametersSchema", "input_schema"}
+_FUNCTION_KEYS = {"execute", "handler"}
+
+
+def _plain_string(token):
+    """A quoted literal, or a backtick template with no substitution."""
+    text = token.text
+    if len(text) >= 2 and text[0] == text[-1] == "`" and "${" not in text and "\\" not in text:
+        return text[1:-1]
+    return _literal(token)
+
+
+def _tool_shapes(tokens, pairs):
+    """Name tokens of object literals shaped like an MCP tool definition.
+
+    The object must carry a literal ``name`` and a ``description``, plus an input schema
+    (``inputSchema``/``parametersSchema``) or, FastMCP-style, ``parameters`` with an
+    ``execute``/``handler`` function. This proves a definition exists in the package, not
+    that a server registers it; callers label the result accordingly.
+    """
+    found = []
+    for i, token in enumerate(tokens):
+        if token.text != "{" or i not in pairs:
+            continue
+        if pairs[i] - i > 20_000:
+            continue
+        keys, name = set(), None
+        for prop, stop in _parts(tokens, pairs, i):
+            key = _plain_string(tokens[prop]) or tokens[prop].text
+            if stop > prop + 1 and tokens[prop + 1].text in (":", "("):
+                keys.add(key)
+            elif stop == prop + 1:
+                keys.add(key)  # Shorthand `{ inputSchema }`.
+            if key == "name" and stop == prop + 3 and tokens[prop + 1].text == ":":
+                value = _plain_string(tokens[prop + 2])
+                if value and _NAME.fullmatch(value):
+                    name = prop + 2
+        if name is None or "description" not in keys:
+            continue
+        if keys & _SCHEMA_KEYS or ("parameters" in keys and keys & _FUNCTION_KEYS):
+            found.append(name)
+            if len(found) >= 256:
+                break
+    return found
 
 
 def _string_constants(tokens):
@@ -807,6 +872,22 @@ def _lexical_analysis(source: str, member: str, resolve_import=None) -> dict:
                 named[1],
                 (block + 1, pairs[block]) if block is not None else None,
             )
+        )
+    # Tool-shaped definitions not already traced to a registration. They are kept, but
+    # labeled, because the registration (a loop, a wrapper, a generated list) is unproven.
+    registered = {name for name, *_ in registrations}
+    for site in _tool_shapes(tokens, pairs):
+        value = _plain_string(tokens[site])
+        if value in registered:
+            continue
+        registered.add(value)
+        result["toolDeclarations"].append(
+            {
+                "name": value,
+                "evidence": _evidence(member, tokens[site]),
+                "destinationIndicators": [],
+                "attribution": "definition_shape",
+            }
         )
     handler_work = 0
     for name, site, binding, bounds in registrations:

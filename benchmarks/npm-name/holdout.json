@@ -1,0 +1,105 @@
+{
+ "description": "Held-out set, fixed 2026-12-13 before any rule change: never inspected while tuning; audited only at baseline and after the final change.",
+ "entries": [
+  {
+   "id": "npm-hubspot-mcp-server",
+   "kind": "npm",
+   "input": "@hubspot/mcp-server"
+  },
+  {
+   "id": "npm-negokaz-excel-mcp-server",
+   "kind": "npm",
+   "input": "@negokaz/excel-mcp-server"
+  },
+  {
+   "id": "npm-gongrzhe-server-gmail-autoauth-mcp",
+   "kind": "npm",
+   "input": "@gongrzhe/server-gmail-autoauth-mcp"
+  },
+  {
+   "id": "npm-perplexity-ai-mcp-server",
+   "kind": "npm",
+   "input": "@perplexity-ai/mcp-server"
+  },
+  {
+   "id": "npm-elastic-mcp-server-elasticsearch",
+   "kind": "npm",
+   "input": "@elastic/mcp-server-elasticsearch"
+  },
+  {
+   "id": "npm-upstash-mcp-server",
+   "kind": "npm",
+   "input": "@upstash/mcp-server"
+  },
+  {
+   "id": "npm-brightdata-mcp",
+   "kind": "npm",
+   "input": "@brightdata/mcp"
+  },
+  {
+   "id": "npm-shopify-dev-mcp",
+   "kind": "npm",
+   "input": "@shopify/dev-mcp"
+  },
+  {
+   "id": "npm-translated-lara-mcp",
+   "kind": "npm",
+   "input": "@translated/lara-mcp"
+  },
+  {
+   "id": "npm-twilio-alpha-mcp",
+   "kind": "npm",
+   "input": "@twilio-alpha/mcp"
+  },
+  {
+   "id": "npm-currents-mcp",
+   "kind": "npm",
+   "input": "@currents/mcp"
+  },
+  {
+   "id": "npm-mapbox-mcp-server",
+   "kind": "npm",
+   "input": "@mapbox/mcp-server"
+  },
+  {
+   "id": "npm-railway-mcp-server",
+   "kind": "npm",
+   "input": "@railway/mcp-server"
+  },
+  {
+   "id": "npm-cloudflare-mcp-server-cloudflare",
+   "kind": "npm",
+   "input": "@cloudflare/mcp-server-cloudflare"
+  },
+  {
+   "id": "npm-linear-mcp-server",
+   "kind": "npm",
+   "input": "linear-mcp-server"
+  },
+  {
+   "id": "npm-hyperbrowser-mcp",
+   "kind": "npm",
+   "input": "@hyperbrowser/mcp"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-gitlab",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-gitlab"
+  },
+  {
+   "id": "npm-supabase-mcp-server-postgrest",
+   "kind": "npm",
+   "input": "@supabase/mcp-server-postgrest"
+  },
+  {
+   "id": "npm-mcp-server-code-runner",
+   "kind": "npm",
+   "input": "mcp-server-code-runner"
+  },
+  {
+   "id": "npm-modelcontextprotocol-server-brave-search",
+   "kind": "npm",
+   "input": "@modelcontextprotocol/server-brave-search"
+  }
+ ]
+}
