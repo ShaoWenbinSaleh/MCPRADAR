@@ -1,0 +1,624 @@
+{
+  "scanner": "mcp-radar 0.3.5",
+  "date": "2026-12-14",
+  "kinds": {
+    "npm": {
+      "entries": 30,
+      "acquired": 29,
+      "withTools": 11,
+      "withTracedTools": 7,
+      "withConditions": 1,
+      "withSwitches": 12,
+      "withConditionsOrSwitches": 13,
+      "withCredentials": 23,
+      "withReviewFindings": 1
+    }
+  },
+  "entries": [
+    {
+      "id": "npm-modelcontextprotocol-server-map",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-map",
+      "exitCode": 3,
+      "seconds": 17.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-local-mcp",
+      "kind": "npm",
+      "input": "local-mcp",
+      "exitCode": 3,
+      "seconds": 2.9,
+      "acquired": true,
+      "action": "review_current",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 11,
+      "reviewFindings": 1,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-transcript",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-transcript",
+      "exitCode": 3,
+      "seconds": 15.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-video-resource",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-video-resource",
+      "exitCode": 3,
+      "seconds": 16.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-amap-amap-maps-mcp-server",
+      "kind": "npm",
+      "input": "@amap/amap-maps-mcp-server",
+      "exitCode": 3,
+      "seconds": 2.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 12,
+      "tracedTools": 12,
+      "conditions": 1,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-flyle-ai-cx-mcp",
+      "kind": "npm",
+      "input": "@flyle/ai-cx-mcp",
+      "exitCode": 3,
+      "seconds": 3.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-nexusflex-mcp",
+      "kind": "npm",
+      "input": "nexusflex-mcp",
+      "exitCode": 3,
+      "seconds": 3.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 3,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 4,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-threejs",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-threejs",
+      "exitCode": 3,
+      "seconds": 17.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-next-devtools-mcp",
+      "kind": "npm",
+      "input": "next-devtools-mcp",
+      "exitCode": 3,
+      "seconds": 10.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-wuying-agentbay-mcp-server",
+      "kind": "npm",
+      "input": "wuying-agentbay-mcp-server",
+      "exitCode": 3,
+      "seconds": 4.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 12,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-12306-mcp",
+      "kind": "npm",
+      "input": "12306-mcp",
+      "exitCode": 3,
+      "seconds": 2.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-battlegrid-mcp-server",
+      "kind": "npm",
+      "input": "@battlegrid/mcp-server",
+      "exitCode": 3,
+      "seconds": 10.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-xcodebuildmcp",
+      "kind": "npm",
+      "input": "xcodebuildmcp",
+      "exitCode": 3,
+      "seconds": 14.0,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 9,
+      "credentials": 14,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-hostinger-mcp",
+      "kind": "npm",
+      "input": "@hostinger/mcp",
+      "exitCode": 3,
+      "seconds": 12.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 290,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 13,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "serviceAttribution",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modootoday-datalab-extension-mcp",
+      "kind": "npm",
+      "input": "@modootoday/datalab-extension-mcp",
+      "exitCode": 3,
+      "seconds": 12.4,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mcp-deepwiki",
+      "kind": "npm",
+      "input": "mcp-deepwiki",
+      "exitCode": 3,
+      "seconds": 2.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 1,
+      "tracedTools": 1,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 2,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-aventurevc-mcp-server",
+      "kind": "npm",
+      "input": "@aventurevc/mcp-server",
+      "exitCode": 3,
+      "seconds": 1.5,
+      "acquired": false,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "acquisition",
+        "archive",
+        "manifest",
+        "package_integrity",
+        "static_source"
+      ],
+      "error": "Registry release could not be retrieved or validated"
+    },
+    {
+      "id": "npm-mcp-consultant-tools-core",
+      "kind": "npm",
+      "input": "@mcp-consultant-tools/core",
+      "exitCode": 3,
+      "seconds": 3.1,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-basic-vue",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-basic-vue",
+      "exitCode": 3,
+      "seconds": 15.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-customer-segmentation",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-customer-segmentation",
+      "exitCode": 3,
+      "seconds": 15.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-codemod",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/codemod",
+      "exitCode": 3,
+      "seconds": 11.2,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-openbnb-mcp-server-airbnb",
+      "kind": "npm",
+      "input": "@openbnb/mcp-server-airbnb",
+      "exitCode": 3,
+      "seconds": 9.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 2,
+      "tracedTools": 2,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-interstellar-tools-mcp",
+      "kind": "npm",
+      "input": "@interstellar-tools/mcp",
+      "exitCode": 3,
+      "seconds": 11.9,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 80,
+      "tracedTools": 80,
+      "conditions": 0,
+      "switches": 2,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-mastra-mcp-docs-server",
+      "kind": "npm",
+      "input": "@mastra/mcp-docs-server",
+      "exitCode": 3,
+      "seconds": 12.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 8,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-productbrain-mcp",
+      "kind": "npm",
+      "input": "@productbrain/mcp",
+      "exitCode": 3,
+      "seconds": 3.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 16,
+      "tracedTools": 16,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 12,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "serviceAttribution",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-enescinar-twitter-mcp",
+      "kind": "npm",
+      "input": "@enescinar/twitter-mcp",
+      "exitCode": 3,
+      "seconds": 10.8,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 3,
+      "tracedTools": 3,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 4,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-lincyaw-mcp",
+      "kind": "npm",
+      "input": "@lincyaw/mcp",
+      "exitCode": 3,
+      "seconds": 2.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 74,
+      "tracedTools": 1,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 0,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-ue-mcp",
+      "kind": "npm",
+      "input": "ue-mcp",
+      "exitCode": 3,
+      "seconds": 22.5,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 0,
+      "credentials": 1,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-modelcontextprotocol-server-basic-solid",
+      "kind": "npm",
+      "input": "@modelcontextprotocol/server-basic-solid",
+      "exitCode": 3,
+      "seconds": 21.6,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 0,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 1,
+      "credentials": 3,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    },
+    {
+      "id": "npm-alibabacloud-devops-mcp-server",
+      "kind": "npm",
+      "input": "alibabacloud-devops-mcp-server",
+      "exitCode": 3,
+      "seconds": 3.7,
+      "acquired": true,
+      "action": "insufficient_evidence",
+      "tools": 215,
+      "tracedTools": 0,
+      "conditions": 0,
+      "switches": 4,
+      "credentials": 17,
+      "reviewFindings": 0,
+      "incomplete": [
+        "installation_conditions",
+        "static_source"
+      ],
+      "error": null
+    }
+  ]
+}

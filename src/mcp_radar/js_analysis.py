@@ -648,6 +648,58 @@ _SCHEMA_KEYS = {"inputSchema", "parametersSchema", "input_schema"}
 _FUNCTION_KEYS = {"execute", "handler"}
 
 
+def _wrapper_name(tokens, pairs, closers, scope, call, param):
+    """Name of a local function whose first parameter ``param`` is the name registered at ``call``.
+
+    Matches ``const NAME = (param, ...) => {...}`` and ``function NAME(param, ...) {...}``.
+    """
+    for lo, _hi in scope.blocks(call):
+        if lo == 0:
+            return None
+        before = lo - 2  # The token before the block's `{`.
+        if before >= 0 and tokens[before].text == "=>":
+            before -= 1
+        if before >= 0 and tokens[before].text == ")":
+            opening = closers.get(before)
+            if opening is None:
+                return None
+            params = list(_parts(tokens, pairs, opening))
+            if not params or params[0][1] != params[0][0] + 1 or tokens[params[0][0]].text != param:
+                return None
+            head = opening - 1
+            if head >= 1 and tokens[head].text == "=" and tokens[head - 2].text in ("const", "let", "var"):
+                name = tokens[head - 1].text
+            elif head >= 1 and tokens[head - 1].text == "function":
+                name = tokens[head].text
+            else:
+                return None
+            return name if _IDENT.fullmatch(name) else None
+    return None
+
+
+_FIELD_REGISTRATION = re.compile(
+    r"\.(?:registerTool|tool)\(\s*[A-Za-z_$][\w$]*\.([A-Za-z_$][\w$]*)\s*,"
+    r"(?=[\s\S]{0,400}?\b(?:inputSchema|description)\b)"
+)
+_FIELD_LISTING = re.compile(
+    r"\bname\s*:\s*[A-Za-z_$][\w$]*\.([A-Za-z_$][\w$]*)\s*,"
+    r"(?=[\s\S]{0,400}?\binputSchema\b)"
+)
+
+
+def registration_fields(source: str) -> set:
+    """Property names a module registers tools by, as in ``server.tool(tool.method, ...)``.
+
+    Also ``name: tool.name, description: ...`` inside a tools/list response mapping.
+    """
+    if len(source) > _MAX_SOURCE_BYTES:
+        return set()
+    found = {m.group(1) for m in _FIELD_REGISTRATION.finditer(source)}
+    if "ListTools" in source or "tools/list" in source:
+        found |= {m.group(1) for m in _FIELD_LISTING.finditer(source)}
+    return found & {"name", "method", "id", "toolName", "tool_name"}
+
+
 def _plain_string(token):
     """A quoted literal, or a backtick template with no substitution."""
     text = token.text
@@ -656,37 +708,59 @@ def _plain_string(token):
     return _literal(token)
 
 
-def _tool_shapes(tokens, pairs):
+_LOOP_SCHEMA_KEYS = {"parameters", "schema", "args", "argsSchema", "paramsSchema", "inputSchema"}
+
+
+def _tool_shapes(tokens, pairs, fields=()):
     """Name tokens of object literals shaped like an MCP tool definition.
 
     The object must carry a literal ``name`` and a ``description``, plus an input schema
     (``inputSchema``/``parametersSchema``) or, FastMCP-style, ``parameters`` with an
     ``execute``/``handler`` function. This proves a definition exists in the package, not
     that a server registers it; callers label the result accordingly.
+
+    ``fields`` are property names the package registers tools by in a loop, such as
+    ``server.tool(tool.method, ...)``. For those, a literal ``<field>`` with a
+    ``description`` and any common schema key (``parameters``, ``schema``, ``args``)
+    qualifies too.
     """
+    fields = set(fields)
     found = []
     for i, token in enumerate(tokens):
         if token.text != "{" or i not in pairs:
             continue
         if pairs[i] - i > 20_000:
             continue
-        keys, name = set(), None
+        keys, name, field_name, llm_function = set(), None, None, False
         for prop, stop in _parts(tokens, pairs, i):
             key = _plain_string(tokens[prop]) or tokens[prop].text
+            if key == "type" and stop == prop + 3 and _plain_string(tokens[prop + 2]) == "function":
+                llm_function = True
             if stop > prop + 1 and tokens[prop + 1].text in (":", "("):
                 keys.add(key)
             elif stop == prop + 1:
                 keys.add(key)  # Shorthand `{ inputSchema }`.
-            if key == "name" and stop == prop + 3 and tokens[prop + 1].text == ":":
+            if (key == "name" or key in fields) and stop == prop + 3 and tokens[prop + 1].text == ":":
                 value = _plain_string(tokens[prop + 2])
                 if value and _NAME.fullmatch(value):
-                    name = prop + 2
-        if name is None or "description" not in keys:
-            continue
-        if keys & _SCHEMA_KEYS or ("parameters" in keys and keys & _FUNCTION_KEYS):
+                    if key == "name":
+                        name = prop + 2
+                    else:
+                        field_name = prop + 2
+        if "description" not in keys or llm_function:
+            continue  # `type: "function"` marks a model function-calling definition, not MCP.
+        if name is not None and (
+            keys & _SCHEMA_KEYS or ("parameters" in keys and keys & _FUNCTION_KEYS)
+        ):
             found.append(name)
-            if len(found) >= 256:
-                break
+        elif (field_name if field_name is not None else name) is not None and (
+            fields and keys & _LOOP_SCHEMA_KEYS
+        ):
+            found.append(field_name if field_name is not None else name)
+        else:
+            continue
+        if len(found) >= 256:
+            break
     return found
 
 
@@ -768,13 +842,18 @@ def _imports(tokens, pairs):
     return found
 
 
-def _lexical_analysis(source: str, member: str, resolve_import=None) -> dict:
+# Single-file bundles (esbuild/ncc output) commonly reach several MiB and ~1M tokens.
+_MAX_SOURCE_BYTES = 6 << 20
+_MAX_TOKENS = 1_500_000
+
+
+def _lexical_analysis(source: str, member: str, resolve_import=None, shape_fields=()) -> dict:
     result = {"toolDeclarations": [], "findings": [], "limitations": []}
-    if len(source) > 2 << 20:
+    if len(source) > _MAX_SOURCE_BYTES:
         result["limitations"].append("source_size_budget")
         return result
     try:
-        tokens, pairs = _lex(source)
+        tokens, pairs = _lex(source, max_tokens=_MAX_TOKENS)
     except (ValueError, RecursionError) as exc:
         result["limitations"].append(str(exc))
         return result
@@ -824,6 +903,7 @@ def _lexical_analysis(source: str, member: str, resolve_import=None) -> dict:
         keys, cases = [], {}
         result["limitations"].append(str(exc))
     registrations = []
+    wrappers = set()
     for key in keys:
         named = name_of(key)
         if named and named[0]:
@@ -834,6 +914,14 @@ def _lexical_analysis(source: str, member: str, resolve_import=None) -> dict:
         word = tokens[i].text
         if word in _REGISTER:
             args = list(_parts(tokens, pairs, i + 1))
+            if len(args) >= 2 and args[0][1] == args[0][0] + 1:
+                if "closers" not in lazy:
+                    lazy["closers"] = {c: o for o, c in pairs.items()}
+                wrapper = _wrapper_name(
+                    tokens, pairs, lazy["closers"], scope, i, tokens[args[0][0]].text
+                )
+                if wrapper:
+                    wrappers.add(wrapper)
             if len(args) < 2 or args[0][0] + 1 != args[0][1]:
                 continue
             key = args[0][0]
@@ -873,10 +961,37 @@ def _lexical_analysis(source: str, member: str, resolve_import=None) -> dict:
                 (block + 1, pairs[block]) if block is not None else None,
             )
         )
+    # Calls of a local wrapper that forwards its first parameter as the registered name:
+    # `const tool = (name, ...) => server.registerTool(name, ...)`, then `tool("x", ...)`.
+    for i in range(len(tokens) - 2):
+        if (
+            tokens[i].text in wrappers
+            and tokens[i + 1].text == "("
+            and (i == 0 or tokens[i - 1].text not in (".", "function", "const", "let", "var"))
+        ):
+            args = list(_parts(tokens, pairs, i + 1))
+            if len(args) < 2 or args[0][1] != args[0][0] + 1:
+                continue
+            named = name_of(args[0][0])
+            if named and named[0]:
+                start, end = args[-1]
+                block = (
+                    definitions.get(tokens[start].text)
+                    if start + 1 == end
+                    else _body(tokens, pairs, start, end)
+                )
+                registrations.append(
+                    (
+                        named[0],
+                        args[0][0],
+                        named[1],
+                        (block + 1, pairs[block]) if block is not None else None,
+                    )
+                )
     # Tool-shaped definitions not already traced to a registration. They are kept, but
     # labeled, because the registration (a loop, a wrapper, a generated list) is unproven.
     registered = {name for name, *_ in registrations}
-    for site in _tool_shapes(tokens, pairs):
+    for site in _tool_shapes(tokens, pairs, shape_fields):
         value = _plain_string(tokens[site])
         if value in registered:
             continue
@@ -889,6 +1004,38 @@ def _lexical_analysis(source: str, member: str, resolve_import=None) -> dict:
                 "attribution": "definition_shape",
             }
         )
+    # One tool per module: `export const method = "x"; export const description = ...;
+    # export const parameters = ...;` for a field the package registers tools by.
+    if shape_fields:
+        exported = {}
+        for i in range(len(tokens) - 3):
+            if tokens[i].text == "export" and tokens[i + 1].text == "const" and tokens[i + 3].text == "=":
+                exported.setdefault(tokens[i + 2].text, i + 4)
+        field = next((f for f in sorted(shape_fields) if f in exported), None)
+        if (
+            field is not None
+            and "description" in exported
+            and exported.keys() & _LOOP_SCHEMA_KEYS
+            and exported[field] < len(tokens)
+        ):
+            site = exported[field]
+            value = _plain_string(tokens[site])
+            if (
+                value
+                and _NAME.fullmatch(value)
+                and value not in registered
+                and site + 1 < len(tokens)
+                and tokens[site + 1].text in (";", "export")
+            ):
+                registered.add(value)
+                result["toolDeclarations"].append(
+                    {
+                        "name": value,
+                        "evidence": _evidence(member, tokens[site]),
+                        "destinationIndicators": [],
+                        "attribution": "definition_shape",
+                    }
+                )
     handler_work = 0
     for name, site, binding, bounds in registrations:
         if not _NAME.fullmatch(name):
@@ -980,9 +1127,9 @@ def import_resolver(read_member):
     return resolve
 
 
-def analyze_js(source: str, member: str, resolve_import=None) -> dict:
+def analyze_js(source: str, member: str, resolve_import=None, shape_fields=()) -> dict:
     from .js_grammar import attach_ast_calls
 
-    result = _lexical_analysis(source, member, resolve_import)
+    result = _lexical_analysis(source, member, resolve_import, shape_fields)
     result["parser"] = attach_ast_calls(source, member, result["toolDeclarations"])
     return result

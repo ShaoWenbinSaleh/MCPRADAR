@@ -26,6 +26,10 @@ which startup conditions the code enforces, and which switches restrict or relax
 | holdout | round 2 | 18/20 | 11 (61%) | 7 (38%) | 8 (44%) | 4 (22%) | 11 (61%) |
 | holdout2 | round 1 code | 29/29 | 14 (48%) | 9 (31%) | 6 (21%) | 5 (17%) | 8 (28%) |
 | holdout2 | round 2 | 29/29 | 14 (48%) | 9 (31%) | 6 (21%) | 5 (17%) | 8 (28%) |
+| dev | round 3 | 36/36 | 28 (78%) | 18 (50%) | 20 (56%) | 12 (33%) | 26 (72%) |
+| holdout2 | round 3 (tuning) | 29/29 | 20 (69%) | 10 (34%) | 8 (28%) | 5 (17%) | 10 (34%) |
+| holdout3 | round 2 code | 29/30 | 11 (37%) | 7 (23%) | 1 (3%) | 12 (40%) | 13 (43%) |
+| holdout3 | round 3 | 30/30 | 16 (53%) | 10 (33%) | 1 (3%) | 13 (43%) | 14 (47%) |
 
 Round 2 used dev and holdout as tuning sets (holdout was opened for diagnosis after round 1, so
 it is no longer held out). `holdout2.json` (29 packages) was fixed and audited with the round-1
@@ -84,6 +88,38 @@ download budget, which the report now states instead of a generic failure.
   hand-off bin (at most 4 KiB, no packaged JS of its own). The report says the dependency *may*
   hold the server and should be audited too; it is not fetched.
 
+## Round 3 changes (2026-12-14)
+
+Protocol: `holdout3.json` (30 packages) was drawn before any round-3 change: npm search results
+for MCP server terms, excluding earlier corpora, shuffled with seed 20261214, first 30 with a
+`bin` entry and no sdk/client/inspector/types/middleware/proxy/gateway/framework/create- in the
+name. holdout2 became a tuning set. The round-2 baseline run of holdout3 lost
+`@aventurevc/mcp-server` to a transient registry error; it has no tools, so the tool gain
+(11 → 16) is like for like, while its one switch accounts for the switch change (12 → 13).
+
+**Fresh-set result: tools rose from 11 to 16 packages (10 traced to a registration, up from 7);
+startup conditions stayed at 1 of 30.** After seeing holdout3 output, one precision fix found on
+dev (below, `type: "function"`) was applied and holdout3 rerun; the counts did not change.
+
+- **Wrapper registrations.** A local function that forwards its first parameter to
+  `registerTool`/`tool` (`const tool = (name, ...) => server.registerTool(name, ...)`) is
+  followed to its call sites with literal names; these are traced registrations
+  (`@dynatrace-oss/dynatrace-mcp-server`, 17 tools).
+- **Registration by field.** When a package registers tools in a loop by a property
+  (`server.tool(tool.method, ...)`, or `name: t.name` in a tools/list response), objects with a
+  literal value for that property, a `description` and a schema key (`parameters`, `schema`,
+  `args`) are reported as definition shapes, as are modules exporting `method`, `description`
+  and `parameters` (one tool per module). Paddle, Postman, LaunchDarkly, Raygun.
+- **Model function definitions excluded.** Objects with `type: "function"` (LLM
+  function-calling definitions inside bundled AI SDKs) are not tool shapes; `@sentry/mcp-server`
+  had reported a `json` tool from one.
+- **Large bundles.** Tool analysis now covers files up to 6 MiB / 1.5M tokens (was 2 MiB /
+  100k tokens), so single-file bundles are no longer skipped; a 5 MB bundle takes about 2 s.
+- **Minified exits.** `KEY || (console.error(...), process.exit(1));` at statement level is a
+  startup check (`mcp-server-giphy`). Exit code 0, no exit, or use inside an expression is not.
+- **Option or environment.** `const key = options.apiKey || process.env.KEY; if (!key) throw`
+  is reported as "Set KEY (or the apiKey option)" (`@paddle/paddle-mcp`, `@stripe/mcp`).
+
 ## Still out of reach
 
 - Servers whose implementation lives in a dependency (`@playwright/mcp` hands off to
@@ -93,6 +129,8 @@ download budget, which the report now states instead of a generic failure.
 - Custom argument parsers with no flag literals in comparisons (`@stripe/mcp` splits
   `--key=value` and checks names against an array) and checks through object fields
   (`airtable-mcp-server` checks `this.apiKey`).
-- Startup conditions did not rise on either fresh held-out set (holdout 6/18 after round 1,
-  holdout2 6/29 after round 2). The rules found so far are package-specific idioms; the
-  remaining misses on holdout2 should be diagnosed before a round 3, with a new held-out set.
+- Startup conditions did not rise on any fresh held-out set (holdout 6/18 after round 1,
+  holdout2 6/29 after round 2, holdout3 1/30 after round 3). Tool discovery generalizes;
+  condition rules so far do not. Credentials are read in 24 of 30 holdout3 packages, but yield
+  alone cannot tell whether a check that rejects a missing value exists and was missed, or does
+  not exist; telling these apart needs a hand-labelled set.

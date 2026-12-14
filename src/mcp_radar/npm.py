@@ -13,7 +13,7 @@ import tarfile
 import zlib
 from pathlib import Path, PurePosixPath
 
-from .js_analysis import analyze_js, import_resolver
+from .js_analysis import analyze_js, import_resolver, registration_fields
 from .install_conditions import collect as collect_install_conditions
 from urllib.error import URLError
 from urllib.parse import quote, urlsplit
@@ -23,7 +23,7 @@ _REGISTRY = "https://registry.npmjs.org"
 _DOWNLOAD_LIMIT = 32 * 1024 * 1024
 _EXPANDED_LIMIT = 128 * 1024 * 1024
 _MEMBER_LIMIT = 5000
-_SOURCE_LIMIT = 2 * 1024 * 1024
+_SOURCE_LIMIT = 6 * 1024 * 1024
 _NAME = r"(?:@[a-z0-9][a-z0-9._-]*/)?[a-z0-9][a-z0-9._-]*"
 _VERSION = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?"
 _SPEC = re.compile(rf"(?P<name>{_NAME})(?:@(?P<version>{_VERSION}|latest))?")
@@ -399,7 +399,7 @@ def audit_npm(spec: str) -> dict:
         omitted = []
         tools = []
         count = 0
-        remaining = 8 << 20
+        remaining = 16 << 20
 
         def read_member(name):
             body = members.get(PurePosixPath(name))
@@ -411,6 +411,12 @@ def audit_npm(spec: str) -> dict:
                 return None
 
         resolve_import = import_resolver(read_member)
+        # Property names the package registers tools by in a loop (`server.tool(t.method, ...)`),
+        # gathered package-wide because definitions often live in other modules.
+        shape_fields = set()
+        for path, body in members.items():
+            if path.suffix.lower() in _JS_FILES and len(body) <= _SOURCE_LIMIT and not _is_test_member(path):
+                shape_fields |= registration_fields(bytes(body).decode("utf-8", "replace"))
         for path, body in members.items():
             if path.suffix == ".node":
                 omitted.append(str(path))
@@ -430,7 +436,7 @@ def audit_npm(spec: str) -> dict:
                 omitted.append(str(path))
                 continue
             count += 1
-            parsed = analyze_js(code, str(path), resolve_import)
+            parsed = analyze_js(code, str(path), resolve_import, shape_fields)
             details.setdefault("languageParsers", []).append(parsed["parser"])
             tools.extend(parsed["toolDeclarations"])
             findings.extend(parsed["findings"])

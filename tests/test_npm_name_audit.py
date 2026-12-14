@@ -356,5 +356,84 @@ class DelegationTest(unittest.TestCase):
         self.assertEqual(_delegated_packages(members, own_code, deps), [])
 
 
+class RoundThreeTest(unittest.TestCase):
+    def test_local_wrapper_registrations_are_traced(self):
+        code = (
+            "async function main() {\n"
+            "  const tool = (name, title, description, schema, cb) => {\n"
+            "    server.registerTool(name, { title, description, inputSchema: schema }, cb);\n"
+            "  };\n"
+            '  tool("list_problems", "T", "D", {}, async () => 1);\n'
+            '  tool(dynamicName, "T", "D", {}, async () => 1);\n'
+            "}"
+        )
+        found = tools(code)
+        self.assertEqual([t["name"] for t in found], ["list_problems"])
+        self.assertNotIn("attribution", found[0])
+        # The wrapper must forward its *first* parameter as the name.
+        other = (
+            "function tool(title, name) { server.registerTool(name, {}, cb); }\n"
+            'tool("not_a_tool_name", "x");'
+        )
+        self.assertEqual(tools(other), [])
+
+    def test_field_loop_registration_enables_wider_shapes(self):
+        definition = 'export const t = { method: "list_products", description: "d", parameters: z.object({}) };'
+        # Without a field-based registration in the package, the object is not a tool shape.
+        self.assertEqual(tools(definition), [])
+        found = analyze_js(definition, "package/dist/tools.js", shape_fields={"method"})["toolDeclarations"]
+        self.assertEqual([(t["name"], t["attribution"]) for t in found], [("list_products", "definition_shape")])
+        # A model function-calling definition (`type: "function"`) is not an MCP tool.
+        llm = 'const j = { type: "function", name: "json", description: "d", inputSchema: s };'
+        self.assertEqual(tools(llm), [])
+        # A description alone, without a schema key, is still not enough.
+        bare = 'const t = { method: "GET", description: "d" };'
+        self.assertEqual(analyze_js(bare, "package/x.js", shape_fields={"method"})["toolDeclarations"], [])
+
+    def test_registration_fields(self):
+        from mcp_radar.js_analysis import registration_fields
+
+        loop = "for (const tool of tools) { server.registerTool(tool.method, { description: tool.description }, cb); }"
+        self.assertEqual(registration_fields(loop), {"method"})
+        listing = "tools: all.map(t => ({ name: t.name, description: t.description, inputSchema: s }))"
+        self.assertEqual(registration_fields(listing), set())  # No tools/list handler in sight.
+        listing = "server.setRequestHandler(ListToolsRequestSchema, () => ({ " + listing + " }));"
+        self.assertEqual(registration_fields(listing), {"name"})
+        self.assertEqual(registration_fields("const x = { name: user.name, age: 3 };"), set())
+
+    def test_module_per_tool(self):
+        code = (
+            "export const method = 'createWorkspace';\n"
+            "export const description = 'Creates a workspace';\n"
+            "export const parameters = z.object({});\n"
+            "export async function handler(args) { return args; }"
+        )
+        found = analyze_js(code, "package/dist/tools/createWorkspace.js", shape_fields={"method"})
+        self.assertEqual([t["name"] for t in found["toolDeclarations"]], ["createWorkspace"])
+        self.assertEqual(tools(code), [])  # No field registration seen in the package.
+
+    def test_short_circuit_exit(self):
+        code = 'let c=process.env.GIPHY_API_KEY;function g(){return c}c||(console.error("x"),process.exit(1));'
+        report = audit({"package/dist/index.js": code})
+        self.assertEqual(report["conditions"], ["Set GIPHY_API_KEY in the environment to pass the startup check."])
+        for negative in (
+            'let c=process.env.GIPHY_API_KEY;c||(console.error("x"),process.exit(0));',
+            'let c=process.env.GIPHY_API_KEY;c||console.error("x");',
+            'let c=process.env.GIPHY_API_KEY;const d=c||(process.exit(1));',
+        ):
+            self.assertEqual(audit({"package/dist/index.js": negative}).get("conditions", []), [], negative)
+
+    def test_option_or_environment(self):
+        code = (
+            "export async function main(options) {\n"
+            "  const apiKey = options.apiKey || process.env.SERVICE_API_KEY;\n"
+            "  if (!apiKey) { throw new Error('missing'); }\n"
+            "}"
+        )
+        (condition,) = audit({"package/dist/index.js": code})["conditions"]
+        self.assertIn("SERVICE_API_KEY (or the apiKey option)", condition)
+        self.assertIn("whether at startup or on first use is not traced", condition)
+
+
 if __name__ == "__main__":
     unittest.main()

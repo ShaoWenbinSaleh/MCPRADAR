@@ -1422,6 +1422,7 @@ def _env_credentials(module):
     var_to_env = {}  # (scope_id, var_name) -> (env_name, read_idx)
     alternatives = {}  # read_idx -> [(env_name, read_idx)] joined by `||`/`??`
     never_missing = set()  # read_idx of bindings with a non-empty literal fallback
+    via_option = {}  # read_idx -> option property that can stand in for the variable
     module.env_defaults = {}  # env_name -> safe literal fallback
 
     i = 0
@@ -1498,6 +1499,22 @@ def _env_credentials(module):
                 if fallback and not alts and re.fullmatch(r"[\w./@:+-]{1,80}", fallback):
                     module.env_defaults.setdefault(env_name, fallback)
                 if (
+                    i >= 7
+                    and (tokens[i - 2].text, tokens[i - 1].text) == ("|", "|")
+                    and tokens[i - 4].text == "."
+                    and re.fullmatch(ID, tokens[i - 5].text)
+                    and re.fullmatch(r"[A-Za-z_$][\w$]{2,40}", tokens[i - 3].text)
+                    and tokens[i - 6].text == "="
+                    and re.fullmatch(ID, tokens[i - 7].text)
+                    and tokens[i - 8].text in ("const", "let", "var")
+                ):
+                    # `const key = options.apiKey || process.env.KEY`: an option or the variable.
+                    bound = tokens[i - 7].text
+                    var_to_env[(sc, bound)] = (env_name, i)
+                    via_option[i] = tokens[i - 3].text
+                    if fallback:
+                        never_missing.add(i)
+                elif (
                     i >= 2
                     and tokens[i - 1].text == "="
                     and re.fullmatch(ID, tokens[i - 2].text)
@@ -1591,6 +1608,8 @@ def _env_credentials(module):
                 for env_name, read_idx in resolved:
                     alts = alternatives.get(read_idx, [])
                     label = " or ".join([env_name, *(a for a, _ in alts)])
+                    if read_idx in via_option:
+                        label += f" (or the {via_option[read_idx]} option)"
                     if label not in names:
                         names.append(label)
                     for alt_name, alt_idx in alts:
@@ -1709,6 +1728,46 @@ def _env_credentials(module):
                     )
 
     conditions = [(cond, _dedup_ev(ev)) for cond, ev in extra_conditions]
+    # Minified form of `if (!KEY) { ...; process.exit(1) }`: `KEY || (..., process.exit(1));`
+    for i in range(1, n - 4):
+        if not (
+            tokens[i - 1].text in (";", "{", "}")
+            and re.fullmatch(ID, tokens[i].text)
+            and (tokens[i + 1].text, tokens[i + 2].text) == ("|", "|")
+        ):
+            continue
+        k = i + 3
+        close = pairs.get(k) if tokens[k].text == "(" else None
+        end = close if close is not None else min(n, k + 8)
+        start = k + 1 if close is not None else k
+        exit_idx = next(
+            (
+                j
+                for j in range(start, min(end, n - 5))
+                if [t.text for t in tokens[j : j + 4]] == ["process", ".", "exit", "("]
+                and tokens[j + 4].text not in ("0", ")")
+            ),
+            None,
+        )
+        if exit_idx is None:
+            continue
+        after = (close if close is not None else exit_idx + 5) + 1
+        if after < n and tokens[after].text not in (";", ",", "}"):
+            continue
+        sc = scope_of[i]
+        item = _lookup_var(sc, tokens[i].text, i)
+        if not item or item[1] in never_missing:
+            continue
+        env_name, read_idx = item
+        required_vars.setdefault(env_name, []).extend([read_idx, i, exit_idx])
+        required_groups.append(
+            (
+                [env_name],
+                [module.evidence(read_idx), module.evidence(i), module.evidence(exit_idx)],
+                False,  # process.exit, not a throw: the wording stays "startup check".
+            )
+        )
+
     for names, ev, deferred in required_groups:
         conditions.append(
             (
