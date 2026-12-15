@@ -240,7 +240,7 @@ wheels = [
 
 [[package]]
 name = "mcp-radar"
-version = "0.3.3"
+version = "0.3.6"
 source = { editable = "." }
 
 [package.optional-dependencies]

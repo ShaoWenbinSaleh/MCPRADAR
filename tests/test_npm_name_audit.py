@@ -249,6 +249,24 @@ class EnvironmentTest(unittest.TestCase):
 
 
 class EnvironmentRoundTwoTest(unittest.TestCase):
+    def test_direct_bracket_guard(self):
+        code = 'if (!process.env["SERVICE_TOKEN"]) { process.exit(1); }'
+        self.assertEqual(audit({"package/dist/index.js": code})["conditions"],
+                         ["Set SERVICE_TOKEN in the environment to pass the startup check."])
+        dynamic = code.replace('"SERVICE_TOKEN"', 'key')
+        self.assertFalse(audit({"package/dist/index.js": dynamic}).get("conditions"))
+
+    def test_destructured_defaults(self):
+        for default in ('"demo"', 'readDefault(a, b)'):
+            code = (
+                f'const {{ SERVICE_TOKEN: token = {default}, OTHER_KEY }} = process.env;'
+                'if (!token) { process.exit(1); } if (!OTHER_KEY) { process.exit(1); }'
+            )
+            self.assertEqual(audit({"package/dist/index.js": code})["conditions"],
+                             ["Set OTHER_KEY in the environment to pass the startup check."])
+        code = 'const { SERVICE_TOKEN = "" } = process.env; if (!SERVICE_TOKEN) process.exit(1);'
+        self.assertTrue(audit({"package/dist/index.js": code})["conditions"])
+
     def test_alternative_variables_and_field_checks(self):
         code = (
             "class Client {\n"

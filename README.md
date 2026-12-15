@@ -2,7 +2,7 @@
 
 MCPRADAR is an independent, MIT-licensed Python CLI for developers and security reviewers who are about to install an MCP package, enable a client configuration or connect to a remote MCP service. Without a prior baseline and without executing the audited artifact, it pins the exact version on first contact, verifies integrity, extracts startup restrictions and credential requirements, and enumerates a remote server's protocol surface. In a private workspace it can also track changes across versions, verify deployment authorization receipts and record observations from disposable VMs.
 
-- **Current version**: `0.3.5` (Python `>=3.12`; the core has no third-party runtime dependencies)
+- **Current version**: `0.3.6` (Python `>=3.12`; the core has no third-party runtime dependencies)
 - **Core principles**: never runs install scripts, never calls a remote server's business tools, keeps per-check coverage evidence (`complete` / `partial` / `not_run` / `not_applicable`), and never infers token scopes from variable names.
 
 ---
@@ -94,7 +94,7 @@ Optional components and isolation requirements:
 - **Persistent OAuth token storage**: install the `auth` extra (system keychain): `python -m pip install '.[auth]'`.
 - **Offline static sandbox**: requires macOS `sandbox-exec`, Linux `bubblewrap` (`bwrap`), or a local offline container image built for the current CLI version (no network, read-only root file system):
   ```sh
-  docker build -f Dockerfile.inspector -t mcp-radar-inspector:0.3.5 .
+  docker build -f Dockerfile.inspector -t mcp-radar-inspector:0.3.6 .
   ```
 - **Dynamic runtime observation (optional)**: an external QEMU or Tart disposable-VM runner is needed only when `grant` / `observe --transport stdio|runtime` executes a real package (see [RUNNER.md](RUNNER.md) and [docs/MACOS_RUNNER.md](docs/MACOS_RUNNER.md)). Reviewing code, package structure, client configurations and remote protocol declarations needs no VM.
 

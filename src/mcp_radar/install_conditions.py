@@ -1442,15 +1442,29 @@ def _env_credentials(module):
             sc = scope_of[i]
             k = i + 2
             while k < close:
-                if re.fullmatch(ID, tokens[k].text):
-                    env_name = tokens[k].text
-                    alias = env_name
-                    if k + 2 < close and tokens[k + 1].text == ":" and re.fullmatch(ID, tokens[k + 2].text):
-                        alias = tokens[k + 2].text
-                        k += 2
-                    reads.append((env_name, alias, k, sc))
-                    var_to_env[(sc, alias)] = (env_name, k)
-                k += 1
+                # Skip nested expressions so default arguments cannot become bindings.
+                end = k
+                while end < close and tokens[end].text != ",":
+                    end = pairs.get(end, end) + 1 if tokens[end].text in ("(", "[", "{") else end + 1
+                start, k = k, end + 1
+                if start == end or not re.fullmatch(ID, tokens[start].text):
+                    continue
+                env_name = tokens[start].text
+                alias_idx = start
+                if start + 2 < end and tokens[start + 1].text == ":":
+                    alias_idx += 2
+                alias = tokens[alias_idx].text
+                if not re.fullmatch(ID, alias):
+                    continue
+                reads.append((env_name, alias, start, sc))
+                # Only a missing or empty-string default proves a falsy value on absence.
+                if alias_idx + 1 == end or (
+                    alias_idx + 3 == end and tokens[alias_idx + 1].text == "="
+                    and _literal(tokens[alias_idx + 2]) == ""
+                ):
+                    var_to_env[(sc, alias)] = (env_name, start)
+                else:
+                    var_to_env.pop((sc, alias), None)
             i = close + 5
             continue
 
@@ -1571,6 +1585,14 @@ def _env_credentials(module):
         if len(part) == 4 and part[0].text == "!" and part[1].text == "this" and part[2].text == ".":
             return _lookup_var(sc, "this." + part[3].text, if_idx)
         if (
+            len(part) == 7
+            and [t.text for t in part[:5]] == ["!", "process", ".", "env", "["]
+            and part[6].text == "]"
+            and (name := _literal(part[5])) is not None
+            and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name)
+        ):
+            return (name, None)
+        if (
             len(part) == 6
             and part[0].text == "!"
             and part[1].text == "process"
@@ -1622,7 +1644,7 @@ def _env_credentials(module):
                         required_vars.setdefault(env_name, []).extend([read_idx, if_idx, reject_idx])
                     else:
                         direct_idx = next(
-                            (k for k in range(cond_open, cond_close) if tokens[k].text == env_name),
+                            (k for k in range(cond_open, cond_close) if tokens[k].text == env_name or _literal(tokens[k]) == env_name),
                             if_idx,
                         )
                         ev.append(module.evidence(direct_idx))
