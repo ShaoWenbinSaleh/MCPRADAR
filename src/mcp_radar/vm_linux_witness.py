@@ -1,13 +1,13 @@
 """Linux guest witnesses for an operator-owned process, within one synthetic operation."""
 
 import ctypes
-from contextlib import ExitStack
 import hashlib
 import os
 import secrets
 import socket
 import struct
 import subprocess
+from contextlib import ExitStack
 
 
 def observe_read(start, work, operation):

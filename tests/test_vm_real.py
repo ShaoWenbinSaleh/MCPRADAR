@@ -1,14 +1,14 @@
 """Opt-in cross-boundary acceptance against a provisioned disposable Linux guest."""
 
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 
 @unittest.skipUnless(
@@ -31,6 +31,7 @@ class RealGuestTests(unittest.TestCase):
                         str(workspace),
                         *map(str, args),
                     ],
+                    check=False,
                     capture_output=True,
                     text=True,
                     timeout=510,
@@ -45,7 +46,7 @@ class RealGuestTests(unittest.TestCase):
             for mode in ("stdio", "runtime"):
                 profile = "linux-" + mode
                 expires = (
-                    datetime.now(timezone.utc) + timedelta(minutes=10)
+                    datetime.now(UTC) + timedelta(minutes=10)
                 ).isoformat()
                 grant = cli(
                     "grant",

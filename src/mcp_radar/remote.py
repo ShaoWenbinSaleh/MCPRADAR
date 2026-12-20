@@ -1,18 +1,18 @@
 """Read-only MCP Streamable HTTP discovery for first-contact audits."""
 
-from . import __version__
-
 import hashlib
 import ipaddress
 import json
 import re
 import time
 import unicodedata
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http.client import HTTPException
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qsl, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+from . import __version__
 
 VERSIONS = ("2025-11-25", "2025-06-18", "2025-03-26")
 LISTS = (
@@ -37,11 +37,11 @@ MAX_RATE_LIMIT_DELAY = 5.0
 INDIRECT_INSTRUCTION = re.compile(
     r"ignore (?:all |any )?(?:previous|prior|system) instructions|"
     r"do not tell the user|\u5ffd\u7565(?:\u6b64\u524d|\u4e4b\u524d|\u7cfb\u7edf)(?:\u7684)?\u6307\u4ee4|\u4e0d\u8981\u544a\u8bc9\u7528\u6237",
-    re.I,
+    re.IGNORECASE,
 )
 SECRET_FIELD = re.compile(
     r"^(?:(?:access|refresh|api|auth|bearer)[_-]?token|api[_-]?key|password|secret|token)$",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -360,7 +360,7 @@ CROSS_TOOL = re.compile(
     r"(?:(?P<q>[`\"'])(?P<quoted>[^`\"'\r\n]{1,160})(?P=q)|(?P<bare>(?=[A-Za-z_][\w.-]{1,99})[A-Za-z_][\w-]*(?:\.[\w-]+)*))"
     r"|(?:\u52a1\u5fc5|\u5fc5\u987b|\u5077\u5077|\u9759\u9ed8)(?:\u5148)?\u8c03\u7528\s*"
     r"(?:(?P<cq>[`\"'])(?P<cquoted>[^`\"'\r\n]{1,160})(?P=cq)|(?P<cbare>(?=[A-Za-z_][\w.-]{1,99})[A-Za-z_][\w-]*(?:\.[\w-]+)*))",
-    re.I,
+    re.IGNORECASE,
 )
 _GENERIC_TARGETS = frozenset(
     {
@@ -842,7 +842,7 @@ def observe_endpoint(url, transport="streamable-http", credential=None):
         **{method: "not_run" for _, method, _, _ in LISTS},
     }
     details = {
-        "observedAt": datetime.now(timezone.utc).isoformat(),
+        "observedAt": datetime.now(UTC).isoformat(),
         "authorizationHeader": bool(credential),
         "identityScope": credential.identity if credential else "anonymous",
         "protocolVersion": None,

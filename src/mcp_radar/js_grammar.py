@@ -1,8 +1,9 @@
 """Bounded direct-handler observations using the optional JS and TS grammars."""
 
-from .build_identity import grammar_digest
 from functools import lru_cache
 from pathlib import PurePosixPath
+
+from .build_identity import grammar_digest
 
 _FUNCTIONS = {
     "arrow_function",

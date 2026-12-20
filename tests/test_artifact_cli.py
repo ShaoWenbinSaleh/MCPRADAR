@@ -1,9 +1,9 @@
-from pathlib import Path
 import tempfile
 import unittest
+from pathlib import Path
 
-from test_artifacts import zip_bytes, tar
 import test_workflow
+from test_artifacts import tar, zip_bytes
 
 
 class ArtifactWorkflow(unittest.TestCase):
@@ -63,6 +63,7 @@ class ArtifactWorkflow(unittest.TestCase):
 
     def test_package_config_assessment(self):
         import json
+
         from test_cli import npm_archive
 
         file = self.root / "mcp.tgz"

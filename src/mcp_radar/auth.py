@@ -1,24 +1,23 @@
 """OAuth 2.1 native public-client login for MCP (2025-11-25 metadata)."""
 
-from . import __version__
-
 import base64
-from contextlib import contextmanager
-from dataclasses import dataclass, field
 import hashlib
-from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import os
 import re
-from pathlib import Path
 import secrets
 import tempfile
 import time
+import webbrowser
+from contextlib import contextmanager
+from dataclasses import dataclass, field
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 from urllib.request import ProxyHandler, Request, build_opener
-import webbrowser
 
+from . import __version__
 from .remote import NoRedirects, _endpoint
 
 LIMIT = 256 * 1024
@@ -112,7 +111,7 @@ def _challenge(resource):
             if exc.code == 401:
                 header = exc.headers.get("WWW-Authenticate", "")
                 match = re.search(
-                    r'\bresource_metadata\s*=\s*"([^"]+)"', header, flags=re.I
+                    r'\bresource_metadata\s*=\s*"([^"]+)"', header, flags=re.IGNORECASE
                 )
                 if match:
                     address = match.group(1)

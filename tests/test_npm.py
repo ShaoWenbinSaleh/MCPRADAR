@@ -2,10 +2,10 @@ import base64
 import hashlib
 import io
 import json
-from pathlib import Path
 import tarfile
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from mcp_radar import npm
@@ -95,6 +95,19 @@ class NpmAuditTest(unittest.TestCase):
         self.assertEqual(result["coverage"]["package_integrity"], "failed")
         self.assertEqual(result["coverage"]["archive"], "not_run")
 
+    def test_malformed_manifest_fields_report_validation_errors(self):
+        for field, value, reason in [
+            ("scripts", [], "scripts"),
+            ("dependencies", None, "dependencies"),
+            ("bin", [], "bin"),
+            ("bin", {"notes": 1}, "entry path"),
+            ("main", False, "entry path"),
+        ]:
+            with self.subTest(field=field, value=value):
+                result = self.local(archive({**MANIFEST, field: value}))
+                self.assertEqual(result["coverage"]["manifest"], "failed")
+                self.assertEqual(result["details"]["error"], f"Invalid manifest {reason}")
+
     def test_unsafe_archive_and_limits(self):
         result = self.local(archive(MANIFEST, [("package/../elsewhere", b"x")]))
         self.assertEqual(result["coverage"]["archive"], "failed")
@@ -125,30 +138,30 @@ class NpmAuditTest(unittest.TestCase):
             "bin": {"complex": "dist/proxy.js"},
         }
         proxy = (
-            'import { start } from "./chunk.js";\n'
-            'import { req } from "./utils.js";\n'
-            "start(); req();\n"
-        ).encode()
+            b'import { start } from "./chunk.js";\n'
+            b'import { req } from "./utils.js";\n'
+            b"start(); req();\n"
+        )
         chunk = (
-            'export function start() {\n'
-            '  const args = process.argv.slice(2);\n'
-            '  const allowHttp = args.includes("--allow-http");\n'
-            '  let unsafeDisableAuth = false;\n'
-            '  for (const a of args) a === "--unsafe-disable-auth" ? unsafeDisableAuth = !0 : null;\n'
-            '  const isLocal = url.hostname === "localhost";\n'
-            '  if (url.protocol === "http:" && !isLocal && !allowHttp) process.exit(1);\n'
-            '  if (!unsafeDisableAuth) app.use("/mcp", authMw);\n'
-            '  const tok = process.env.REQ_API_KEY;\n'
-            '  if (!tok) process.exit(1);\n'
-            '}\n'
-        ).encode()
+            b'export function start() {\n'
+            b'  const args = process.argv.slice(2);\n'
+            b'  const allowHttp = args.includes("--allow-http");\n'
+            b'  let unsafeDisableAuth = false;\n'
+            b'  for (const a of args) a === "--unsafe-disable-auth" ? unsafeDisableAuth = !0 : null;\n'
+            b'  const isLocal = url.hostname === "localhost";\n'
+            b'  if (url.protocol === "http:" && !isLocal && !allowHttp) process.exit(1);\n'
+            b'  if (!unsafeDisableAuth) app.use("/mcp", authMw);\n'
+            b'  const tok = process.env.REQ_API_KEY;\n'
+            b'  if (!tok) process.exit(1);\n'
+            b'}\n'
+        )
         utils = (
-            'export function req() {\n'
-            '  const headers = {};\n'
-            '  if (process.env.OPT_PAT) headers["Authorization"] = "Bearer " + process.env.OPT_PAT;\n'
-            '  return headers;\n'
-            '}\n'
-        ).encode()
+            b'export function req() {\n'
+            b'  const headers = {};\n'
+            b'  if (process.env.OPT_PAT) headers["Authorization"] = "Bearer " + process.env.OPT_PAT;\n'
+            b'  return headers;\n'
+            b'}\n'
+        )
         result = self.local(
             archive(
                 manifest,

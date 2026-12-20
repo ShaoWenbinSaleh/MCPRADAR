@@ -1,12 +1,9 @@
 """Linux/QEMU disposable VM broker. Run separately on a dedicated runner host."""
 
 import argparse
-from contextlib import closing, contextmanager
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import platform
 import queue
 import re
@@ -20,18 +17,19 @@ import sys
 import tempfile
 import threading
 import time
+from contextlib import closing, contextmanager
+from datetime import UTC, datetime
+from pathlib import Path
 
-from .runtime import MAX_ARTIFACT, MAX_FRAME, LEASE_SECONDS
+from .runtime import LEASE_SECONDS, MAX_ARTIFACT, MAX_FRAME
+from .validation import require_json_type
 
 
 def _line(stream):
     raw = stream.readline(MAX_FRAME + 1)
     if not raw or len(raw) > MAX_FRAME or not raw.endswith(b"\n"):
         raise ValueError("missing or oversized frame")
-    obj = json.loads(raw)
-    if not isinstance(obj, dict):
-        raise ValueError("invalid frame")
-    return obj
+    return require_json_type(json.loads(raw), dict, "invalid frame")
 
 
 def _write(stream, obj):
@@ -209,10 +207,10 @@ def _reader(stream, events, label):
 def _grant_until(msg, run):
     if msg.get("runId") != run:
         raise ValueError("Unexpected run ID")
-    timestamp = datetime.fromisoformat(msg["grantExpiresAt"].replace("Z", "+00:00"))
+    timestamp = datetime.fromisoformat(msg["grantExpiresAt"])
     if timestamp.tzinfo is None:
         raise ValueError("Invalid grant time")
-    remaining = (timestamp - datetime.now(timezone.utc)).total_seconds()
+    remaining = (timestamp - datetime.now(UTC)).total_seconds()
     return time.monotonic() + max(0, min(remaining, LEASE_SECONDS))
 
 
@@ -369,7 +367,7 @@ def destruction_receipt(directory, run, *, record=False):
         if record:
             db.execute(
                 "INSERT OR IGNORE INTO destroyed VALUES(?,?)",
-                (run, datetime.now(timezone.utc).isoformat()),
+                (run, datetime.now(UTC).isoformat()),
             )
         found = db.execute("SELECT 1 FROM destroyed WHERE run=?", (run,)).fetchone()
     return bool(found)

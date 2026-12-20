@@ -6,7 +6,6 @@ from unittest.mock import patch
 
 from mcp_radar.native_languages import LANGUAGES, _grammar, analyze_language
 
-
 SOURCES = {
     ".go": """package main
 func config() {

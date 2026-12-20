@@ -7,14 +7,14 @@ import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import tarfile
 import tempfile
+from pathlib import Path
 from urllib.parse import quote, urlsplit
-from urllib.request import build_opener, HTTPRedirectHandler, Request
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 BLOB_LIMIT = 512 << 20
 PYPI_LIMIT = 32 << 20
@@ -57,9 +57,16 @@ def _pypi(target, output):
     _http(
         f"https://pypi.org/pypi/{quote(name)}{release}/json", "pypi.org", info, 8 << 20
     )
-    data = json.loads(info.getvalue())
-    package = data.get("info", {})
-    if re.sub(r"[-_.]+", "-", package.get("name", "")).lower() != name:
+    try:
+        data = json.loads(info.getvalue())
+    except (ValueError, RecursionError):
+        raise ValueError("Invalid PyPI release metadata") from None
+    if (not isinstance(data, dict) or not isinstance(data.get("info"), dict)
+            or not isinstance(data.get("urls"), list) or not data["urls"]):
+        raise ValueError("Invalid PyPI release metadata")
+    package = data["info"]
+    if (not isinstance(package.get("name"), str)
+            or re.sub(r"[-_.]+", "-", package["name"]).lower() != name):
         raise ValueError("Unexpected PyPI package identity")
     version = package.get("version")
     if (
@@ -69,17 +76,21 @@ def _pypi(target, output):
     ):
         raise ValueError("Unexpected PyPI release version")
     candidates = []
-    for file in data.get("urls", []):
-        label = file.get("filename", "")
+    for file in data["urls"]:
+        if (not isinstance(file, dict) or not isinstance(file.get("filename"), str)
+                or not file["filename"]):
+            raise ValueError("Invalid PyPI distribution metadata")
+        label = file["filename"]
         if (
             not file.get("yanked")
             and re.fullmatch(r"[\w.-]+", label)
-            and file.get("packagetype") in {"sdist", "bdist_wheel"}
+            and file.get("packagetype") in ("sdist", "bdist_wheel")
             and (filename is None or label == filename)
         ):
             candidates.append(file)
-    # Prefer the universal wheel; otherwise sdist; require explicit selection for platform wheels.
-    universal = [f for f in candidates if f["filename"].endswith("-none-any.whl")]
+    # Prefer a universal wheel, then an sdist. Ambiguous choices need a filename.
+    universal = [f for f in candidates if f["packagetype"] == "bdist_wheel"
+                 and f["filename"].endswith("-none-any.whl")]
     sdists = [f for f in candidates if f["packagetype"] == "sdist"]
     choices = candidates if filename else universal or sdists or candidates
     if len(choices) != 1:
@@ -87,9 +98,13 @@ def _pypi(target, output):
             "PyPI file selection ambiguous or unavailable; specify #filename"
         )
     chosen = choices[0]
+    if (not isinstance(chosen.get("url"), str) or not isinstance(chosen.get("digests"), dict)
+            or not isinstance(chosen["digests"].get("sha256"), str)
+            or not re.fullmatch("[0-9a-f]{64}", chosen["digests"]["sha256"])):
+        raise ValueError("Invalid PyPI distribution metadata")
     with output.open("wb") as dest:
         digest = _http(chosen["url"], "files.pythonhosted.org", dest, PYPI_LIMIT)
-    if digest != chosen.get("digests", {}).get("sha256"):
+    if digest != chosen["digests"]["sha256"]:
         raise ValueError("PyPI digest mismatch")
     return {
         "name": name,

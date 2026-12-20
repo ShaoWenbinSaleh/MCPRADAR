@@ -27,7 +27,7 @@ from .js_analysis import analyze_js, import_resolver
 from .mach_signature import verify_code_pages
 from .native_languages import LANGUAGES, analyze_language
 from .native_metadata import inspect_native
-from .npm import _indicators
+from .npm import _JS_FILES, _indicators
 from .oci_stream import (
     OCILayout,
     check_zip_directory,
@@ -36,6 +36,7 @@ from .oci_stream import (
     selected_member,
 )
 from .packed_sources import packed_js
+from .validation import require_json_type
 
 LIMIT = 128 << 20
 FILES = 5000
@@ -192,10 +193,7 @@ def _archive(data, *, total=LIMIT, allow_links=False):
 def _json(data):
     if len(data) > TEXT_LIMIT:
         raise ValueError("metadata exceeds budget")
-    obj = json.loads(data)
-    if not isinstance(obj, dict):
-        raise ValueError("expected object metadata")
-    return obj
+    return require_json_type(json.loads(data), dict, "expected object metadata")
 
 
 def _evidence(member, **location):
@@ -980,7 +978,8 @@ def _source(report, members, prefix=""):
     if details.get("testToolDeclarations"):
         details["toolScopeBasis"] = "Test paths and filenames are separated; other declarations are production candidates, with runtime reachability unknown."
     if not prefix and report["source"].get("kind") in {"pypi", "source"}:
-        from .install_conditions import collect as collect_js_conditions, collect_python_conditions
+        from .install_conditions import collect as collect_js_conditions
+        from .install_conditions import collect_python_conditions
 
         if py_trees:
             collect_python_conditions(report, py_trees)
@@ -992,14 +991,14 @@ def _source(report, members, prefix=""):
                 isinstance(e, dict)
                 and e.get("present")
                 and isinstance(e.get("member"), str)
-                and PurePosixPath(e["member"]).suffix.lower() in {".js", ".mjs", ".cjs"}
+                and PurePosixPath(e["member"]).suffix.lower() in _JS_FILES
                 for e in entries
             )
         ):
             js_members = {
                 PurePosixPath(k): memoryview(v)
                 for k, v in members.items()
-                if v is not None and PurePosixPath(k).suffix.lower() in {".js", ".mjs", ".cjs", ".ts", ".mts", ".cts"}
+                if v is not None and PurePosixPath(k).suffix.lower() in _JS_FILES
             }
             collect_js_conditions(report, js_members)
     details["languages"] = sorted(languages)
@@ -1009,20 +1008,27 @@ def _source(report, members, prefix=""):
     )
 
 
+def _distribution_identity(report, payload, family):
+    if len(payload) > TEXT_LIMIT:
+        raise ValueError("oversize distribution metadata")
+    msg = BytesParser().parsebytes(payload, headersonly=True)
+    if any(len(msg.get_all(field, [])) != 1 for field in ("Name", "Version")):
+        raise ValueError("missing or ambiguous package identity")
+    name, version = msg["Name"], msg["Version"]
+    if (not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", name)
+            or not isinstance(version, str) or not version.strip()):
+        raise ValueError("invalid package identity")
+    report["source"].update(name=name, version=version, format=family)
+    return msg
+
+
 def _wheel(report, members):
     info = [name for name in members if name.endswith(".dist-info/METADATA")]
     if len(info) != 1:
         raise ValueError("wheel must have exactly one METADATA")
     name = info[0]
     root = name.rsplit("/", 1)[0]
-    if len(members[name]) > TEXT_LIMIT:
-        raise ValueError("oversize METADATA")
-    msg = BytesParser().parsebytes(members[name], headersonly=True)
-    report["source"].update(
-        name=msg.get("Name"), version=msg.get("Version"), format="wheel"
-    )
-    if not msg.get("Name") or not msg.get("Version"):
-        raise ValueError("missing package identity")
+    msg = _distribution_identity(report, members[name], "wheel")
     report["details"]["dependencies"] = [
         m[0]
         for dep in msg.get_all("Requires-Dist", [])
@@ -1040,6 +1046,9 @@ def _wheel(report, members):
             if parser.has_section("console_scripts")
             else {}
         )
+    # Once verification starts, distinguish a rejected RECORD from a check
+    # that never ran because an earlier metadata step failed.
+    report["coverage"]["record_integrity"] = "failed"
     record = root + "/RECORD"
     if record not in members or len(members[record]) > TEXT_LIMIT:
         raise ValueError("missing or oversize wheel RECORD")
@@ -1071,13 +1080,12 @@ def _sdist(report, members):
     candidates = [n for n in members if PurePosixPath(n).name == "PKG-INFO"]
     if not candidates:
         raise ValueError("missing sdist PKG-INFO")
-    name = min(candidates, key=lambda n: (n.count("/"), n))
-    if len(members[name]) > TEXT_LIMIT:
-        raise ValueError("oversize PKG-INFO")
-    msg = BytesParser().parsebytes(members[name], headersonly=True)
-    report["source"].update(
-        name=msg.get("Name"), version=msg.get("Version"), format="sdist"
-    )
+    depth = min(n.count("/") for n in candidates)
+    roots = [n for n in candidates if n.count("/") == depth]
+    if len(roots) != 1:
+        raise ValueError("ambiguous sdist PKG-INFO")
+    name = roots[0]
+    _distribution_identity(report, members[name], "sdist")
     root = PurePosixPath(name).parent
     pyproject = (root / "pyproject.toml").as_posix()
     if pyproject in members:
@@ -1217,10 +1225,9 @@ def _oci(report, layout):
             if len(fs) > OCI_FILES:
                 raise ValueError("effective image exceeds file-count budget")
         cfg = config.get("config", {})
-        entry = cfg.get("Entrypoint") or []
-        cmd = cfg.get("Cmd") or []
-        if not isinstance(entry, list) or not isinstance(cmd, list):
-            raise ValueError("invalid OCI process configuration")
+        error = "invalid OCI process configuration"
+        entry = require_json_type(cfg.get("Entrypoint") or [], list, error)
+        cmd = require_json_type(cfg.get("Cmd") or [], list, error)
         selected = (entry or cmd or [None])[0]
         if selected is not None and not isinstance(selected, str):
             raise ValueError("invalid OCI executable name")
@@ -1371,7 +1378,7 @@ def _pe_libraries(data, offset, optsize, count):
         return []
     ranges = []
     for i in range(count):
-        virt_size, virt_addr, raw_size, raw_addr = struct.unpack_from(
+        _virt_size, virt_addr, raw_size, raw_addr = struct.unpack_from(
             "<IIII", data, opt + optsize + i * 40 + 8
         )
         if raw_addr + raw_size > len(data):
@@ -1723,8 +1730,7 @@ def _asar(report, data, prefix="", adjacent=None, *, budget, depth):
     external = []
     while pending:
         dirname, entries = pending.pop()
-        if not isinstance(entries, dict):
-            raise ValueError("invalid ASAR index")
+        require_json_type(entries, dict, "invalid ASAR index")
         for part, entry in entries.items():
             visited += 1
             if visited > FILES or part in {"", ".", ".."} or "/" in part:
@@ -1780,18 +1786,15 @@ def _configured_launches(report, server, members):
     config = server.get("mcp_config")
     if config is None:
         return
-    if not isinstance(config, dict) or not isinstance(
-        config.get("platform_overrides", {}), dict
-    ):
-        raise ValueError("invalid MCPB launch configuration")
-    overrides = config.get("platform_overrides", {})
+    error = "invalid MCPB launch configuration"
+    require_json_type(config, dict, error)
+    overrides = require_json_type(config.get("platform_overrides", {}), dict, error)
     if len(overrides) > 32:
         raise ValueError("excessive platform overrides")
     records = report["details"]["launchConfigurations"] = []
     complete = True
     for platform, override in [("default", {}), *overrides.items()]:
-        if not isinstance(override, dict):
-            raise ValueError("invalid platform override")
+        require_json_type(override, dict, "invalid platform override")
         cfg = {**config, **override}
         cmd, args = cfg.get("command"), cfg.get("args", [])
         candidate = None

@@ -55,6 +55,8 @@ The watchdog independently checks the grant's deadline and the control-pipe hear
 
 On an Apple Silicon development machine, compile a Mach-O from the same Go source file and build a tgz from the same npm fixture. The commands below only produce test inputs. Compute SHA-256 for both artifacts and configure the three profiles macos-stdio, macos-runtime and macos-npm. For the abnormal-exit branch, define another stdio profile for the same native artifact that pins `"arguments":["--early-exit"]` in the trusted configuration.
 
+The opt-in test also supports its default `tests/fixtures/owned_macos_fixture.py` when `MCP_RADAR_MAC_TEST_NATIVE` is unset. For that fixture use `"format":"python"` in both macos-stdio and macos-runtime and set `artifactSha256` to `c8f43e9edfb80ac02699a2568830520a1c1beb385106cb9832c6e7f7dc5c911b`. Verify the current file using `shasum -a 256 tests/fixtures/owned_macos_fixture.py`. The image seal must come from the actual prepared base VM. Historical native artifact and image digests below remain tied to their recorded observations.
+
 ```sh
 GOOS=darwin GOARCH=arm64 CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags='-s -w' -o /tmp/macos-radar-notes tests/fixtures/linux-vm-notes/main.go
 python tests/fixtures/linux-vm-notes/build.py /tmp/macos-radar-notes.tgz

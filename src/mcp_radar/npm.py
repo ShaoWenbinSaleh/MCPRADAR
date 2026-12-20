@@ -1,7 +1,5 @@
 """Inspect npm release bytes without installing dependencies or executing package code."""
 
-from . import __version__
-
 import base64
 import gzip
 import hashlib
@@ -12,12 +10,14 @@ import re
 import tarfile
 import zlib
 from pathlib import Path, PurePosixPath
-
-from .js_analysis import analyze_js, import_resolver, registration_fields
-from .install_conditions import collect as collect_install_conditions
 from urllib.error import URLError
 from urllib.parse import quote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from . import __version__
+from .install_conditions import collect as collect_install_conditions
+from .js_analysis import analyze_js, import_resolver, registration_fields
+from .validation import require_json_type
 
 _REGISTRY = "https://registry.npmjs.org"
 _DOWNLOAD_LIMIT = 32 * 1024 * 1024
@@ -260,8 +260,7 @@ def fetch_release(spec: str, *, with_metadata=False):
     metadata = json.loads(
         _download(f"{_REGISTRY}/{quote(name, safe='@')}/{requested}", 4 << 20)
     )
-    if not isinstance(metadata, dict):
-        raise ValueError("Invalid registry metadata")
+    require_json_type(metadata, dict, "Invalid registry metadata")
     version, dist = metadata.get("version"), metadata.get("dist")
     if (
         metadata.get("name") != name
@@ -288,15 +287,15 @@ def audit_npm(spec: str) -> dict:
         )
     source = {"kind": "npm", "input": Path(spec).name if local else spec}
     findings = []
-    coverage = dict(
-        acquisition="not_run",
-        archive="not_run",
-        manifest="not_run",
-        static_source="not_run",
-        package_integrity="not_run",
-        provenance="not_run",
-        runtime="not_run",
-    )
+    coverage = {
+        "acquisition": "not_run",
+        "archive": "not_run",
+        "manifest": "not_run",
+        "static_source": "not_run",
+        "package_integrity": "not_run",
+        "provenance": "not_run",
+        "runtime": "not_run",
+    }
     details = {
         "limitations": [
             "Static lexical indicators do not establish execution or reachability.",
@@ -304,7 +303,7 @@ def audit_npm(spec: str) -> dict:
             "Publisher provenance and runtime behavior were not verified.",
         ]
     }
-    report = dict(source=source, findings=findings, coverage=coverage, details=details)
+    report = {"source": source, "findings": findings, "coverage": coverage, "details": details}
     stage = "acquisition"
     try:
         if local:
@@ -346,16 +345,14 @@ def audit_npm(spec: str) -> dict:
         if not local and (manifest["name"], manifest["version"]) != (name, version):
             raise ValueError("Archive manifest identity differs from registry metadata")
         source.update(name=manifest["name"], version=manifest["version"])
-        scripts = manifest.get("scripts", {})
-        if not isinstance(scripts, dict):
-            raise ValueError("Invalid manifest scripts")
+        scripts = require_json_type(manifest.get("scripts", {}), dict, "Invalid manifest scripts")
         for event in _EVENTS:
             if event in scripts:
                 findings.append(
-                    dict(
-                        title=f"Declared npm lifecycle script: {event}",
-                        severity="informational" if event == "prepare" else "medium",
-                        evidence={
+                    {
+                        "title": f"Declared npm lifecycle script: {event}",
+                        "severity": "informational" if event == "prepare" else "medium",
+                        "evidence": {
                             "member": str(manifest_path),
                             "pointer": f"/scripts/{event}",
                             "phase": "prepare"
@@ -363,23 +360,21 @@ def audit_npm(spec: str) -> dict:
                             else "installation",
                             "layer": "declaration",
                         },
-                    )
+                    }
                 )
-        deps = manifest.get("dependencies", {})
-        if not isinstance(deps, dict):
-            raise ValueError("Invalid manifest dependencies")
+        deps = require_json_type(
+            manifest.get("dependencies", {}), dict, "Invalid manifest dependencies"
+        )
         details["dependencies"] = sorted(k for k in deps if re.fullmatch(_NAME, k))
         entries = manifest.get("bin", {})
         if isinstance(entries, str):
             entries = {manifest["name"].split("/")[-1]: entries}
-        if not isinstance(entries, dict):
-            raise ValueError("Invalid manifest bin")
+        require_json_type(entries, dict, "Invalid manifest bin")
         if "main" in manifest:
             entries = {**entries, "(main)": manifest["main"]}
         details["entrypoints"] = []
         for label, entry in entries.items():
-            if not isinstance(entry, str):
-                raise ValueError("Invalid manifest entry path")
+            require_json_type(entry, str, "Invalid manifest entry path")
             member = PurePosixPath("package") / entry
             present = member in members
             details["entrypoints"].append(
@@ -387,11 +382,11 @@ def audit_npm(spec: str) -> dict:
             )
             if not present:
                 findings.append(
-                    dict(
-                        title="Declared entry file was not found verbatim",
-                        severity="low",
-                        evidence={"member": str(manifest_path), "layer": "declaration"},
-                    )
+                    {
+                        "title": "Declared entry file was not found verbatim",
+                        "severity": "low",
+                        "evidence": {"member": str(manifest_path), "layer": "declaration"},
+                    }
                 )
         collect_install_conditions(report, members)
         coverage[stage] = "complete"
@@ -455,11 +450,11 @@ def audit_npm(spec: str) -> dict:
                 else:
                     capability = _CALLS.get(name, "environment_access")
                     findings.append(
-                        dict(
-                            title=f"Source indicator: {capability} ({name})",
-                            severity="informational",
-                            evidence=locator,
-                        )
+                        {
+                            "title": f"Source indicator: {capability} ({name})",
+                            "severity": "informational",
+                            "evidence": locator,
+                        }
                     )
         tools = _merge_tool_shapes(tools)
         if not tools:

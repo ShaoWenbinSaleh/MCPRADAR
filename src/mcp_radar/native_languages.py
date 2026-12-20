@@ -2,8 +2,9 @@
 
 import importlib
 import re
-from .build_identity import grammar_digest
 from functools import lru_cache
+
+from .build_identity import grammar_digest
 
 LANGUAGES = {".go": ("Go", "go"), ".rs": ("Rust", "rust"), ".swift": ("Swift", "swift")}
 _CALLS = {
@@ -181,11 +182,10 @@ def _go(nodes, member, budget):
         if n.type != "call_expression":
             continue
         called = _callee(n, "Go")
-        if called == "mcp.NewTool":
-            if name := _go_name(n):
-                tools.setdefault(
-                    n.start_byte, {"name": name, "evidence": _evidence(member, n)}
-                )
+        if called == "mcp.NewTool" and (name := _go_name(n)):
+            tools.setdefault(
+                n.start_byte, {"name": name, "evidence": _evidence(member, n)}
+            )
         if called.rsplit(".", 1)[-1] != "AddTool":
             continue
         args = _go_tool_args(n)

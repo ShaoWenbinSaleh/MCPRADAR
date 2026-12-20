@@ -1,20 +1,21 @@
 """Exercise E1/E2, F1/F2 and R2/R3 using a local service and signed fixture grants."""
 
-from contextlib import contextmanager
-from datetime import datetime, timedelta, timezone
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
-from pathlib import Path
-from queue import Queue, Empty
 import subprocess
 import threading
 import time
 import unittest
+from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from queue import Empty, Queue
 from unittest.mock import patch
 
-from mcp_radar.remote import observe_endpoint
 import test_workflow
+
+from mcp_radar.remote import observe_endpoint
 
 
 @contextmanager
@@ -209,7 +210,7 @@ class PlanContracts(unittest.TestCase):
         if not (self.root / "priv").exists():
             openssl("genrsa", "-out", "priv", "2048")
             openssl("pkey", "-in", "priv", "-pubout", "-out", "pub")
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         receipt = {
             "version": 1,
             "projectionSha256": scan["source"]["sha256"],

@@ -1,7 +1,7 @@
 """Join redacted configuration claims to explicit scan evidence within one deployment."""
 
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import urlsplit
 
 from .config import bound_grants
@@ -155,7 +155,7 @@ def _matches(server, scans):
 
 def _live_grants(grants):
     valid = []
-    at = datetime.now(timezone.utc)
+    at = datetime.now(UTC)
     for grant in grants:
         try:
             if (
@@ -446,8 +446,8 @@ def _assess_surfaces(anchor, scans):
                 _surface_reference(s) for s in [*artifacts, *observations]
             ],
             "limitations": [
-                "A shared subject groups user-selected evidence. An endpoint inventory "
-                "does not identify which binary the server or client executed."
+                ("A shared subject groups user-selected evidence. An endpoint inventory "
+                "does not identify which binary the server or client executed.")
             ],
         },
     }

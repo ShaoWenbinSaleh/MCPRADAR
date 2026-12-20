@@ -3,10 +3,10 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import tempfile
+from pathlib import Path
 
 from .workspace import Workspace, canonical, now
 

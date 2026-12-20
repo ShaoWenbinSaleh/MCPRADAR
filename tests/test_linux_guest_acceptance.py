@@ -1,14 +1,14 @@
 """End-to-end R1/D3 against a provisioned GNU/Linux VM with owned fixtures."""
 
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 CONNECTION = os.environ.get("MCP_RADAR_LINUX_ACCEPT_SOCKET")
 FIXTURE = Path(__file__).parent / "fixtures" / "linux-vm-notes"
@@ -45,7 +45,7 @@ class LinuxAcceptance(unittest.TestCase):
                     *map(str, args),
                 ]
                 result = subprocess.run(
-                    cmd, capture_output=True, text=True, timeout=510
+                    cmd, check=False, capture_output=True, text=True, timeout=510
                 )
                 self.assertIn(
                     result.returncode, (0, 3), result.stderr or result.stdout[:240]
@@ -72,7 +72,7 @@ class LinuxAcceptance(unittest.TestCase):
                         "ingest", kind, artifact, "--subject", "mcp-radar-owned-notes"
                     )["sourceId"]
                     expires = (
-                        datetime.now(timezone.utc) + timedelta(minutes=10)
+                        datetime.now(UTC) + timedelta(minutes=10)
                     ).isoformat()
                     profile = "notes-linux-" + name
                     grant = cli(

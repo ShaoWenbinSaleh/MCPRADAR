@@ -1,20 +1,21 @@
 """Run the actual installed-style workflow, including isolation and revision races."""
 
-from datetime import datetime, timedelta, timezone
 import io
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
 import tarfile
 import tempfile
 import time
 import unittest
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
-from mcp_radar.workspace import Workspace
-from mcp_radar.compare import uri_key
 from test_cli import example_endpoint
+
+from mcp_radar.compare import uri_key
+from mcp_radar.workspace import Workspace
 
 SRC = Path(__file__).resolve().parents[1] / "src"
 
@@ -30,6 +31,7 @@ class Workflow(unittest.TestCase):
     def cli(self, *args, expect=(0, 3)):
         run = subprocess.run(
             [sys.executable, "-m", "mcp_radar", "-w", str(self.dir), *map(str, args)],
+            check=False,
             env={**os.environ, "PYTHONPATH": str(SRC)},
             cwd=self.root,
             text=True,
@@ -145,7 +147,7 @@ class Workflow(unittest.TestCase):
                 ws.fence("test", new)
         p = self.archive("read", "1.0.0")
         src = self.cli("ingest", "npm", p)
-        future = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+        future = (datetime.now(UTC) + timedelta(minutes=10)).isoformat()
         grant = self.cli(
             "grant", src["sourceId"], "--profile", "notes", "--expires", future
         )
@@ -192,12 +194,11 @@ class Workflow(unittest.TestCase):
         ws.db.execute(
             "UPDATE jobs SET expires=? WHERE key='shared'", (time.time() - 1,)
         )
-        with ws.lease("shared") as replacement:
-            with ws.transaction():
-                with self.assertRaises(ValueError):
-                    ws.fence("shared", old)
-                ws.fence("shared", replacement)
-                ws.event("winner", {"token": replacement})
+        with ws.lease("shared") as replacement, ws.transaction():
+            with self.assertRaises(ValueError):
+                ws.fence("shared", old)
+            ws.fence("shared", replacement)
+            ws.event("winner", {"token": replacement})
         self.assertEqual(
             ws.db.execute(
                 "SELECT COUNT(*) FROM events WHERE operation='winner'"
@@ -228,7 +229,7 @@ class Workflow(unittest.TestCase):
             "--reason",
             "pending evidence",
         )
-        future = (datetime.now(timezone.utc) + timedelta(minutes=10)).isoformat()
+        future = (datetime.now(UTC) + timedelta(minutes=10)).isoformat()
         grant = self.cli(
             "grant", src["sourceId"], "--profile", "fixture", "--expires", future
         )

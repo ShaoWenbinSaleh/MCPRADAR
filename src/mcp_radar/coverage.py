@@ -17,10 +17,16 @@ def check_satisfied(report, check):
     return check == "provenance" and isinstance(proof, dict) and proof.get("status") == "absent"
 
 
+def required_checks(report):
+    coverage = report.get("coverage", {})
+    checks = set(report.get("requiredChecks", coverage))
+    # Older scans added these results after freezing the initial checklist.
+    checks.update({"serviceAttribution", "registry_release_identity"} & coverage.keys())
+    return checks
+
+
 def required_checks_satisfied(report, checks=None):
     if checks is None:
-        checks = set(report.get("requiredChecks", report["coverage"]))
-        # Older scans added these results after freezing the initial checklist.
-        checks.update({"serviceAttribution", "registry_release_identity"} & report["coverage"].keys())
+        checks = required_checks(report)
     return (any(report["coverage"].get(k) == "complete" for k in checks)
             and all(check_satisfied(report, k) for k in checks))

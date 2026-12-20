@@ -249,6 +249,48 @@ class EnvironmentTest(unittest.TestCase):
 
 
 class EnvironmentRoundTwoTest(unittest.TestCase):
+    def test_fallbacks_rebindings_and_shadowed_parameters(self):
+        for code in (
+            "const token = process.env.KEY || getDefault(); if (!token) process.exit(1);",
+            "const token = process.env.KEY ?? options.key; if (!token) process.exit(1);",
+            "let token = process.env.KEY; token = other; if (!token) process.exit(1);",
+            "let token = process.env.KEY; token ||= other; if (!token) process.exit(1);",
+            "let token = process.env.KEY; if (useLocal) { token = other; } if (!token) process.exit(1);",
+            "const token = process.env.KEY; function f(token) { if (!token) process.exit(1); }",
+            "const token = process.env.KEY; function f({token}) { if (!token) process.exit(1); }",
+            "const token = process.env.KEY; const f = token => { if (!token) process.exit(1); };",
+            "function f(token=process.env.KEY) {} function g() { if (!token) process.exit(1); }",
+        ):
+            with self.subTest(code=code):
+                result = audit({"package/dist/index.js": code})
+                self.assertFalse(result.get("conditions"))
+                row, = result["details"]["credentialRequirements"]
+                self.assertEqual(row["requirement"], "unconfirmed")
+
+    def test_inner_bindings_do_not_hide_outer_guard(self):
+        for inner in ("function f() { const token = other; }",
+                      "function f(token = other) { token = read(); }",
+                      "function f(token = process.env.OTHER) { return token; }"):
+            with self.subTest(inner=inner):
+                code = f"const token = process.env.KEY; {inner} if (!token) process.exit(1);"
+                result = audit({"package/dist/index.js": code})
+                self.assertEqual(result["conditions"], ["Set KEY in the environment to pass the startup check."])
+
+    def test_guards_use_preceding_assignment(self):
+        code = ("let token = process.env.FIRST; if (!token) process.exit(1);"
+                "token = process.env.SECOND; if (!token) process.exit(1);")
+        rows = audit({"package/dist/index.js": code})["details"]["credentialRequirements"]
+        self.assertEqual({r["variable"]: r["requirement"] for r in rows},
+                         {"FIRST": "required", "SECOND": "required"})
+
+    def test_bracket_alternatives_are_preserved_for_both_guard_forms(self):
+        for guard in ("if (!key) process.exit(1);", "key || process.exit(1);"):
+            code = 'const key = process.env.KEY || process.env["OTHER"]; ' + guard
+            result = audit({"package/dist/index.js": code})
+            self.assertIn("KEY or OTHER", result["conditions"][0])
+            rows = result["details"]["credentialRequirements"]
+            self.assertEqual([r["anyOf"] for r in rows], [["KEY", "OTHER"]] * 2)
+
     def test_direct_bracket_guard(self):
         code = 'if (!process.env["SERVICE_TOKEN"]) { process.exit(1); }'
         self.assertEqual(audit({"package/dist/index.js": code})["conditions"],

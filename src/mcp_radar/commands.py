@@ -227,7 +227,7 @@ def run_observation(ws, src, args):
         )
     if src["kind"] != "endpoint":
         raise ValueError("HTTP observation requires an endpoint source")
-    from .auth import login, load_credential
+    from .auth import load_credential, login
     from .remote import observe_endpoint
 
     url = src["metadata"]["url"]
@@ -285,14 +285,14 @@ def dispatch(ws, args):
             )
         ]
         reports = [
-            dict(reportId=r, revision=n)
+            {"reportId": r, "revision": n}
             for r, n in ws.db.execute(
                 "SELECT id,MAX(revision) FROM reports GROUP BY id ORDER BY MAX(rowid) DESC LIMIT ?",
                 (args.limit,),
             )
         ]
         runs = [
-            dict(runId=run, status=state)
+            {"runId": run, "status": state}
             for run, state in ws.db.execute(
                 "SELECT run,status FROM (SELECT json_extract(data,'$.runId') run, "
                 "json_extract(data,'$.status') status, seq, "

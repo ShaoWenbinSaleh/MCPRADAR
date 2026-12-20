@@ -3,9 +3,9 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import socket
 import sys
+from pathlib import Path
 
 if sys.argv[1:2] == ["--owned-read"]:
     content = Path("fixture-input.bin").read_bytes()

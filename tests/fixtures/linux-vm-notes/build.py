@@ -2,9 +2,9 @@
 
 import gzip
 import io
-from pathlib import Path
 import sys
 import tarfile
+from pathlib import Path
 
 
 def pack(output):

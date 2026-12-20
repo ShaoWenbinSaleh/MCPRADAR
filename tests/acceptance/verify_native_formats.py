@@ -3,11 +3,10 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
-
+from pathlib import Path
 
 from mcp_radar import __version__
 
@@ -15,6 +14,7 @@ from mcp_radar import __version__
 def audit(path):
     proc = subprocess.run(
         [sys.executable, "-m", "mcp_radar", "audit", "--kind", "binary", str(path)],
+        check=False,
         capture_output=True,
         text=True,
         timeout=200,

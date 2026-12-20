@@ -7,15 +7,15 @@ come from the locally installed npm distribution, never from the target package.
 from __future__ import annotations
 
 import base64
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import subprocess
 import tempfile
+from datetime import UTC, datetime
+from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, build_opener
@@ -85,6 +85,7 @@ def _node(message):
         try:
             result = subprocess.run(
                 [node, "-e", _HELPER, str(Path(npm).resolve())],
+                check=False,
                 input=json.dumps(message),
                 text=True,
                 capture_output=True,
@@ -114,7 +115,7 @@ def _fetch(url, host):
 
 def _capture_tuf():
     seed = _node({"mode": "seed"}).get("version")
-    if not isinstance(seed, int):
+    if type(seed) is not int or seed < 1:
         raise ValueError("Missing trusted bootstrap")
 
     def fetch(part):
@@ -180,7 +181,7 @@ def _repository(repo):
 
 def capture(metadata: dict) -> dict:
     """Fetch registry-declared attestations and a public-root chain for replay."""
-    now = datetime.now(timezone.utc).isoformat()
+    now = datetime.now(UTC).isoformat()
     result = {
         "capturedAt": now,
         "declaredRepository": _repository(metadata.get("repository")),

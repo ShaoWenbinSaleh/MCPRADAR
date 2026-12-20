@@ -4,13 +4,18 @@ build-backend = "uv_build"
 
 [project]
 name = "mcp-radar"
-version = "0.3.6"
+version = "0.3.7b1"
 description = "Independent MCP security auditing across artifacts, transports and deployments"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/ShaoWenbinSaleh/MCPRADAR"
+Issues = "https://github.com/ShaoWenbinSaleh/MCPRADAR/issues"
+Releases = "https://github.com/ShaoWenbinSaleh/MCPRADAR/releases"
 
 [project.optional-dependencies]
 auth = ["keyring>=25,<27"]

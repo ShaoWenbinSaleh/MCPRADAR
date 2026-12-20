@@ -2,7 +2,6 @@
 
 import json
 import os
-from pathlib import Path
 import secrets
 import socket
 import subprocess
@@ -10,7 +9,8 @@ import sys
 import tempfile
 import time
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 SOCKET = os.environ.get("MCP_RADAR_LINUX_CANCEL_SOCKET")
 
@@ -30,9 +30,10 @@ class RealShutdown(unittest.TestCase):
                 root = Path(tmp) / cause
                 argv = [sys.executable, "-m", "mcp_radar", "-w", str(root)]
 
-                def cli(*args):
+                def cli(*args, argv=argv):
                     p = subprocess.run(
                         argv + list(map(str, args)),
+                        check=False,
                         capture_output=True,
                         text=True,
                         timeout=35,
@@ -70,7 +71,7 @@ class RealShutdown(unittest.TestCase):
                     self.assertTrue(receipt["destroyed"])
                     evidence[cause] = {"receipt": receipt, "startSent": False}
                     continue
-                expiry = (datetime.now(timezone.utc) + timedelta(minutes=5)).isoformat()
+                expiry = (datetime.now(UTC) + timedelta(minutes=5)).isoformat()
                 grant = cli(
                     "grant",
                     src["sourceId"],

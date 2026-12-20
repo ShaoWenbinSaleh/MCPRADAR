@@ -3,7 +3,6 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import selectors
 import stat
@@ -11,15 +10,17 @@ import subprocess
 import tarfile
 import tempfile
 import time
+from pathlib import Path
 
 from .remote import (
-    DiscoveryClient,
     LISTS,
     MAX_RESPONSE,
-    ObservationError,
     VERSIONS,
+    DiscoveryClient,
+    ObservationError,
     _list_objects,
 )
+from .validation import require_json_type
 
 
 class GuestStdio:
@@ -169,14 +170,11 @@ def _npm_entry(artifact, destination, name):
         if meta.get("name") == name
         else None
     )
-    if not isinstance(value, str):
-        raise ValueError("Missing approved fixture entry")
+    require_json_type(value, str, "Missing approved fixture entry")
     value = value.removeprefix("./")
     if "package/" + value not in seen:
         raise ValueError("Missing approved fixture member")
-    hooks = meta.get("scripts", {})
-    if not isinstance(hooks, dict):
-        raise ValueError("Invalid npm lifecycle declaration")
+    hooks = require_json_type(meta.get("scripts", {}), dict, "Invalid npm lifecycle declaration")
     return destination / value, sorted(
         set(hooks) & {"preinstall", "install", "postinstall", "prepare"}
     )

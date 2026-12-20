@@ -8,13 +8,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from mcp_radar.compare import compare_reports
+from test_artifacts import asar, tar, zip_bytes
+
 from mcp_radar.acquisition import acquire
 from mcp_radar.artifacts import audit_artifact
+from mcp_radar.compare import compare_reports
 from mcp_radar.js_analysis import analyze_js
-from mcp_radar.pipeline import ingest, inspect_source, build_scan
+from mcp_radar.pipeline import build_scan, ingest, inspect_source
 from mcp_radar.workspace import Workspace
-from test_artifacts import asar, tar, zip_bytes
 
 
 class FormatAcceptance(unittest.TestCase):

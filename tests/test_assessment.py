@@ -1,7 +1,8 @@
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from datetime import UTC
+from pathlib import Path
 
 from mcp_radar.assessment import assess
 from mcp_radar.config import audit_config
@@ -273,7 +274,7 @@ class DeploymentAssessment(unittest.TestCase):
             assess(static, [observed])
 
     def test_signed_grant_findings_rechecked_on_assessment(self):
-        from datetime import datetime, timedelta, timezone
+        from datetime import datetime, timedelta
 
         release = scan(
             "ep",
@@ -297,11 +298,11 @@ class DeploymentAssessment(unittest.TestCase):
             "server": "notes",
             "receiptSha256": "d" * 64,
             "deploymentBinding": binding,
-            "issuedAt": (datetime.now(timezone.utc) - timedelta(minutes=3)).isoformat(),
+            "issuedAt": (datetime.now(UTC) - timedelta(minutes=3)).isoformat(),
             "access": "write",
             "scope": "*",
             "expiresAt": (
-                datetime.now(timezone.utc) + timedelta(minutes=30)
+                datetime.now(UTC) + timedelta(minutes=30)
             ).isoformat(),
         }
         server["verifiedGrants"] = [receipt]
@@ -319,8 +320,9 @@ class DeploymentAssessment(unittest.TestCase):
         result = assess(c, [release])
         self.assertEqual(result["action"], "adjust_configuration")
         from copy import deepcopy
-        from mcp_radar.config import refresh_config_receipts
+
         from mcp_radar.assessment import link_change_grants
+        from mcp_radar.config import refresh_config_receipts
 
         legacy = deepcopy(c)
         del legacy["details"]["servers"][0]["receiptBinding"]
@@ -336,7 +338,7 @@ class DeploymentAssessment(unittest.TestCase):
         self.assertEqual(refreshed["details"]["unboundReceiptServers"], ["notes"])
         self.assertEqual(refreshed["details"]["effectiveAuthorization"], "unknown")
 
-        release.update(observedAt=datetime.now(timezone.utc).isoformat())
+        release.update(observedAt=datetime.now(UTC).isoformat())
         c.update(revision=1)
         receipt.update(tool="vm_echo")
         change = {"old": [{"kind": "tools", "key": "vm_echo"}], "new": []}
@@ -349,7 +351,7 @@ class DeploymentAssessment(unittest.TestCase):
         link_change_grants(comparison, release, release, c, "notes")
         self.assertEqual(change["priorDeploymentScope"]["status"], "unknown")
         receipt["expiresAt"] = (
-            datetime.now(timezone.utc) - timedelta(minutes=5)
+            datetime.now(UTC) - timedelta(minutes=5)
         ).isoformat()
         expired = assess(c, [release])
         self.assertEqual(

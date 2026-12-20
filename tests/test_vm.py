@@ -1,12 +1,12 @@
 import hashlib
 import json
 import os
-from pathlib import Path
 import socket
 import tempfile
 import threading
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from unittest.mock import patch
 
 from mcp_radar import vm_broker
@@ -212,7 +212,7 @@ class VMTests(unittest.TestCase):
                     "revoked": False,
                     "mode": "stdio",
                     "expiresAt": (
-                        datetime.now(timezone.utc) + timedelta(minutes=10)
+                        datetime.now(UTC) + timedelta(minutes=10)
                     ).isoformat(),
                 }
                 with (

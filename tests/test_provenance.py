@@ -8,6 +8,17 @@ from mcp_radar import provenance as p
 
 
 class ProvenanceTest(unittest.TestCase):
+    def test_invalid_bootstrap_version_stops_before_fetch(self):
+        with patch.object(p, "_fetch") as fetch:
+            for version in (None, True, 0, -1, "1"):
+                with (
+                    self.subTest(version=version),
+                    patch.object(p, "_node", return_value={"version": version}),
+                    self.assertRaisesRegex(ValueError, "Missing trusted bootstrap"),
+                ):
+                    p._capture_tuf()
+            fetch.assert_not_called()
+
     def setUp(self):
         self.artifact = b"archive bytes"
         self.repo = "https://github.com/example/project"

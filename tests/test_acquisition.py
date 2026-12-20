@@ -1,16 +1,45 @@
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from mcp_radar.acquisition import acquire
 
 
 class AcquireTest(unittest.TestCase):
+    def test_malformed_pypi_metadata_preserves_existing_output(self):
+        self.output.write_bytes(b"existing")
+        info = {"name": "notes", "version": "1"}
+        for data in ([], {"info": None, "urls": []}, {"info": info, "urls": None},
+                     {"info": info, "urls": [None]}, {"info": info, "urls": [
+                         {"filename": "notes-1-py3-none-any.whl", "packagetype": "bdist_wheel"}
+                     ]}):
+            def http(url, host, dest, limit, value=data):
+                dest.write(json.dumps(value).encode())
+
+            with self.subTest(data=data), patch("mcp_radar.acquisition._http", side_effect=http):
+                with self.assertRaisesRegex(ValueError, "PyPI"):
+                    acquire("pypi", "notes", self.output)
+                self.assertEqual(self.output.read_bytes(), b"existing")
+
+    def test_directory_snapshot_records_skipped_directories(self):
+        from mcp_radar.pipeline import directory_snapshot
+
+        source = self.root / "source"
+        source.mkdir()
+        (source / "loop").symlink_to(source, target_is_directory=True)
+        (source / ".env").mkdir()
+        (source / ".env" / "hidden").write_bytes(b"private")
+        (source / "main.py").write_text("pass")
+        meta = directory_snapshot(source, self.output, "git", workspace=self.root / "workspace")
+        self.assertEqual(meta["omittedMembers"], [".env", "loop"])
+        with tarfile.open(self.output) as archive:
+            self.assertEqual(archive.getnames(), ["main.py"])
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

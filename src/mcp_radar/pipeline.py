@@ -5,21 +5,21 @@ import hashlib
 import json
 import os
 import re
-from pathlib import Path
 import stat
 import tarfile
 import tempfile
+from pathlib import Path
 from urllib.parse import urlsplit
 
-from .build_identity import scanner_digest
+from . import provenance
 from .acquisition import acquire
-from .compare import object_inventory, name_collisions
+from .build_identity import scanner_digest
+from .compare import name_collisions, object_inventory
 from .config import audit_config, refresh_config_receipts
 from .isolation import inspect_file
-from .npm import fetch_release, _verify_sri, _SPEC
+from .npm import _SPEC, _verify_sri, fetch_release
 from .remote import _endpoint
 from .report import first_report
-from . import provenance
 from .workspace import canonical, stable_id
 
 KINDS = ("git", "npm", "pypi", "oci", "extension", "binary", "endpoint", "config")
@@ -49,10 +49,22 @@ def directory_snapshot(directory, destination, kind, *, workspace, asar=None):
     total = count = 0
     omitted = []
 
+    def failed(exc):
+        raise exc
+
+    def member_name(path):
+        name = path.relative_to(directory).as_posix()
+        return "app.asar.unpacked/" + name if asar else name
+
+    def omit(path):
+        if count + len(omitted) >= 10000:
+            raise ValueError("Directory exceeds entry budget")
+        omitted.append(member_name(path))
+
     def add_file(archive, path, name):
         nonlocal total, count
         count += 1
-        if count > 10000:
+        if count + len(omitted) > 10000:
             raise ValueError("Directory exceeds entry budget")
         flags = (
             os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
@@ -74,38 +86,34 @@ def directory_snapshot(directory, destination, kind, *, workspace, asar=None):
     with (
         destination.open("wb") as raw,
         gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as gz,
+        tarfile.open(fileobj=gz, mode="w|") as archive,
     ):
-        with tarfile.open(fileobj=gz, mode="w|") as archive:
-            if asar:
-                add_file(archive, asar, "app.asar")
-            for base, dirs, files in os.walk(directory):
-                dirs[:] = sorted(
-                    d
-                    for d in dirs
-                    if d
-                    not in {
-                        ".git",
-                        ".venv",
-                        "__pycache__",
-                        *(() if asar else ("node_modules",)),
-                        ".mcp-radar",
-                    }
-                    and (Path(base) / d).resolve() != workspace.resolve()
-                    and not (Path(base) / d / "radar.sqlite3").is_file()
-                )
-                for filename in sorted(files):
-                    path = Path(base, filename)
-                    name = path.relative_to(directory).as_posix()
-                    if asar:
-                        name = "app.asar.unpacked/" + name
-                    if (
-                        path.is_symlink()
-                        or filename == ".env"
-                        or filename.startswith(".env.")
-                    ):
-                        omitted.append(name)
-                        continue
-                    add_file(archive, path, name)
+        if asar:
+            add_file(archive, asar, "app.asar")
+        excluded = {".git", ".venv", "__pycache__", ".mcp-radar"}
+        if not asar:
+            excluded.add("node_modules")
+        for base, dirs, files in os.walk(directory, onerror=failed):
+            descend = []
+            for d in sorted(dirs):
+                path = Path(base, d)
+                if d in excluded:
+                    continue
+                if path.is_symlink() or d == ".env" or d.startswith(".env."):
+                    omit(path)
+                elif path.resolve() != workspace.resolve() and not (path / "radar.sqlite3").is_file():
+                    descend.append(d)
+            dirs[:] = descend
+            for filename in sorted(files):
+                path = Path(base, filename)
+                if (
+                    path.is_symlink()
+                    or filename == ".env"
+                    or filename.startswith(".env.")
+                ):
+                    omit(path)
+                    continue
+                add_file(archive, path, member_name(path))
     return {
         "name": asar.name if asar else directory.name,
         "filename": "snapshot.asarset" if asar else "snapshot.tar.gz",

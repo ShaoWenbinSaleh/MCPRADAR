@@ -84,6 +84,21 @@ class ArtifactTest(unittest.TestCase):
             self.assertNotIn("TEST_SENTINEL_SECRET", json.dumps(r))
             self.assertTrue(any("open" in i["title"] for i in r["findings"]))
 
+    def test_mixed_source_entrypoints_preserve_both_credential_sets(self):
+        for suffix in ("js", "ts"):
+            with self.subTest(suffix=suffix):
+                result = self.audit("git", "mixed.tgz", tar({
+                    "package.json": json.dumps({"bin": {"js": "start." + suffix}}).encode(),
+                    "start." + suffix: b'if (!process.env.JS_TOKEN) process.exit(1);',
+                    "pyproject.toml": b'[project.scripts]\npy="notes:main"',
+                    "notes.py": b'import os\nkey = os.environ["PY_TOKEN"]',
+                }))
+                self.assertEqual(result["coverage"]["format_analysis"], "complete")
+                creds = result["details"]["credentialRequirements"]
+                self.assertEqual({row["variable"]: row["requirement"] for row in creds},
+                                 {"PY_TOKEN": "required", "JS_TOKEN": "required"})
+                self.assertEqual(len(result["conditions"]), 2)
+
     def test_test_tools_have_separate_inventory_even_with_same_name(self):
         source = b'@mcp.tool()\ndef read():\n return open("x")'
         result = self.audit("git", "repo.tgz", tar({"src/a.py": source, "tests/a.py": source}))
@@ -126,6 +141,19 @@ class ArtifactTest(unittest.TestCase):
         files["notes.py"] += b"changed"
         r = self.audit("wheel", "notes.whl", zip_bytes(files))
         self.assertEqual(r["coverage"]["format_analysis"], "failed")
+        self.assertEqual(r["coverage"]["record_integrity"], "failed")
+
+    def test_distribution_identity_must_be_unambiguous(self):
+        for files in [
+            {"notes/PKG-INFO": b"Name: notes\n"},
+            {"notes/PKG-INFO": b"Name: notes\nName: other\nVersion: 1\n"},
+            {"a/PKG-INFO": b"Name: a\nVersion: 1\n", "b/PKG-INFO": b"Name: b\nVersion: 1\n"},
+            {"notes-1.dist-info/METADATA": b"Name: a\nVersion: 1\nVersion: 2\n"},
+        ]:
+            with self.subTest(files=files):
+                result = self.audit("pypi", "bad.zip", zip_bytes(files))
+                self.assertEqual(result["coverage"]["format_analysis"], "failed")
+                self.assertNotIn("name", result["source"])
 
     def test_sdist_build_metadata(self):
         files = {

@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
-from pathlib import Path, PurePosixPath
 import re
+from datetime import UTC, datetime
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
+
+from .validation import require_json_type
 
 MAX_CONFIG = 4 << 20
 ENV = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,127}\Z")
@@ -43,8 +45,7 @@ def _strict_json(data):
 
 def receipt_message(document, configuration):
     """Bytes an independent v2 policy issuer signs. Never persist this message."""
-    if not isinstance(configuration, dict):
-        raise ValueError("Receipt v2 requires the original configuration")
+    require_json_type(configuration, dict, "Receipt v2 requires the original configuration")
     return json.dumps(
         ["mcp-radar/deployment-receipt/v2", document, configuration],
         ensure_ascii=False,
@@ -371,8 +372,7 @@ def audit_config(
     }.get(file.name)
     if not client and file.name == "mcp.json":
         client = {".cursor": "cursor", ".vscode": "vscode"}.get(file.parent.name)
-    if not isinstance(document, dict):
-        raise ValueError("Expected a JSON object")
+    require_json_type(document, dict, "Expected a JSON object")
     key = next((k for k in ("mcpServers", "servers") if k in document), None)
     if key is None and isinstance(document.get("mcp"), dict):
         document = document["mcp"]
@@ -524,9 +524,9 @@ def apply_receipt(
     Detached signature: openssl dgst -sha256 -sign <admin key> <JSON bytes>.
     The unsigned configuration cannot designate either key or receipt.
     """
-    from copy import deepcopy
     import subprocess
     import tempfile
+    from copy import deepcopy
 
     def bounded(path, max_bytes):
         with Path(path).open("rb") as stream:
@@ -577,7 +577,7 @@ def apply_receipt(
     try:
         start = datetime.fromisoformat(doc["issuedAt"])
         end = datetime.fromisoformat(doc["expiresAt"])
-        if not start <= datetime.now(timezone.utc) < end:
+        if not start <= datetime.now(UTC) < end:
             raise ValueError
     except (KeyError, ValueError, TypeError):
         raise ValueError("Receipt is expired or outside its validity window") from None
@@ -595,8 +595,7 @@ def apply_receipt(
         maps = [entries for entries in candidates if isinstance(entries, dict)]
         configured = maps[0] if len(maps) == 1 else {}
     for grant in grants:
-        if not isinstance(grant, dict):
-            raise ValueError("Invalid receipt grant")
+        require_json_type(grant, dict, "Invalid receipt grant")
         server = grant.get("server")
         tool = grant.get("tool")
         subject = grant.get("principal")
@@ -702,7 +701,7 @@ def bound_grants(server):
 def refresh_config_receipts(report):
     """Reinspect saved configuration blobs under today's binding and time rules."""
     details = report["details"]
-    current = datetime.now(timezone.utc)
+    current = datetime.now(UTC)
     expired, unbound = set(), set()
     remaining = []
     for server in details["servers"]:

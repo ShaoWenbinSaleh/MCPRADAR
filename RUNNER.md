@@ -43,6 +43,8 @@ For D3, add a second host profile with mode `runtime` bound to the same owned fi
 
 The opt-in acceptance case in tests/test_vm_real.py uses tests/fixtures/owned_vm_fixture.py. Provision matching host profiles named linux-stdio and linux-runtime, guest workflow owned-file-write, runtimeFiles ["observed.txt"] and runtimeArgv ["/usr/bin/python3","-I","{artifact}","--owned-workflow"]. Set MCP_RADAR_VM_TEST_SOCKET to the private live socket and run the test using unittest discovery. Ordinary tests use inert byte fixtures or simulated devices.
 
+For the current Python fixture, set `artifactSha256` to `25724a942650610c2ec69fd7d88b5ef7ca36b3486296b649b6ccac3181d27cd3` in both host profiles and the corresponding guest allowlist. Verify it with `shasum -a 256 tests/fixtures/owned_vm_fixture.py` before provisioning. Install the current wheel in the guest so the supervisor also has the shared validation module, then seal the prepared image and use its actual SHA-256 for `imageSha256` in both host profiles. The historical acceptance report below refers to the earlier fixture and image.
+
 ## Recorded Linux acceptance
 
 Two disposable Debian 13 ARM64 guests ran on a macOS ARM64 host with QEMU 11.1.4 in TCG mode. Both used the repository fixture with SHA-256 `269fb953a357da6d79d323c41848bdd9ce84947991094b2c9d37c13ab1bf5222`. The stdio observation enumerated `vm_echo` on MCP 2025-11-25. The runtime observation recorded exit 0 and a newly created `observed.txt` with SHA-256 `b396f42d0c3ea10eb1e631512097b9860126954eba721d0a7f0f79895383ab64`. Both receipts confirm teardown. [Stdio report](examples/v0.2/linux-vm-stdio.json) · [Runtime report](examples/v0.2/linux-vm-runtime.json) · [Reconciled destruction receipts](examples/v0.2/linux-vm-receipts.json)

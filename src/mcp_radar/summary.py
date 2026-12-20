@@ -5,7 +5,10 @@ stored JSON, its digests or comparisons. Every statement it makes is a restateme
 field in the report, so the JSON remains the source of truth for evidence locations.
 """
 
+import re
 from collections import Counter
+
+from .coverage import check_satisfied, required_checks
 
 ACTIONS = {
     "review_current": (
@@ -44,6 +47,10 @@ def _subject(report):
     kind = source.get("kind", report.get("sourceKind", "?"))
     if report.get("observation") == "comparison":
         return "comparison", f"{report.get('baseline')} -> {report.get('candidate')}"
+    if kind == "deployment":
+        return "deployment assessment", source.get("configReport", "?")
+    if kind == "surface_assessment":
+        return "surface assessment", source.get("staticReport", "?")
     if kind == "url":
         return "remote endpoint", source.get("url", "?")
     if kind == "config":
@@ -99,9 +106,9 @@ def _incomplete(report):
     rows = []
     details = report.get("details", {})
     errors = details.get("errors", {}) if isinstance(details.get("errors"), dict) else {}
-    for check in report.get("requiredChecks", []):
+    for check in sorted(required_checks(report)):
         state = report.get("coverage", {}).get(check)
-        if state in ("complete", "not_applicable"):
+        if check_satisfied(report, check):
             continue
         note = ""
         if check in errors and isinstance(errors[check], dict):
@@ -109,6 +116,10 @@ def _incomplete(report):
             note = err.get("reason", "")
             if err.get("httpStatus"):
                 note += f" (HTTP {err['httpStatus']})"
+        elif state == "not_applicable":
+            note = "no reason recorded"
+        elif state == "failed" and isinstance(details.get("error"), str):
+            note = details["error"]
         elif check in INHERENTLY_PARTIAL and state == "partial":
             note = "expected: static analysis does not prove reachability"
         elif isinstance(details.get("error"), dict) and details["error"].get("stage") == check:
@@ -132,20 +143,30 @@ def summarize(report):
     findings = report.get("findings", [])
     details = report.get("details", {})
     creds = {"required": [], "optional": [], "unconfirmed": []}
+    groups = set()
     for row in details.get("credentialRequirements", []):
         if isinstance(row, dict) and row.get("requirement") in creds:
-            creds[row["requirement"]].append(row.get("variable"))
+            label = row["variable"]
+            if row.get("anyOf"):
+                group = frozenset(row["anyOf"])
+                if group in groups:
+                    continue
+                groups.add(group)
+                label = "(" + " or ".join(row["anyOf"]) + ")"
+            creds[row["requirement"]].append(label)
     servers = []
     for s in details.get("servers", []):
         hint = s.get("sourceHint") or {}
         target = hint.get("name") or ""
-        if hint.get("kind") and target:
+        if hint.get("kind") == "oci" and target:
+            target = f"oci:{target}"
+        elif hint.get("kind") and target:
             pin = hint.get("version") or hint.get("tag") or "unpinned"
             target = f"{hint['kind']}:{target}@{pin}"
         servers.append(
             {
-                "name": s.get("name"),
-                "launcher": s.get("launcher") or s.get("transport"),
+                "name": s.get("name") or s.get("server", "?"),
+                "launcher": s.get("launcher") or s.get("transport") or s.get("state", "unknown"),
                 "target": target,
                 "env": s.get("environmentNames", []),
             }
@@ -183,6 +204,10 @@ def summarize(report):
         "changes": len(details.get("changes", []))
         if report.get("observation") == "comparison"
         else None,
+        "metadataChanges": [row["field"] for row in details.get("metadataChanges", [])],
+        "installationChanges": [f"{row['key']} ({row['state']})"
+                                for row in details.get("installationChanges", [])],
+        "incomparableFields": details.get("incomparableFields", []),
         "reportId": report.get("reportId"),
     }
 
@@ -190,7 +215,7 @@ def summarize(report):
 def _section(lines, title, items):
     if not items:
         return
-    lines.append(f"\n{title}")
+    lines.extend(["", title])
     for item in items[:LIMIT]:
         lines.append(f"  - {item}")
     if len(items) > LIMIT:
@@ -199,15 +224,20 @@ def _section(lines, title, items):
 
 def text_summary(report):
     s = summarize(report)
+    aggregate = s["kind"] in ("comparison", "deployment assessment", "surface assessment")
     lines = [
         f"MCPRADAR  {s['kind']}: {s['subject']}",
-        f"Pinned:   {s['digest']}" if s["kind"] not in ("comparison", "remote endpoint") else "",
+        f"Pinned:   {s['digest']}" if not aggregate and s["kind"] != "remote endpoint" else "",
         f"Verdict:  {s['verdict']} - {s['meaning']}",
     ]
     lines = [line for line in lines if line]
-    if s["changes"] is not None:
-        lines.append(f"Changes:  {s['changes']} object(s) differ between the two reports")
-    if s["kind"] != "client configuration" and s["kind"] != "comparison":
+    if s["incomparableFields"]:
+        _section(lines, "Cannot compare these observations because of:", s["incomparableFields"])
+    elif s["changes"] is not None:
+        lines.append(f"Changes:  {s['changes']} object comparison entries")
+        _section(lines, "Metadata changes:", s["metadataChanges"])
+        _section(lines, "Installation changes:", s["installationChanges"])
+    if not aggregate and s["kind"] != "client configuration":
         lines.append(f"Tools:    {len(s['tools'])} found" + (
             ": " + ", ".join(s["tools"][:LIMIT]) + (" ..." if len(s["tools"]) > LIMIT else "")
             if s["tools"] else ""
@@ -247,10 +277,21 @@ def text_summary(report):
         "Not fully checked:",
         [f"{c}: {state}" + (f" - {note}" if note else "") for c, state, note in s["incomplete"]],
     )
+    lines.append("")
     lines.append(
-        "\nEvidence locations (files, lines, JSON pointers) are in the JSON report: "
+        "Evidence locations (files, lines, JSON pointers) are in the JSON report: "
         "rerun with --format json."
     )
     if s["reportId"]:
         lines.append(f"Report ID: {s['reportId']}")
-    return "\n".join(lines)
+    return "\n".join(_terminal_line(line) for line in lines)
+
+
+def _terminal_line(line):
+    # Keep layout newlines from the renderer. Escape embedded control sequences
+    # and bidirectional overrides from names, file paths and package metadata.
+    return re.sub(
+        r"[\x00-\x1f\x7f-\x9f\ud800-\udfff\u2028-\u202e\u2066-\u2069]",
+        lambda match: ascii(match[0])[1:-1],
+        line,
+    )

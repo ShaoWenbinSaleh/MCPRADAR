@@ -1,19 +1,20 @@
 """Opt-in full-chain acceptance using real saved VM observations of the same owned release."""
 
-from contextlib import contextmanager
 import hashlib
 import io
 import json
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
 import unittest
+from contextlib import contextmanager
+from pathlib import Path
 
 from test_plan_acceptance import live_surface, retain
+
 from mcp_radar.workspace import Workspace
 
 FIXTURE = Path(__file__).parent / "fixtures" / "linux-vm-notes"
@@ -126,6 +127,7 @@ class CombinedAudit(unittest.TestCase):
         def cli(*args):
             proc = subprocess.run(
                 [sys.executable, "-m", "mcp_radar", "-w", workspace, *map(str, args)],
+                check=False,
                 env={**os.environ, "PYTHONPATH": str(SOURCE)},
                 capture_output=True,
                 text=True,

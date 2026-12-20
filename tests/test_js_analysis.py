@@ -1,5 +1,6 @@
 import json
 import unittest
+
 from mcp_radar.js_analysis import analyze_js
 
 

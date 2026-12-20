@@ -4,6 +4,7 @@ import re
 import unicodedata
 from collections import defaultdict
 from urllib.parse import urlsplit, urlunsplit
+
 from .coverage import check_satisfied, required_checks_satisfied
 from .workspace import canonical, stable_id
 
@@ -76,15 +77,15 @@ def object_inventory(report, subject, service_key):
         identity = uri_key(key) if kind in ("resources", "resourceTemplates") else key
         oid = stable_id("obj/v1", subject, service_key, kind, identity)
         groups[oid].append(
-            dict(
-                objectId=oid,
-                serviceKey=service_key,
-                kind=kind,
-                key=key,
-                check=group,
-                attributes=attrs,
-                evidence=evidence,
-            )
+            {
+                "objectId": oid,
+                "serviceKey": service_key,
+                "kind": kind,
+                "key": key,
+                "check": group,
+                "attributes": attrs,
+                "evidence": evidence,
+            }
         )
 
     for kind, (key, group) in _FIELDS.items():
@@ -96,7 +97,7 @@ def object_inventory(report, subject, service_key):
             attrs = {
                 k: v
                 for k, v in item.items()
-                if k not in ("name", "evidence", "line", "member", "handlerLine")
+                if k not in ("name", "evidence", "line", "member", "handlerLine", "nameBinding")
             }
             if "handlerCallIndicators" in attrs:
                 attrs["handlerCallIndicators"] = sorted(
@@ -262,7 +263,10 @@ def _installation_changes(left, right):
                     state = "modified"
                 else:
                     requirements = {before.get("requirement"), after.get("requirement")}
-                    if len(requirements) == 1:
+                    if (requirements == {"required"}
+                            and set(before.get("anyOf", [])) != set(after.get("anyOf", []))):
+                        state = "modified"
+                    elif len(requirements) == 1:
                         old_uses, new_uses = _credential_uses(before), _credential_uses(after)
                         if old_uses == new_uses:
                             continue
@@ -367,19 +371,17 @@ def compare_reports(left, right):
                     state = "ambiguous"
                 else:
                     state = ("removed" if old else "added") if complete else "unknown"
-            elif old[0]["attributes"].get("declarationDigest") and old[0]["attributes"][
-                "declarationDigest"
-            ] == new[0]["attributes"].get("declarationDigest"):
-                continue
-            elif old[0]["attributes"].get("comparisonDigest") and old[0]["attributes"][
-                "comparisonDigest"
-            ] == new[0]["attributes"].get("comparisonDigest"):
+            elif any(
+                old[0]["attributes"].get(field)
+                and old[0]["attributes"][field] == new[0]["attributes"].get(field)
+                for field in ("declarationDigest", "comparisonDigest")
+            ):
                 continue
             elif old[0]["attributes"] != new[0]["attributes"]:
                 state = "modified"
             else:
                 continue
-            change = dict(objectId=oid, state=state, old=old, new=new)
+            change = {"objectId": oid, "state": state, "old": old, "new": new}
             if state == "modified" and old[0]["kind"] == "tools":
                 before, after = old[0]["attributes"], new[0]["attributes"]
                 old_args, new_args = (
@@ -492,21 +494,21 @@ def compare_reports(left, right):
         if incomplete
         else right["action"]
     )
-    return dict(
-        schemaVersion=1,
-        observation="comparison",
-        baseline=left["reportId"],
-        candidate=right["reportId"],
-        baselineRevision=left.get("revision", 1),
-        candidateRevision=right.get("revision", 1),
-        source=right["source"],
-        subjectId=right["subjectId"],
-        sourceKind=right["sourceKind"],
-        scope="Differences between the recorded inputs under the stated observation contexts.",
-        findings=[],
-        coverage={"comparison": "partial" if incomplete else "complete"},
-        action=action,
-        details={
+    return {
+        "schemaVersion": 1,
+        "observation": "comparison",
+        "baseline": left["reportId"],
+        "candidate": right["reportId"],
+        "baselineRevision": left.get("revision", 1),
+        "candidateRevision": right.get("revision", 1),
+        "source": right["source"],
+        "subjectId": right["subjectId"],
+        "sourceKind": right["sourceKind"],
+        "scope": "Differences between the recorded inputs under the stated observation contexts.",
+        "findings": [],
+        "coverage": {"comparison": "partial" if incomplete else "complete"},
+        "action": action,
+        "details": {
             "changes": changes,
             "metadataChanges": metadata,
             "installationChanges": installation,
@@ -514,7 +516,7 @@ def compare_reports(left, right):
             "ruleSetChanged": any(left.get(k) and right.get(k) and left[k] != right[k]
                                   for k in ("scannerVersion", "scannerDigest", "inspectorDigest")),
         },
-    )
+    }
 
 
 def name_collisions(inventory):

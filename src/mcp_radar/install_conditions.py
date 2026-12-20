@@ -2,11 +2,11 @@
 
 import ast
 import bisect
-from collections import Counter, deque
-from dataclasses import dataclass
-from itertools import islice
 import posixpath
 import re
+from collections import Counter, deque
+from dataclasses import dataclass
+from itertools import islice, pairwise
 from pathlib import PurePosixPath
 
 from .cli_options import (
@@ -16,8 +16,7 @@ from .cli_options import (
     positional_defaults,
     yargs_tables,
 )
-from .js_analysis import _lex, _literal
-
+from .js_analysis import _lex, _literal, _parts
 
 ID = r"[A-Za-z_$][A-Za-z0-9_$]*"
 FLAG = r"--[a-zA-Z][a-zA-Z0-9-]{0,63}"
@@ -503,9 +502,6 @@ def _cross_option_compatibility(module):
                         var_to_field.setdefault(alias, lit)
                         break
 
-        def _field_of(tok):
-            return var_to_field.get(tok.text)
-
         for if_idx, cond_open, cond_close, body_start, body_end in _iter_if_statements(tokens, pairs):
             if if_idx <= opts_tok_start:
                 continue
@@ -543,13 +539,13 @@ def _cross_option_compatibility(module):
                     eq_term = (term[2].text, term[3].text == "=", lit)
                 elif (
                     len(term) == 5
-                    and _field_of(term[0]) is not None
+                    and term[0].text in var_to_field
                     and term[1].text in {"=", "!"}
                     and term[2].text == "="
                     and term[3].text == "="
                     and (lit := _literal(term[4])) is not None
                 ):
-                    eq_term = (_field_of(term[0]), term[1].text == "=", lit)
+                    eq_term = (var_to_field[term[0].text], term[1].text == "=", lit)
                 elif (
                     len(term) == 3
                     and term[0].text == opts_var
@@ -557,8 +553,8 @@ def _cross_option_compatibility(module):
                     and term[2].text in flags
                 ):
                     bool_terms.append(term[2].text)
-                elif len(term) == 1 and _field_of(term[0]) is not None:
-                    bool_terms.append(_field_of(term[0]))
+                elif len(term) == 1 and term[0].text in var_to_field:
+                    bool_terms.append(var_to_field[term[0].text])
             if eq_term and len(bool_terms) == 1 and eq_term[0] != bool_terms[0]:
                 f1, is_eq, val = eq_term
                 flag1, opt1 = flags[f1]
@@ -1186,7 +1182,7 @@ def _http_protocol_guard(module, extra_bindings=()):
                     proto_idx = window_start + offset
                 if (
                     lit in {"localhost", "127.0.0.1", "::1", "[::1]", "0.0.0.0"}
-                    or re.search(r"loopback|localhost", tok.text, re.I)
+                    or re.search(r"loopback|localhost", tok.text, re.IGNORECASE)
                 ) and host_idx is None:
                     host_idx = window_start + offset
                 if tok.text in loopback_helpers and host_idx is None:
@@ -1247,7 +1243,7 @@ def _port_range_and_http_branch(module):
             elif not rejected and range_guard is not None and http_branch is None:
                 # Confirm the branch activates HTTP server / listen
                 body_words = [t.text for t in tokens[body_start:min(body_end, body_start + 64)]]
-                if any(re.search(r"http|listen", w, re.I) for w in body_words):
+                if any(re.search(r"http|listen", w, re.IGNORECASE) for w in body_words):
                     http_branch = if_idx
         if range_guard and http_branch:
             yield (
@@ -1379,6 +1375,82 @@ def _fips_flag_guard(module):
                 return
 
 
+def _env_reference(tokens, i):
+    """Return a literal process.env key and the first token after the read."""
+    if (i + 4 >= len(tokens) or tokens[i].text != "process"
+            or tokens[i + 1].text != "." or tokens[i + 2].text != "env"):
+        return None
+    if tokens[i + 3].text == ".":
+        name, end = tokens[i + 4].text, i + 5
+    elif (i + 5 < len(tokens) and tokens[i + 3].text == "["
+          and tokens[i + 5].text == "]"):
+        name, end = _literal(tokens[i + 4]), i + 6
+    else:
+        return None
+    if name and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
+        return name, end
+    return None
+
+
+def _env_rebindings(tokens, pairs, closers, scope_open, scope_of, scope_parent, names):
+    """Distinguish local declarations from writes to an enclosing binding."""
+    writes, params = {}, {}
+    if not names:
+        return writes, params
+    for sc, brace in scope_open.items():
+        end = brace - 1
+        if end >= 1 and tokens[end].text == "=>":
+            end -= 1
+            if tokens[end].text in names:
+                params[sc] = {tokens[end].text: end}
+                continue
+        opening = closers.get(end)
+        if opening is None or tokens[opening].text != "(":
+            continue
+        if opening and tokens[opening - 1].text in {"if", "while", "for", "switch", "with"}:
+            continue
+        for start, _ in _parts(tokens, pairs, opening):
+            if tokens[start].text == "...":
+                start += 1
+            if tokens[start].text in ("{", "["):
+                # Conservatively treat all matching names in a pattern as local.
+                for k in range(start + 1, pairs[start]):
+                    if tokens[k].text in names:
+                        params.setdefault(sc, {})[tokens[k].text] = k
+            elif tokens[start].text in names:
+                params.setdefault(sc, {})[tokens[start].text] = start
+
+    locals_ = {(sc, name) for sc, fields in params.items() for name in fields}
+    parameters = {index for fields in params.values() for index in fields.values()}
+    for i, tok in enumerate(tokens):
+        if i in parameters or i + 1 >= len(tokens):
+            continue
+        name = tok.text
+        before = tokens[i - 1].text if i else ""
+        if before == ".":
+            if i < 2 or tokens[i - 2].text != "this":
+                continue
+            name = "this." + name
+        if name not in names:
+            continue
+        sc = scope_of[i]
+        after = tokens[i + 1].text
+        if before in ("let", "var", "const"):
+            locals_.add((sc, name))
+        elif ((after == "=" and (i + 2 == len(tokens) or tokens[i + 2].text != "="))
+              or (after in ("|", "&", "?") and i + 3 < len(tokens)
+                  and tokens[i + 2].text == after and tokens[i + 3].text == "=")):
+            # An assignment in a conditional block can replace an outer value.
+            for _ in range(64):
+                if not sc or (sc, name) in locals_ or name.startswith("this."):
+                    break
+                sc = scope_parent[sc]
+        else:
+            continue
+        writes.setdefault((sc, name), []).append(i)
+    return writes, params
+
+
 def _env_credentials(module):
     """Classify process.env.<NAME> reads as required (startup exit), optional (auth header), or unconfirmed."""
     tokens, pairs = module.tokens, module.pairs
@@ -1419,9 +1491,9 @@ def _env_credentials(module):
             scope_stack.pop()
 
     reads = []  # list of (env_name, bound_var_or_None, read_idx, scope_id)
-    var_to_env = {}  # (scope_id, var_name) -> (env_name, read_idx)
+    bindings = []  # (scope_id, local name, environment name, read index)
     alternatives = {}  # read_idx -> [(env_name, read_idx)] joined by `||`/`??`
-    never_missing = set()  # read_idx of bindings with a non-empty literal fallback
+    unproven_missing = set()  # bindings whose absence does not prove a falsy value
     via_option = {}  # read_idx -> option property that can stand in for the variable
     module.env_defaults = {}  # env_name -> safe literal fallback
 
@@ -1462,89 +1534,58 @@ def _env_credentials(module):
                     alias_idx + 3 == end and tokens[alias_idx + 1].text == "="
                     and _literal(tokens[alias_idx + 2]) == ""
                 ):
-                    var_to_env[(sc, alias)] = (env_name, start)
+                    bindings.append((sc, alias, env_name, alias_idx))
                 else:
-                    var_to_env.pop((sc, alias), None)
+                    bindings.append((sc, alias, None, alias_idx))
             i = close + 5
             continue
 
-        # Pattern 2: process.env.<NAME> or process.env["<NAME>"]
-        if (
-            i + 4 < n
-            and tokens[i].text == "process"
-            and tokens[i + 1].text == "."
-            and tokens[i + 2].text == "env"
-        ):
-            env_name = None
-            step = 0
-            if tokens[i + 3].text == "." and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tokens[i + 4].text):
-                env_name = tokens[i + 4].text
-                step = 5
-            elif (
-                i + 5 < n
-                and tokens[i + 3].text == "["
-                and tokens[i + 5].text == "]"
-                and (lit := _literal(tokens[i + 4])) is not None
-                and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", lit)
-            ):
-                env_name = lit
-                step = 6
-            if env_name is not None:
-                sc = scope_of[i]
-                bound = None
-                # `|| process.env.B ?? ... || "fallback"` after the read.
-                alts, fallback, j = [], None, i + step
-                while j + 2 < n and (tokens[j].text, tokens[j + 1].text) in (("|", "|"), ("?", "?")):
-                    k = j + 2
-                    if (
-                        k + 4 < n
-                        and [t.text for t in tokens[k : k + 4]] == ["process", ".", "env", "."]
-                        and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tokens[k + 4].text)
-                    ):
-                        alts.append((tokens[k + 4].text, k))
-                        j = k + 5
-                        continue
-                    literal = _literal(tokens[k])
-                    if literal is not None:
-                        fallback = literal
-                    elif tokens[k].text in ("null", "undefined"):
-                        fallback = ""
-                    break
-                if fallback and not alts and re.fullmatch(r"[\w./@:+-]{1,80}", fallback):
-                    module.env_defaults.setdefault(env_name, fallback)
-                if (
-                    i >= 7
-                    and (tokens[i - 2].text, tokens[i - 1].text) == ("|", "|")
-                    and tokens[i - 4].text == "."
-                    and re.fullmatch(ID, tokens[i - 5].text)
-                    and re.fullmatch(r"[A-Za-z_$][\w$]{2,40}", tokens[i - 3].text)
-                    and tokens[i - 6].text == "="
-                    and re.fullmatch(ID, tokens[i - 7].text)
-                    and tokens[i - 8].text in ("const", "let", "var")
-                ):
-                    # `const key = options.apiKey || process.env.KEY`: an option or the variable.
-                    bound = tokens[i - 7].text
-                    var_to_env[(sc, bound)] = (env_name, i)
-                    via_option[i] = tokens[i - 3].text
-                    if fallback:
-                        never_missing.add(i)
-                elif (
-                    i >= 2
-                    and tokens[i - 1].text == "="
-                    and re.fullmatch(ID, tokens[i - 2].text)
-                ):
-                    bound = tokens[i - 2].text
-                    if i >= 4 and tokens[i - 3].text == "." and tokens[i - 4].text == "this":
-                        bound = "this." + bound
-                    var_to_env[(sc, bound)] = (env_name, i)
-                    if alts:
-                        alternatives[i] = alts
-                    if fallback:
-                        never_missing.add(i)  # A non-empty fallback: a falsy check never fires.
-                reads.append((env_name, bound, i, sc))
-                i += step
-                continue
-        i += 1
+        ref = _env_reference(tokens, i)
+        if not ref:
+            i += 1
+            continue
+        env_name, end = ref
+        sc = scope_of[i]
+        bound = None
+        if (i >= 8 and tokens[i - 2].text == tokens[i - 1].text == "|"
+                and tokens[i - 4].text == "." and re.fullmatch(ID, tokens[i - 5].text)
+                and re.fullmatch(r"[A-Za-z_$][\w$]{2,40}", tokens[i - 3].text)
+                and tokens[i - 6].text == "=" and re.fullmatch(ID, tokens[i - 7].text)
+                and tokens[i - 8].text in ("const", "let", "var")):
+            bound = tokens[i - 7].text
+            via_option[i] = tokens[i - 3].text
+        elif i >= 2 and tokens[i - 1].text == "=" and re.fullmatch(ID, tokens[i - 2].text):
+            bound = tokens[i - 2].text
+            if i >= 3 and tokens[i - 3].text == ".":
+                bound = "this." + bound if i >= 4 and tokens[i - 4].text == "this" else None
+        reads.append((env_name, bound, i, sc))
+
+        # Follow fallback chains once, from the binding. A computed fallback may
+        # supply a value, so a later rejection cannot prove the key is required.
+        if bound:
+            bindings.append((sc, bound, env_name, i))
+            alts, j = [], end
+            while j + 2 < n and tokens[j].text == tokens[j + 1].text in ("|", "?"):
+                k = j + 2
+                alt = _env_reference(tokens, k)
+                if alt:
+                    alt_name, j = alt
+                    alts.append((alt_name, k))
+                    continue
+                literal = _literal(tokens[k])
+                if literal and not alts and re.fullmatch(r"[\w./@:+-]{1,80}", literal):
+                    module.env_defaults.setdefault(env_name, literal)
+                if literal != "" and tokens[k].text not in ("null", "undefined"):
+                    unproven_missing.add(i)
+                j = k + 1
+                break
+            if alts:
+                alternatives[i] = alts
+            if (j < n and tokens[j].text not in (";", ",", ")", "}", "]")
+                    and tokens[j].line == tokens[j - 1].line):
+                # A transformation or larger expression has unknown missing-value semantics.
+                unproven_missing.add(i)
+        i = end
 
     if not reads:
         return [], []
@@ -1554,28 +1595,41 @@ def _env_credentials(module):
     optional_vars = {}
     any_of = {}  # env_name -> the alternatives, any one of which passes the check
 
+    writes, params = _env_rebindings(
+        tokens, pairs, closers, scope_open, scope_of, scope_parent,
+        {name for _, name, _, _ in bindings},
+    )
+    # A default parameter is tokenized before the opening brace, but its
+    # binding belongs to the function body, never to the enclosing scope.
+    defaults = {(name, start + 2): sc for sc, fields in params.items()
+                for name, start in fields.items() if tokens[start + 1].text == "="}
+    var_to_env = {}
+    for sc, name, env_name, idx in bindings:
+        sc = defaults.get((name, idx), sc)
+        var_to_env.setdefault((sc, name), []).append((idx, env_name))
+
     def _lookup_var(sc, var_name, before_idx):
-        item = var_to_env.get((sc, var_name))
-        if item and item[1] < before_idx:
-            return item
-        if len(var_name) < 4:
-            return None  # Short (often minified) names stay within their own scope.
-        # Walk enclosing scopes, e.g. a constructor's `apiKey = process.env.X` default
-        # parameter (bound in the class body) checked inside the constructor body.
-        outer_scope = scope_parent.get(sc)
-        for _ in range(64):
-            if outer_scope is None:
-                break
-            outer = var_to_env.get((outer_scope, var_name))
-            if outer and outer[1] < before_idx:
-                return outer
-            outer_scope = scope_parent.get(outer_scope)
+        for _ in range(65):
+            positions = writes.get((sc, var_name), ())
+            history = var_to_env.get((sc, var_name))
+            if history:
+                stop = bisect.bisect_left(history, (before_idx,))
+                if not stop:
+                    return None
+                idx, env_name = history[stop - 1]
+                write = bisect.bisect_left(positions, before_idx)
+                if not env_name or (write and positions[write - 1] > idx):
+                    return None
+                return env_name, idx
+            if positions or len(var_name) < 4 or sc == 0 or var_name in params.get(sc, {}):
+                return None
+            sc = scope_parent[sc]
         return None
 
     def _resolve_missing_part(part, sc, if_idx):
         """Return (env_name, read_idx) if part checks missingness of an env var in the same scope, else None."""
         item = _resolve_missing_binding(part, sc, if_idx)
-        if item and item[1] in never_missing:
+        if item and item[1] in unproven_missing:
             return None
         return item
 
@@ -1610,6 +1664,23 @@ def _env_credentials(module):
             return _lookup_var(sc, part[0].text, if_idx)
         return None
 
+    def record_requirement(env_name, read_idx, guard, reject, evidence):
+        group = [(env_name, read_idx), *alternatives.get(read_idx, [])]
+        names = list(dict.fromkeys(name for name, _ in group))
+        for name, index in group:
+            evidence.append(module.evidence(index))
+            if len(names) == 1:
+                any_of.pop(name, None)
+            elif name not in required_vars or any_of.get(name) == names:
+                any_of[name] = names
+            else:
+                any_of.pop(name, None)
+            required_vars.setdefault(name, []).extend([index, guard, reject])
+        label = " or ".join(names)
+        if read_idx in via_option:
+            label += f" (or the {via_option[read_idx]} option)"
+        return label
+
     extra_conditions = []
     for if_idx, cond_open, cond_close, body_start, body_end in _iter_if_statements(tokens, pairs):
         sc = scope_of[if_idx]
@@ -1628,27 +1699,15 @@ def _env_credentials(module):
                 names = []
                 ev = []
                 for env_name, read_idx in resolved:
-                    alts = alternatives.get(read_idx, [])
-                    label = " or ".join([env_name, *(a for a, _ in alts)])
-                    if read_idx in via_option:
-                        label += f" (or the {via_option[read_idx]} option)"
-                    if label not in names:
-                        names.append(label)
-                    for alt_name, alt_idx in alts:
-                        required_vars.setdefault(alt_name, []).extend([alt_idx, if_idx, reject_idx])
-                        any_of[alt_name] = [env_name, *(a for a, _ in alts)]
-                    if alts:
-                        any_of[env_name] = [env_name, *(a for a, _ in alts)]
-                    if read_idx is not None:
-                        ev.append(module.evidence(read_idx))
-                        required_vars.setdefault(env_name, []).extend([read_idx, if_idx, reject_idx])
-                    else:
-                        direct_idx = next(
-                            (k for k in range(cond_open, cond_close) if tokens[k].text == env_name or _literal(tokens[k]) == env_name),
+                    if read_idx is None:
+                        read_idx = next(
+                            (k for k in range(cond_open, cond_close)
+                             if tokens[k].text == env_name or _literal(tokens[k]) == env_name),
                             if_idx,
                         )
-                        ev.append(module.evidence(direct_idx))
-                        required_vars.setdefault(env_name, []).extend([direct_idx, if_idx, reject_idx])
+                    label = record_requirement(env_name, read_idx, if_idx, reject_idx, ev)
+                    if label not in names:
+                        names.append(label)
                 ev.extend([module.evidence(if_idx), module.evidence(reject_idx)])
                 # A throw inside a function may run on first use rather than at startup.
                 deferred = tokens[reject_idx].text == "throw" and _in_function(sc)
@@ -1778,17 +1837,13 @@ def _env_credentials(module):
             continue
         sc = scope_of[i]
         item = _lookup_var(sc, tokens[i].text, i)
-        if not item or item[1] in never_missing:
+        if not item or item[1] in unproven_missing:
             continue
         env_name, read_idx = item
-        required_vars.setdefault(env_name, []).extend([read_idx, i, exit_idx])
-        required_groups.append(
-            (
-                [env_name],
-                [module.evidence(read_idx), module.evidence(i), module.evidence(exit_idx)],
-                False,  # process.exit, not a throw: the wording stays "startup check".
-            )
-        )
+        ev = []
+        label = record_requirement(env_name, read_idx, i, exit_idx, ev)
+        ev.extend([module.evidence(i), module.evidence(exit_idx)])
+        required_groups.append(([label], ev, False))
 
     for names, ev, deferred in required_groups:
         conditions.append(
@@ -2078,13 +2133,15 @@ def collect(report, members):
 
     queue = deque()
     queued = set()
-    for entry in report["details"]["entrypoints"][:64]:
-        if not entry["present"] or entry["label"] == "(main)":
+    for entry in report["details"]["entrypoints"]:
+        if not entry.get("present") or entry["label"] == "(main)":
             continue
         path = PurePosixPath(entry["member"])
-        if path not in queued:
+        if path in members and path not in queued:
             queued.add(path)
             queue.append(path)
+            if len(queued) >= _MAX_MODULES:
+                break
 
     reachable = []
     while queue and len(reachable) < _MAX_MODULES:
@@ -2121,7 +2178,7 @@ def collect(report, members):
                 descriptive.append((flag, long_refs, module.evidence(idx)))
         cross_bindings[module.path] = descriptive
 
-    seen = set()
+    seen = set(report.get("conditions", []))
     cred_by_var = {}
     rank = {"unconfirmed": 0, "optional": 1, "required": 2}
     for module in reachable:
@@ -2180,6 +2237,17 @@ def collect(report, members):
         for variable, value in getattr(module, "env_defaults", {}).items():
             defaults.setdefault(variable, value)
     _env_switches(report, cred_by_var, conditions, defaults)
+    # Source trees can expose both Python and JS entry points. Merge only
+    # after classifying JS switches so a Python credential stays a credential.
+    for prior in report["details"].get("credentialRequirements", []):
+        var = prior["variable"]
+        current = cred_by_var.get(var)
+        if current is None or rank[prior["requirement"]] >= rank[current["requirement"]]:
+            cred_by_var[var] = prior
+            if current and prior["requirement"] == current["requirement"]:
+                prior["evidence"] = _dedup_ev([*prior["evidence"], *current["evidence"]])
+        elif prior.get("uses"):
+            current["uses"] = prior["uses"]
     if cred_by_var:
         report["details"]["credentialRequirements"] = list(cred_by_var.values())[:64]
     report["coverage"]["installation_conditions"] = "partial"
@@ -2351,10 +2419,8 @@ def _py_is_reject_body(stmts):
 
 
 def _py_collect_constants(py_files):
-    """Collect simple top-level string and string-sequence constants per file and globally."""
-    per_file = {}
-    global_map = {}
-    ambiguous = set()
+    """Resolve unambiguous module constants and explicit imports from scanned files."""
+    per_file, counts = {}, {}
 
     def _extract(value):
         if isinstance(value, ast.Constant) and isinstance(value.value, str):
@@ -2371,6 +2437,7 @@ def _py_collect_constants(py_files):
 
     for member, tree in py_files[:64]:
         fmap = {}
+        counts[member] = _py_binding_counts(tree)
         for stmt in tree.body:
             target = None
             val_node = None
@@ -2380,45 +2447,65 @@ def _py_collect_constants(py_files):
             elif isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name) and stmt.value is not None:
                 target = stmt.target.id
                 val_node = stmt.value
-            if not target or val_node is None:
+            if not target or val_node is None or counts[member][target] != 1:
                 continue
             val = _extract(val_node)
             if val is None:
                 continue
-            entry = (member, stmt, val)
-            fmap[target] = entry
-            if target in global_map:
-                if global_map[target][2] != val:
-                    ambiguous.add(target)
-            else:
-                global_map[target] = entry
+            fmap[target] = (member, stmt, val)
         per_file[member] = fmap
-    for name in ambiguous:
-        global_map.pop(name, None)
-    return per_file, global_map
+
+    # Only follow direct imports. A same-named constant in an unrelated file
+    # says nothing about a local argument or a dynamically computed key.
+    resolved = {member: dict(values) for member, values in per_file.items()}
+    for member, tree in py_files[:64]:
+        for stmt in tree.body:
+            if not isinstance(stmt, ast.ImportFrom):
+                continue
+            module = (stmt.module or "").replace(".", "/")
+            if stmt.level:
+                parents = PurePosixPath(member).parents
+                if stmt.level > len(parents):
+                    continue
+                stem = parents[stmt.level - 1] / module
+                paths = [str(stem / "__init__.py")]
+                if module:
+                    paths.append(f"{stem}.py")
+                matches = [path for path in paths if path in per_file]
+            else:
+                paths = (f"/{module}.py", f"/{module}/__init__.py")
+                matches = [path for path in per_file if ("/" + path).endswith(paths)]
+            if len(matches) != 1:
+                continue
+            constants = per_file[matches[0]]
+            for alias in stmt.names:
+                local = alias.asname or alias.name
+                if counts[member][local] == 1 and alias.name in constants:
+                    resolved[member][local] = constants[alias.name]
+    return resolved
 
 
-def _py_resolve_str(node, file_consts, global_consts):
+def _py_resolve_str(node, file_consts):
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value, []
     if isinstance(node, ast.Name):
-        entry = file_consts.get(node.id) or global_consts.get(node.id)
+        entry = file_consts.get(node.id)
         if entry and isinstance(entry[2], str):
             return entry[2], [_py_ev(entry[0], entry[1])]
     return None, []
 
 
-def _py_resolve_str_seq(node, file_consts, global_consts):
+def _py_resolve_str_seq(node, file_consts):
     if isinstance(node, (ast.List, ast.Tuple)):
         vals = [
             e.value
             for e in node.elts
             if isinstance(e, ast.Constant) and isinstance(e.value, str)
         ]
-        if len(vals) >= 2:
+        if len(vals) == len(node.elts) and len(vals) >= 2:
             return vals, []
     if isinstance(node, ast.Name):
-        entry = file_consts.get(node.id) or global_consts.get(node.id)
+        entry = file_consts.get(node.id)
         if entry and isinstance(entry[2], list):
             return entry[2], [_py_ev(entry[0], entry[1])]
     return None, []
@@ -2479,9 +2566,10 @@ def _py_binding_counts(tree):
             counts[node.id] += 1
         elif isinstance(node, ast.arg):
             counts[node.arg] += 1
-        elif isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
-            counts[node.name] += 1
-        elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
+        elif isinstance(node, (
+            ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef,
+            ast.ExceptHandler, ast.MatchAs, ast.MatchStar,
+        )):
             counts[node.name] += 1
         elif isinstance(node, ast.MatchMapping) and node.rest:
             counts[node.rest] += 1
@@ -2510,7 +2598,7 @@ def _py_qualified(node, imports):
     return imports.get(head, "") + dot + tail
 
 
-def _py_env_read(node, member, file_consts, global_consts, imports):
+def _py_env_read(node, member, file_consts, imports):
     direct = (isinstance(node, ast.Subscript) and isinstance(node.ctx, ast.Load)
               and _py_qualified(node.value, imports) == "os.environ")
     default = None
@@ -2525,7 +2613,7 @@ def _py_env_read(node, member, file_consts, global_consts, imports):
             return None
     else:
         return None
-    var, extra_ev = _py_resolve_str(key, file_consts, global_consts)
+    var, extra_ev = _py_resolve_str(key, file_consts)
     if not var or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", var):
         return None
     return _PythonEnvRead(var, default, direct, [_py_ev(member, node), *extra_ev])
@@ -2772,7 +2860,7 @@ def _py_transport_settings(tree, read_env, member, imports):
                 for _, statements in ast.iter_fields(parent):
                     if not isinstance(statements, list):
                         continue
-                    for assignment, invocation in zip(statements, statements[1:]):
+                    for assignment, invocation in pairwise(statements):
                         if not (isinstance(invocation, ast.Expr) and id(invocation.value) in run_ids
                                 and isinstance(assignment, ast.Assign) and len(assignment.targets) == 1
                                 and isinstance(assignment.targets[0], ast.Name)):
@@ -2876,7 +2964,7 @@ def _py_settings_credentials(tree, imports, member):
                     and isinstance(stmt.value, ast.Constant)):
                 name = stmt.target.id
                 defaults[name] = stmt.value.value
-                if re.search(r"(?:^|_)(?:api_key|token|password|secret|credential)$", name, re.I):
+                if re.search(r"(?:^|_)(?:api_key|token|password|secret|credential)$", name, re.IGNORECASE):
                     fields[name] = (name.upper(), stmt)
                 continue
             if not (isinstance(stmt, ast.AnnAssign) and isinstance(stmt.target, ast.Name)
@@ -2958,7 +3046,7 @@ def _py_settings_credentials(tree, imports, member):
                                   "evidence": [_py_ev(member, cls), _py_ev(member, field)]}
 
 
-def _py_cli_env_alternatives(tree, member, file_consts, global_consts):
+def _py_cli_env_alternatives(tree, member, file_consts):
     """Match a parser's credential option, environment fallback and missing-value rejection."""
     module_imports = _py_imports(tree)
     for fn in tree.body:
@@ -3015,7 +3103,7 @@ def _py_cli_env_alternatives(tree, member, file_consts, global_consts):
             if (flag not in {"--api-key", "--access-token", "--auth-token", "--password", "--client-secret"}
                     or any(k.arg not in {"type", "help"} for k in option.value.keywords)):
                 continue
-            read = _py_env_read(value.values[1], member, file_consts, global_consts, imports)
+            read = _py_env_read(value.values[1], member, file_consts, imports)
             if not read or read.direct_lookup or read.default is not None:
                 continue
             if (isinstance(guard, ast.If) and isinstance(guard.test, ast.UnaryOp)
@@ -3191,14 +3279,14 @@ def collect_python_conditions(report, py_files):
             }
         )
 
-    per_file_consts, global_consts = _py_collect_constants(py_files)
+    per_file_consts = _py_collect_constants(py_files)
 
     for member, tree in py_files[:64]:
         file_consts = per_file_consts.get(member, {})
         imports = _py_imports(tree)
 
-        def read_env(node):
-            return _py_env_read(node, member, file_consts, global_consts, imports)
+        def read_env(node, member=member, file_consts=file_consts, imports=imports):
+            return _py_env_read(node, member, file_consts, imports)
 
         for cls in (node for node in tree.body if isinstance(node, ast.ClassDef)):
             for method in (node for node in cls.body if isinstance(node, ast.FunctionDef)):
@@ -3223,12 +3311,12 @@ def collect_python_conditions(report, py_files):
                         and isinstance(binding.targets[0], ast.Name) and isinstance(guard, ast.If)
                         and guard.body and isinstance(guard.body[0], ast.Raise)):
                     continue
-                read = _py_env_read(binding.value, member, file_consts, global_consts, imports | scoped)
+                read = _py_env_read(binding.value, member, file_consts, imports | scoped)
                 if (read and _py_missing_env(guard.test, {binding.targets[0].id: read}, read_env)
                         and re.search(r"(?:^|_)(?:API_KEY|TOKEN|PASSWORD|SECRET)$", read.variable)):
                     ev = [_py_ev(member, n) for n in (block, binding, guard.body[0])]
                     add_condition(f"Set {read.variable} when running {member} as __main__.", ev)
-        for var, flag, evidence in _py_cli_env_alternatives(tree, member, file_consts, global_consts):
+        for var, flag, evidence in _py_cli_env_alternatives(tree, member, file_consts):
             record_cred(var, "optional", evidence)
             uses.setdefault(var, []).append({"kind": "cli_alternative", "flag": flag, "evidence": evidence})
             add_condition(f"Supply {flag} or set {var} in the environment when starting this CLI.", evidence)
@@ -3279,12 +3367,14 @@ def collect_python_conditions(report, py_files):
                         record_cred(lookup.variable, "required", lookup.evidence)
                         add_condition(f"Set {lookup.variable} in the environment for this direct lookup.", lookup.evidence)
                 # Track argparse declarations and parser invocations.
-                if isinstance(stmt, ast.Assign) and len(stmt.targets) == 1 and isinstance(stmt.targets[0], ast.Name):
-                    if isinstance(stmt.value, ast.Call) and _py_attr_name(stmt.value.func) in {
-                        "argparse.ArgumentParser",
-                        "ArgumentParser",
-                    }:
-                        parsers[stmt.targets[0].id] = []
+                if (
+                    isinstance(stmt, ast.Assign)
+                    and len(stmt.targets) == 1
+                    and isinstance(stmt.targets[0], ast.Name)
+                    and isinstance(stmt.value, ast.Call)
+                    and _py_attr_name(stmt.value.func) in {"argparse.ArgumentParser", "ArgumentParser"}
+                ):
+                    parsers[stmt.targets[0].id] = []
                 # `parser.add_argument(...)` / `parser.parse_args()`
                 if isinstance(stmt, ast.Expr) and isinstance(stmt.value, ast.Call) and isinstance(stmt.value.func, ast.Attribute):
                     obj = stmt.value.func.value
@@ -3307,7 +3397,7 @@ def collect_python_conditions(report, py_files):
                                         parsers[obj.id].append((flag, "required", None, stmt, []))
                                         matched_spec = True
                                     elif kw.arg == "choices":
-                                        vals, extra_ev = _py_resolve_str_seq(kw.value, file_consts, global_consts)
+                                        vals, extra_ev = _py_resolve_str_seq(kw.value, file_consts)
                                         if vals and len(vals) >= 2:
                                             parsers[obj.id].append((flag, "choices", vals, stmt, extra_ev))
                                             matched_spec = True
@@ -3437,7 +3527,7 @@ def collect_python_conditions(report, py_files):
                             and _py_attr_name(kw.value.func) in {"click.Choice", "Choice"}
                             and kw.value.args
                         ):
-                            vals, extra_ev = _py_resolve_str_seq(kw.value.args[0], file_consts, global_consts)
+                            vals, extra_ev = _py_resolve_str_seq(kw.value.args[0], file_consts)
                             if vals and len(vals) >= 2:
                                 add_condition(
                                     f"When supplying {flag}, choose one of {', '.join(vals)} to pass the value check.",

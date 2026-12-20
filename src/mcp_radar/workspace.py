@@ -1,12 +1,8 @@
 """Local content-addressed workspace. Reports are immutable revision records."""
 
-from contextlib import contextmanager
-from datetime import datetime, timezone
 import hashlib
-from importlib import metadata
 import json
 import os
-from pathlib import Path
 import shutil
 import sqlite3
 import stat
@@ -16,6 +12,10 @@ import tempfile
 import threading
 import time
 import uuid
+from contextlib import contextmanager
+from datetime import UTC, datetime
+from importlib import metadata
+from pathlib import Path
 
 
 def canonical(value):
@@ -30,7 +30,7 @@ def stable_id(*parts):
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def filesystem(path):
@@ -59,7 +59,7 @@ def filesystem(path):
         return {3: "local", 4: "network", 6: "tmpfs"}.get(drive_type, "unknown")
     else:
         return "unknown"
-    check = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+    check = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=5)
     return check.stdout.strip().lower() if check.returncode == 0 else "unknown"
 
 
@@ -256,9 +256,9 @@ class Workspace:
     def put_source(self, kind, subject, metadata, digest=None):
         # Keep different source proofs separate even when the release bytes match.
         id_ = "src-" + stable_id(kind, subject, digest, canonical(metadata))
-        record = dict(
-            sourceId=id_, kind=kind, subjectId=subject, digest=digest, metadata=metadata
-        )
+        record = {
+            "sourceId": id_, "kind": kind, "subjectId": subject, "digest": digest, "metadata": metadata
+        }
         self.db.execute(
             "INSERT OR IGNORE INTO sources VALUES(?,?)", (id_, canonical(record))
         )
@@ -332,25 +332,25 @@ class Workspace:
         return doc
 
     def grant(self, source, profile, expires_at, mode, *, guest_os=None):
-        deadline = datetime.fromisoformat(expires_at.replace("Z", "+00:00"))
+        deadline = datetime.fromisoformat(expires_at)
         if (
             not source["digest"]
             or deadline.tzinfo is None
-            or deadline <= datetime.now(timezone.utc)
+            or deadline <= datetime.now(UTC)
         ):
             raise ValueError(
                 "A grant requires immutable bytes and a future UTC-offset expiry"
             )
-        grant = dict(
-            grantId="g-" + uuid.uuid4().hex,
-            digest=source["digest"],
-            sourceId=source["sourceId"],
-            expiresAt=deadline.isoformat(),
-            profile=profile,
-            mode=mode,
-            issuedAt=now(),
-            revoked=False,
-        )
+        grant = {
+            "grantId": "g-" + uuid.uuid4().hex,
+            "digest": source["digest"],
+            "sourceId": source["sourceId"],
+            "expiresAt": deadline.isoformat(),
+            "profile": profile,
+            "mode": mode,
+            "issuedAt": now(),
+            "revoked": False,
+        }
         if guest_os:
             grant["guestOS"] = guest_os
         with self.transaction():

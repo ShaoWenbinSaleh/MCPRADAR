@@ -1,6 +1,6 @@
 import unittest
 
-from mcp_radar.compare import object_inventory, compare_reports
+from mcp_radar.compare import compare_reports, object_inventory
 from mcp_radar.report import first_report
 
 
@@ -33,6 +33,28 @@ def observation(name, sig, coverage="complete", identity="anonymous"):
 
 
 class DiffPolicy(unittest.TestCase):
+    def test_moving_a_name_constant_does_not_change_the_tool(self):
+        a, b = observation("read", "a"), observation("read", "b")
+        for doc, line in ((a, 1), (b, 5)):
+            doc["details"] = {"toolDeclarations": [{
+                "name": "read", "evidence": {"member": "cli.js", "line": 8},
+                "nameBinding": {"member": "names.js", "line": line, "column": 4},
+            }]}
+            doc["inventory"] = object_inventory(doc, "service", "key")
+        self.assertFalse(compare_reports(a, b)["details"]["changes"])
+
+    def test_alternative_groups_compare_by_membership(self):
+        a, b = observation("read", "a"), observation("read", "a")
+        for doc, group in [(a, ["PRIMARY", "BACKUP"]), (b, ["BACKUP", "PRIMARY"])]:
+            doc["details"]["credentialRequirements"] = [
+                {"variable": "PRIMARY", "requirement": "required", "anyOf": group}
+            ]
+        self.assertFalse(compare_reports(a, b)["details"]["installationChanges"])
+        del b["details"]["credentialRequirements"][0]["anyOf"]
+        result = compare_reports(a, b)
+        self.assertEqual(result["action"], "review_upgrade")
+        self.assertEqual(result["details"]["installationChanges"][0]["state"], "modified")
+
     def test_not_applicable_requires_basis_for_decision_and_removal(self):
         left = observation("old", "a")
         right = observation("unused", "b")
@@ -106,7 +128,7 @@ class DiffPolicy(unittest.TestCase):
         key, = before["inventory"]
         before["inventory"][key][0]["attribution"] = "ambiguous"
         for other_id in (key, "resolved-id"):
-            after["inventory"] = {other_id: list(after["inventory"].values())[0]}
+            after["inventory"] = {other_id: next(iter(after["inventory"].values()))}
             for left, right in ((before, after), (after, before)):
                 comparison = compare_reports(left, right)
                 self.assertEqual(comparison["action"], "insufficient_evidence")

@@ -1,9 +1,9 @@
 """Shared first-observation report and offline rendering."""
 
-import hashlib
 import base64
+import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from html import escape
 
 from . import __version__
@@ -58,7 +58,7 @@ def first_report(result: dict, kind: str) -> dict:
             return False
         try:
             expires = datetime.fromisoformat(e["expiresAt"])
-            return expires.tzinfo is not None and expires > datetime.now(timezone.utc)
+            return expires.tzinfo is not None and expires > datetime.now(UTC)
         except (KeyError, TypeError, ValueError):
             return False
 
@@ -103,7 +103,7 @@ def first_report(result: dict, kind: str) -> dict:
     return {
         "schemaVersion": 1,
         "scannerVersion": __version__,
-        "observedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "observedAt": datetime.now(UTC).isoformat(timespec="seconds"),
         "observation": "first_seen",
         "baseline": None,
         "scope": scope,
@@ -131,6 +131,8 @@ def _installation_table(report):
         if row.get("flag"):
             value += " " + row["flag"]
         uses = []
+        if row.get("anyOf"):
+            uses.append("One of " + ", ".join(row["anyOf"]))
         for use in row.get("uses", []):
             kind = use.get("kind")
             if kind == "conditional_resolver" and use.get("method") and use.get("whenFalsy"):

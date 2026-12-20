@@ -1,12 +1,12 @@
 """Exercise full-config signatures through the CLI without persisting secret inputs."""
 
-from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
 import shutil
 import subprocess
 import unittest
+from datetime import UTC, datetime, timedelta
 
 import test_workflow
 
@@ -94,7 +94,7 @@ class FullConfigReceipt(unittest.TestCase):
                 other = audit(replacement)
                 projection = primary["source"]["sha256"]
                 self.assertEqual(other["source"]["sha256"], projection)
-                now = datetime.now(timezone.utc)
+                now = datetime.now(UTC)
                 doc = {
                     "version": 2,
                     "projectionSha256": projection,

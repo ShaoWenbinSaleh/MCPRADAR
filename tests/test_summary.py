@@ -5,7 +5,7 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from mcp_radar.artifacts import _py_explicit_tools, _py_imports
@@ -36,6 +36,45 @@ def report(action="use_with_conditions", coverage=None, findings=(), **extra):
 
 
 class SummaryTests(unittest.TestCase):
+    def test_summary_keeps_alternatives_and_escapes_control_characters(self):
+        doc = report()
+        doc["details"]["credentialRequirements"] = [
+            {"variable": name, "requirement": "required", "anyOf": ["PRIMARY", "BACKUP"]}
+            for name in ("PRIMARY", "BACKUP")
+        ]
+        unicode_name = "\u67e5\u8be2"
+        doc["details"]["toolDeclarations"] = [{"name": unicode_name + "\nother\x1b[0m\u202e"}]
+        text = text_summary(doc)
+        self.assertIn("required:    (PRIMARY or BACKUP)", text)
+        self.assertEqual(text.count("PRIMARY"), 1)
+        self.assertIn(unicode_name + r"\nother\x1b[0m\u202e", text)
+        self.assertNotIn("\x1b", text)
+
+    def test_summary_matches_legacy_and_comparison_exit_checks(self):
+        doc = report("insufficient_evidence", {"input": "complete", "extra": "not_applicable"})
+        doc["coverage"]["serviceAttribution"] = "partial"
+        self.assertEqual(verdict_exit(doc), 3)
+        self.assertIn("extra: not_applicable - no reason recorded", text_summary(doc))
+        self.assertIn("serviceAttribution: partial", text_summary(doc))
+        comparison = {"observation": "comparison", "coverage": {"comparison": "partial"},
+                      "action": "insufficient_evidence", "details": {"incomparableFields": ["scannerDigest"]}}
+        text = text_summary(comparison)
+        self.assertIn("comparison: partial", text)
+        self.assertIn("scannerDigest", text)
+        self.assertNotIn("0 object", text)
+        comparison["details"] = {"installationChanges": [{"key": "TOKEN", "state": "modified"}],
+                                 "metadataChanges": [{"field": "dependencies"}]}
+        text = text_summary(comparison)
+        self.assertIn("TOKEN (modified)", text)
+        self.assertIn("dependencies", text)
+
+    def test_deployment_assessment_uses_server_states(self):
+        text = text_summary(report(source={"kind": "deployment", "configReport": "r-config"},
+                                   details={"servers": [{"server": "notes", "state": "matched"}]}))
+        self.assertIn("notes: matched", text)
+        self.assertNotIn("None", text)
+        self.assertNotIn("0 found", text)
+
     def test_text_summary_restates_report_fields(self):
         text = text_summary(
             report(
@@ -74,6 +113,17 @@ class SummaryTests(unittest.TestCase):
 
 
 class FailOnTests(unittest.TestCase):
+    def test_output_must_differ_from_config_attachments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "package.json"
+            target.write_text("original")
+            for option in ("--receipt-path", "--signature-path", "--trusted-key-path", "--launch-root"):
+                with self.subTest(option=option), redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                    main(["audit", "--kind", "config", str(Path(tmp) / "mcp.json"),
+                          option, tmp if option == "--launch-root" else str(target), "-o", str(target)])
+                self.assertEqual(exc.exception.code, 2)
+                self.assertEqual(target.read_text(), "original")
+
     def test_exit_policies(self):
         clean = report()
         incomplete = report("insufficient_evidence", {"input": "complete", "static_source": "partial"})

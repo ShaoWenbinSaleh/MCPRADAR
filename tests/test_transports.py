@@ -2,17 +2,18 @@ import base64
 import hashlib
 import json
 import os
-from pathlib import Path
-from queue import Queue, Empty
 import socket
 import tempfile
 import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from datetime import UTC, datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from queue import Empty, Queue
+from unittest.mock import patch
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
-from unittest.mock import patch
-from datetime import datetime, timedelta, timezone
 
 from mcp_radar.auth import (
     Credential,
@@ -324,7 +325,7 @@ class RuntimeTests(unittest.TestCase):
                 "mode": "stdio",
                 "revoked": False,
                 "expiresAt": (
-                    datetime.now(timezone.utc) + timedelta(minutes=10)
+                    datetime.now(UTC) + timedelta(minutes=10)
                 ).isoformat(),
             }
             for change in (
@@ -335,7 +336,9 @@ class RuntimeTests(unittest.TestCase):
                 {"expiresAt": "2000-01-01T00:00:00+00:00"},
             ):
                 with self.subTest(change=change), self.assertRaises(PermissionError):
-                    observe_runtime(f, digest, "linux", "g", lambda _: grant | change)
+                    observe_runtime(
+                        f, digest, "linux", "g", lambda _, change=change: grant | change
+                    )
 
     @unittest.skipUnless(os.name == "posix", "Unix runner protocol")
     def test_trusted_fixture_transport_requires_destruction_receipt(self):
@@ -349,7 +352,7 @@ class RuntimeTests(unittest.TestCase):
                 "mode": "stdio",
                 "revoked": False,
                 "expiresAt": (
-                    datetime.now(timezone.utc) + timedelta(minutes=10)
+                    datetime.now(UTC) + timedelta(minutes=10)
                 ).isoformat(),
             }
             path = str(Path(folder) / "runner.sock")
@@ -357,59 +360,56 @@ class RuntimeTests(unittest.TestCase):
                 srv.bind(path)
                 os.chmod(path, 0o600)
                 srv.listen(1)
-                error = []
+                srv.settimeout(5)
 
                 def mock_service():
-                    try:
-                        conn, _ = srv.accept()
-                        with conn, conn.makefile("rwb") as stream:
+                    conn, _ = srv.accept()
+                    conn.settimeout(5)
+                    with conn, conn.makefile("rwb") as stream:
 
-                            def send(data):
-                                stream.write(json.dumps(data).encode() + b"\n")
-                                stream.flush()
+                        def send(data):
+                            stream.write(json.dumps(data).encode() + b"\n")
+                            stream.flush()
 
-                            msg = json.loads(stream.readline())
-                            run = msg["runId"]
-                            send(
-                                {
-                                    "type": "ready",
-                                    "runId": run,
-                                    "isolation": "disposable-vm",
-                                    "hostMounts": False,
-                                    "realCredentials": False,
-                                    "watchdog": True,
-                                    "egress": "controlled",
-                                }
-                            )
-                            assert stream.read(msg["size"]) == f.read_bytes()
-                            assert json.loads(stream.readline())["type"] == "start"
-                            assert json.loads(stream.readline())["type"] == "heartbeat"
-                            send(
-                                {
-                                    "type": "result",
-                                    "sha256": digest,
-                                    "runId": run,
-                                    "coverage": "complete",
-                                    "objects": {
-                                        "tools": [
-                                            {
-                                                "name": "test",
-                                                "evidence": "guest#tools/0",
-                                            }
-                                        ]
-                                    },
-                                }
-                            )
-                            send({"type": "destroyed", "runId": run})
-                    except Exception as exc:
-                        error.append(exc)
+                        msg = json.loads(stream.readline())
+                        run = msg["runId"]
+                        send(
+                            {
+                                "type": "ready",
+                                "runId": run,
+                                "isolation": "disposable-vm",
+                                "hostMounts": False,
+                                "realCredentials": False,
+                                "watchdog": True,
+                                "egress": "controlled",
+                            }
+                        )
+                        assert stream.read(msg["size"]) == f.read_bytes()
+                        assert json.loads(stream.readline())["type"] == "start"
+                        assert json.loads(stream.readline())["type"] == "heartbeat"
+                        send(
+                            {
+                                "type": "result",
+                                "sha256": digest,
+                                "runId": run,
+                                "coverage": "complete",
+                                "objects": {
+                                    "tools": [
+                                        {
+                                            "name": "test",
+                                            "evidence": "guest#tools/0",
+                                        }
+                                    ]
+                                },
+                            }
+                        )
+                        send({"type": "destroyed", "runId": run})
 
-                thread = threading.Thread(target=mock_service, daemon=True)
-                thread.start()
-                out = observe_runtime(
-                    f, digest, "linux-test", "g", lambda _: grant, runner_socket=path
-                )
-                thread.join(timeout=3)
-                self.assertEqual(error, [])
+                with ThreadPoolExecutor(max_workers=1) as pool:
+                    service = pool.submit(mock_service)
+                    out = observe_runtime(
+                        f, digest, "linux-test", "g", lambda _: grant, runner_socket=path
+                    )
+                    service.result(timeout=3)
                 self.assertTrue(out["details"]["destroyed"])
                 self.assertEqual(out["source"]["sha256"], digest)

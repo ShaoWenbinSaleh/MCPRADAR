@@ -3,10 +3,9 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import subprocess
 import sys
-
+from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parents[2] / "evidence"
 ROUNDS = {
@@ -47,7 +46,7 @@ def verify(wheel, sample, expected):
     if sample["immutableRef"] != "sha256:" + digest:
         raise ValueError(f"{wheel.name}: SHA-256 mismatch")
     proc = subprocess.run([sys.executable, "-m", "mcp_radar", "audit", "--kind", "pypi", str(wheel)],
-                          capture_output=True, timeout=180)
+                          check=False, capture_output=True, timeout=180)
     if proc.returncode not in (0, 3):
         raise ValueError(f"audit exited {proc.returncode}: {proc.stderr.decode(errors='replace')[:300]}")
     report = json.loads(proc.stdout)

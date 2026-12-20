@@ -8,13 +8,15 @@ provisioned platform/image/entrypoint. See RUNNER.md for the wire contract.
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import secrets
 import socket
 import stat
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+from pathlib import Path
+
+from .validation import require_json_type
 
 MAX_FRAME = 1024 * 1024
 MAX_ARTIFACT = 512 * 1024 * 1024
@@ -41,10 +43,10 @@ def _grant(lookup, grant_id, digest, profile, mode):
     ):
         raise PermissionError("Grant missing, revoked or mismatched")
     try:
-        expires = datetime.fromisoformat(grant["expiresAt"].replace("Z", "+00:00"))
+        expires = datetime.fromisoformat(grant["expiresAt"])
     except (KeyError, ValueError, TypeError, AttributeError):
         raise PermissionError("Invalid grant expiration") from None
-    if expires.tzinfo is None or expires <= datetime.now(timezone.utc):
+    if expires.tzinfo is None or expires <= datetime.now(UTC):
         raise PermissionError("Execution grant expired")
     return expires
 
@@ -68,10 +70,7 @@ class Frames:
                 raise ValueError("Runner response exceeds limit")
         line, _, rest = self.data.partition(b"\n")
         self.data = bytearray(rest)
-        msg = json.loads(line)
-        if not isinstance(msg, dict):
-            raise ValueError("Invalid runner message")
-        return msg
+        return require_json_type(json.loads(line), dict, "Invalid runner message")
 
 
 _GUEST_ARCHES = {
@@ -366,7 +365,7 @@ def observe_runtime(
                     next_check = now + HEARTBEAT_SECONDS
                 try:
                     msg = reader.read()
-                except socket.timeout:
+                except TimeoutError:
                     continue
                 if msg.get("type") == "destroyed" and msg.get("runId") == run:
                     receipt = True

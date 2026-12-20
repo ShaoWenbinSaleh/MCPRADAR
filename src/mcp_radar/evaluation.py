@@ -5,6 +5,8 @@ import math
 from pathlib import Path
 from statistics import median
 
+from .validation import require_json_type
+
 
 def _ratio(passed, total):
     if not total:
@@ -25,9 +27,7 @@ def _ratio(passed, total):
 
 
 def _independent_votes(row, key):
-    votes = row.get("reviews", [])
-    if not isinstance(votes, list):
-        raise ValueError("reviews must be a list")
+    votes = require_json_type(row.get("reviews", []), list, "reviews must be a list")
     independent = [
         v
         for v in votes
@@ -57,13 +57,14 @@ def evaluate(path):
     if path.stat().st_size > 8 << 20:
         raise ValueError("Evaluation ledger exceeds size limit")
     ledger = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(ledger, dict) or not isinstance(ledger.get("cases"), list):
-        raise ValueError("Expected a ledger containing a cases array")
+    error = "Expected a ledger containing a cases array"
+    require_json_type(ledger, dict, error)
+    cases = require_json_type(ledger.get("cases"), list, error)
     seen = set()
     natural = []
     holdout = []
     historical = []
-    for row in ledger["cases"]:
+    for row in cases:
         if (
             not isinstance(row, dict)
             or not isinstance(row.get("id"), str)
@@ -120,9 +121,9 @@ def evaluate(path):
     def grouped(rows, field, summarize):
         buckets = {}
         for row in rows:
-            label = row.get(field, "unspecified")
-            if not isinstance(label, str):
-                raise ValueError(f"Expected a string {field}")
+            label = require_json_type(
+                row.get(field, "unspecified"), str, f"Expected a string {field}"
+            )
             buckets.setdefault(label, []).append(row)
         return {label: summarize(group) for label, group in sorted(buckets.items())}
 

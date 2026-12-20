@@ -1,6 +1,6 @@
 """Locate direct AMD64 PE IAT calls inside table-declared functions, without execution."""
-from itertools import islice
 import struct
+from itertools import islice
 
 _IMPORTS = {"GetFileAttributesW":"file_metadata","ReadFile":"file_read","WriteFile":"file_write",
             "CreateProcessW":"process","connect":"network","socket":"network"}
@@ -12,7 +12,7 @@ def imported_calls(data, pe):
     if pe.header.machine.name!="AMD64":
         return {**status,"state":"not_applicable"}
     try:
-        from capstone import Cs, CS_ARCH_X86, CS_MODE_64
+        from capstone import CS_ARCH_X86, CS_MODE_64, Cs
     except (ImportError,OSError):
         return {**status,"state":"not_run","reason":"optional Capstone unavailable"}
     slots={e.iat_address:(lib.name,e.name) for lib in islice(pe.imports,128)

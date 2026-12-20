@@ -2,21 +2,26 @@
 
 import argparse
 import os
-import sys
 import sqlite3
 import subprocess
-
-from .coverage import required_checks_satisfied
-from .commands import CONFIG_FIELDS, add_commands, config_options, execute, output_options
-from .pipeline import KINDS, NpmAcquisitionError, build_scan, ingest, inspect_source
-from .workspace import Workspace
+import sys
 import tempfile
 from pathlib import Path
 
 from . import __version__
+from .commands import (
+    CONFIG_FIELDS,
+    add_commands,
+    config_options,
+    execute,
+    output_options,
+)
+from .coverage import required_checks_satisfied
+from .pipeline import KINDS, NpmAcquisitionError, build_scan, ingest, inspect_source
 from .remote import audit_url
 from .report import first_report, html_text, json_text
 from .summary import text_summary
+from .workspace import Workspace
 
 
 def write_output(path: Path, content: str) -> None:
@@ -109,12 +114,23 @@ def main(argv: list[str] | None = None) -> int:
     output_options(audit)
     args = parser.parse_args(argv)
     try:
-        if (
-            getattr(args, "output", None)
-            and hasattr(args, "input")
-            and "://" not in args.input
-        ):
-            if args.output.resolve() == Path(args.input).resolve():
+        if getattr(args, "output", None):
+            out = args.output.resolve()
+            root = args.workspace.resolve()
+            if (
+                out.is_relative_to(root / "blobs")
+                or out.name.startswith("radar.sqlite3")
+                and out.parent == root
+            ):
+                parser.error("cannot overwrite a workspace data file")
+            inputs = []
+            if args.command == "audit":
+                if "://" not in args.input:
+                    inputs.append(Path(args.input))
+                inputs.extend([args.receipt_path, args.signature_path, args.trusted_key_path])
+                if args.launch_root:
+                    inputs.append(args.launch_root / "package.json")
+            if any(path and out == path.resolve() for path in inputs):
                 parser.error("report output must differ from input")
         if args.command == "audit":
             kind = args.kind or (
@@ -150,14 +166,6 @@ def main(argv: list[str] | None = None) -> int:
             else json_text(report)
         ) + "\n"
         if getattr(args, "output", None):
-            out = args.output.resolve()
-            root = args.workspace.resolve()
-            if (
-                out.is_relative_to(root / "blobs")
-                or out.name.startswith("radar.sqlite3")
-                and out.parent == root
-            ):
-                parser.error("cannot overwrite a workspace data file")
             write_output(args.output, content)
         else:
             sys.stdout.write(content)

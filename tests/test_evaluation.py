@@ -7,6 +7,20 @@ from mcp_radar.evaluation import evaluate
 
 
 class EvaluationTest(unittest.TestCase):
+    def test_invalid_ledger_types_raise_value_errors(self):
+        case = {"id": "A", "cohort": "natural", "suggestedSeverity": "high"}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "labels.json"
+            for ledger, message in [
+                ([], "Expected a ledger containing a cases array"),
+                ({"cases": {}}, "Expected a ledger containing a cases array"),
+                ({"cases": [{**case, "reviews": {}}]}, "reviews must be a list"),
+            ]:
+                with self.subTest(ledger=ledger):
+                    path.write_text(json.dumps(ledger))
+                    with self.assertRaisesRegex(ValueError, message):
+                        evaluate(path)
+
     def test_independent_cohorts(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "labels.json"

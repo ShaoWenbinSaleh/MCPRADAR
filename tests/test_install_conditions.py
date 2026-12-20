@@ -608,6 +608,7 @@ def main():
 
     def test_python_startup_conditions_and_credentials(self):
         import ast
+
         from mcp_radar.install_conditions import collect_python_conditions
 
         main_py = (
@@ -647,8 +648,28 @@ def main():
         self.assertEqual(reqs["OPTIONAL_PAT"]["requirement"], "optional")
         self.assertEqual(reqs["OPTIONAL_PAT"]["tokenScope"], "unknown")
 
+    def test_environment_constant_requires_a_matching_binding(self):
+        from mcp_radar.install_conditions import collect_python_conditions
+
+        for code, expected in [
+            ("from .settings import KEY as TOKEN\nvalue = os.environ[TOKEN]", ["REAL_TOKEN"]),
+            ("from demo.settings import KEY\nvalue = os.environ[KEY]", ["REAL_TOKEN"]),
+            ("def setup(KEY): return os.environ[KEY]", []),
+            ("from other import KEY\nvalue = os.environ[KEY]", []),
+            ("KEY = 'OLD_KEY'\nKEY = read()\nvalue = os.environ[KEY]", []),
+        ]:
+            with self.subTest(code=code):
+                report = {"coverage": {}, "details": {}}
+                collect_python_conditions(report, [
+                    ("demo/settings.py", ast.parse('KEY = "REAL_TOKEN"')),
+                    ("demo/cli.py", ast.parse("import os\n" + code)),
+                ])
+                rows = report["details"].get("credentialRequirements", [])
+                self.assertEqual([r["variable"] for r in rows], expected)
+
     def test_python_cross_module_constants_and_scope_flags(self):
         import ast
+
         from mcp_radar.install_conditions import collect_python_conditions
 
         transport_py = 'TRANSPORTS = ("stdio", "streamable-http")\nTIMEOUT_ENV = "FETCH_TIMEOUT_MS"\n'

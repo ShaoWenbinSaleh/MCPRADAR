@@ -1,9 +1,9 @@
 """Scope-local identifier signals, using Unicode 15.0 UTS #39 confusables."""
 
+import unicodedata
 from collections import defaultdict
 from functools import lru_cache
 from importlib.resources import files
-import unicodedata
 
 SECURITY_DATA_VERSION = "15.0.0"
 

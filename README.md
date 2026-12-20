@@ -2,8 +2,14 @@
 
 MCPRADAR is an independent, MIT-licensed Python CLI for developers and security reviewers who are about to install an MCP package, enable a client configuration or connect to a remote MCP service. Without a prior baseline and without executing the audited artifact, it pins the exact version on first contact, verifies integrity, extracts startup restrictions and credential requirements, and enumerates a remote server's protocol surface. In a private workspace it can also track changes across versions, verify deployment authorization receipts and record observations from disposable VMs.
 
-- **Current version**: `0.3.6` (Python `>=3.12`; the core has no third-party runtime dependencies)
+- **Current release**: `0.3.7b1` (public beta, Python `>=3.12`; the core has no third-party runtime dependencies)
 - **Core principles**: never runs install scripts, never calls a remote server's business tools, keeps per-check coverage evidence (`complete` / `partial` / `not_run` / `not_applicable`), and never infers token scopes from variable names.
+
+[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/) [![Tests](https://github.com/ShaoWenbinSaleh/MCPRADAR/actions/workflows/test.yml/badge.svg)](https://github.com/ShaoWenbinSaleh/MCPRADAR/actions/workflows/test.yml)
+
+## Release status
+
+This beta is intended for developers and security researchers to evaluate MCP audits and evidence workflows. The current regression suite exercises source and installed-wheel behavior, including 21 pinned PyPI credential samples and 14 distribution budget cases. Five opt-in integration tests require provisioned Linux and macOS disposable VM runners and are pending a rerun against this release. Historical VM acceptance evidence is available in [ACCEPTANCE.md](ACCEPTANCE.md). Independent detection accuracy, recall and production pilot targets remain under evaluation.
 
 ---
 
@@ -78,6 +84,9 @@ MCPRADAR answers these questions **without executing the audited code**, links e
 Requires Python `3.12+`:
 
 ```sh
+git clone https://github.com/ShaoWenbinSaleh/MCPRADAR.git
+cd MCPRADAR
+git checkout v0.3.7b1
 uv tool install '.[grammars,native]'
 mcp-radar --version
 mcp-radar doctor
@@ -94,7 +103,7 @@ Optional components and isolation requirements:
 - **Persistent OAuth token storage**: install the `auth` extra (system keychain): `python -m pip install '.[auth]'`.
 - **Offline static sandbox**: requires macOS `sandbox-exec`, Linux `bubblewrap` (`bwrap`), or a local offline container image built for the current CLI version (no network, read-only root file system):
   ```sh
-  docker build -f Dockerfile.inspector -t mcp-radar-inspector:0.3.6 .
+  docker build -f Dockerfile.inspector -t mcp-radar-inspector:0.3.7b1 .
   ```
 - **Dynamic runtime observation (optional)**: an external QEMU or Tart disposable-VM runner is needed only when `grant` / `observe --transport stdio|runtime` executes a real package (see [RUNNER.md](RUNNER.md) and [docs/MACOS_RUNNER.md](docs/MACOS_RUNNER.md)). Reviewing code, package structure, client configurations and remote protocol declarations needs no VM.
 
@@ -202,7 +211,7 @@ mcp-radar restore ./radar-backup ./restored-workspace
 ```sh
 # Correlate a configuration with the release reports for the same service
 mcp-radar ingest config ./client.json --client cursor --client-version 1.2.3 --config-scope project
-mcp-radar map-service CONFIG_SOURCE_ID 'notes=npm:@org/notes'
+mcp-radar inspect CONFIG_SOURCE_ID
 mcp-radar assess CONFIG_REPORT_ID NPM_REPORT_ID ENDPOINT_REPORT_ID
 ```
 

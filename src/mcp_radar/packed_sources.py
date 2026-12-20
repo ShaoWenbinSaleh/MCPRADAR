@@ -10,6 +10,8 @@ import re
 import struct
 from pathlib import PurePosixPath
 
+from .validation import require_json_type
+
 MAX_SOURCE = 2 << 20
 MAX_TOTAL = 8 << 20
 MAX_ENTRIES = 5000
@@ -96,8 +98,7 @@ def _pkg(data):
     if not isinstance(vfs, dict) or len(vfs) > MAX_ENTRIES or compress != 0:
         raise ValueError("unsupported_pkg_compression_or_vfs")
     for path, slots in vfs.items():
-        if not isinstance(slots, dict):
-            raise ValueError("invalid_pkg_file_record")
+        require_json_type(slots, dict, "invalid_pkg_file_record")
         pair = slots.get("1")
         if pair is None:  # Content omitted in bytecode-only releases.
             continue

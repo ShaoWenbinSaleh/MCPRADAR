@@ -10,15 +10,14 @@ _HASHES = {1: ("sha1", 20), 2: ("sha256", 32), 3: ("sha256", 20), 4: ("sha384", 
 def _directory(data, signature_start, blob):
     if len(blob) < 44:
         raise ValueError("short CodeDirectory")
-    _, length, version, flags, hashes, ident, special, count, limit = (
+    _, length, version, _flags, hashes, ident, special, count, limit = (
         struct.unpack_from(">9I", blob)
     )
     size, algorithm, _, page = struct.unpack_from("4B", blob, 36)
     if length != len(blob) or limit > signature_start or ident >= length:
         raise ValueError("invalid CodeDirectory extent")
-    if version >= 0x20100:
-        if len(blob) < 48 or struct.unpack_from(">I", blob, 44)[0]:
-            return "unavailable"
+    if version >= 0x20100 and (len(blob) < 48 or struct.unpack_from(">I", blob, 44)[0]):
+        return "unavailable"
     if version >= 0x20300 and not limit:
         if len(blob) < 64:
             raise ValueError("missing CodeDirectory 64-bit extent")
